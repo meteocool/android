@@ -130,7 +130,7 @@ class MapRecovery(
     /** When the page last reported in. Null while loading or failed. */
     private var readySince: Long? = null
 
-    /** Counts the pages that reported in, so an answer is matched to the page asked. */
+    /** Identifies load/readiness generations, so an answer is matched to the page asked. */
     private var page = 0
 
     /** Running while a load is in progress. */
@@ -148,6 +148,7 @@ class MapRecovery(
 
     /** A load of the map page started, by [reload] or by the page itself. */
     fun loadStarted() {
+        page += 1
         retry?.cancel()
         retry = null
         retryInForeground = false
@@ -172,6 +173,9 @@ class MapRecovery(
 
     /** The page reported in. */
     fun loadSucceeded() {
+        retry?.cancel()
+        retry = null
+        retryInForeground = false
         watchdog?.cancel()
         watchdog = null
         readySince = now()
@@ -231,6 +235,7 @@ class MapRecovery(
     fun becameActive() {
         hurry()
         if (readySince == null) return
+        watchView()
         val asked = page
         var answered = false
         val timeout = scope.launch {
@@ -252,6 +257,10 @@ class MapRecovery(
     private fun retryNow() {
         retry?.cancel()
         retry = null
+        if (!isForeground()) {
+            retryInForeground = true
+            return
+        }
         retryInForeground = false
         reload(if (failures == 1) lastView else null)
     }
@@ -259,12 +268,22 @@ class MapRecovery(
     /** Asks the page for its view every [VIEW_INTERVAL_MS] while it runs. */
     private fun watchView() {
         viewWatch?.cancel()
+        if (!isForeground()) return
+        val asked = page
         viewWatch = scope.launch {
             while (true) {
-                currentView { view -> if (view != null) lastView = view }
+                if (isForeground()) currentView { view ->
+                    if (view != null && page == asked && readySince != null) lastView = view
+                }
                 delay(VIEW_INTERVAL_MS)
             }
         }
+    }
+
+    /** Stop querying JavaScript while another screen or app is in front. */
+    fun becameInactive() {
+        viewWatch?.cancel()
+        viewWatch = null
     }
 
     /** A new page, other than a retry, starts from its own view. */

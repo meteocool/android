@@ -27,6 +27,9 @@ class MapRecoveryTest {
         var view: String? = null
         var downs = 0
         var status = false
+        var viewRequests = 0
+        var viewReply: ((String?) -> Unit)? = null
+        var delayView = false
 
         val recovery = MapRecovery(
             scope = test.backgroundScope,
@@ -36,7 +39,10 @@ class MapRecoveryTest {
             isLoading = { loading },
             isForeground = { foreground },
             probe = { reply -> answer?.let(reply) },
-            currentView = { reply -> reply(view) },
+            currentView = { reply ->
+                viewRequests++
+                if (delayView) viewReply = reply else reply(view)
+            },
             now = { test.testScheduler.currentTime },
         )
     }
@@ -210,6 +216,79 @@ class MapRecoveryTest {
         wait(MapRecovery.VIEW_INTERVAL_MS)
         page.recovery.failed(Failure.CRASH)
         page.recovery.hurry(restoringView = false)
+        assertEquals(listOf<String?>(null), page.reopened)
+    }
+
+    @Test
+    fun `a page that reports ready during backoff keeps running`() = runTest {
+        val page = Page(this)
+        page.recovery.loadStarted()
+        page.recovery.failed(Failure.TIMEOUT)
+        page.recovery.loadSucceeded()
+        wait(2_000)
+        assertEquals(0, page.reloads)
+    }
+
+    @Test
+    fun `a pending retry and network event do not reload a hidden map`() = runTest {
+        val page = Page(this)
+        page.recovery.loadStarted()
+        page.recovery.failed(Failure.NAVIGATION)
+        page.foreground = false
+        wait(1_000)
+        page.recovery.networkAvailable()
+        assertEquals(0, page.reloads)
+        page.foreground = true
+        page.recovery.becameActive()
+        assertEquals(1, page.reloads)
+    }
+
+    @Test
+    fun `a hidden map does not run view javascript`() = runTest {
+        val page = Page(this)
+        page.foreground = false
+        page.recovery.loadStarted()
+        page.recovery.loadSucceeded()
+        wait(MapRecovery.VIEW_INTERVAL_MS * 3)
+        assertEquals(0, page.viewRequests)
+        page.foreground = true
+        page.recovery.becameActive()
+        runCurrent()
+        assertTrue(page.viewRequests > 0)
+    }
+
+    @Test
+    fun `view polling stops when hidden and resumes when shown`() = runTest {
+        val page = Page(this)
+        page.recovery.loadStarted()
+        page.recovery.loadSucceeded()
+        runCurrent()
+        val requests = page.viewRequests
+        page.foreground = false
+        page.recovery.becameInactive()
+        wait(MapRecovery.VIEW_INTERVAL_MS * 3)
+        assertEquals(requests, page.viewRequests)
+        page.foreground = true
+        page.recovery.becameActive()
+        runCurrent()
+        assertTrue(page.viewRequests > requests)
+    }
+
+    @Test
+    fun `a view answer from an old page cannot restore it after a new page crashes`() = runTest {
+        val page = Page(this)
+        page.delayView = true
+        page.recovery.loadStarted()
+        page.recovery.loadSucceeded()
+        runCurrent()
+        val oldReply = page.viewReply!!
+        page.delayView = false
+        page.recovery.loadStarted()
+        page.recovery.loadSucceeded()
+        runCurrent()
+        oldReply("?layer=cells3d&cell=old")
+        page.recovery.failed(Failure.CRASH)
+        wait(1_000)
         assertEquals(listOf<String?>(null), page.reopened)
     }
 }

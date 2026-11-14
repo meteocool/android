@@ -11,6 +11,7 @@ import com.google.android.gms.tasks.CancellationTokenSource
 import com.meteocool.location.MeteocoolLocation
 import com.meteocool.permissions.PermUtils
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 
@@ -38,6 +39,8 @@ object LocationProviders {
                     .getCurrentLocation(request, cancel.token)
                     .await()
             }?.let { MeteocoolLocation.from(it) }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Timber.w("No current location: ${e.javaClass.simpleName}")
             null

@@ -9,6 +9,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.meteocool.R
+import com.meteocool.app.app
+import com.meteocool.notifications.AlertMute
 import com.meteocool.notifications.Notifications
 import com.meteocool.permissions.PermUtils
 import com.meteocool.ui.MeteocoolActivity
@@ -41,6 +43,10 @@ object AlertNotification {
             .setAutoCancel(true)
             .setContentIntent(pending)
             .build()
-        NotificationManagerCompat.from(context).notify(ALERT_ID, notification)
+        Notifications.withAlertLock {
+            val prefs = context.app.prefs
+            if (!prefs.notification || AlertMute.active(prefs) != null || !PermUtils.areNotificationsEnabled(context)) return@withAlertLock
+            NotificationManagerCompat.from(context).notify(ALERT_ID, notification)
+        }
     }
 }

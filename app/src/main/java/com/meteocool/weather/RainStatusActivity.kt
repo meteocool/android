@@ -12,13 +12,16 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.R
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.permissions.PermUtils
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class RainStatusActivity : AppCompatActivity() {
@@ -51,7 +54,16 @@ class RainStatusActivity : AppCompatActivity() {
         }
         button(R.string.rain_track) { track() }
         button(R.string.rain_stop) { stopService(Intent(this, RainMonitorService::class.java)); refresh() }
-        refresh()
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) { refresh(); delay(60_000) }
+            }
+        }
+    }
+
+    override fun onStop() {
+        loading?.cancel()
+        super.onStop()
     }
 
     private fun refresh() {

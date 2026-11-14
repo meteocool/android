@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
 import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.net.HttpURLConnection
@@ -68,6 +69,21 @@ class ApiClient(
 
     data class Response(val status: Int, val body: String)
 
+    private suspend fun readBody(stream: InputStream?): String? {
+        val output = ByteArrayOutputStream()
+        stream?.use {
+            val buffer = ByteArray(8192)
+            while (true) {
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                val count = it.read(buffer)
+                if (count < 0) break
+                if (output.size() + count > 4 * 1024 * 1024) return null
+                output.write(buffer, 0, count)
+            }
+        }
+        return output.toString("UTF-8")
+    }
+
     /** Tokens stay in headers; redirects cannot forward them to another host. */
     suspend fun request(
         apiBase: String,
@@ -93,18 +109,7 @@ class ApiClient(
             }
             val status = connection.responseCode
             val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-            val output = ByteArrayOutputStream()
-            stream?.use {
-                val buffer = ByteArray(8192)
-                while (true) {
-                    coroutineContext.ensureActive()
-                    val count = it.read(buffer)
-                    if (count < 0) break
-                    if (output.size() + count > 4 * 1024 * 1024) return@withContext null
-                    output.write(buffer, 0, count)
-                }
-            }
-            Response(status, output.toString("UTF-8"))
+            Response(status, readBody(stream) ?: return@withContext null)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -139,7 +144,7 @@ class ApiClient(
             connection.outputStream.use { it.write(bytes) }
             val status = connection.responseCode
             val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-            val response = stream?.bufferedReader()?.use { it.readText() }
+            val response = readBody(stream)
             val ok = isSuccess(endpoint, status, response)
             Timber.i("${endpoint.path}: HTTP $status${if (ok) "" else ", not accepted"}")
             ok

@@ -25,7 +25,7 @@ class PlatformLocationService(context: Context) : ForegroundLocationService(cont
 
     private val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
-    private val listener = LocationListenerCompat { location -> deliver(location) }
+    private val listener = LocationListenerCompat { location -> if (isRunning) deliver(location) }
 
     @SuppressLint("MissingPermission")
     override fun start() {

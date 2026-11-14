@@ -21,34 +21,37 @@ internal class StormFeed(private val api: ApiClient = ApiClient()) {
         if (!active) return null
         val result = api.request(apiBase, "v3/lightning/baseline?baseline=${(now - FlashToBangRules.KEEP_FOR).toLong()}") ?: return null
         if (!active || result.status !in 200..299) return null
-        return StormData.strikes(result.body, now, point)
+        return withContext(Dispatchers.Default) { StormData.strikes(result.body, now, point) }.takeIf { active }
     }
     suspend fun storms(now: Double): List<StormData.Storm>? {
         if (!active) return null
         val result = api.request(webBase, "cells/volumes") ?: return null
         if (!active || result.status !in 200..299) return null
-        return StormData.storms(result.body, now)
+        return withContext(Dispatchers.Default) { StormData.storms(result.body, now) }.takeIf { active }
     }
     suspend fun cells(now: Double): List<StormData.Cell>? {
         if (!active) return null
         val result = api.request(webBase, "cells/current") ?: return null
         if (!active || result.status !in 200..299) return null
-        return StormData.cells(result.body, now)
+        return withContext(Dispatchers.Default) { StormData.cells(result.body, now) }.takeIf { active }
     }
     suspend fun track(code: String): StormData.Track? {
         if (!active || !Regex("^[0-9]{22}$").matches(code)) return null
         val result = api.request(webBase, "cells/tracks/" + code) ?: return null
-        return if (active && result.status in 200..299) StormData.track(result.body, code) else null
+        if (!active || result.status !in 200..299) return null
+        return withContext(Dispatchers.Default) { StormData.track(result.body, code) }.takeIf { active }
     }
     suspend fun mesocyclones(now: Double): List<StormData.Mesocyclone>? {
         if (!active) return null
         val result = api.request(webBase, "mesocyclones/all/") ?: return null
-        return if (active && result.status in 200..299) StormData.mesocyclones(result.body, now) else null
+        if (!active || result.status !in 200..299) return null
+        return withContext(Dispatchers.Default) { StormData.mesocyclones(result.body, now) }.takeIf { active }
     }
     suspend fun lightning(now: Double): List<Strike>? {
         if (!active) return null
         val result = api.request(webBase, "lightning_cache") ?: return null
-        return if (active && result.status in 200..299) StormData.recentLightning(result.body, now) else null
+        if (!active || result.status !in 200..299) return null
+        return withContext(Dispatchers.Default) { StormData.recentLightning(result.body, now) }.takeIf { active }
     }
     suspend fun volume(path: String): StormVolume? = withContext(Dispatchers.IO) {
         if (!active || !StormData.validPath(path)) return@withContext null

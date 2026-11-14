@@ -6,7 +6,7 @@ native rain status, alert history and muting, home-screen widgets, and an Androi
 Auto weather screen. Experimental mode adds storm logging, flash-to-bang, and
 camera-based storm visualization. See [platform parity](docs/platform-parity.md).
 
-Build with JDK 17 or newer and Android SDK 36:
+Build with JDK 21 (the Gradle daemon toolchain) and Android SDK 36:
 
 ```sh
 ./gradlew testFdroidDebugUnitTest assembleFdroidDebug lintFdroidDebug

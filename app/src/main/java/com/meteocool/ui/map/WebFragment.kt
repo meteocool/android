@@ -94,6 +94,8 @@ class WebFragment : Fragment() {
     private val viewModel: MapViewModel by activityViewModels()
 
     private var webView: WebView? = null
+    @Volatile private var navigation = 0
+    private var locationActivationPending = false
     private val mainHandler = Handler(Looper.getMainLooper())
     private var recovery: MapRecovery? = null
     private var lastFix: MeteocoolLocation? = null
@@ -226,8 +228,8 @@ class WebFragment : Fragment() {
         }
         web.webViewClient = MapWebViewClient()
         web.webChromeClient = MapChromeClient()
-        web.addJavascriptInterface(Bridge(), "Android")
-        web.setOnTouchListener(MapGestureListener())
+        web.addJavascriptInterface(Bridge(web), "Android")
+        web.setOnTouchListener(MapGestureListener(web))
         binding.webContainer.addView(web, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         webView = web
         pageScripts = null
@@ -256,6 +258,7 @@ class WebFragment : Fragment() {
     /** Loads the map page from scratch. MapRecovery calls it again until the page reports in. */
     private fun loadMap(url: String) {
         val web = webView ?: return
+        navigation++
         viewModel.pageReady = false
         setPageControlsEnabled(false)
         web.stopLoading()
@@ -280,6 +283,7 @@ class WebFragment : Fragment() {
         b.webContainer.visibility = View.VISIBLE
         setPageControlsEnabled(true)
         injectSettings()
+        locationActivationPending = true
         activateLocationIfAuthorized()
         // Not clearCovers(): a deep-linked storm can open its sheet first.
         refreshControls()
@@ -443,11 +447,12 @@ class WebFragment : Fragment() {
             }
         }
         if (viewModel.buttonState.value != LocationButtonState.OFF) viewModel.locationService.start()
-        recovery?.becameActive()
     }
 
     override fun onResume() {
         super.onResume()
+        if (locationActivationPending) activateLocationIfAuthorized()
+        recovery?.becameActive()
         watchScreenshots(true)
     }
 
@@ -458,6 +463,7 @@ class WebFragment : Fragment() {
 
     override fun onStop() {
         super.onStop()
+        recovery?.becameInactive()
         viewModel.linkPlacedView = false
         viewModel.locationService.stop()
         if (viewModel.pageReady) evaluate("window.leaveForeground && window.leaveForeground();")
@@ -466,6 +472,7 @@ class WebFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        navigation++
         requireContext().getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)
         recovery = null
         webView?.let {
@@ -538,7 +545,9 @@ class WebFragment : Fragment() {
 
     /** Turns the location button on once the page is up, if permission is already there. */
     private fun activateLocationIfAuthorized() {
-        if (!viewModel.pageReady || !viewModel.prefs.onboardingDone) return
+        if (!viewModel.pageReady || !viewModel.prefs.onboardingDone ||
+            !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+        locationActivationPending = false
         if (viewModel.buttonState.value != LocationButtonState.OFF) {
             viewModel.locationService.start()
             return
@@ -546,6 +555,10 @@ class WebFragment : Fragment() {
         if (!PermUtils.isLocationPermissionGranted(requireContext())) return
         if (viewModel.prefs.mapZoom) viewModel.zoomOnce = true
         pressLocationButton()
+        if (viewModel.linkPlacedView) {
+            viewModel.autoFocusOnce = false
+            viewModel.zoomOnce = false
+        }
     }
 
     /** Dragging the map while tracking stops the following, without re-centring. */
@@ -718,7 +731,7 @@ class WebFragment : Fragment() {
     }
 
     /** JavaScript calls arrive on a background thread, from whatever page is loaded. */
-    private inner class Bridge {
+    private inner class Bridge(private val source: WebView) {
         @JavascriptInterface
         fun requestSettings() = onMain("requestSettings")
 
@@ -726,10 +739,15 @@ class WebFragment : Fragment() {
         fun postMessage(message: String) = onMain(message)
 
         private fun onMain(message: String) {
+            val requested = navigation
             mainHandler.post {
-                val web = webView ?: return@post
-                if (!isMapOrigin(web.url?.toUri())) return@post
-                handleMessage(message)
+                if (source !== webView || requested != navigation || !isMapOrigin(source.url?.toUri())) return@post
+                if (message == "requestSettings") {
+                    // An old document can call while a replacement navigation is starting.
+                    source.evaluateJavascript(MapRecovery.PROBE_SCRIPT) { ready ->
+                        if (ready == "true" && source === webView && requested == navigation) handleMessage(message)
+                    }
+                } else handleMessage(message)
             }
         }
     }
@@ -752,6 +770,7 @@ class WebFragment : Fragment() {
          */
         override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
             if (view != webView) return
+            navigation++
             viewModel.pageReady = false
             setPageControlsEnabled(false)
             clearCovers()
@@ -806,8 +825,12 @@ class WebFragment : Fragment() {
         }
     }
 
-    /** Pans, pinches and rotations, recognised as they begin. The page still gets every event. */
-    private inner class MapGestureListener : View.OnTouchListener {
+    /** Recognise map gestures and add Android's one-finger quick scale to the web map. */
+    private inner class MapGestureListener(web: WebView) : View.OnTouchListener {
+        private val quickScale = MapQuickScale(web) {
+            web === webView && viewModel.pageReady && isMapOrigin(web.url?.toUri()) &&
+                covers.isEmpty() && !mapCovered()
+        }
         private val slop = ViewConfiguration.get(requireContext()).scaledTouchSlop
         private var downX = 0f
         private var downY = 0f
@@ -825,7 +848,7 @@ class WebFragment : Fragment() {
                 MotionEvent.ACTION_MOVE ->
                     if (abs(event.x - downX) > slop || abs(event.y - downY) > slop) report()
             }
-            return false
+            return quickScale.onTouch(event)
         }
 
         private fun report() {

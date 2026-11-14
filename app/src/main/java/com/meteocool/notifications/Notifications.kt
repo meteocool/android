@@ -19,6 +19,10 @@ object Notifications {
     /** FCM puts this on the launch intent of a notification it displayed. */
     const val EXTRA_FCM_MESSAGE_ID = "google.message_id"
 
+    /** Keep preview checks and updates together with alert replacement and clearing. */
+    @Synchronized
+    internal fun withAlertLock(action: () -> Unit) = action()
+
     fun createChannel(context: Context) {
         val channel = NotificationChannel(
             context.getString(R.string.notification_channel_id),
@@ -28,6 +32,7 @@ object Notifications {
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
     }
 
+    @Synchronized
     fun clearAll(context: Context) {
         AlertHistory.captureDelivered(context)
         val manager = context.getSystemService(NotificationManager::class.java) ?: return

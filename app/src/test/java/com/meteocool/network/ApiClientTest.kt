@@ -102,4 +102,12 @@ class ApiClientTest {
         assertEquals("private", request.getHeader("X-Push-Token"))
         assertEquals(1, server.requestCount)
     }
+
+    @Test fun `oversized responses are rejected for reads and registration posts`() = runTest {
+        val body = " ".repeat(4 * 1024 * 1024) + "{\"success\":true}"
+        server.enqueue(MockResponse().setBody(body))
+        assertNull(ApiClient().request(base, "forecast"))
+        server.enqueue(MockResponse().setBody(body))
+        assertFalse(ApiClient().post(base, Endpoint.POST_LOCATION, mapOf("token" to "t")))
+    }
 }

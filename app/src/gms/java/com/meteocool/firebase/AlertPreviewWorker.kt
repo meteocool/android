@@ -14,11 +14,12 @@ import androidx.work.workDataOf
 import com.meteocool.app.app
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.notifications.AlertMute
+import com.meteocool.notifications.Notifications
 import com.meteocool.permissions.PermUtils
 import com.meteocool.widgets.WidgetData
 import com.meteocool.widgets.validCoordinate
 
-/** Fetch outside FCM's short callback lifetime; never bring back a cleared or replaced alert. */
+/** Fetch outside FCM's callback lifetime, then update the same alert under the app's lock. */
 class AlertPreviewWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     @SuppressLint("MissingPermission") // Checked again after the network request.
     override suspend fun doWork(): Result {
@@ -30,16 +31,18 @@ class AlertPreviewWorker(context: Context, parameters: WorkerParameters) : Corou
         val lon = inputData.getDouble("longitude", Double.NaN)
         val image = WidgetData.map(applicationContext, lat, lon, 9.5, wide = false) ?: return Result.success()
         try {
-            if (origin != MeteocoolEnvironment.currentApiBase || System.currentTimeMillis() - received !in 0..120_000 ||
-                !PermUtils.areNotificationsEnabled(applicationContext) ||
-                !applicationContext.app.prefs.notification || AlertMute.active(applicationContext.app.prefs) != null) return Result.success()
-            val manager = applicationContext.getSystemService(NotificationManager::class.java)
-            val current = manager.activeNotifications.firstOrNull {
-                it.id == AlertNotification.ALERT_ID && it.notification.extras.getString(AlertNotification.INSTANCE) == instance
-            }?.notification ?: return Result.success()
-            manager.notify(AlertNotification.ALERT_ID, Notification.Builder.recoverBuilder(applicationContext, current)
-                .setOnlyAlertOnce(true).setStyle(Notification.BigPictureStyle().bigPicture(image)
-                    .setSummaryText(current.extras.getCharSequence(Notification.EXTRA_TEXT))).build())
+            Notifications.withAlertLock {
+                if (origin != MeteocoolEnvironment.currentApiBase || System.currentTimeMillis() - received !in 0..120_000 ||
+                    !PermUtils.areNotificationsEnabled(applicationContext) ||
+                    !applicationContext.app.prefs.notification || AlertMute.active(applicationContext.app.prefs) != null) return@withAlertLock
+                val manager = applicationContext.getSystemService(NotificationManager::class.java)
+                val current = manager.activeNotifications.firstOrNull {
+                    it.id == AlertNotification.ALERT_ID && it.notification.extras.getString(AlertNotification.INSTANCE) == instance
+                }?.notification ?: return@withAlertLock
+                manager.notify(AlertNotification.ALERT_ID, Notification.Builder.recoverBuilder(applicationContext, current)
+                    .setOnlyAlertOnce(true).setStyle(Notification.BigPictureStyle().bigPicture(image)
+                        .setSummaryText(current.extras.getCharSequence(Notification.EXTRA_TEXT))).build())
+            }
         } finally { image.recycle() }
         return Result.success()
     }
