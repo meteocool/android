@@ -107,9 +107,13 @@ class MeteocoolActivity : AppCompatActivity() {
         if (Notifications.isFromNotification(intent)) app.registration.acknowledge("notification")
     }
 
-    /** A shared map link (an App Link on app.meteocool.com); anything else is ignored. */
+    /** A shared map link or a flight's link (App Links on app.meteocool.com); anything else is ignored. */
     private fun handleSharedLink(intent: Intent?) {
         if (intent?.action != Intent.ACTION_VIEW) return
+        SharedLink.flight(intent.dataString)?.let {
+            mapViewModel.openFlight(it)
+            return
+        }
         SharedLink.search(intent.dataString)?.let { mapViewModel.openLink(it) }
     }
 

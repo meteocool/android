@@ -46,6 +46,22 @@ class SharedLinkTest {
     }
 
     @Test
+    fun `a flight's link opens its query in meteoair mode`() {
+        assertEquals(
+            "fly=46.3100,10.2400&alt=FL130&spd=256kt",
+            SharedLink.flight("https://app.meteocool.com/meteoair.html?fly=46.3100,10.2400&alt=FL130&spd=256kt"),
+        )
+        assertEquals("fly=45.1,9.2&weather=demo", SharedLink.flight("https://demo.meteocool.com/meteoair?fly=45.1,9.2&weather=demo"))
+        assertEquals("", SharedLink.flight("https://app.meteocool.com/meteoair.html"))
+        listOf(
+            null, "https://app.meteocool.com/?fly=1,2", "https://evil.example/meteoair.html?fly=1,2",
+            "http://app.meteocool.com/meteoair.html?fly=1,2", "https://app.meteocool.com/x/meteoair.html",
+            "https://app.meteocool.com:8443/meteoair.html",
+        ).forEach { assertNull(it, SharedLink.flight(it)) }
+        assertNull(SharedLink.search("https://app.meteocool.com/meteoair.html?fly=1,2"))
+    }
+
+    @Test
     fun `the script carries the search as a string literal`() {
         val search = "?a=\"</script>"
         val script = SharedLink.openScript(search)

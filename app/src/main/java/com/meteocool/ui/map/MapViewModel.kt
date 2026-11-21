@@ -85,6 +85,14 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         _link.value = search
     }
 
+    /**
+     * Opens a flight's link: the map page loaded again in meteoair mode. A
+     * reload after it (MapRecovery's, a change of deployment) is the map again.
+     */
+    fun openFlight(query: String) {
+        _mapUrl.value = MeteocoolEnvironment.current.flightUrl(query)
+    }
+
     fun linkOpened() {
         _link.value = null
     }
