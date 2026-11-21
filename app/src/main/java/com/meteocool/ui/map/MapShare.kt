@@ -48,11 +48,13 @@ data class MapShare(val url: String, val title: String) {
         const val MAX_TITLE_LENGTH = 200
 
         /**
-         * Tells the page, before its scripts run, that the app has a share
-         * sheet for it. Only then does it show its share buttons in an app.
+         * Tells the page, before its scripts run, what the app does for it:
+         * a share sheet (only then does it show its share buttons in an app)
+         * and a landscape full screen for its flight game (`flightEntered`,
+         * `flightLeft`).
          */
         const val CAPABILITIES_SCRIPT =
-            "window.nativeCapabilities = Object.assign(window.nativeCapabilities || {}, { share: true });"
+            "window.nativeCapabilities = Object.assign(window.nativeCapabilities || {}, { share: true, flight: true });"
 
         /**
          * Asks the page for a link to what it shows. A page from before
