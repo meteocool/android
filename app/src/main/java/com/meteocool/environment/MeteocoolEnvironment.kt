@@ -28,6 +28,12 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
     val mapUrl: String
         get() = "$webHost/android.html?version=${BuildConfig.VERSION_NAME}"
 
+    /**
+     * The map page in meteoair mode, opened at a flight's link: [query] is the
+     * link's own (SharedLink.flight), which core reads to take off at once.
+     */
+    fun flightUrl(query: String): String = mapUrl + (if (query.isEmpty()) "" else "&$query") + "#meteoair"
+
     /** The host name alone, for matching the page's origin. */
     val webHostName: String
         get() = webHost.removePrefix("https://")

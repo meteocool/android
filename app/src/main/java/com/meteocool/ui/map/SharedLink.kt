@@ -39,6 +39,25 @@ object SharedLink {
     }
 
     /**
+     * The query of a flight's link (core's lib/studio/flightLink.ts), or null
+     * for a URL that is not one: meteoair.html on one of the map's hosts, with
+     * the flight's start in the query, or "" for the flight's page alone. The
+     * map opens it in its meteoair mode, as the iOS app's MapLink.flight.
+     */
+    fun flight(link: String?): String? {
+        val uri = try {
+            URI(link ?: return null)
+        } catch (e: URISyntaxException) {
+            return null
+        }
+        if (uri.scheme != "https" || uri.port != -1 || uri.rawUserInfo != null) return null
+        val host = uri.host?.lowercase() ?: return null
+        if (MeteocoolEnvironment.entries.none { it.webHostName == host }) return null
+        if (uri.rawPath?.lowercase() !in setOf("/meteoair.html", "/meteoair")) return null
+        return uri.rawQuery ?: ""
+    }
+
+    /**
      * JavaScript that opens [search] in the map without reloading it, as the
      * iOS app's MapLink.openScript: through `window.openLink` where core has
      * it, and otherwise the way the back button does, which core's urlState

@@ -48,6 +48,16 @@ class MeteocoolEnvironmentTest {
     }
 
     @Test
+    fun `a flight opens the map page in meteoair mode`() {
+        val version = com.meteocool.BuildConfig.VERSION_NAME
+        assertEquals(
+            "https://app.meteocool.com/android.html?version=$version&fly=46.31,10.24#meteoair",
+            MeteocoolEnvironment.APP.flightUrl("fly=46.31,10.24"),
+        )
+        assertEquals("https://app.meteocool.com/android.html?version=$version#meteoair", MeteocoolEnvironment.APP.flightUrl(""))
+    }
+
+    @Test
     fun `stored origins map to their api`() {
         assertEquals("https://api-next.meteocool.com/", MeteocoolEnvironment.apiBaseFor("https://staging.meteocool.com/"))
         assertEquals("https://api-demo.meteocool.com/", MeteocoolEnvironment.apiBaseFor("https://api-demo.meteocool.com/"))

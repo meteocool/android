@@ -112,7 +112,11 @@
              do next and demo, which show the deployment a link was made on.
              Verified against /.well-known/assetlinks.json from core's Worker.
 
-             Both the root path and query belong inside the relative group. -->
+             Both the root path and query belong inside the relative group.
+
+             And a flight's link (core's lib/studio/flightLink.ts), the
+             flight's page with its start in the query, or the page alone:
+             opened in the map's meteoair mode, which takes off at once. -->
         <activity-alias
                 android:name=".ui.SharedLink"
                 android:targetActivity=".ui.MeteocoolActivity"
@@ -128,6 +132,12 @@
                 <uri-relative-filter-group>
                     <data android:path="/" />
                     <data android:queryPattern="..*" />
+                </uri-relative-filter-group>
+                <uri-relative-filter-group>
+                    <data android:path="/meteoair.html" />
+                </uri-relative-filter-group>
+                <uri-relative-filter-group>
+                    <data android:path="/meteoair" />
                 </uri-relative-filter-group>
             </intent-filter>
         </activity-alias>
