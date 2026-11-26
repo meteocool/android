@@ -14,6 +14,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Message
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -32,6 +33,7 @@ import android.webkit.WebViewClient
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.getSystemService
+import androidx.core.graphics.Insets
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -102,6 +104,7 @@ class WebFragment : Fragment() {
     private var pendingGeolocation: Pair<String, GeolocationPermissions.Callback>? = null
     private var pageScripts: ScriptHandler? = null
     private var locationAlert: Dialog? = null
+    private var flight: FlightMode? = null
 
     /** Android 14's screenshot callback while the map is resumed; `Any` so older versions never load its class. */
     private var screenCaptureCallback: Any? = null
@@ -139,6 +142,7 @@ class WebFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        flight = FlightMode(requireActivity())
         applyInsets()
 
         binding.layers.setOnClickListener { openLayerSwitcher() }
@@ -198,12 +202,22 @@ class WebFragment : Fragment() {
      * padding, and the page would clear the bars a second time: the Live pill
      * would sit a status bar's height below the top, and the toolbar as far
      * above the bottom.
+     *
+     * In flight the map fills the whole screen, cutout included, and the
+     * WebView gets the insets so the game can clear the cutout itself. They
+     * are handed to it directly, and consumed ones outside flight: stopped
+     * here, the WebView would keep the cutout of the last flight.
      */
     private fun applyInsets() {
         val margin = resources.getDimensionPixelSize(R.dimen.map_control_margin)
         ViewCompat.setOnApplyWindowInsetsListener(binding.mapRoot) { _, insets ->
+            val flying = flight?.active == true
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            binding.webContainer.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
+            val padding = if (flying) Insets.NONE else bars
+            binding.webContainer.updatePadding(
+                left = padding.left, top = padding.top, right = padding.right, bottom = padding.bottom,
+            )
+            webView?.let { ViewCompat.dispatchApplyWindowInsets(it, if (flying) insets else WindowInsetsCompat.CONSUMED) }
             binding.controls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = bars.top + margin
                 marginEnd = bars.right + margin
@@ -224,6 +238,10 @@ class WebFragment : Fragment() {
             javaScriptEnabled = true
             domStorageEnabled = true
             setGeolocationEnabled(true)
+            // The flight plan's storm loop is a muted video that plays by itself.
+            mediaPlaybackRequiresUserGesture = false
+            // A link the page opens beside itself reaches onCreateWindow rather than replacing the map.
+            setSupportMultipleWindows(true)
             userAgentString = "$userAgentString ${UserAgent.value}"
         }
         web.webViewClient = MapWebViewClient()
@@ -238,10 +256,11 @@ class WebFragment : Fragment() {
     /**
      * The scripts that run before the page's own, for the origin of the page
      * being loaded only: what the app can do for it
-     * (`window.nativeCapabilities`, so it shows its share buttons) and the
-     * graphics watch. A WebView without document-start scripts gets neither:
-     * no share buttons, as with an app from before sharing, and a lost WebGL
-     * context is only noticed when the app returns to the foreground.
+     * (`window.nativeCapabilities`, so it shows its share buttons and asks
+     * for landscape in flight) and the graphics watch. A WebView without
+     * document-start scripts gets neither: no share buttons and no flight
+     * mode, as with an app from before them, and a lost WebGL context is only
+     * noticed when the app returns to the foreground.
      */
     private fun installPageScripts(web: WebView, url: String) {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
@@ -331,6 +350,8 @@ class WebFragment : Fragment() {
             "detailSheetCollapsed" -> setCovered(Cover.EXPANDED_SHEET, false)
             "drawerOpened" -> setCovered(Cover.DRAWER, true)
             "drawerClosed" -> setCovered(Cover.DRAWER, false)
+            "flightEntered" -> setCovered(Cover.FLIGHT, true)
+            "flightLeft" -> setCovered(Cover.FLIGHT, false)
             "mapGraphicsLost" -> recovery?.failed(MapRecovery.Failure.GRAPHICS)
             "impactLight" -> webView?.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             "impactMedium" -> webView?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -383,8 +404,13 @@ class WebFragment : Fragment() {
      * an open drawer does not bring them back on top of it. drawerOpened
      * covers every sheet and panel; frontends older than it only send the
      * other two.
+     *
+     * FLIGHT is the page's flight game, from its page and plan to the flight
+     * itself. It takes the whole screen in landscape ([FlightMode]), so it
+     * lasts only as long as the page that started it: a new page or a dead
+     * one clears it with the rest.
      */
-    private enum class Cover { LAYER_SWITCHER, EXPANDED_SHEET, DRAWER }
+    private enum class Cover { LAYER_SWITCHER, EXPANDED_SHEET, DRAWER, FLIGHT }
 
     private val covers = mutableSetOf<Cover>()
 
@@ -403,6 +429,15 @@ class WebFragment : Fragment() {
     private fun refreshControls() {
         _binding?.controls?.isVisible = covers.isEmpty()
         _binding?.logo?.isVisible = covers.isEmpty()
+        setFlying(Cover.FLIGHT in covers)
+    }
+
+    /** Turns the window for the flight game, or back, and lays the map out again for it. */
+    private fun setFlying(flying: Boolean) {
+        val mode = flight ?: return
+        if (mode.active == flying) return
+        if (flying) mode.enter() else mode.leave()
+        _binding?.let { ViewCompat.requestApplyInsets(it.mapRoot) }
     }
 
     /** The buttons that call into the page work only while it runs. */
@@ -451,6 +486,7 @@ class WebFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        flight?.reapply()
         if (locationActivationPending) activateLocationIfAuthorized()
         recovery?.becameActive()
         watchScreenshots(true)
@@ -473,6 +509,10 @@ class WebFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         navigation++
+        // Nothing the page drew outlives its WebView, and the app never stays in landscape without it.
+        covers.clear()
+        flight?.leave()
+        flight = null
         requireContext().getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)
         recovery = null
         webView?.let {
@@ -673,10 +713,11 @@ class WebFragment : Fragment() {
      * screenshot preview already shares the picture itself.
      *
      * Only over the map, and only once the page can say what it shows: a
-     * page from before sharing has no `window.shareLink`.
+     * page from before sharing has no `window.shareLink`. Not in flight,
+     * where the share sheet would land in the middle of the game.
      */
     private fun screenshotTaken() {
-        if (!viewModel.pageReady || !isResumed || mapCovered()) return
+        if (!viewModel.pageReady || !isResumed || mapCovered() || flight?.active == true) return
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
             MapShare.fromScriptResult(result, mapHost())?.let { presentShare(it) }
         }
@@ -714,6 +755,15 @@ class WebFragment : Fragment() {
     }
 
     /* ---- WebView plumbing --------------------------------------------- */
+
+    /** A link away from the map, in whatever app takes it: the browser, mostly. */
+    private fun openOutside(uri: Uri) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (e: ActivityNotFoundException) {
+            Timber.w("No app for ${uri.scheme}")
+        }
+    }
 
     private fun isMapOrigin(uri: Uri?): Boolean {
         if (uri == null) return false
@@ -755,11 +805,7 @@ class WebFragment : Fragment() {
     private inner class MapWebViewClient : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             if (isMapOrigin(request.url)) return false
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, request.url))
-            } catch (e: ActivityNotFoundException) {
-                Timber.w("No app for ${request.url.scheme}")
-            }
+            openOutside(request.url)
             return true
         }
 
@@ -802,6 +848,44 @@ class WebFragment : Fragment() {
     }
 
     private inner class MapChromeClient : WebChromeClient() {
+        /**
+         * A link the page opens beside itself (`target="_blank"`: the
+         * flight's licences and the sources they link to) opens in the
+         * browser, and the page stays as it is. Without this the WebView
+         * would load it in place of the map, the flight and all. WebView only
+         * says where the link goes to a window it is given, so it gets one
+         * that hands the address on and is thrown away. Nothing the page
+         * opens without a tap is opened.
+         */
+        override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
+            if (!isUserGesture) return false
+            val opener = WebView(view.context)
+            opener.webViewClient = object : WebViewClient() {
+                private var opened = false
+
+                private fun open(window: WebView, uri: Uri) {
+                    if (opened) return
+                    opened = true
+                    openOutside(uri)
+                    window.post { window.destroy() }
+                }
+
+                override fun shouldOverrideUrlLoading(window: WebView, request: WebResourceRequest): Boolean {
+                    open(window, request.url)
+                    return true
+                }
+
+                // Where a WebView loads a new window's first address without asking.
+                override fun onPageStarted(window: WebView, url: String?, favicon: Bitmap?) {
+                    window.stopLoading()
+                    url?.toUri()?.takeIf { it.scheme == "http" || it.scheme == "https" }?.let { open(window, it) }
+                }
+            }
+            (resultMsg.obj as WebView.WebViewTransport).webView = opener
+            resultMsg.sendToTarget()
+            return true
+        }
+
         override fun onConsoleMessage(message: ConsoleMessage): Boolean {
             if (BuildConfig.DEBUG) Timber.tag("WebConsole").d("${message.messageLevel()}: ${message.message()}")
             return BuildConfig.DEBUG
