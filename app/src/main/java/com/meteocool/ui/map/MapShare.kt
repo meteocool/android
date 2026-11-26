@@ -49,12 +49,12 @@ data class MapShare(val url: String, val title: String) {
 
         /**
          * Tells the page, before its scripts run, what the app does for it:
-         * a share sheet (only then does it show its share buttons in an app)
-         * and a landscape full screen for its flight game (`flightEntered`,
-         * `flightLeft`).
+         * a share sheet (only then does it show its share buttons in an app),
+         * a landscape full screen for its flight game (`flightEntered`,
+         * `flightLeft`) and videos played in place.
          */
         const val CAPABILITIES_SCRIPT =
-            "window.nativeCapabilities = Object.assign(window.nativeCapabilities || {}, { share: true, flight: true });"
+            "window.nativeCapabilities = Object.assign(window.nativeCapabilities || {}, { share: true, flight: true, inlineVideo: true });"
 
         /**
          * Asks the page for a link to what it shows. A page from before

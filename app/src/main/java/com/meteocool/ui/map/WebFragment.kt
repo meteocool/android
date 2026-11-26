@@ -14,6 +14,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Message
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -237,6 +238,10 @@ class WebFragment : Fragment() {
             javaScriptEnabled = true
             domStorageEnabled = true
             setGeolocationEnabled(true)
+            // The flight plan's storm loop is a muted video that plays by itself.
+            mediaPlaybackRequiresUserGesture = false
+            // A link the page opens beside itself reaches onCreateWindow rather than replacing the map.
+            setSupportMultipleWindows(true)
             userAgentString = "$userAgentString ${UserAgent.value}"
         }
         web.webViewClient = MapWebViewClient()
@@ -751,6 +756,15 @@ class WebFragment : Fragment() {
 
     /* ---- WebView plumbing --------------------------------------------- */
 
+    /** A link away from the map, in whatever app takes it: the browser, mostly. */
+    private fun openOutside(uri: Uri) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (e: ActivityNotFoundException) {
+            Timber.w("No app for ${uri.scheme}")
+        }
+    }
+
     private fun isMapOrigin(uri: Uri?): Boolean {
         if (uri == null) return false
         MeteocoolEnvironment.testMapOverride?.toUri()?.let { test ->
@@ -791,11 +805,7 @@ class WebFragment : Fragment() {
     private inner class MapWebViewClient : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             if (isMapOrigin(request.url)) return false
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, request.url))
-            } catch (e: ActivityNotFoundException) {
-                Timber.w("No app for ${request.url.scheme}")
-            }
+            openOutside(request.url)
             return true
         }
 
@@ -838,6 +848,44 @@ class WebFragment : Fragment() {
     }
 
     private inner class MapChromeClient : WebChromeClient() {
+        /**
+         * A link the page opens beside itself (`target="_blank"`: the
+         * flight's licences and the sources they link to) opens in the
+         * browser, and the page stays as it is. Without this the WebView
+         * would load it in place of the map, the flight and all. WebView only
+         * says where the link goes to a window it is given, so it gets one
+         * that hands the address on and is thrown away. Nothing the page
+         * opens without a tap is opened.
+         */
+        override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
+            if (!isUserGesture) return false
+            val opener = WebView(view.context)
+            opener.webViewClient = object : WebViewClient() {
+                private var opened = false
+
+                private fun open(window: WebView, uri: Uri) {
+                    if (opened) return
+                    opened = true
+                    openOutside(uri)
+                    window.post { window.destroy() }
+                }
+
+                override fun shouldOverrideUrlLoading(window: WebView, request: WebResourceRequest): Boolean {
+                    open(window, request.url)
+                    return true
+                }
+
+                // Where a WebView loads a new window's first address without asking.
+                override fun onPageStarted(window: WebView, url: String?, favicon: Bitmap?) {
+                    window.stopLoading()
+                    url?.toUri()?.takeIf { it.scheme == "http" || it.scheme == "https" }?.let { open(window, it) }
+                }
+            }
+            (resultMsg.obj as WebView.WebViewTransport).webView = opener
+            resultMsg.sendToTarget()
+            return true
+        }
+
         override fun onConsoleMessage(message: ConsoleMessage): Boolean {
             if (BuildConfig.DEBUG) Timber.tag("WebConsole").d("${message.messageLevel()}: ${message.message()}")
             return BuildConfig.DEBUG
