@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Kartlager</string>
+    <string name="layers_new">Ny</string>
     <string name="location_button">Plats</string>
     <string name="location_button_off">Av</string>
     <string name="location_button_active">Visar din plats</string>

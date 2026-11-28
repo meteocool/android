@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Žemėlapio sluoksniai</string>
+    <string name="layers_new">Nauja</string>
     <string name="location_button">Vieta</string>
     <string name="location_button_off">Išjungta</string>
     <string name="location_button_active">Rodoma tavo vieta</string>

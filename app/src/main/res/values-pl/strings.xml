@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Warstwy mapy</string>
+    <string name="layers_new">Nowość</string>
     <string name="location_button">Lokalizacja</string>
     <string name="location_button_off">Wyłączona</string>
     <string name="location_button_active">Pokazuje twoją lokalizację</string>

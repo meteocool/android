@@ -37,6 +37,7 @@
 
     <!-- Map -->
     <string name="map_layers">Map Layers</string>
+    <string name="layers_new">New</string>
     <string name="location_button">Location</string>
     <string name="location_button_off">Off</string>
     <string name="location_button_active">Showing your location</string>

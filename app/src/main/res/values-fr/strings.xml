@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Couches de la carte</string>
+    <string name="layers_new">Nouveau</string>
     <string name="location_button">Position</string>
     <string name="location_button_off">Désactivée</string>
     <string name="location_button_active">Affiche votre position</string>

@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Vrstvy mapy</string>
+    <string name="layers_new">Nové</string>
     <string name="location_button">Poloha</string>
     <string name="location_button_off">Vypnuto</string>
     <string name="location_button_active">Ukazuje tvou polohu</string>
