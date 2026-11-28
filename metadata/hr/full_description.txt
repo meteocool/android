@@ -3,7 +3,7 @@ Ne želiš pokisnuti ili želiš pratiti grmljavinsko nevrijeme? meteocool prika
 <b>Značajke</b>
 <ul>
 <li>Radar uživo, osvježava se svakih nekoliko minuta: Njemačka, Švicarska, Francuska, Češka, Poljska, Belgija, Slovačka, Litva, Estonija, Irska, Hrvatska, Danska, Nizozemska, Finska, Švedska, Norveška i Sjedinjene Američke Države</li>
-<li>Kratkoročna prognoza: prati kamo se kiša kreće u sljedećih 45 minuta. Prema našem iskustvu, prvih 45 minuta prilično je točno</li>
+<li>Kratkoročna prognoza: prati kamo se kiša kreće u sljedeća 2 sata. Prema našem iskustvu, prvih 45 minuta prilično je točno</li>
 <li>Udari munja uživo, s Blitzortung.org</li>
 <li>Olujne ćelije, svaka s 3D radarskim prikazom</li>
 <li>Vrste oborine, onako kako ih vidi radar</li>

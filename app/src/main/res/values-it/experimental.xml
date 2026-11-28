@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Fulmini</string>
     <string name="experimental_native_map_mesocyclone">Mesociclone, intensità %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mesocicloni</string>
+    <string name="experimental_ar_rotation_signature">Firma di rotazione</string>
+    <string name="experimental_ar_menu_rotation">Rotazione</string>
     <string name="experimental_history">Scansioni precedenti</string>
     <string name="experimental_latest">Ultima</string>
     <string name="experimental_historical">Scansione passata: %s</string>

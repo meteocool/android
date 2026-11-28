@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Lightning</string>
     <string name="experimental_native_map_mesocyclone">Mesocyclone, intensity %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mesocyclones</string>
+    <string name="experimental_ar_rotation_signature">Rotation signature</string>
+    <string name="experimental_ar_menu_rotation">Rotation</string>
     <string name="experimental_history">Earlier scans</string>
     <string name="experimental_latest">Latest</string>
     <string name="experimental_historical">Historical scan: %s</string>

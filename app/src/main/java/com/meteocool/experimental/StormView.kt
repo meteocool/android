@@ -278,7 +278,8 @@ internal class StormView(context: Context, private val selected: (StormData.Stor
                 previous = current
             }
             project(overlayFrame.at(meso.point, altitude + 1_000))?.let { tag ->
-                canvas.drawText(context.getString(R.string.experimental_native_map_mesocyclone, meso.intensity), tag.first, tag.second, textPaint)
+                val label = if (meso.rotationSignature) context.getString(R.string.experimental_ar_rotation_signature) else context.getString(R.string.experimental_native_map_mesocyclone, meso.intensity)
+                canvas.drawText(label, tag.first, tag.second, textPaint)
             }
         }
         if (showLightning) for (strike in lightning) {

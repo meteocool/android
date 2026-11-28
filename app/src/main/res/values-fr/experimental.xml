@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Éclairs</string>
     <string name="experimental_native_map_mesocyclone">Mésocyclone, intensité %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mésocyclones</string>
+    <string name="experimental_ar_rotation_signature">Signature de rotation</string>
+    <string name="experimental_ar_menu_rotation">Rotation</string>
     <string name="experimental_history">Mesures précédentes</string>
     <string name="experimental_latest">Dernière mesure</string>
     <string name="experimental_historical">Mesure passée : %s</string>

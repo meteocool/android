@@ -3,7 +3,7 @@ Du willst nicht nass werden oder ein Gewitter verfolgen? meteocool zeigt Regen u
 <b>Funktionen</b>
 <ul>
 <li>Live-Radar, alle paar Minuten aktualisiert: Deutschland, Schweiz, Frankreich, Tschechien, Polen, Belgien, Slowakei, Litauen, Estland, Irland, Kroatien, Dänemark, Niederlande, Finnland, Schweden, Norwegen und die USA</li>
-<li>Kurzzeitvorhersage: Sieh, wohin der Regen in den nächsten 45 Minuten zieht. Die ersten 45 Minuten sind erfahrungsgemäß sehr genau</li>
+<li>Kurzzeitvorhersage: Sieh, wohin der Regen in den nächsten 2 Stunden zieht. Die ersten 45 Minuten sind erfahrungsgemäß sehr genau</li>
 <li>Blitze live, von Blitzortung.org</li>
 <li>Gewitterzellen, mit 3D-Radaransicht für jede einzelne</li>
 <li>Niederschlagsarten, wie das Radar sie erkennt</li>

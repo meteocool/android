@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Błyskawice</string>
     <string name="experimental_native_map_mesocyclone">Mezocyklon, intensywność %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mezocyklony</string>
+    <string name="experimental_ar_rotation_signature">Sygnatura rotacji</string>
+    <string name="experimental_ar_menu_rotation">Rotacja</string>
     <string name="experimental_history">Wcześniejsze skany</string>
     <string name="experimental_latest">Najnowszy</string>
     <string name="experimental_historical">Skan historyczny: %s</string>

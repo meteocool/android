@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Munje</string>
     <string name="experimental_native_map_mesocyclone">Mezociklona, jačina %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mezociklone</string>
+    <string name="experimental_ar_rotation_signature">Rotacijski potpis</string>
+    <string name="experimental_ar_menu_rotation">Rotacija</string>
     <string name="experimental_history">Raniji snimci</string>
     <string name="experimental_latest">Najnoviji</string>
     <string name="experimental_historical">Raniji snimak: %s</string>

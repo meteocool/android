@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Izvori podataka i licence</string>
     <string name="data_sources_footer">Pružatelji podataka ne podržavaju službeno meteocool i ne daju nikakva jamstva. Dodirni izvor za njegovu licencu.</string>
-    <string name="source_dwd">Radar Njemačka, olujne ćelije, vremenske karte · CC BY 4.0, izmijenjeno</string>
+    <string name="source_dwd">Radar Njemačka, olujne ćelije, mezociklone, vremenske karte, mjerenja meteoroloških postaja · CC BY 4.0, izmijenjeno</string>
     <string name="source_meteoswiss">Radar Švicarska · CC BY 4.0, izmijenjeno</string>
     <string name="source_meteofrance">Radar Francuska · Licence Ouverte 2.0 (Etalab), izmijenjeno</string>
     <string name="source_chmi">Radar Češka · CC BY 4.0, izmijenjeno</string>
     <string name="source_imgw">Radar Poljska · CC BY 4.0. Izvor podataka je Institut za meteorologiju i vodno gospodarstvo – Nacionalni istraživački institut (IMGW-PIB). Podatke IMGW-PIB-a obradio je meteocool.</string>
-    <string name="source_noaa">Radar SAD · javno dobro</string>
+    <string name="source_noaa">Radar SAD · javno dobro. Kompozit, maksimum stupca, vrhovi odjeka, VIL i 3D volumeni iz mozaika MRMS NOAA-ina laboratorija NSSL; vlastita snimanja svakog radara proizvodi su NEXRAD Level III NOAA-ine službe National Weather Service. Podatke je obradio meteocool, pa to nisu izvorni podaci NOAA-e. NOAA ne podržava meteocool.</string>
     <string name="source_blitzortung">Munje</string>
     <string name="source_openmeteo">Usporedba modela · CC BY 4.0</string>
     <string name="source_osm">Podaci podloge karte · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Okretanje karte s dva prsta:\nOkreći kartu s dva prsta. Kad je isključeno, sjever je uvijek gore.\n\nAutomatsko zumiranje pri pokretanju:\nZumira na tvoju lokaciju svaki put kad se aplikacija otvori ili vrati u prvi plan. Potreban je pristup lokaciji.</string>
     <string name="basemap_system_explanation">Koristi Svijetlu ili Tamnu kartu, ovisno o izgledu tvog mobitela. Isključi ovo ako kartu želiš odabrati ručno.</string>
     <string name="basemap_explanation">Sve su karte prigušene kako bi radar ostao čitljiv.\n\nSvijetla i Tamna:\nKopno, voda, autoceste i granice, i gotovo ništa drugo.\n\nOpenStreetMap:\nKao klasični OpenStreetMap, s namjenom zemljišta, svim cestama, zgradama i regionalnim granicama.\n\nCyclOSM (biciklizam):\nZa boravak u prirodi: šume i parkovi u boji, ucrtani putovi i staze, autoceste u pozadini.</string>
-    <string name="source_eumetnet">Radar Švicarska, Francuska, Češka i Poljska, dostavljeno putem ove usluge</string>
+    <string name="source_eumetnet">Radar Švicarska, Francuska, Češka, Poljska, Belgija, Slovačka, Litva, Estonija, Irska, Hrvatska, Danska, Nizozemska, Finska, Švedska i Norveška, dostavljeno putem ove usluge</string>
     <string name="source_mapterhorn">Teren na 3D karti · otvoreni visinski podaci, uglavnom CC BY 4.0. Dodirni za sve izvore.</string>
     <string name="source_gorbachev">Ikone legende</string>
     <string name="location_permission_downgraded_title">Upozorenja na kišu ne mogu te pratiti</string>

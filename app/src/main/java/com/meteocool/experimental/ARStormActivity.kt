@@ -177,7 +177,7 @@ class ARStormActivity : ExperimentalActivity() {
         }
         bottom.addView(motionToggle)
         bottom.addView(MaterialCheckBox(this).apply {
-            setText(R.string.experimental_native_map_layer_mesocyclones); isChecked = true
+            setText(R.string.experimental_ar_menu_rotation); isChecked = true
             setOnCheckedChangeListener { _, on -> scene.showMesocyclones = on; scene.invalidate() }
         })
         bottom.addView(MaterialCheckBox(this).apply {

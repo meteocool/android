@@ -3,7 +3,7 @@ Vil du undgå at blive våd, eller vil du følge et tordenvejr? meteocool viser 
 <b>Funktioner</b>
 <ul>
 <li>Live-radar, opdateret hvert par minutter: Tyskland, Schweiz, Frankrig, Tjekkiet, Polen, Belgien, Slovakiet, Litauen, Estland, Irland, Kroatien, Danmark, Nederlandene, Finland, Sverige, Norge og USA</li>
-<li>Korttidsprognose: se, hvor regnen bevæger sig hen de næste 45 minutter. Vores erfaring er, at de første 45 minutter rammer ret præcist</li>
+<li>Korttidsprognose: se, hvor regnen bevæger sig hen de næste 2 timer. Vores erfaring er, at de første 45 minutter rammer ret præcist</li>
 <li>Lynnedslag live fra Blitzortung.org</li>
 <li>Uvejrsceller med en 3D-radarvisning af hver enkelt</li>
 <li>Nedbørstyper, som radaren ser dem</li>

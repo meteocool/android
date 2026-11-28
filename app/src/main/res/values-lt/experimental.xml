@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Žaibai</string>
     <string name="experimental_native_map_mesocyclone">Mezociklonas, stiprumas %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mezociklonai</string>
+    <string name="experimental_ar_rotation_signature">Sukimosi požymis</string>
+    <string name="experimental_ar_menu_rotation">Sukimasis</string>
     <string name="experimental_history">Ankstesni skenavimai</string>
     <string name="experimental_latest">Naujausias</string>
     <string name="experimental_historical">Ankstesnis skenavimas: %s</string>

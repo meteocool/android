@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Zdroje dat a licence</string>
     <string name="data_sources_footer">Poskytovatelé meteocool nepodporují a neposkytují žádnou záruku. Klepnutím na zdroj zobrazíš jeho licenci.</string>
-    <string name="source_dwd">Radar Německo, bouřkové buňky, mapy počasí · CC BY 4.0, upraveno</string>
+    <string name="source_dwd">Radar Německo, bouřkové buňky, mezocyklóny, mapy počasí, měření meteorologických stanic · CC BY 4.0, upraveno</string>
     <string name="source_meteoswiss">Radar Švýcarsko · CC BY 4.0, upraveno</string>
     <string name="source_meteofrance">Radar Francie · Licence Ouverte 2.0 (Etalab), upraveno</string>
     <string name="source_chmi">Radar Česko · CC BY 4.0, upraveno</string>
     <string name="source_imgw">Radar Polsko · CC BY 4.0. Zdrojem dat je Institut meteorologie a vodního hospodářství – Národní výzkumný ústav (IMGW-PIB). Data zpracoval meteocool.</string>
-    <string name="source_noaa">Radar USA · volné dílo</string>
+    <string name="source_noaa">Radar USA · volné dílo. Kompozit, maximum sloupce, echotopy, VIL a 3D objemy z mozaiky MRMS laboratoře NOAA NSSL; vlastní skeny jednotlivých radarů jsou NEXRAD Level III od National Weather Service (NOAA). Zpracováno meteocoolem, takže nejde o původní data NOAA. NOAA meteocool nepodporuje.</string>
     <string name="source_blitzortung">Blesky</string>
     <string name="source_openmeteo">Srovnání modelů · CC BY 4.0</string>
     <string name="source_osm">Mapová data · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Otáčení mapy dvěma prsty:\nOtáčej mapou dvěma prsty. Když je vypnuté, sever zůstává vždy nahoře.\n\nAutomatické přiblížení po spuštění:\nPřiblíží mapu na tvou polohu pokaždé, když se aplikace otevře nebo vrátí do popředí. Vyžaduje přístup k poloze.</string>
     <string name="basemap_system_explanation">Použije světlou nebo tmavou podle vzhledu zařízení. Vypni, chceš-li vybrat mapu sám.</string>
     <string name="basemap_explanation">Všechny mapy jsou tlumené, aby radar zůstal čitelný.\n\nSvětlá a Tmavá:\nPevnina, voda, dálnice a hranice, málo dalšího.\n\nOpenStreetMap:\nJako klasická OpenStreetMap, s využitím území, všemi silnicemi, budovami a regionálními hranicemi.\n\nCyclOSM (cyklistika):\nNa ven: lesy a parky barevně, cesty a stezky zakreslené, dálnice upozaděné.</string>
-    <string name="source_eumetnet">Radar Švýcarsko, Francie, Česko a Polsko, získaný jeho prostřednictvím</string>
+    <string name="source_eumetnet">Radar Švýcarsko, Francie, Česko, Polsko, Belgie, Slovensko, Litva, Estonsko, Irsko, Chorvatsko, Dánsko, Nizozemsko, Finsko, Švédsko a Norsko, získaný jeho prostřednictvím</string>
     <string name="source_mapterhorn">Terén ve 3D mapě · otevřená výšková data, většinou CC BY 4.0. Klepnutím zobrazíš všechny zdroje.</string>
     <string name="source_gorbachev">Ikony legendy</string>
     <string name="location_permission_downgraded_title">Upozornění na déšť tě nesledují</string>

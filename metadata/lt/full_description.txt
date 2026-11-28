@@ -3,7 +3,7 @@ Nenori sušlapti ar nori sekti perkūniją? meteocool rodo lietų ir audras real
 <b>Funkcijos</b>
 <ul>
 <li>Tiesioginis radaras, atnaujinamas kas kelias minutes: Vokietija, Šveicarija, Prancūzija, Čekija, Lenkija, Belgija, Slovakija, Lietuva, Estija, Airija, Kroatija, Danija, Nyderlandai, Suomija, Švedija, Norvegija ir Jungtinės Valstijos</li>
-<li>Trumpalaikė prognozė: stebėk, kur lietus judės per artimiausias 45 minutes. Mūsų patirtimi, pirmosios 45 minutės būna gana tikslios</li>
+<li>Trumpalaikė prognozė: stebėk, kur lietus judės per artimiausias 2 valandas. Mūsų patirtimi, pirmosios 45 minutės būna gana tikslios</li>
 <li>Tiesioginės žaibo iškrovos iš Blitzortung.org</li>
 <li>Audrų celės su kiekvienos jų 3D radaro vaizdu</li>
 <li>Kritulių tipai, kaip juos mato radaras</li>

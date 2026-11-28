@@ -3,7 +3,7 @@ Vil du holde deg tørr, eller vil du følge et tordenvær? meteocool viser regn 
 <b>Funksjoner</b>
 <ul>
 <li>Direkteradar, oppdatert med noen minutters mellomrom: Tyskland, Sveits, Frankrike, Tsjekkia, Polen, Belgia, Slovakia, Litauen, Estland, Irland, Kroatia, Danmark, Nederland, Finland, Sverige, Norge og USA</li>
-<li>Korttidsvarsel: se hvor regnet beveger seg de neste 45 minuttene. Vår erfaring er at de første 45 minuttene treffer ganske godt</li>
+<li>Korttidsvarsel: se hvor regnet beveger seg de neste 2 timene. Vår erfaring er at de første 45 minuttene treffer ganske godt</li>
 <li>Lynnedslag direkte, fra Blitzortung.org</li>
 <li>Tordenceller, med en 3D-radarvisning av hver enkelt</li>
 <li>Nedbørtyper, slik radaren ser dem</li>

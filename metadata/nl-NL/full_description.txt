@@ -3,7 +3,7 @@ Wil je droog blijven, of juist een onweersbui volgen? meteocool toont regen en o
 <b>Functies</b>
 <ul>
 <li>Live radar, om de paar minuten bijgewerkt: Duitsland, Zwitserland, Frankrijk, Tsjechië, Polen, België, Slowakije, Litouwen, Estland, Ierland, Kroatië, Denemarken, Nederland, Finland, Zweden, Noorwegen en de Verenigde Staten</li>
-<li>Nowcast: zie waar de regen de komende 45 minuten heen trekt. In onze ervaring kloppen de eerste 45 minuten opvallend goed</li>
+<li>Nowcast: zie waar de regen de komende 2 uur heen trekt. In onze ervaring kloppen de eerste 45 minuten opvallend goed</li>
 <li>Blikseminslagen live, van Blitzortung.org</li>
 <li>Onweerscellen, elk met een 3D-radaraanzicht</li>
 <li>Neerslagtypen, zoals de radar ze ziet</li>

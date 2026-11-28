@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Źródła danych i licencje</string>
     <string name="data_sources_footer">Dostawcy nie popierają meteocool i nie udzielają żadnej gwarancji. Dotknij źródła, aby zobaczyć jego licencję.</string>
-    <string name="source_dwd">Radar Niemcy, komórki burzowe, mapy pogody · CC BY 4.0, zmodyfikowane</string>
+    <string name="source_dwd">Radar Niemcy, komórki burzowe, mezocyklony, mapy pogody, pomiary stacji meteorologicznych · CC BY 4.0, zmodyfikowane</string>
     <string name="source_meteoswiss">Radar Szwajcaria · CC BY 4.0, zmodyfikowane</string>
     <string name="source_meteofrance">Radar Francja · Licence Ouverte 2.0 (Etalab), zmodyfikowane</string>
     <string name="source_chmi">Radar Czechy · CC BY 4.0, zmodyfikowane</string>
     <string name="source_imgw">Radar Polska · CC BY 4.0. Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane IMGW-PIB zostały przetworzone przez meteocool.</string>
-    <string name="source_noaa">Radar USA · domena publiczna</string>
+    <string name="source_noaa">Radar USA · domena publiczna. Kompozyt, maksimum kolumny, wierzchołki echa, VIL i wolumeny 3D z mozaiki MRMS laboratorium NOAA NSSL; własne skany poszczególnych radarów to produkty NEXRAD Level III z National Weather Service (NOAA). Dane przetworzone przez meteocool, więc nie są to oryginalne dane NOAA. NOAA nie popiera meteocool.</string>
     <string name="source_blitzortung">Wyładowania</string>
     <string name="source_openmeteo">Porównanie modeli · CC BY 4.0</string>
     <string name="source_osm">Dane mapy · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Obracanie mapy dwoma palcami:\nObracaj mapę dwoma palcami. Gdy wyłączone, północ jest zawsze u góry.\n\nAutomatyczne przybliżenie po uruchomieniu:\nPrzybliża mapę do twojej lokalizacji za każdym razem, gdy aplikacja się otwiera lub wraca na pierwszy plan. Wymaga dostępu do lokalizacji.</string>
     <string name="basemap_system_explanation">Używa jasnej lub ciemnej zgodnie z wyglądem urządzenia. Wyłącz, aby samodzielnie wybrać mapę.</string>
     <string name="basemap_explanation">Wszystkie mapy są stonowane, aby radar pozostał czytelny.\n\nJasna i Ciemna:\nLąd, woda, autostrady i granice, niewiele więcej.\n\nOpenStreetMap:\nJak klasyczna OpenStreetMap, z użytkowaniem terenu, wszystkimi drogami, budynkami i granicami regionów.\n\nCyclOSM (rowerowa):\nNa zewnątrz: lasy i parki w kolorze, dróżki i ścieżki zaznaczone, autostrady w tle.</string>
-    <string name="source_eumetnet">Radar Szwajcaria, Francja, Czechy i Polska, dostarczany za jego pośrednictwem</string>
+    <string name="source_eumetnet">Radar Szwajcaria, Francja, Czechy, Polska, Belgia, Słowacja, Litwa, Estonia, Irlandia, Chorwacja, Dania, Holandia, Finlandia, Szwecja i Norwegia, dostarczany za jego pośrednictwem</string>
     <string name="source_mapterhorn">Ukształtowanie terenu w mapie 3D · otwarte dane wysokościowe, głównie CC BY 4.0. Dotknij, aby zobaczyć wszystkie źródła.</string>
     <string name="source_gorbachev">Ikony legendy</string>
     <string name="location_permission_downgraded_title">Ostrzeżenia przed deszczem nie podążają za tobą</string>

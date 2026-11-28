@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Välk</string>
     <string name="experimental_native_map_mesocyclone">Mesotsüklon, tugevus %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mesotsüklonid</string>
+    <string name="experimental_ar_rotation_signature">Pöörlemissignatuur</string>
+    <string name="experimental_ar_menu_rotation">Pöörlemine</string>
     <string name="experimental_history">Varasemad skannid</string>
     <string name="experimental_latest">Uusim</string>
     <string name="experimental_historical">Varasem skann: %s</string>

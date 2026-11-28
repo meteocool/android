@@ -3,7 +3,7 @@ Etkö halua kastua, vai haluatko seurata ukkosta? meteocool näyttää sateet ja
 <b>Ominaisuudet</b>
 <ul>
 <li>Reaaliaikainen tutka, päivittyy muutaman minuutin välein: Saksa, Sveitsi, Ranska, Tšekki, Puola, Belgia, Slovakia, Liettua, Viro, Irlanti, Kroatia, Tanska, Alankomaat, Suomi, Ruotsi, Norja ja Yhdysvallat</li>
-<li>Lähiennuste: katso, minne sade liikkuu seuraavien 45 minuutin aikana. Kokemuksemme mukaan ensimmäiset 45 minuuttia osuvat aika hyvin kohdalleen</li>
+<li>Lähiennuste: katso, minne sade liikkuu seuraavien 2 tunnin aikana. Kokemuksemme mukaan ensimmäiset 45 minuuttia osuvat aika hyvin kohdalleen</li>
 <li>Salamat reaaliaikaisesti Blitzortung.orgista</li>
 <li>Ukkossolut, ja jokaisesta 3D-tutkanäkymä</li>
 <li>Sateen olomuoto sellaisena kuin tutka sen näkee</li>

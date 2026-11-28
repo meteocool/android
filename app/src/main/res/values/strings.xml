@@ -105,12 +105,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Data Sources &amp; Licences</string>
     <string name="data_sources_footer">The providers do not endorse meteocool and give no warranty. Tap a source for its licence.</string>
-    <string name="source_dwd">Radar Germany, storm cells, weather maps · CC BY 4.0, modified</string>
+    <string name="source_dwd">Radar Germany, storm cells, mesocyclones, weather maps, weather station observations · CC BY 4.0, modified</string>
     <string name="source_meteoswiss">Radar Switzerland · CC BY 4.0, modified</string>
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modified</string>
     <string name="source_chmi">Radar Czechia · CC BY 4.0, modified</string>
     <string name="source_imgw">Radar Poland · CC BY 4.0. The source of data is the Institute of Meteorology and Water Management – National Research Institute. Data from IMGW-PIB has been processed by meteocool.</string>
-    <string name="source_noaa">Radar United States · public domain</string>
+    <string name="source_noaa">Radar United States · public domain. Composite, column maximum, echo tops, VIL and 3D volumes from NOAA NSSL\'s MRMS mosaic; each radar\'s own scans are NEXRAD Level III from NOAA\'s National Weather Service. Processed by meteocool, so not NOAA\'s original data. NOAA does not endorse meteocool.</string>
     <string name="source_blitzortung">Lightning</string>
     <string name="source_openmeteo">Model comparison · CC BY 4.0</string>
     <string name="source_osm">Base map data · ODbL</string>
@@ -121,7 +121,7 @@
     <string name="map_view_explanation">Two-Finger Map Rotation:\nTurn the map with two fingers. When off, north always stays up.\n\nAuto-Zoom After Start:\nZoom to your location whenever the app opens or comes back to the foreground. Needs location access.</string>
     <string name="basemap_system_explanation">Uses Light or Dark to match your phone\'s appearance. Turn it off to pick a map yourself.</string>
     <string name="basemap_explanation">All maps are kept muted so the radar stays readable.\n\nLight and Dark:\nLand, water, motorways and borders, little else.\n\nOpenStreetMap:\nLike the classic OpenStreetMap, with land use, all roads, buildings and regional borders.\n\nCyclOSM (Biking):\nFor outdoors: forests and parks in color, tracks and paths drawn, motorways pushed back.</string>
-    <string name="source_eumetnet">Radar Switzerland, France, Czechia and Poland, delivered through it</string>
+    <string name="source_eumetnet">Radar Switzerland, France, Czechia, Poland, Belgium, Slovakia, Lithuania, Estonia, Ireland, Croatia, Denmark, the Netherlands, Finland, Sweden and Norway, delivered through it</string>
     <string name="source_mapterhorn">Terrain in the 3D map · open elevation data, mostly CC BY 4.0. Tap for every source.</string>
     <string name="source_gorbachev">Legend icons</string>
     <string name="location_permission_downgraded_title">Rain Alerts Can\'t Follow You</string>

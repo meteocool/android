@@ -14,7 +14,7 @@ platform integrations below.
 | Alert coverage warning | Native notification settings show when the registered position is outside alert coverage. |
 | Storm log | Experimental mode: explicit consent, clear/disable, five sorts, details, approximate storm tracks, sharing, and map links. |
 | Flash to bang | Experimental mode: native timer, distance, recent-strike matching, and thunderstorm safety text. |
-| AR storms | Experimental mode: Camera2 and orientation sensors; nine volume modes; two-hour scan history; optional storm-motion extrapolation; lightning and mesocyclone overlays; compass/manual/Sun calibration; cloud marking; cell tracks and forecast uncertainty; map markers and links. |
+| AR storms | Experimental mode: Camera2 and orientation sensors; nine volume modes; two-hour scan history; optional storm-motion extrapolation; lightning, mesocyclone and rotation-signature overlays; compass/manual/Sun calibration; cloud marking; cell tracks and forecast uncertainty; map markers and links. |
 | Map sharing, screenshot sharing, map links | Native Android share sheet and capture callback; verified HTTPS links and `meteocool://map` links. |
 | Radar data credits and logo confetti | Native settings credits and a three-tap animation respecting disabled system animations. |
 

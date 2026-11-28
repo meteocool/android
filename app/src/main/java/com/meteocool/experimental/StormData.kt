@@ -78,7 +78,12 @@ object StormData {
             ForecastPoint(coordinate, time, major, minor, point.number("angle_deg") ?: 0.0)
         }
     }
-    data class Mesocyclone(val point: GeoPoint, val diameter: Double, val intensity: Int, val time: Double)
+    /**
+     * One mark of the mesocyclones feed: a DWD mesocyclone detection, or one of
+     * meteocool's own rotation signatures, which the feed carries beside them
+     * (`source` "meteocool") and which are never called mesocyclones.
+     */
+    data class Mesocyclone(val point: GeoPoint, val diameter: Double, val intensity: Int, val time: Double, val rotationSignature: Boolean = false)
     fun mesocyclones(json: String, now: Double): List<Mesocyclone>? {
         return try {
             val array = JsonParser.parseString(json).takeIf { it.isJsonArray }?.asJsonArray ?: return null
@@ -88,7 +93,7 @@ object StormData {
                 val point = GeoMath.mercator(entry.number("lon") ?: return@mapNotNull null, entry.number("lat") ?: return@mapNotNull null) ?: return@mapNotNull null
                 val time = (entry.number("time") ?: return@mapNotNull null) / 1_000
                 if (!fresh(time, now)) return@mapNotNull null
-                Mesocyclone(point, (entry.number("diameter") ?: 2_000.0).coerceIn(0.0, 100_000.0), (entry.number("intensity") ?: 0.0).toInt(), time)
+                Mesocyclone(point, (entry.number("diameter") ?: 2_000.0).coerceIn(0.0, 100_000.0), (entry.number("intensity") ?: 0.0).toInt(), time, entry.word("source") == "meteocool")
             }
         } catch (_: RuntimeException) { null }
     }

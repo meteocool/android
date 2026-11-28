@@ -3,7 +3,7 @@ Don't want to get wet, or want to follow a thunderstorm? meteocool shows rain an
 <b>Features</b>
 <ul>
 <li>Live radar, updated every few minutes: Germany, Switzerland, France, Czechia, Poland, Belgium, Slovakia, Lithuania, Estonia, Ireland, Croatia, Denmark, the Netherlands, Finland, Sweden, Norway and the United States</li>
-<li>Nowcast: watch where the rain moves over the next 45 minutes. In our experience the first 45 minutes are pretty spot-on</li>
+<li>Nowcast: watch where the rain moves over the next 2 hours. In our experience the first 45 minutes are pretty spot-on</li>
 <li>Lightning strikes live, from Blitzortung.org</li>
 <li>Storm cells, with a 3D radar view of each one</li>
 <li>Precipitation types, as the radar sees them</li>

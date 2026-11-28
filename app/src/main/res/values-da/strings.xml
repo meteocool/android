@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Datakilder og licenser</string>
     <string name="data_sources_footer">Udbyderne står ikke inde for meteocool og giver ingen garanti. Tryk på en kilde for at se dens licens.</string>
-    <string name="source_dwd">Radar Tyskland, uvejrsceller, vejrkort · CC BY 4.0, bearbejdet</string>
+    <string name="source_dwd">Radar Tyskland, uvejrsceller, mesocykloner, vejrkort, målinger fra vejrstationer · CC BY 4.0, bearbejdet</string>
     <string name="source_meteoswiss">Radar Schweiz · CC BY 4.0, bearbejdet</string>
     <string name="source_meteofrance">Radar Frankrig · Licence Ouverte 2.0 (Etalab), bearbejdet</string>
     <string name="source_chmi">Radar Tjekkiet · CC BY 4.0, bearbejdet</string>
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datakilden er Instituttet for Meteorologi og Vandforvaltning – Nationalt Forskningsinstitut (IMGW-PIB). Data fra IMGW-PIB er behandlet af meteocool.</string>
-    <string name="source_noaa">Radar USA · offentligt domæne</string>
+    <string name="source_noaa">Radar USA · offentligt domæne. Komposit, søjlemaksimum, ekkotoppe, VIL og 3D-volumener fra NOAA NSSL\'s MRMS-mosaik; hver radars egne scanninger er NEXRAD Level III fra NOAA\'s National Weather Service. Bearbejdet af meteocool, så det er ikke NOAA\'s originale data. NOAA står ikke inde for meteocool.</string>
     <string name="source_blitzortung">Lyn</string>
     <string name="source_openmeteo">Modelsammenligning · CC BY 4.0</string>
     <string name="source_osm">Data til baggrundskort · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Kortrotation med to fingre:\nDrej kortet med to fingre. Når det er slået fra, peger nord altid opad.\n\nAuto-zoom ved start:\nZoomer ind på din placering, hver gang appen åbnes eller kommer tilbage i forgrunden. Kræver adgang til placering.</string>
     <string name="basemap_system_explanation">Bruger Lyst eller Mørkt, så det passer til din telefons udseende. Slå det fra for selv at vælge et kort.</string>
     <string name="basemap_explanation">Alle kort holdes i dæmpede farver, så radaren er nem at aflæse.\n\nLyst og Mørkt:\nLand, vand, motorveje og grænser, ikke meget andet.\n\nOpenStreetMap:\nSom det klassiske OpenStreetMap, med arealanvendelse, alle veje, bygninger og regionale grænser.\n\nCyclOSM (cykling):\nTil udendørs brug: skove og parker i farver, markveje og stier tegnet ind, motorveje tonet ned.</string>
-    <string name="source_eumetnet">Radar Schweiz, Frankrig, Tjekkiet og Polen, leveret herigennem</string>
+    <string name="source_eumetnet">Radar Schweiz, Frankrig, Tjekkiet, Polen, Belgien, Slovakiet, Litauen, Estland, Irland, Kroatien, Danmark, Nederlandene, Finland, Sverige og Norge, leveret herigennem</string>
     <string name="source_mapterhorn">Terræn i 3D-kortet · åbne højdedata, for det meste CC BY 4.0. Tryk for at se alle kilder.</string>
     <string name="source_gorbachev">Ikoner i signaturforklaringen</string>
     <string name="location_permission_downgraded_title">Regnvarsler kan ikke følge dig</string>

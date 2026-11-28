@@ -56,6 +56,8 @@
     <string name="experimental_ar_menu_lightning">Blixtar</string>
     <string name="experimental_native_map_mesocyclone">Mesocyklon, styrka %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mesocykloner</string>
+    <string name="experimental_ar_rotation_signature">Rotationssignatur</string>
+    <string name="experimental_ar_menu_rotation">Rotation</string>
     <string name="experimental_history">Tidigare skanningar</string>
     <string name="experimental_latest">Senaste</string>
     <string name="experimental_historical">Tidigare skanning: %s</string>

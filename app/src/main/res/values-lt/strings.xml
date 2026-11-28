@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Duomenų šaltiniai ir licencijos</string>
     <string name="data_sources_footer">Duomenų teikėjai neremia meteocool ir neteikia jokių garantijų. Bakstelėk šaltinį, kad pamatytum jo licenciją.</string>
-    <string name="source_dwd">Vokietijos radaras, audrų celės, orų žemėlapiai · CC BY 4.0, su pakeitimais</string>
+    <string name="source_dwd">Vokietijos radaras, audrų celės, mezociklonai, orų žemėlapiai, meteorologijos stočių stebėjimai · CC BY 4.0, su pakeitimais</string>
     <string name="source_meteoswiss">Šveicarijos radaras · CC BY 4.0, su pakeitimais</string>
     <string name="source_meteofrance">Prancūzijos radaras · Licence Ouverte 2.0 (Etalab), su pakeitimais</string>
     <string name="source_chmi">Čekijos radaras · CC BY 4.0, su pakeitimais</string>
     <string name="source_imgw">Lenkijos radaras · CC BY 4.0. Duomenų šaltinis – Meteorologijos ir vandentvarkos institutas – Nacionalinis mokslinių tyrimų institutas (IMGW-PIB). IMGW-PIB duomenis apdorojo meteocool.</string>
-    <string name="source_noaa">JAV radaras · viešasis domenas</string>
+    <string name="source_noaa">JAV radaras · viešasis domenas. Kompozitas, stulpelio maksimumas, aido viršūnės, VIL ir 3D tūriai – iš NOAA NSSL MRMS mozaikos; kiekvieno radaro nuskaitymai – NOAA Nacionalinės orų tarnybos (National Weather Service) NEXRAD Level III produktai. Duomenis apdorojo meteocool, todėl tai ne originalūs NOAA duomenys. NOAA neremia meteocool.</string>
     <string name="source_blitzortung">Žaibai</string>
     <string name="source_openmeteo">Modelių palyginimas · CC BY 4.0</string>
     <string name="source_osm">Fono žemėlapio duomenys · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Žemėlapio sukimas dviem pirštais:\nSuk žemėlapį dviem pirštais. Kai išjungta, šiaurė visada lieka viršuje.\n\nAutomatinis priartinimas paleidus:\nPriartina prie tavo vietos kaskart, kai programėlė atidaroma ar vėl grįžta į pirmą planą. Reikia vietovės prieigos.</string>
     <string name="basemap_system_explanation">Naudoja šviesų arba tamsų žemėlapį pagal tavo telefono išvaizdą. Išjunk, jei nori žemėlapį pasirinkti pats.</string>
     <string name="basemap_explanation">Visi žemėlapiai yra prislopintų spalvų, kad radaras liktų įskaitomas.\n\nŠviesus ir tamsus:\nSausuma, vanduo, greitkeliai ir sienos, beveik nieko daugiau.\n\nOpenStreetMap:\nKaip klasikinis OpenStreetMap: su žemėnauda, visais keliais, pastatais ir regionų ribomis.\n\nCyclOSM (dviračiams):\nKeliaujantiems lauke: miškai ir parkai spalvoti, pažymėti keliukai ir takai, greitkeliai mažiau ryškūs.</string>
-    <string name="source_eumetnet">Šveicarijos, Prancūzijos, Čekijos ir Lenkijos radarai, gaunami per jį</string>
+    <string name="source_eumetnet">Šveicarijos, Prancūzijos, Čekijos, Lenkijos, Belgijos, Slovakijos, Lietuvos, Estijos, Airijos, Kroatijos, Danijos, Nyderlandų, Suomijos, Švedijos ir Norvegijos radarai, gaunami per jį</string>
     <string name="source_mapterhorn">Reljefas 3D žemėlapyje · atvirieji aukščių duomenys, daugiausia CC BY 4.0. Bakstelėk, kad pamatytum visus šaltinius.</string>
     <string name="source_gorbachev">Legendos piktogramos</string>
     <string name="location_permission_downgraded_title">Įspėjimai apie lietų negali tavęs sekti</string>

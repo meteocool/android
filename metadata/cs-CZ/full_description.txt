@@ -3,7 +3,7 @@ Nechceš zmoknout, nebo chceš sledovat bouřku? meteocool ukazuje déšť a bou
 <b>Funkce</b>
 <ul>
 <li>Radar naživo, aktualizovaný každých pár minut: Německo, Švýcarsko, Francie, Česko, Polsko, Belgie, Slovensko, Litva, Estonsko, Irsko, Chorvatsko, Dánsko, Nizozemsko, Finsko, Švédsko, Norsko a USA</li>
-<li>Nowcasting: sleduj, kam se déšť posune během příštích 45 minut. Podle našich zkušeností je těchto 45 minut velmi přesných</li>
+<li>Nowcasting: sleduj, kam se déšť posune během příštích 2 hodin. Podle našich zkušeností je prvních 45 minut velmi přesných</li>
 <li>Blesky naživo, z Blitzortung.org</li>
 <li>Bouřkové buňky, každá s 3D radarovým pohledem</li>
 <li>Typy srážek, jak je vidí radar</li>

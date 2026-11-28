@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Andmeallikad ja litsentsid</string>
     <string name="data_sources_footer">Andmepakkujad ei toeta meteocooli ega anna mingit garantiid. Puuduta allikat, et näha selle litsentsi.</string>
-    <string name="source_dwd">Radar Saksamaa, äikeserakud, ilmakaardid · CC BY 4.0, muudetud</string>
+    <string name="source_dwd">Radar Saksamaa, äikeserakud, mesotsüklonid, ilmakaardid, ilmajaamade mõõtmised · CC BY 4.0, muudetud</string>
     <string name="source_meteoswiss">Radar Šveits · CC BY 4.0, muudetud</string>
     <string name="source_meteofrance">Radar Prantsusmaa · Licence Ouverte 2.0 (Etalab), muudetud</string>
     <string name="source_chmi">Radar Tšehhi · CC BY 4.0, muudetud</string>
     <string name="source_imgw">Radar Poola · CC BY 4.0. Andmete allikas on Meteoroloogia ja Veemajanduse Instituut – Riiklik Teadusinstituut. IMGW-PIB andmeid on töödelnud meteocool.</string>
-    <string name="source_noaa">Radar Ameerika Ühendriigid · avalik omand</string>
+    <string name="source_noaa">Radar Ameerika Ühendriigid · avalik omand. Koondpilt, sambamaksimum, kaja ülapiirid, VIL ja 3D-mahud pärinevad NOAA NSSL-i MRMS-mosaiigist; iga radari enda skaneeringud on NOAA National Weather Service\'i NEXRAD Level III andmed. meteocool on andmeid töödelnud, seega pole need NOAA algandmed. NOAA ei toeta meteocooli.</string>
     <string name="source_blitzortung">Välk</string>
     <string name="source_openmeteo">Mudelite võrdlus · CC BY 4.0</string>
     <string name="source_osm">Aluskaardi andmed · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Kaardi pööramine kahe sõrmega:\nPööra kaarti kahe sõrmega. Kui see on väljas, jääb põhi alati üles.\n\nAutomaatne suum käivitamisel:\nSuumib sinu asukohale alati, kui rakendus avaneb või uuesti esiplaanile tuleb. Vajab juurdepääsu asukohale.</string>
     <string name="basemap_system_explanation">Kasutab valikut Hele või Tume vastavalt sinu telefoni välimusele. Lülita see välja, et kaart ise valida.</string>
     <string name="basemap_explanation">Kõik kaardid on hoitud tagasihoidlikud, et radar jääks loetavaks.\n\nHele ja Tume:\nMaa, vesi, kiirteed ja piirid, peaaegu mitte midagi muud.\n\nOpenStreetMap:\nNagu klassikaline OpenStreetMap, maakasutuse, kõigi teede, hoonete ja piirkondlike piiridega.\n\nCyclOSM (rattasõit):\nVäljas liikumiseks: metsad ja pargid värviliselt, rajad ja teerajad joonistatud, kiirteed tagaplaanil.</string>
-    <string name="source_eumetnet">Radar Šveits, Prantsusmaa, Tšehhi ja Poola, edastatud selle kaudu</string>
+    <string name="source_eumetnet">Radar Šveits, Prantsusmaa, Tšehhi, Poola, Belgia, Slovakkia, Leedu, Eesti, Iirimaa, Horvaatia, Taani, Madalmaad, Soome, Rootsi ja Norra, edastatud selle kaudu</string>
     <string name="source_mapterhorn">Maastik 3D-kaardil · avatud kõrgusandmed, enamasti CC BY 4.0. Puuduta, et näha kõiki allikaid.</string>
     <string name="source_gorbachev">Legendi ikoonid</string>
     <string name="location_permission_downgraded_title">Vihmahoiatused ei saa sind järgida</string>

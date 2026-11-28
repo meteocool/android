@@ -165,6 +165,9 @@ class ExperimentalRulesTest {
         assertEquals(1, meso.size)
         assertEquals(4_000.0, meso.single().diameter, 0.01)
         assertEquals(3, meso.single().intensity)
+        assertFalse(meso.single().rotationSignature)
+        val marks = StormData.mesocyclones("""[{"lat":0,"lon":0,"time":999000,"source":"dwd","intensity":2},{"lat":0,"lon":0,"time":999001,"source":"meteocool"}]""", 1_000.0)!!
+        assertEquals(listOf(false, true), marks.map { it.rotationSignature })
         val strikes = StormData.recentLightning("""[{"lat":0,"lon":0,"time":999000},{"lat":0,"lon":0,"time":1000}]""", 1_000.0)!!
         assertEquals(1, strikes.size)
         assertNull(StormData.mesocyclones("{}", 1_000.0))

@@ -3,7 +3,7 @@ Non vuoi bagnarti, o vuoi seguire un temporale? meteocool mostra pioggia e tempo
 <b>Funzioni</b>
 <ul>
 <li>Radar in diretta, aggiornato ogni pochi minuti: Germania, Svizzera, Francia, Cechia, Polonia, Belgio, Slovacchia, Lituania, Estonia, Irlanda, Croazia, Danimarca, Paesi Bassi, Finlandia, Svezia, Norvegia e Stati Uniti</li>
-<li>Previsione a brevissimo termine: guarda dove va la pioggia nei prossimi 45 minuti. Per esperienza, questi 45 minuti sono molto precisi</li>
+<li>Previsione a brevissimo termine: guarda dove va la pioggia nelle prossime 2 ore. Per esperienza, i primi 45 minuti sono molto precisi</li>
 <li>Fulmini in diretta, da Blitzortung.org</li>
 <li>Celle temporalesche, con una vista radar 3D di ciascuna</li>
 <li>Tipi di precipitazione, come li vede il radar</li>

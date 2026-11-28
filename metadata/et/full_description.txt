@@ -3,7 +3,7 @@ Ei taha märjaks saada või tahad hoopis äikest jälitada? meteocool näitab vi
 <b>Funktsioonid</b>
 <ul>
 <li>Reaalajas radar, uueneb iga paari minuti järel: Saksamaa, Šveits, Prantsusmaa, Tšehhi, Poola, Belgia, Slovakkia, Leedu, Eesti, Iirimaa, Horvaatia, Taani, Madalmaad, Soome, Rootsi, Norra ja Ameerika Ühendriigid</li>
-<li>Lühiprognoos: vaata, kuhu vihm järgmise 45 minuti jooksul liigub. Meie kogemuse põhjal on esimesed 45 minutit päris täpsed</li>
+<li>Lühiprognoos: vaata, kuhu vihm järgmise 2 tunni jooksul liigub. Meie kogemuse põhjal on esimesed 45 minutit päris täpsed</li>
 <li>Välgulöögid reaalajas, Blitzortung.org-ist</li>
 <li>Äikeserakud, igaühel oma 3D-radarivaade</li>
 <li>Sademete liigid nii, nagu radar neid näeb</li>

@@ -90,7 +90,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
             DataSource("© SMHI", R.string.source_smhi, "https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning"),
             DataSource("© MET Norway", R.string.source_met_norway, "https://www.met.no/en/free-meteorological-data/Licensing-and-crediting"),
             DataSource("EUMETNET Open Radar Data", R.string.source_eumetnet, "https://eumetnet.github.io/openradardata-documentation/"),
-            DataSource("NOAA / National Weather Service", R.string.source_noaa, "https://www.weather.gov/disclaimer"),
+            DataSource("NOAA/NWS, NOAA/NSSL MRMS", R.string.source_noaa, "https://www.weather.gov/disclaimer"),
             DataSource("© Blitzortung.org and its contributors", R.string.source_blitzortung, "https://www.blitzortung.org/"),
             DataSource("© Open-Meteo.com", R.string.source_openmeteo, "https://open-meteo.com/en/licence"),
             DataSource("© OpenStreetMap contributors", R.string.source_osm, "https://www.openstreetmap.org/copyright"),

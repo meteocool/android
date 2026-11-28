@@ -3,7 +3,7 @@ Vous ne voulez pas être mouillé, ou vous voulez suivre un orage ? meteocool mo
 <b>Fonctions</b>
 <ul>
 <li>Radar en direct, mis à jour toutes les quelques minutes : Allemagne, Suisse, France, Tchéquie, Pologne, Belgique, Slovaquie, Lituanie, Estonie, Irlande, Croatie, Danemark, Pays-Bas, Finlande, Suède, Norvège et États-Unis</li>
-<li>Prévision immédiate : voyez où va la pluie dans les 45 prochaines minutes. D'expérience, ces 45 minutes sont très fiables</li>
+<li>Prévision immédiate : voyez où va la pluie dans les 2 prochaines heures. D'expérience, les 45 premières minutes sont très fiables</li>
 <li>Impacts de foudre en direct, depuis Blitzortung.org</li>
 <li>Cellules orageuses, avec une vue radar 3D de chacune</li>
 <li>Types de précipitations, tels que le radar les voit</li>

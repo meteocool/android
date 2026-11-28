@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Tietolähteet ja lisenssit</string>
     <string name="data_sources_footer">Palveluntarjoajat eivät ole suosittaneet meteocoolia eivätkä anna mitään takuuta. Napauta lähdettä nähdäksesi sen lisenssin.</string>
-    <string name="source_dwd">Tutka Saksa, ukkossolut, sääkartat · CC BY 4.0, muokattu</string>
+    <string name="source_dwd">Tutka Saksa, ukkossolut, mesosyklonit, sääkartat, sääasemien havainnot · CC BY 4.0, muokattu</string>
     <string name="source_meteoswiss">Tutka Sveitsi · CC BY 4.0, muokattu</string>
     <string name="source_meteofrance">Tutka Ranska · Licence Ouverte 2.0 (Etalab), muokattu</string>
     <string name="source_chmi">Tutka Tšekki · CC BY 4.0, muokattu</string>
     <string name="source_imgw">Tutka Puola · CC BY 4.0. Tietojen lähde on Puolan meteorologian ja vesitalouden instituutti – kansallinen tutkimuslaitos (IMGW-PIB). meteocool on käsitellyt IMGW-PIB:n tietoja.</string>
-    <string name="source_noaa">Tutka Yhdysvallat · public domain</string>
+    <string name="source_noaa">Tutka Yhdysvallat · public domain. Yhdistelmäkuva, pylväsmaksimi, kaikukorkeudet, VIL ja 3D-tilavuudet ovat NOAA NSSL:n MRMS-mosaiikista; kunkin tutkan omat keilaukset ovat NEXRAD Level III -tuotteita NOAA:n National Weather Serviceltä. meteocool on käsitellyt tiedot, joten ne eivät ole NOAA:n alkuperäisiä tietoja. NOAA ei ole suosittanut meteocoolia.</string>
     <string name="source_blitzortung">Salamat</string>
     <string name="source_openmeteo">Mallivertailu · CC BY 4.0</string>
     <string name="source_osm">Taustakartan tiedot · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Kartan kierto kahdella sormella:\nKäännä karttaa kahdella sormella. Kun asetus on pois päältä, pohjoinen pysyy aina ylhäällä.\n\nAutomaattinen zoomaus käynnistettäessä:\nZoomaa sijaintiisi aina, kun sovellus avataan tai palaa etualalle. Vaatii sijainnin käyttöoikeuden.</string>
     <string name="basemap_system_explanation">Käyttää vaaleaa tai tummaa karttaa puhelimesi ulkoasun mukaan. Laita pois päältä, jos haluat valita kartan itse.</string>
     <string name="basemap_explanation">Kaikki kartat ovat hillittyjä, jotta tutkakuva pysyy luettavana.\n\nVaalea ja Tumma:\nMaa, vesi, moottoritiet ja rajat, vähän muuta.\n\nOpenStreetMap:\nKuten klassinen OpenStreetMap, jossa on maankäyttö, kaikki tiet, rakennukset ja alueelliset rajat.\n\nCyclOSM (pyöräily):\nUlkoiluun: metsät ja puistot värillisinä, polut ja ulkoilureitit piirrettyinä, moottoritiet taka-alalla.</string>
-    <string name="source_eumetnet">Tutka Sveitsi, Ranska, Tšekki ja Puola, toimitettu sen kautta</string>
+    <string name="source_eumetnet">Tutka Sveitsi, Ranska, Tšekki, Puola, Belgia, Slovakia, Liettua, Viro, Irlanti, Kroatia, Tanska, Alankomaat, Suomi, Ruotsi ja Norja, toimitettu sen kautta</string>
     <string name="source_mapterhorn">Maasto 3D-kartalla · avoimet korkeustiedot, enimmäkseen CC BY 4.0. Napauta nähdäksesi kaikki lähteet.</string>
     <string name="source_gorbachev">Selitteen kuvakkeet</string>
     <string name="location_permission_downgraded_title">Sadehälytykset eivät voi seurata sinua</string>

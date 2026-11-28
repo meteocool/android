@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Datenquellen &amp; Lizenzen</string>
     <string name="data_sources_footer">Die Anbieter unterstützen meteocool nicht ausdrücklich und übernehmen keine Gewähr. Tippe auf eine Quelle für ihre Lizenz.</string>
-    <string name="source_dwd">Radar Deutschland, Gewitterzellen, Wetterkarten · CC BY 4.0, bearbeitet</string>
+    <string name="source_dwd">Radar Deutschland, Gewitterzellen, Mesozyklonen, Wetterkarten, Messwerte der Wetterstationen · CC BY 4.0, bearbeitet</string>
     <string name="source_meteoswiss">Radar Schweiz · CC BY 4.0, bearbeitet</string>
     <string name="source_meteofrance">Radar Frankreich · Licence Ouverte 2.0 (Etalab), bearbeitet</string>
     <string name="source_chmi">Radar Tschechien · CC BY 4.0, bearbeitet</string>
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datenquelle ist das Institut für Meteorologie und Wasserwirtschaft – Nationales Forschungsinstitut (IMGW-PIB). Die Daten wurden von meteocool verarbeitet.</string>
-    <string name="source_noaa">Radar USA · gemeinfrei</string>
+    <string name="source_noaa">Radar USA · gemeinfrei. Komposit, Säulenmaximum, Echotops, VIL und 3D-Volumen aus dem MRMS-Mosaik des NOAA NSSL; die Scans der einzelnen Radare sind NEXRAD Level III vom National Weather Service der NOAA. Von meteocool verarbeitet, also nicht die Originaldaten der NOAA. Die NOAA befürwortet meteocool nicht.</string>
     <string name="source_blitzortung">Blitze</string>
     <string name="source_openmeteo">Modellvergleich · CC BY 4.0</string>
     <string name="source_osm">Kartendaten · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Rotation der Karte:\nDreht die Karte mit zwei Fingern. Ausgeschaltet bleibt Norden immer oben.\n\nAuto-Zoom nach dem Start:\nZoomt auf deinen Standort, sobald die App startet oder wieder in den Vordergrund kommt. Benötigt Standortzugriff.</string>
     <string name="basemap_system_explanation">Nimmt Hell oder Dunkel passend zum Erscheinungsbild deines Geräts. Ausschalten, um selbst eine Karte zu wählen.</string>
     <string name="basemap_explanation">Alle Karten sind zurückhaltend gestaltet, damit das Radar lesbar bleibt.\n\nHell und Dunkel:\nLand, Wasser, Autobahnen und Grenzen, kaum mehr.\n\nOpenStreetMap:\nWie die klassische OpenStreetMap, mit Landnutzung, allen Straßen, Gebäuden und regionalen Grenzen.\n\nCyclOSM (Fahrrad):\nFür draußen: Wälder und Parks in Farbe, Feld- und Radwege eingezeichnet, Autobahnen zurückgenommen.</string>
-    <string name="source_eumetnet">Radar Schweiz, Frankreich, Tschechien und Polen, darüber bezogen</string>
+    <string name="source_eumetnet">Radar Schweiz, Frankreich, Tschechien, Polen, Belgien, Slowakei, Litauen, Estland, Irland, Kroatien, Dänemark, Niederlande, Finnland, Schweden und Norwegen, darüber bezogen</string>
     <string name="source_mapterhorn">Gelände in der 3D-Karte · offene Höhendaten, meist CC BY 4.0. Tippe für alle Quellen.</string>
     <string name="source_gorbachev">Legenden-Symbole</string>
     <string name="location_permission_downgraded_title">Regenwarnungen folgen dir nicht</string>

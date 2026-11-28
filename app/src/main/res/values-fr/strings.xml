@@ -98,12 +98,12 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Sources de données et licences</string>
     <string name="data_sources_footer">Les fournisseurs ne cautionnent pas meteocool et n\'offrent aucune garantie. Touchez une source pour voir sa licence.</string>
-    <string name="source_dwd">Radar Allemagne, cellules orageuses, cartes météo · CC BY 4.0, modifié</string>
+    <string name="source_dwd">Radar Allemagne, cellules orageuses, mésocyclones, cartes météo, observations des stations météo · CC BY 4.0, modifié</string>
     <string name="source_meteoswiss">Radar Suisse · CC BY 4.0, modifié</string>
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modifié</string>
     <string name="source_chmi">Radar Tchéquie · CC BY 4.0, modifié</string>
     <string name="source_imgw">Radar Pologne · CC BY 4.0. Les données proviennent de l\'Institut de météorologie et de gestion de l\'eau – Institut national de recherche (IMGW-PIB). Elles ont été traitées par meteocool.</string>
-    <string name="source_noaa">Radar États-Unis · domaine public</string>
+    <string name="source_noaa">Radar États-Unis · domaine public. Composite, maximum de colonne, sommets d\'écho, VIL et volumes 3D issus de la mosaïque MRMS du NOAA NSSL ; les balayages propres à chaque radar sont des produits NEXRAD Level III du National Weather Service de la NOAA. Données traitées par meteocool, ce ne sont donc pas les données originales de la NOAA. La NOAA ne cautionne pas meteocool.</string>
     <string name="source_blitzortung">Foudre</string>
     <string name="source_openmeteo">Comparaison des modèles · CC BY 4.0</string>
     <string name="source_osm">Données cartographiques · ODbL</string>
@@ -113,7 +113,7 @@
     <string name="map_view_explanation">Rotation de la carte à deux doigts :\nTournez la carte avec deux doigts. Désactivée, le nord reste toujours en haut.\n\nZoom automatique au démarrage :\nZoome sur votre position chaque fois que l\'application s\'ouvre ou revient au premier plan. Nécessite l\'accès à la position.</string>
     <string name="basemap_system_explanation">Utilise Clair ou Sombre selon l\'apparence de votre appareil. Désactivez-le pour choisir une carte vous-même.</string>
     <string name="basemap_explanation">Toutes les cartes restent discrètes pour que le radar reste lisible.\n\nClair et Sombre :\nTerres, eau, autoroutes et frontières, guère plus.\n\nOpenStreetMap :\nComme l\'OpenStreetMap classique, avec l\'occupation du sol, toutes les routes, les bâtiments et les limites régionales.\n\nCyclOSM (vélo) :\nPour le plein air : forêts et parcs en couleur, chemins et sentiers dessinés, autoroutes en retrait.</string>
-    <string name="source_eumetnet">Radar Suisse, France, Tchéquie et Pologne, fournis par ce biais</string>
+    <string name="source_eumetnet">Radar Suisse, France, Tchéquie, Pologne, Belgique, Slovaquie, Lituanie, Estonie, Irlande, Croatie, Danemark, Pays-Bas, Finlande, Suède et Norvège, fournis par ce biais</string>
     <string name="source_mapterhorn">Relief de la carte 3D · données d\'altitude ouvertes, surtout CC BY 4.0. Touchez pour voir toutes les sources.</string>
     <string name="source_gorbachev">Icônes de la légende</string>
     <string name="location_permission_downgraded_title">Les alertes pluie ne vous suivent pas</string>

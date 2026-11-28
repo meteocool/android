@@ -1,1 +1,1 @@
-Live rain radar with a 45-minute nowcast. Open core, no ads
+Live rain radar with a 2-hour nowcast. Open core, no ads
