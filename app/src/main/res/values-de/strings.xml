@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Kartenebenen</string>
+    <string name="layers_new">Neu</string>
     <string name="location_button">Standort</string>
     <string name="location_button_off">Aus</string>
     <string name="location_button_active">Zeigt Deinen Standort</string>

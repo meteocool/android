@@ -352,6 +352,8 @@ class WebFragment : Fragment() {
             "drawerClosed" -> setCovered(Cover.DRAWER, false)
             "flightEntered" -> setCovered(Cover.FLIGHT, true)
             "flightLeft" -> setCovered(Cover.FLIGHT, false)
+            "layerSwitcherNew" -> showLayersNew(true)
+            "layerSwitcherNotNew" -> showLayersNew(false)
             "mapGraphicsLost" -> recovery?.failed(MapRecovery.Failure.GRAPHICS)
             "impactLight" -> webView?.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             "impactMedium" -> webView?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -414,6 +416,21 @@ class WebFragment : Fragment() {
 
     private val covers = mutableSetOf<Cover>()
 
+    /**
+     * Whether the layers button wears the "new" bubble: what the page
+     * announces in its layer switcher, meteoair for now. The page says so on
+     * every load (`layerSwitcherNew`, `layerSwitcherNotNew`); a page that
+     * says nothing, one from before, has nothing new.
+     */
+    private var layersNew = false
+
+    private fun showLayersNew(shown: Boolean) {
+        layersNew = shown
+        val b = _binding ?: return
+        b.layersNew.isVisible = shown
+        b.layers.stateDescription = if (shown) getString(R.string.layers_new) else null
+    }
+
     private fun setCovered(cover: Cover, covered: Boolean) {
         if (covered) covers.add(cover) else covers.remove(cover)
         refreshControls()
@@ -429,6 +446,7 @@ class WebFragment : Fragment() {
     private fun refreshControls() {
         _binding?.controls?.isVisible = covers.isEmpty()
         _binding?.logo?.isVisible = covers.isEmpty()
+        showLayersNew(layersNew)
         setFlying(Cover.FLIGHT in covers)
     }
 
@@ -820,6 +838,8 @@ class WebFragment : Fragment() {
             viewModel.pageReady = false
             setPageControlsEnabled(false)
             clearCovers()
+            // The new page says again whether it has something new.
+            showLayersNew(false)
             // Every new page has to report in, including one it loads itself.
             recovery?.loadStarted()
         }

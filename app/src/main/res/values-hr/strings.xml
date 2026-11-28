@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Slojevi karte</string>
+    <string name="layers_new">Novo</string>
     <string name="location_button">Lokacija</string>
     <string name="location_button_off">Isključeno</string>
     <string name="location_button_active">Prikazuje tvoju lokaciju</string>

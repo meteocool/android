@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Kortlag</string>
+    <string name="layers_new">Ny</string>
     <string name="location_button">Placering</string>
     <string name="location_button_off">Fra</string>
     <string name="location_button_active">Viser din placering</string>

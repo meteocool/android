@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Livelli della mappa</string>
+    <string name="layers_new">Nuovo</string>
     <string name="location_button">Posizione</string>
     <string name="location_button_off">Disattivata</string>
     <string name="location_button_active">Mostra la tua posizione</string>

@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Karttatasot</string>
+    <string name="layers_new">Uusi</string>
     <string name="location_button">Sijainti</string>
     <string name="location_button_off">Pois</string>
     <string name="location_button_active">Näyttää sijaintisi</string>

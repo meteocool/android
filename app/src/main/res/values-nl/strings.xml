@@ -34,6 +34,7 @@
 
     <!-- Map -->
     <string name="map_layers">Kaartlagen</string>
+    <string name="layers_new">Nieuw</string>
     <string name="location_button">Locatie</string>
     <string name="location_button_off">Uit</string>
     <string name="location_button_active">Toont je locatie</string>
