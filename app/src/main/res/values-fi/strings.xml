@@ -43,12 +43,6 @@
     <string name="location_permission_required">Sijaintilupa tarvitaan</string>
     <string name="location_permission_general">Jos haluat käyttää sijaintipainiketta tai automaattista zoomausta, salli sijainnin käyttö laitteesi asetuksissa. Emme tallenna tai jaa sijaintitietoja.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Tämä ei ole oikea ukkonen</string>
-    <string name="demo_notice_message">Demotila on päällä: kartta toistaa tallennettua ukkosta ikään kuin se tapahtuisi juuri nyt. Mikään näkyvä ei ole nykyistä säätä.</string>
-    <string name="demo_notice_disable">Poista demotila käytöstä</string>
-    <string name="demo_notice_continue">Jatka demoon</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Ilmoitukset</string>
     <string name="enable_notifications">Ota ilmoitukset käyttöön</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Tuotanto</string>
     <string name="mode_production_detail">Nykyinen sää. Suositeltu.</string>
     <string name="mode_experimental_detail">Nykyinen sää sekä ominaisuuksia, jotka ovat vielä kehitteillä. Saattaa toimia odottamattomasti. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Tallennettu ukkonen, toistettuna ikään kuin se tapahtuisi juuri nyt. Ei nykyinen sää.</string>
     <string name="mode_footer">Tulee voimaan heti: kartta latautuu uudelleen, ja sadehälytykset tulevat valitusta tilasta.</string>
 
     <!-- Settings: data sources -->

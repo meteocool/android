@@ -774,9 +774,9 @@ class WebFragment : Fragment() {
 
     /**
      * Whether the app has something over the map: the location alert, or
-     * the activity's settings drawer or demo notice. Other screens pause the
-     * fragment, which stops the screenshot watch. Window focus cannot tell:
-     * the screenshot preview takes it as the screenshot is taken.
+     * the activity's settings drawer or location warning. Other screens
+     * pause the fragment, which stops the screenshot watch. Window focus
+     * cannot tell: the screenshot preview takes it as the screenshot is taken.
      */
     private fun mapCovered(): Boolean =
         locationAlert?.isShowing == true || (activity as? MeteocoolActivity)?.coversMap == true

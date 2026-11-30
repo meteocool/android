@@ -43,12 +43,6 @@
     <string name="location_permission_required">Potreban je pristup lokaciji</string>
     <string name="location_permission_general">Za gumb lokacije ili automatsko zumiranje moraš dopustiti pristup lokaciji u Postavkama uređaja. Nikakve podatke o lokaciji nećemo pohranjivati ni dijeliti.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Ovo nije stvarna oluja</string>
-    <string name="demo_notice_message">Uključen je demo način: karta reproducira snimljenu oluju kao da se događa sada. Ništa od prikazanog nije trenutačno vrijeme.</string>
-    <string name="demo_notice_disable">Isključi demo način</string>
-    <string name="demo_notice_continue">Nastavi na demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Obavijesti</string>
     <string name="enable_notifications">Uključi obavijesti</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Standardni</string>
     <string name="mode_production_detail">Trenutačno vrijeme. Preporučeno.</string>
     <string name="mode_experimental_detail">Trenutačno vrijeme, sa značajkama koje su još u razvoju. Moguće je neočekivano ponašanje. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Snimljena oluja, reproducirana kao da se događa sada. Nije trenutačno vrijeme.</string>
     <string name="mode_footer">Primjenjuje se odmah: karta se ponovno učitava, a upozorenja na kišu dolaze iz odabranog načina rada.</string>
 
     <!-- Settings: data sources -->

@@ -1,10 +1,13 @@
 package com.meteocool.environment
 
+import com.meteocool.notifications.Registration
 import com.meteocool.preferences.Prefs
 import com.meteocool.testing.FakeSharedPreferences
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MeteocoolEnvironmentTest {
@@ -15,8 +18,60 @@ class MeteocoolEnvironmentTest {
     @Test
     fun `the stored mode is used`() {
         assertEquals(MeteocoolEnvironment.STAGING, MeteocoolEnvironment.stored(Prefs(FakeSharedPreferences("environment" to "staging"))))
-        assertEquals(MeteocoolEnvironment.DEMO, MeteocoolEnvironment.stored(Prefs(FakeSharedPreferences("environment" to "demo"))))
         assertEquals(MeteocoolEnvironment.APP, MeteocoolEnvironment.stored(Prefs(FakeSharedPreferences())))
+    }
+
+    /** Demo's API no longer answers, so a registration there must not hold up the one at production. */
+    @Test
+    fun `the retired demo becomes production, and its registration is forgotten`() {
+        val demoApi = "https://api-demo.meteocool.com/"
+        val sp = FakeSharedPreferences(
+            "environment" to "demo", "registration_origin" to demoApi,
+            "push_token" to "t".repeat(64), "notification" to true, "settings_version" to 4,
+        )
+        val prefs = Prefs(sp)
+        assertTrue(Registration.livesElsewhere(prefs.registrationOrigin, MeteocoolEnvironment.APP.apiBase))
+
+        MeteocoolEnvironment.init(prefs)
+
+        assertEquals(MeteocoolEnvironment.APP, MeteocoolEnvironment.current)
+        assertEquals("https://app.meteocool.com/", MeteocoolEnvironment.currentApiBase)
+        assertFalse(Registration.livesElsewhere(prefs.registrationOrigin, MeteocoolEnvironment.currentApiBase))
+        // Everything else is kept: alerts stay on, and the token registers at production.
+        assertEquals(
+            mapOf("environment" to "app", "push_token" to "t".repeat(64), "notification" to true, "settings_version" to 4),
+            sp.all,
+        )
+        MeteocoolEnvironment.init(prefs)
+        assertEquals("app", prefs.environment)
+    }
+
+    @Test
+    fun `a registration left on demo by an earlier switch is forgotten, the mode kept`() {
+        val prefs = Prefs(FakeSharedPreferences("environment" to "staging", "registration_origin" to "https://api-demo.meteocool.com/"))
+        MeteocoolEnvironment.init(prefs)
+        assertEquals(MeteocoolEnvironment.STAGING, MeteocoolEnvironment.current)
+        assertEquals("staging", prefs.environment)
+        assertNull(prefs.registrationOrigin)
+    }
+
+    @Test
+    fun `registrations on other deployments are still removed there first`() {
+        listOf("https://app.meteocool.com/", "https://api-next.meteocool.com/", "https://staging.meteocool.com/").forEach {
+            val prefs = Prefs(FakeSharedPreferences("environment" to "staging", "registration_origin" to it))
+            MeteocoolEnvironment.init(prefs)
+            assertEquals(it, prefs.registrationOrigin)
+        }
+        val fresh = FakeSharedPreferences()
+        MeteocoolEnvironment.init(Prefs(fresh))
+        assertTrue(fresh.all.isEmpty())
+    }
+
+    @Test
+    fun `a registration has to move only off another api`() {
+        assertFalse(Registration.livesElsewhere(null, "https://app.meteocool.com/"))
+        assertFalse(Registration.livesElsewhere("https://app.meteocool.com/", "https://app.meteocool.com/"))
+        assertTrue(Registration.livesElsewhere("https://api-next.meteocool.com/", "https://app.meteocool.com/"))
     }
 
     @Test
@@ -34,8 +89,6 @@ class MeteocoolEnvironmentTest {
         assertEquals("https://app.meteocool.com/", MeteocoolEnvironment.APP.apiBase)
         assertEquals("https://next.meteocool.com", MeteocoolEnvironment.STAGING.webHost)
         assertEquals("https://api-next.meteocool.com/", MeteocoolEnvironment.STAGING.apiBase)
-        assertEquals("https://demo.meteocool.com", MeteocoolEnvironment.DEMO.webHost)
-        assertEquals("https://api-demo.meteocool.com/", MeteocoolEnvironment.DEMO.apiBase)
     }
 
     @Test
@@ -60,7 +113,6 @@ class MeteocoolEnvironmentTest {
     @Test
     fun `stored origins map to their api`() {
         assertEquals("https://api-next.meteocool.com/", MeteocoolEnvironment.apiBaseFor("https://staging.meteocool.com/"))
-        assertEquals("https://api-demo.meteocool.com/", MeteocoolEnvironment.apiBaseFor("https://api-demo.meteocool.com/"))
         assertNull(MeteocoolEnvironment.apiBaseFor("https://api.ng.meteocool.com/"))
     }
 }

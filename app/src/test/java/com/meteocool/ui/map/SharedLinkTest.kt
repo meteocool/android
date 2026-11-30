@@ -16,8 +16,15 @@ class SharedLinkTest {
         )
         assertEquals("?latLonZ=48.1,11.5,9", SharedLink.search("https://APP.meteocool.com/?latLonZ=48.1,11.5,9"))
         assertEquals("?layer=radar", SharedLink.search("https://next.meteocool.com/?layer=radar"))
-        assertEquals("?layer=radar", SharedLink.search("https://demo.meteocool.com?layer=radar"))
+        assertEquals("?layer=radar", SharedLink.search("https://next.meteocool.com?layer=radar"))
         assertEquals("?q=%3Cscript%3E", SharedLink.search("https://app.meteocool.com/?q=%3Cscript%3E"))
+    }
+
+    @Test
+    fun `a link shared on the retired demo opens on the current deployment`() {
+        assertEquals("?layer=radar", SharedLink.search("https://demo.meteocool.com?layer=radar"))
+        assertEquals("fly=45.1,9.2", SharedLink.flight("https://demo.meteocool.com/meteoair?fly=45.1,9.2"))
+        assertNull(SharedLink.search("https://api-demo.meteocool.com/?layer=radar"))
     }
 
     @Test
@@ -51,7 +58,7 @@ class SharedLinkTest {
             "fly=46.3100,10.2400&alt=FL130&spd=256kt",
             SharedLink.flight("https://app.meteocool.com/meteoair.html?fly=46.3100,10.2400&alt=FL130&spd=256kt"),
         )
-        assertEquals("fly=45.1,9.2&weather=demo", SharedLink.flight("https://demo.meteocool.com/meteoair?fly=45.1,9.2&weather=demo"))
+        assertEquals("fly=45.1,9.2&weather=demo", SharedLink.flight("https://next.meteocool.com/meteoair?fly=45.1,9.2&weather=demo"))
         assertEquals("", SharedLink.flight("https://app.meteocool.com/meteoair.html"))
         listOf(
             null, "https://app.meteocool.com/?fly=1,2", "https://evil.example/meteoair.html?fly=1,2",

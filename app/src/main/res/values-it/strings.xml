@@ -43,12 +43,6 @@
     <string name="location_permission_required">Serve il permesso di posizione</string>
     <string name="location_permission_general">Per usare il pulsante della posizione o lo zoom automatico devi consentire l\'accesso alla posizione nelle impostazioni del dispositivo. Non conserviamo né condividiamo alcun dato di posizione.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Questo non è un vero temporale</string>
-    <string name="demo_notice_message">La modalità demo è attiva: la mappa riproduce un temporale registrato come se stesse accadendo ora. Niente di ciò che mostra è il meteo attuale.</string>
-    <string name="demo_notice_disable">Disattiva la modalità demo</string>
-    <string name="demo_notice_continue">Continua con la demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Notifiche push</string>
     <string name="enable_notifications">Attiva le notifiche</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Produzione</string>
     <string name="mode_production_detail">Meteo attuale. Consigliata.</string>
     <string name="mode_experimental_detail">Meteo attuale, con funzioni ancora in sviluppo. Può causare comportamenti imprevisti. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Un temporale registrato, riprodotto come se stesse accadendo ora. Non è il meteo attuale.</string>
     <string name="mode_footer">Ha effetto subito: la mappa si ricarica e gli avvisi pioggia arrivano dalla modalità scelta.</string>
 
     <!-- Settings: data sources -->

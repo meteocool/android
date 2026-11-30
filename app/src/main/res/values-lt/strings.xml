@@ -43,12 +43,6 @@
     <string name="location_permission_required">Reikia vietovės leidimo</string>
     <string name="location_permission_general">Kad galėtum naudoti vietos mygtuką ar automatinį priartinimą, įrenginio nustatymuose turi leisti prieigą prie vietovės. Jokios vietos informacijos nesaugosime ir nebendrinsime.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Tai ne tikra audra</string>
-    <string name="demo_notice_message">Įjungtas demo režimas: žemėlapis atkuria įrašytą audrą taip, lyg ji vyktų dabar. Niekas, ką jis rodo, nėra dabartiniai orai.</string>
-    <string name="demo_notice_disable">Išjungti demo režimą</string>
-    <string name="demo_notice_continue">Tęsti demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Pranešimai</string>
     <string name="enable_notifications">Įjungti pranešimus</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Įprastas</string>
     <string name="mode_production_detail">Dabartiniai orai. Rekomenduojama.</string>
     <string name="mode_experimental_detail">Dabartiniai orai su dar kuriamomis funkcijomis. Gali veikti netikėtai. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Įrašyta audra, atkuriama taip, lyg vyktų dabar. Tai ne dabartiniai orai.</string>
     <string name="mode_footer">Įsigalioja iškart: žemėlapis persikrauna, o įspėjimai apie lietų ateina iš pasirinkto režimo.</string>
 
     <!-- Settings: data sources -->

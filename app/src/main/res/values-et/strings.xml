@@ -43,12 +43,6 @@
     <string name="location_permission_required">Vaja on asukohaluba</string>
     <string name="location_permission_general">Asukohanupu või automaatse suumi kasutamiseks pead seadme seadetes lubama juurdepääsu asukohale. Me ei salvesta ega jaga asukohateavet.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">See ei ole päris äike</string>
-    <string name="demo_notice_message">Demorežiim on sees: kaart esitab salvestatud äikest nii, nagu toimuks see praegu. Miski, mida see näitab, ei ole praegune ilm.</string>
-    <string name="demo_notice_disable">Lülita demorežiim välja</string>
-    <string name="demo_notice_continue">Jätka demoga</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Teavitused</string>
     <string name="enable_notifications">Luba teavitused</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Tavaline</string>
     <string name="mode_production_detail">Praegune ilm. Soovitatav.</string>
     <string name="mode_experimental_detail">Praegune ilm koos veel arendatavate funktsioonidega. Võib käituda ootamatult. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Salvestatud äike, mida esitatakse nii, nagu toimuks see praegu. Mitte praegune ilm.</string>
     <string name="mode_footer">Rakendub kohe: kaart laaditakse uuesti ja vihmahoiatused tulevad valitud režiimist.</string>
 
     <!-- Settings: data sources -->

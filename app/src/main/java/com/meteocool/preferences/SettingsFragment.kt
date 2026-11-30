@@ -482,14 +482,12 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private fun modeTitle(environment: MeteocoolEnvironment): Int = when (environment) {
         MeteocoolEnvironment.APP -> R.string.mode_production
         MeteocoolEnvironment.STAGING -> R.string.experimental_features
-        MeteocoolEnvironment.DEMO -> R.string.mode_demo
     }
 
     @StringRes
     private fun modeDetail(environment: MeteocoolEnvironment): Int = when (environment) {
         MeteocoolEnvironment.APP -> R.string.mode_production_detail
         MeteocoolEnvironment.STAGING -> R.string.mode_experimental_detail
-        MeteocoolEnvironment.DEMO -> R.string.mode_demo_detail
     }
 
     /**

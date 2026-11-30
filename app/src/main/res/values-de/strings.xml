@@ -43,12 +43,6 @@
     <string name="location_permission_required">Zugriff auf Deinen Standort benötigt</string>
     <string name="location_permission_general">Um die Ortungsfunktion oder den Automatischen Zoom zu verwenden, musst Du den Zugriff auf Deinen Standort erlauben. Wir werden Deinen Standort niemals speichern oder weitergeben.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Das ist kein echtes Unwetter</string>
-    <string name="demo_notice_message">Der Demo-Modus ist an: Die Karte spielt ein aufgezeichnetes Unwetter ab, als fände es gerade statt. Nichts davon ist das aktuelle Wetter.</string>
-    <string name="demo_notice_disable">Demo-Modus ausschalten</string>
-    <string name="demo_notice_continue">Weiter zur Demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Benachrichtigungen</string>
     <string name="enable_notifications">Benachrichtigungen aktivieren</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Produktion</string>
     <string name="mode_production_detail">Aktuelles Wetter. Empfohlen.</string>
     <string name="mode_experimental_detail">Aktuelles Wetter, mit Funktionen, die noch in Entwicklung sind. Kann Fehler enthalten. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Ein aufgezeichnetes Unwetter, abgespielt, als fände es gerade statt. Nicht das aktuelle Wetter.</string>
     <string name="mode_footer">Wirkt sofort: Die Karte lädt neu, und Regenwarnungen kommen ab dann aus dem gewählten Modus.</string>
 
     <!-- Settings: data sources -->

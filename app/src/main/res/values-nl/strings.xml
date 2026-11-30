@@ -43,12 +43,6 @@
     <string name="location_permission_required">Locatietoegang vereist</string>
     <string name="location_permission_general">Om de locatieknop of automatisch zoomen te gebruiken, moet je toegang tot je locatie toestaan in de instellingen van je apparaat. We bewaren of delen geen locatiegegevens.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Dit is geen echt onweer</string>
-    <string name="demo_notice_message">De demomodus staat aan: de kaart speelt een opgenomen onweer af alsof het nu gebeurt. Niets van wat je ziet is actueel weer.</string>
-    <string name="demo_notice_disable">Demomodus uitschakelen</string>
-    <string name="demo_notice_continue">Door naar de demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Pushmeldingen</string>
     <string name="enable_notifications">Meldingen inschakelen</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Productie</string>
     <string name="mode_production_detail">Actueel weer. Aanbevolen.</string>
     <string name="mode_experimental_detail">Actueel weer, met functies die nog in ontwikkeling zijn. Kan zich onverwacht gedragen. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Een opgenomen onweer, afgespeeld alsof het nu gebeurt. Geen actueel weer.</string>
     <string name="mode_footer">Werkt meteen: de kaart laadt opnieuw en regenmeldingen komen voortaan uit de gekozen modus.</string>
 
     <!-- Settings: data sources -->

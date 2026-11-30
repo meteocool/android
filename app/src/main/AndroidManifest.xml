@@ -109,7 +109,7 @@
         <!-- Shared map links: the root with the map's state in the query
              (core's lib/shareLink.ts), as the iOS association file claims
              them. The bare root is the website and stays in the browser, as
-             do next and demo, which show the deployment a link was made on.
+             does next, which shows the deployment a link was made on.
              Verified against /.well-known/assetlinks.json from core's Worker.
 
              Both the root path and query belong inside the relative group.

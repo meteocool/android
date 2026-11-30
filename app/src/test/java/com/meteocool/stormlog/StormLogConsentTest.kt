@@ -25,7 +25,7 @@ class StormLogConsentTest {
         val preferences = FakeSharedPreferences()
         val consent = StormLogConsent(preferences)
         val old = StormLogRules.context("https://api-next.meteocool.com/", "a".repeat(64))
-        val other = StormLogRules.context("https://api-demo.meteocool.com/", "a".repeat(64))
+        val other = StormLogRules.context("https://app.meteocool.com/", "a".repeat(64))
         val refreshed = StormLogRules.context("https://api-next.meteocool.com/", "b".repeat(64))
         consent.begin(old, true)
         assertFalse(consent.complete(other))

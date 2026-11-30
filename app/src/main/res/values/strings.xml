@@ -46,12 +46,6 @@
     <string name="location_permission_required">Location Permission Required</string>
     <string name="location_permission_general">To use the location button or auto-zoom, you need to allow access to Location in your device\'s Settings. We won\'t store or share any location information.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">This Is Not a Real Storm</string>
-    <string name="demo_notice_message">Demo Mode is on: the map replays a recorded storm as if it were happening now. Nothing it shows is current weather.</string>
-    <string name="demo_notice_disable">Disable Demo Mode</string>
-    <string name="demo_notice_continue">Continue to Demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Push Notifications</string>
     <string name="enable_notifications">Enable Notifications</string>
@@ -99,8 +93,6 @@
     <string name="mode_production">Production</string>
     <string name="mode_production_detail">Current weather. Recommended.</string>
     <string name="mode_experimental_detail">Current weather, with features still in development. Might cause unexpected behaviour. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">A recorded storm, replayed as if it were happening now. Not current weather.</string>
     <string name="mode_footer">Takes effect right away: the map reloads, and rain alerts come from the selected mode.</string>
 
     <!-- Settings: data sources -->

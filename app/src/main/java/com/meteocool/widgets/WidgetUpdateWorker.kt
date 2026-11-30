@@ -54,8 +54,7 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
             WidgetKind.CLOCK -> R.string.widget_clock
             WidgetKind.PLACES -> R.string.widget_places
         })
-        views.setTextViewText(R.id.widget_title, if (MeteocoolEnvironment.current == MeteocoolEnvironment.DEMO)
-            "$title · ${context.getString(R.string.mode_demo)}" else title)
+        views.setTextViewText(R.id.widget_title, title)
         views.removeAllViews(R.id.widget_rows)
         if (config == null) {
             views.setTextViewText(R.id.widget_updated, context.getString(R.string.widget_configure))

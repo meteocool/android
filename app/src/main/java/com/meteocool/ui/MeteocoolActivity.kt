@@ -12,12 +12,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.drawerlayout.widget.DrawerLayout
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.BuildConfig
 import com.meteocool.R
 import com.meteocool.app.app
 import com.meteocool.databinding.ActivityMeteocoolBinding
-import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.location.LocationPermissionWarning
 import com.meteocool.notifications.Notifications
 import com.meteocool.ui.map.MapViewModel
@@ -30,23 +28,17 @@ import com.meteocool.ui.onboarding.OnboardingActivity
  */
 class MeteocoolActivity : AppCompatActivity() {
 
-    companion object {
-        /** The demo alert is shown once per launch, not on every return to the app. */
-        private var demoNoticeShown = false
-    }
-
     private lateinit var binding: ActivityMeteocoolBinding
 
     private val mapViewModel: MapViewModel by viewModels()
 
-    private var demoNotice: Dialog? = null
     private var locationWarning: Dialog? = null
     private var acknowledgedNotificationTap = false
 
-    /** Settings, even part-way open, the demo notice or the location warning is over the map. */
+    /** Settings, even part-way open, or the location warning is over the map. */
     val coversMap: Boolean
         get() = binding.drawerLayout.isDrawerVisible(GravityCompat.START) ||
-            demoNotice?.isShowing == true || locationWarning?.isShowing == true
+            locationWarning?.isShowing == true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -147,25 +139,8 @@ class MeteocoolActivity : AppCompatActivity() {
         } else if (app.prefs.pushToken != null) {
             app.registration.acknowledge("foreground")
         }
-        presentDemoNoticeIfNeeded()
-        // One alert at a time; the warning waits for the next return.
-        if (demoNotice?.isShowing != true && locationWarning?.isShowing != true) {
+        if (locationWarning?.isShowing != true) {
             locationWarning = LocationPermissionWarning.showIfNeeded(this)
         }
-    }
-
-    /** Demo Mode replays a recorded storm; nobody should take it for today's weather. */
-    private fun presentDemoNoticeIfNeeded() {
-        if (demoNoticeShown || MeteocoolEnvironment.current != MeteocoolEnvironment.DEMO || !app.prefs.onboardingDone) return
-        demoNoticeShown = true
-        demoNotice = MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.demo_notice_title)
-            .setMessage(R.string.demo_notice_message)
-            .setNegativeButton(R.string.demo_notice_disable) { _, _ ->
-                // Reloads the map and moves the push registration (MeteocoolEnvironment.changes).
-                MeteocoolEnvironment.select(MeteocoolEnvironment.APP, app.prefs)
-            }
-            .setPositiveButton(R.string.demo_notice_continue, null)
-            .show()
     }
 }

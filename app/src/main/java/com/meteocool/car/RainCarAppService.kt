@@ -158,7 +158,6 @@ class RainStatusScreen(context: CarContext, private val active: (Boolean) -> Boo
                     carContext.requestPermissions(PermUtils.LOCATION_PERMISSIONS.toList()) { _, _ -> refresh() }
                 }).build())
         }
-        return PaneTemplate.Builder(pane.build()).setTitle(carContext.getString(R.string.app_name) + if (MeteocoolEnvironment.current == MeteocoolEnvironment.DEMO)
-        " · ${carContext.getString(R.string.mode_demo)}" else "").setHeaderAction(Action.APP_ICON).build()
+        return PaneTemplate.Builder(pane.build()).setTitle(carContext.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON).build()
     }
 }

@@ -43,12 +43,6 @@
     <string name="location_permission_required">Platsåtkomst krävs</string>
     <string name="location_permission_general">För att använda platsknappen eller autozoom måste du tillåta åtkomst till Plats i enhetens inställningar. Vi sparar eller delar aldrig någon platsinformation.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Det här är inget riktigt oväder</string>
-    <string name="demo_notice_message">Demoläget är på: kartan spelar upp ett inspelat oväder som om det pågick nu. Inget av det som visas är aktuellt väder.</string>
-    <string name="demo_notice_disable">Stäng av demoläget</string>
-    <string name="demo_notice_continue">Fortsätt till demon</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Pushaviseringar</string>
     <string name="enable_notifications">Slå på aviseringar</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Produktion</string>
     <string name="mode_production_detail">Aktuellt väder. Rekommenderas.</string>
     <string name="mode_experimental_detail">Aktuellt väder, med funktioner som fortfarande utvecklas. Kan bete sig oväntat. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Ett inspelat oväder, uppspelat som om det pågick nu. Inte aktuellt väder.</string>
     <string name="mode_footer">Gäller direkt: kartan laddas om och regnvarningarna kommer från det valda läget.</string>
 
     <!-- Settings: data sources -->

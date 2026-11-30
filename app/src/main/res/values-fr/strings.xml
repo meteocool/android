@@ -43,12 +43,6 @@
     <string name="location_permission_required">Autorisation de position requise</string>
     <string name="location_permission_general">Pour utiliser le bouton de position ou le zoom automatique, vous devez autoriser l\'accès à la position dans les paramètres de votre appareil. Nous ne conservons ni ne partageons aucune donnée de position.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Ceci n\'est pas un vrai orage</string>
-    <string name="demo_notice_message">Le mode démo est activé : la carte rejoue un orage enregistré comme s\'il se produisait maintenant. Rien de ce qu\'elle montre n\'est la météo actuelle.</string>
-    <string name="demo_notice_disable">Désactiver le mode démo</string>
-    <string name="demo_notice_continue">Continuer la démo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Notifications push</string>
     <string name="enable_notifications">Activer les notifications</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Production</string>
     <string name="mode_production_detail">Météo actuelle. Recommandé.</string>
     <string name="mode_experimental_detail">Météo actuelle, avec des fonctions encore en développement. Peut provoquer des comportements inattendus. 🐛</string>
-    <string name="mode_demo">Démo</string>
-    <string name="mode_demo_detail">Un orage enregistré, rejoué comme s\'il se produisait maintenant. Ce n\'est pas la météo actuelle.</string>
     <string name="mode_footer">Prend effet immédiatement : la carte se recharge, et les alertes pluie viennent du mode choisi.</string>
 
     <!-- Settings: data sources -->

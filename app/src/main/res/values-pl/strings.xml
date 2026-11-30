@@ -43,12 +43,6 @@
     <string name="location_permission_required">Wymagany dostęp do lokalizacji</string>
     <string name="location_permission_general">Aby korzystać z przycisku lokalizacji lub automatycznego przybliżenia, zezwól na dostęp do lokalizacji w ustawieniach urządzenia. Nie przechowujemy ani nie udostępniamy żadnych danych o lokalizacji.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">To nie jest prawdziwa burza</string>
-    <string name="demo_notice_message">Tryb demo jest włączony: mapa odtwarza nagraną burzę, jakby działa się teraz. Nic, co pokazuje, nie jest aktualną pogodą.</string>
-    <string name="demo_notice_disable">Wyłącz tryb demo</string>
-    <string name="demo_notice_continue">Przejdź do demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Powiadomienia push</string>
     <string name="enable_notifications">Włącz powiadomienia</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Produkcja</string>
     <string name="mode_production_detail">Aktualna pogoda. Zalecane.</string>
     <string name="mode_experimental_detail">Aktualna pogoda z funkcjami, które są jeszcze w fazie rozwoju. Może powodować nieoczekiwane działanie. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Nagrana burza odtwarzana tak, jakby trwała teraz. To nie jest aktualna pogoda.</string>
     <string name="mode_footer">Działa od razu: mapa wczyta się ponownie, a ostrzeżenia przed deszczem przyjdą z wybranego trybu.</string>
 
     <!-- Settings: data sources -->

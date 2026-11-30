@@ -43,12 +43,6 @@
     <string name="location_permission_required">Adgang til placering kræves</string>
     <string name="location_permission_general">For at bruge placeringsknappen eller auto-zoom skal du give adgang til Placering i enhedens Indstillinger. Vi gemmer eller deler aldrig oplysninger om din placering.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Dette er ikke et rigtigt uvejr</string>
-    <string name="demo_notice_message">Demotilstand er slået til: kortet afspiller et optaget uvejr, som om det skete nu. Intet af det, der vises, er aktuelt vejr.</string>
-    <string name="demo_notice_disable">Slå demotilstand fra</string>
-    <string name="demo_notice_continue">Fortsæt til demo</string>
-
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Pushnotifikationer</string>
     <string name="enable_notifications">Slå notifikationer til</string>
@@ -92,8 +86,6 @@
     <string name="mode_production">Produktion</string>
     <string name="mode_production_detail">Aktuelt vejr. Anbefales.</string>
     <string name="mode_experimental_detail">Aktuelt vejr med funktioner, der stadig er under udvikling. Kan opføre sig uventet. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Et optaget uvejr, afspillet som om det skete nu. Ikke aktuelt vejr.</string>
     <string name="mode_footer">Træder i kraft med det samme: kortet genindlæses, og regnvarsler kommer fra den valgte tilstand.</string>
 
     <!-- Settings: data sources -->
