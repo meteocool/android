@@ -103,7 +103,8 @@
     <string name="source_meteofrance">Tutka Ranska · Licence Ouverte 2.0 (Etalab), muokattu</string>
     <string name="source_chmi">Tutka Tšekki · CC BY 4.0, muokattu</string>
     <string name="source_imgw">Tutka Puola · CC BY 4.0. Tietojen lähde on Puolan meteorologian ja vesitalouden instituutti – kansallinen tutkimuslaitos (IMGW-PIB). meteocool on käsitellyt IMGW-PIB:n tietoja.</string>
-    <string name="source_noaa">Tutka Yhdysvallat · public domain. Yhdistelmäkuva, pylväsmaksimi, kaikukorkeudet, VIL ja 3D-tilavuudet ovat NOAA NSSL:n MRMS-mosaiikista; kunkin tutkan omat keilaukset ovat NEXRAD Level III -tuotteita NOAA:n National Weather Serviceltä. meteocool on käsitellyt tiedot, joten ne eivät ole NOAA:n alkuperäisiä tietoja. NOAA ei ole suosittanut meteocoolia.</string>
+    <string name="source_noaa">Tutka Yhdysvallat ja Etelä-Kanada · public domain. Yhdistelmäkuva, pylväsmaksimi, kaikukorkeudet, VIL ja 3D-tilavuudet ovat NOAA NSSL:n MRMS-mosaiikista; kunkin Yhdysvaltojen tutkan omat keilaukset ovat NEXRAD Level III -tuotteita NOAA:n National Weather Serviceltä. meteocool on käsitellyt tiedot, joten ne eivät ole NOAA:n alkuperäisiä tietoja. NOAA ei ole suosittanut meteocoolia.</string>
+    <string name="source_environment_canada">Tutka Etelä-Kanada, osana MRMS-mosaiikkia · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Salamat</string>
     <string name="source_openmeteo">Mallivertailu · CC BY 4.0</string>
     <string name="source_osm">Taustakartan tiedot · ODbL</string>

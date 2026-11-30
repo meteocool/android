@@ -103,7 +103,8 @@
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modifié</string>
     <string name="source_chmi">Radar Tchéquie · CC BY 4.0, modifié</string>
     <string name="source_imgw">Radar Pologne · CC BY 4.0. Les données proviennent de l\'Institut de météorologie et de gestion de l\'eau – Institut national de recherche (IMGW-PIB). Elles ont été traitées par meteocool.</string>
-    <string name="source_noaa">Radar États-Unis · domaine public. Composite, maximum de colonne, sommets d\'écho, VIL et volumes 3D issus de la mosaïque MRMS du NOAA NSSL ; les balayages propres à chaque radar sont des produits NEXRAD Level III du National Weather Service de la NOAA. Données traitées par meteocool, ce ne sont donc pas les données originales de la NOAA. La NOAA ne cautionne pas meteocool.</string>
+    <string name="source_noaa">Radar États-Unis et sud du Canada · domaine public. Composite, maximum de colonne, sommets d\'écho, VIL et volumes 3D issus de la mosaïque MRMS du NOAA NSSL ; les balayages propres à chaque radar américain sont des produits NEXRAD Level III du National Weather Service de la NOAA. Données traitées par meteocool, ce ne sont donc pas les données originales de la NOAA. La NOAA ne cautionne pas meteocool.</string>
+    <string name="source_environment_canada">Radar sud du Canada, dans la mosaïque MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Foudre</string>
     <string name="source_openmeteo">Comparaison des modèles · CC BY 4.0</string>
     <string name="source_osm">Données cartographiques · ODbL</string>

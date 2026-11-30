@@ -103,7 +103,8 @@
     <string name="source_meteofrance">Radar Prantsusmaa · Licence Ouverte 2.0 (Etalab), muudetud</string>
     <string name="source_chmi">Radar Tšehhi · CC BY 4.0, muudetud</string>
     <string name="source_imgw">Radar Poola · CC BY 4.0. Andmete allikas on Meteoroloogia ja Veemajanduse Instituut – Riiklik Teadusinstituut. IMGW-PIB andmeid on töödelnud meteocool.</string>
-    <string name="source_noaa">Radar Ameerika Ühendriigid · avalik omand. Koondpilt, sambamaksimum, kaja ülapiirid, VIL ja 3D-mahud pärinevad NOAA NSSL-i MRMS-mosaiigist; iga radari enda skaneeringud on NOAA National Weather Service\'i NEXRAD Level III andmed. meteocool on andmeid töödelnud, seega pole need NOAA algandmed. NOAA ei toeta meteocooli.</string>
+    <string name="source_noaa">Radar Ameerika Ühendriigid ja Lõuna-Kanada · avalik omand. Koondpilt, sambamaksimum, kaja ülapiirid, VIL ja 3D-mahud pärinevad NOAA NSSL-i MRMS-mosaiigist; iga USA radari enda skaneeringud on NOAA National Weather Service\'i NEXRAD Level III andmed. meteocool on andmeid töödelnud, seega pole need NOAA algandmed. NOAA ei toeta meteocooli.</string>
+    <string name="source_environment_canada">Radar Lõuna-Kanada, MRMS-mosaiigis · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Välk</string>
     <string name="source_openmeteo">Mudelite võrdlus · CC BY 4.0</string>
     <string name="source_osm">Aluskaardi andmed · ODbL</string>

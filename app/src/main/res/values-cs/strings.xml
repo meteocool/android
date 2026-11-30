@@ -103,7 +103,8 @@
     <string name="source_meteofrance">Radar Francie · Licence Ouverte 2.0 (Etalab), upraveno</string>
     <string name="source_chmi">Radar Česko · CC BY 4.0, upraveno</string>
     <string name="source_imgw">Radar Polsko · CC BY 4.0. Zdrojem dat je Institut meteorologie a vodního hospodářství – Národní výzkumný ústav (IMGW-PIB). Data zpracoval meteocool.</string>
-    <string name="source_noaa">Radar USA · volné dílo. Kompozit, maximum sloupce, echotopy, VIL a 3D objemy z mozaiky MRMS laboratoře NOAA NSSL; vlastní skeny jednotlivých radarů jsou NEXRAD Level III od National Weather Service (NOAA). Zpracováno meteocoolem, takže nejde o původní data NOAA. NOAA meteocool nepodporuje.</string>
+    <string name="source_noaa">Radar USA a jižní Kanada · volné dílo. Kompozit, maximum sloupce, echotopy, VIL a 3D objemy z mozaiky MRMS laboratoře NOAA NSSL; vlastní skeny jednotlivých radarů v USA jsou NEXRAD Level III od National Weather Service (NOAA). Zpracováno meteocoolem, takže nejde o původní data NOAA. NOAA meteocool nepodporuje.</string>
+    <string name="source_environment_canada">Radar jižní Kanada, v mozaice MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Blesky</string>
     <string name="source_openmeteo">Srovnání modelů · CC BY 4.0</string>
     <string name="source_osm">Mapová data · ODbL</string>

@@ -103,7 +103,8 @@
     <string name="source_meteofrance">Radar Frankrig · Licence Ouverte 2.0 (Etalab), bearbejdet</string>
     <string name="source_chmi">Radar Tjekkiet · CC BY 4.0, bearbejdet</string>
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datakilden er Instituttet for Meteorologi og Vandforvaltning – Nationalt Forskningsinstitut (IMGW-PIB). Data fra IMGW-PIB er behandlet af meteocool.</string>
-    <string name="source_noaa">Radar USA · offentligt domæne. Komposit, søjlemaksimum, ekkotoppe, VIL og 3D-volumener fra NOAA NSSL\'s MRMS-mosaik; hver radars egne scanninger er NEXRAD Level III fra NOAA\'s National Weather Service. Bearbejdet af meteocool, så det er ikke NOAA\'s originale data. NOAA står ikke inde for meteocool.</string>
+    <string name="source_noaa">Radar USA og det sydlige Canada · offentligt domæne. Komposit, søjlemaksimum, ekkotoppe, VIL og 3D-volumener fra NOAA NSSL\'s MRMS-mosaik; hver amerikansk radars egne scanninger er NEXRAD Level III fra NOAA\'s National Weather Service. Bearbejdet af meteocool, så det er ikke NOAA\'s originale data. NOAA står ikke inde for meteocool.</string>
+    <string name="source_environment_canada">Radar det sydlige Canada, i MRMS-mosaikken · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Lyn</string>
     <string name="source_openmeteo">Modelsammenligning · CC BY 4.0</string>
     <string name="source_osm">Data til baggrundskort · ODbL</string>
