@@ -104,7 +104,8 @@
     <string name="source_meteofrance">Prancūzijos radaras · Licence Ouverte 2.0 (Etalab), su pakeitimais</string>
     <string name="source_chmi">Čekijos radaras · CC BY 4.0, su pakeitimais</string>
     <string name="source_imgw">Lenkijos radaras · CC BY 4.0. Duomenų šaltinis – Meteorologijos ir vandentvarkos institutas – Nacionalinis mokslinių tyrimų institutas (IMGW-PIB). IMGW-PIB duomenis apdorojo meteocool.</string>
-    <string name="source_noaa">JAV radaras · viešasis domenas. Kompozitas, stulpelio maksimumas, aido viršūnės, VIL ir 3D tūriai – iš NOAA NSSL MRMS mozaikos; kiekvieno radaro nuskaitymai – NOAA Nacionalinės orų tarnybos (National Weather Service) NEXRAD Level III produktai. Duomenis apdorojo meteocool, todėl tai ne originalūs NOAA duomenys. NOAA neremia meteocool.</string>
+    <string name="source_noaa">JAV ir pietų Kanados radaras · viešasis domenas. Kompozitas, stulpelio maksimumas, aido viršūnės, VIL ir 3D tūriai – iš NOAA NSSL MRMS mozaikos; kiekvieno JAV radaro nuskaitymai – NOAA Nacionalinės orų tarnybos (National Weather Service) NEXRAD Level III produktai. Duomenis apdorojo meteocool, todėl tai ne originalūs NOAA duomenys. NOAA neremia meteocool.</string>
+    <string name="source_environment_canada">Pietų Kanados radarai, MRMS mozaikoje · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Žaibai</string>
     <string name="source_openmeteo">Modelių palyginimas · CC BY 4.0</string>
     <string name="source_osm">Fono žemėlapio duomenys · ODbL</string>

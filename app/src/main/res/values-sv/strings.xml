@@ -104,7 +104,8 @@
     <string name="source_meteofrance">Radar Frankrike · Licence Ouverte 2.0 (Etalab), bearbetad</string>
     <string name="source_chmi">Radar Tjeckien · CC BY 4.0, bearbetad</string>
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datakällan är Institutet för meteorologi och vattenförvaltning – Nationellt forskningsinstitut (IMGW-PIB). Data från IMGW-PIB har bearbetats av meteocool.</string>
-    <string name="source_noaa">Radar USA · allmän egendom. Komposit, kolumnmaximum, ekotoppar, VIL och 3D-volymer från NOAA NSSL:s MRMS-mosaik; varje radars egna svep är NEXRAD Level III från NOAA:s National Weather Service. Bearbetad av meteocool, alltså inte NOAA:s originaldata. NOAA står inte bakom meteocool.</string>
+    <string name="source_noaa">Radar USA och södra Kanada · allmän egendom. Komposit, kolumnmaximum, ekotoppar, VIL och 3D-volymer från NOAA NSSL:s MRMS-mosaik; varje amerikansk radars egna svep är NEXRAD Level III från NOAA:s National Weather Service. Bearbetad av meteocool, alltså inte NOAA:s originaldata. NOAA står inte bakom meteocool.</string>
+    <string name="source_environment_canada">Radar södra Kanada, i MRMS-mosaiken · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Blixtar</string>
     <string name="source_openmeteo">Modelljämförelse · CC BY 4.0</string>
     <string name="source_osm">Kartdata för bakgrundskartan · ODbL</string>

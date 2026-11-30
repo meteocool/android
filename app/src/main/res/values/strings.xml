@@ -111,7 +111,8 @@
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modified</string>
     <string name="source_chmi">Radar Czechia · CC BY 4.0, modified</string>
     <string name="source_imgw">Radar Poland · CC BY 4.0. The source of data is the Institute of Meteorology and Water Management – National Research Institute. Data from IMGW-PIB has been processed by meteocool.</string>
-    <string name="source_noaa">Radar United States · public domain. Composite, column maximum, echo tops, VIL and 3D volumes from NOAA NSSL\'s MRMS mosaic; each radar\'s own scans are NEXRAD Level III from NOAA\'s National Weather Service. Processed by meteocool, so not NOAA\'s original data. NOAA does not endorse meteocool.</string>
+    <string name="source_noaa">Radar United States and southern Canada · public domain. Composite, column maximum, echo tops, VIL and 3D volumes from NOAA NSSL\'s MRMS mosaic; each US radar\'s own scans are NEXRAD Level III from NOAA\'s National Weather Service. Processed by meteocool, so not NOAA\'s original data. NOAA does not endorse meteocool.</string>
+    <string name="source_environment_canada">Radar southern Canada, within the MRMS mosaic · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Lightning</string>
     <string name="source_openmeteo">Model comparison · CC BY 4.0</string>
     <string name="source_osm">Base map data · ODbL</string>

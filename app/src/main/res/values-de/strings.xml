@@ -104,7 +104,8 @@
     <string name="source_meteofrance">Radar Frankreich · Licence Ouverte 2.0 (Etalab), bearbeitet</string>
     <string name="source_chmi">Radar Tschechien · CC BY 4.0, bearbeitet</string>
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datenquelle ist das Institut für Meteorologie und Wasserwirtschaft – Nationales Forschungsinstitut (IMGW-PIB). Die Daten wurden von meteocool verarbeitet.</string>
-    <string name="source_noaa">Radar USA · gemeinfrei. Komposit, Säulenmaximum, Echotops, VIL und 3D-Volumen aus dem MRMS-Mosaik des NOAA NSSL; die Scans der einzelnen Radare sind NEXRAD Level III vom National Weather Service der NOAA. Von meteocool verarbeitet, also nicht die Originaldaten der NOAA. Die NOAA befürwortet meteocool nicht.</string>
+    <string name="source_noaa">Radar USA und südliches Kanada · gemeinfrei. Komposit, Säulenmaximum, Echotops, VIL und 3D-Volumen aus dem MRMS-Mosaik des NOAA NSSL; die Scans der einzelnen US-Radare sind NEXRAD Level III vom National Weather Service der NOAA. Von meteocool verarbeitet, also nicht die Originaldaten der NOAA. Die NOAA befürwortet meteocool nicht.</string>
+    <string name="source_environment_canada">Radar südliches Kanada, im MRMS-Mosaik · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Blitze</string>
     <string name="source_openmeteo">Modellvergleich · CC BY 4.0</string>
     <string name="source_osm">Kartendaten · ODbL</string>
