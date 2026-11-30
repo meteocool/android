@@ -15,7 +15,8 @@ class StormLogConsentTest {
         val recreated = StormLogConsent(preferences)
         assertTrue(recreated.pending("context"))
         assertTrue(recreated.enabling("context"))
-        recreated.complete("context")
+        assertTrue("turned on, the phone registers again", recreated.complete("context"))
+        assertFalse(recreated.complete("context"))
         assertTrue(recreated.enabled("context"))
         assertFalse(recreated.pending("context"))
     }
@@ -27,7 +28,7 @@ class StormLogConsentTest {
         val other = StormLogRules.context("https://api-demo.meteocool.com/", "a".repeat(64))
         val refreshed = StormLogRules.context("https://api-next.meteocool.com/", "b".repeat(64))
         consent.begin(old, true)
-        consent.complete(other)
+        assertFalse(consent.complete(other))
         assertFalse(consent.enabled(old))
         consent.complete(old)
         assertTrue(consent.enabled(old))
@@ -44,7 +45,7 @@ class StormLogConsentTest {
         assertFalse(consent.enabled("context"))
         assertTrue(consent.pending("context"))
         assertFalse(consent.enabling("context"))
-        consent.complete("context")
+        assertFalse("already registered as off", consent.complete("context"))
         assertFalse(consent.enabled("context"))
         assertFalse(consent.pending("context"))
     }

@@ -193,7 +193,8 @@ class StormLogActivity : AppCompatActivity() {
                 mapOf(StormLogRules.TOKEN_HEADER to current.token))
             if (!current(current)) return@launch
             if (response != null && StormLogRules.deleted(response.status, response.body)) {
-                consent.complete(current.key)
+                // The API logs nothing until a registration says it is on, which the one above did not.
+                if (consent.complete(current.key)) app.registration.refreshRegistration()
                 if (consent.enabled(current.key)) showList() else showConsent(current)
             } else message(R.string.storm_log_wipe_pending) { wipe(current) }
         }
