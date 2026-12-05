@@ -1,5 +1,6 @@
 package com.meteocool.notifications
 
+import com.google.gson.Gson
 import com.meteocool.location.MeteocoolLocation
 import kotlin.math.asin
 import kotlin.math.cos
@@ -43,17 +44,23 @@ object Registration {
     fun isFresh(fix: MeteocoolLocation, nowElapsedNanos: Long): Boolean =
         fix.accuracy >= 0 && nowElapsedNanos - fix.elapsedRealtimeNanos in 0 until MAX_FIX_AGE_NANOS
 
+    private val gson = Gson()
+
     /**
      * Whether a foreground fix is worth another post: it is more accurate, or
      * the phone has moved more than 500 m and a minute has passed.
      */
     fun isSignificant(fix: MeteocoolLocation, lastPosted: MeteocoolLocation?): Boolean {
         if (lastPosted == null) return true
-        if (fix.accuracy >= 0 && (lastPosted.accuracy < 0 || fix.accuracy < lastPosted.accuracy)) return true
+        if (fix.accuracy >= 0 && (lastPosted.accuracy < 0 || lastPosted.accuracy - fix.accuracy > 1f)) return true
         if (fix.verticalAccuracy >= 0 &&
             (lastPosted.verticalAccuracy < 0 || lastPosted.verticalAccuracy - fix.verticalAccuracy > 1f)
         ) return true
-        val elapsed = fix.elapsedRealtimeNanos - lastPosted.elapsedRealtimeNanos
+        val elapsed = if (fix.elapsedRealtimeNanos >= lastPosted.elapsedRealtimeNanos) {
+            fix.elapsedRealtimeNanos - lastPosted.elapsedRealtimeNanos
+        } else {
+            (fix.timeMillis - lastPosted.timeMillis).coerceAtLeast(0L) * 1_000_000L
+        }
         return distanceMeters(fix, lastPosted) > 500 && elapsed >= 60L * 1_000_000_000L
     }
 
@@ -92,5 +99,30 @@ object Registration {
         "pausedUntil" to settings.pausedUntil,
         "stormLog" to settings.stormLog,
         "androidDataAlerts" to true,
+    )
+
+    /**
+     * Canonical payload excluding volatile `pressure` so refreshes without a
+     * barometer reading do not re-POST an identical fix and settings.
+     */
+    fun canonicalPayload(body: Map<String, Any?>): Map<String, Any?> = body - "pressure"
+
+    /**
+     * Deterministic fingerprint of target API origin and settings (excluding
+     * location and volatile pressure) persisted across process restarts.
+     */
+    fun fingerprint(origin: String, settings: RegistrationSettings): String = gson.toJson(
+        mapOf(
+            "origin" to origin,
+            "token" to settings.token,
+            "ahead" to settings.aheadMinutes,
+            "intensity" to settings.intensityDbz,
+            "withDbz" to settings.withDbz,
+            "experimental" to settings.experimental,
+            "lang" to settings.lang,
+            "locationPermission" to settings.locationPermission,
+            "pausedUntil" to settings.pausedUntil,
+            "stormLog" to settings.stormLog,
+        )
     )
 }

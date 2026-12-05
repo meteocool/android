@@ -96,6 +96,7 @@ class WebFragment : Fragment() {
     private val viewModel: MapViewModel by activityViewModels()
 
     private var webView: WebView? = null
+    private var timersPaused = false
     @Volatile private var navigation = 0
     private var locationActivationPending = false
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -465,8 +466,23 @@ class WebFragment : Fragment() {
         evaluate("window.openLayerswitcher && window.openLayerswitcher();")
     }
 
+    private fun pauseWebView(web: WebView) {
+        if (timersPaused) return
+        web.onPause()
+        web.pauseTimers()
+        timersPaused = true
+    }
+
+    private fun resumeWebViewIfPaused(web: WebView? = webView) {
+        if (!timersPaused) return
+        web?.resumeTimers()
+        web?.onResume()
+        timersPaused = false
+    }
+
     override fun onStart() {
         super.onStart()
+        resumeWebViewIfPaused()
         if (!PermUtils.isLocationPermissionGranted(requireContext()) &&
             viewModel.buttonState.value != LocationButtonState.OFF
         ) {
@@ -502,7 +518,18 @@ class WebFragment : Fragment() {
         recovery?.becameInactive()
         viewModel.linkPlacedView = false
         viewModel.locationService.stop()
-        if (viewModel.pageReady) evaluate("window.leaveForeground && window.leaveForeground();")
+        val web = webView
+        if (web != null) {
+            if (viewModel.pageReady) {
+                web.evaluateJavascript("window.leaveForeground && window.leaveForeground();") {
+                    if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && web === webView) {
+                        pauseWebView(web)
+                    }
+                }
+            } else {
+                pauseWebView(web)
+            }
+        }
         trimWebCacheIfNeeded()
     }
 
@@ -516,6 +543,10 @@ class WebFragment : Fragment() {
         requireContext().getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)
         recovery = null
         webView?.let {
+            if (timersPaused) {
+                it.resumeTimers()
+                timersPaused = false
+            }
             binding.webContainer.removeView(it)
             it.destroy()
         }
@@ -837,6 +868,10 @@ class WebFragment : Fragment() {
             Timber.w("WebView renderer gone, crashed: ${detail.didCrash()}")
             val b = _binding
             if (view == webView && b != null) {
+                if (timersPaused) {
+                    view.resumeTimers()
+                    timersPaused = false
+                }
                 b.webContainer.removeView(view)
                 view.destroy()
                 webView = null

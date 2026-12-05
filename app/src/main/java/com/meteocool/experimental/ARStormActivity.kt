@@ -155,7 +155,7 @@ class ARStormActivity : ExperimentalActivity() {
         val actions = LinearLayout(this)
         actions.addView(button(getString(R.string.experimental_ar_status_storms, 0)) { listStorms() }.apply { tag = "storms" }, LinearLayout.LayoutParams(0, -2, 1f))
         actions.addView(button(getString(R.string.experimental_ar_alignment_preview)) {
-            preview = true; camera.stop(); applyScene()
+            preview = true; cameraReady = false; camera.stop(); applyScene()
         }, LinearLayout.LayoutParams(0, -2, 1f))
         bottom.addView(actions)
         val calibration = LinearLayout(this)
@@ -239,7 +239,6 @@ class ARStormActivity : ExperimentalActivity() {
     override fun onStart() {
         super.onStart()
         if (!enabled || !::camera.isInitialized) return
-        orientation.start()
         if (!preview) camera.start()
     }
     override fun onStop() {
@@ -309,6 +308,10 @@ class ARStormActivity : ExperimentalActivity() {
         val here = place
         scene.cameraMode = !preview && cameraReady && ::orientation.isInitialized && orientation.available && here != null
         texture.visibility = if (scene.cameraMode) View.VISIBLE else View.INVISIBLE
+        if (::orientation.isInitialized) {
+            if (scene.cameraMode && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) orientation.start()
+            else orientation.stop()
+        }
         val selected = selection
         val point = here ?: (marker?.point ?: selected?.point)?.let { GeoMath.destination(it, 28_000.0, 180.0) } ?: GeoPoint(0.0, 0.0)
         val eyeAltitude = fix?.altitude?.takeIf { it.isFinite() && it in -500.0..10_000.0 && it != -1.0 && (fix?.verticalAccuracy ?: -1f) < 100 } ?: 0.0

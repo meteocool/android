@@ -102,24 +102,30 @@ class MapRecovery(
   const lost = new Set();
   let visibleSince = document.visibilityState === "visible" ? Date.now() : Infinity;
   let timer = null;
-  document.addEventListener("visibilitychange", () => {
-    visibleSince = document.visibilityState === "visible" ? Date.now() : Infinity;
-  });
   const check = () => {
     timer = null;
-    if (!lost.size) return;
-    const shown = Date.now() - visibleSince >= graceMs;
-    if (shown && [...lost].some((canvas) => canvas.isConnected && canvas.closest("#map"))) {
+    for (const c of lost) {
+      if (!c.isConnected || !c.closest("#map")) lost.delete(c);
+    }
+    if (!lost.size || document.visibilityState !== "visible") return;
+    if (Date.now() - visibleSince >= graceMs) {
       lost.clear();
       if (window.Android && window.Android.postMessage) window.Android.postMessage("mapGraphicsLost");
       return;
     }
     timer = setTimeout(check, graceMs);
   };
+  document.addEventListener("visibilitychange", () => {
+    visibleSince = document.visibilityState === "visible" ? Date.now() : Infinity;
+    if (document.visibilityState === "visible" && lost.size > 0 && timer === null) {
+      timer = setTimeout(check, graceMs);
+    }
+  });
   document.addEventListener("webglcontextlost", (event) => {
     if (!(event.target instanceof HTMLCanvasElement)) return;
+    if (!(event.target.isConnected && event.target.closest("#map"))) return;
     lost.add(event.target);
-    if (timer === null) timer = setTimeout(check, graceMs);
+    if (document.visibilityState === "visible" && timer === null) timer = setTimeout(check, graceMs);
   }, true);
   document.addEventListener("webglcontextrestored", (event) => lost.delete(event.target), true);
 })();"""

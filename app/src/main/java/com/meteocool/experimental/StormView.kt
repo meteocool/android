@@ -112,7 +112,11 @@ internal class StormView(context: Context, private val selected: (StormData.Stor
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     fun resetAlignment() { yaw = 0.0; invalidate() }
-    fun orientation(matrix: FloatArray) { matrix.copyInto(rotation); hasOrientation = true; postInvalidateOnAnimation() }
+    fun orientation(matrix: FloatArray) {
+        matrix.copyInto(rotation)
+        hasOrientation = true
+        if (cameraMode) postInvalidateOnAnimation()
+    }
     fun scene(values: List<Cloud>, point: GeoPoint, eyeAltitude: Double) {
         viewer = point; altitude = eyeAltitude
         clouds.clear()

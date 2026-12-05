@@ -143,8 +143,8 @@ class WidgetConfigActivity : AppCompatActivity() {
                     ?.let { app.prefs.saveLastLocation(it) }
             }
             WidgetStore.save(this@WidgetConfigActivity, widgetId, collectConfig())
-            RainWidgetProvider.schedule(this@WidgetConfigActivity)
-            RainWidgetProvider.refresh(this@WidgetConfigActivity, widgetId)
+            RainWidgetProvider.schedule(this@WidgetConfigActivity, delayFirst = true)
+            RainWidgetProvider.refresh(this@WidgetConfigActivity, widgetId, requireNetwork = false)
             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
             finish()
         }

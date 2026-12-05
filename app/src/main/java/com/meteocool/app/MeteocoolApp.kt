@@ -4,10 +4,14 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.preference.PreferenceManager
 import com.meteocool.BuildConfig
 import com.meteocool.R
 import com.meteocool.environment.MeteocoolEnvironment
+import com.meteocool.location.BackgroundLocationWorker
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.network.ApiClient
 import com.meteocool.notifications.Notifications
@@ -68,7 +72,15 @@ class MeteocoolApp : Application() {
         if (PushSupport.available && !DebugHooks.hasTestToken(prefs)) {
             scope.launch { PushSupport.fetchToken(this@MeteocoolApp)?.let { registration.setToken(it) } }
         }
-        registration.refreshAuthorization()
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) {
+                BackgroundLocationWorker.cancel(this@MeteocoolApp)
+            }
+
+            override fun onStop(owner: LifecycleOwner) {
+                BackgroundLocationWorker.schedule(this@MeteocoolApp, delayFirst = true)
+            }
+        })
         RainWidgetProvider.schedule(this)
         scope.launch { MeteocoolEnvironment.changes.drop(1).collect {
             stopService(android.content.Intent(this@MeteocoolApp, com.meteocool.weather.RainMonitorService::class.java))

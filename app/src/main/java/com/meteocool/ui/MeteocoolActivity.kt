@@ -18,7 +18,6 @@ import com.meteocool.R
 import com.meteocool.app.app
 import com.meteocool.databinding.ActivityMeteocoolBinding
 import com.meteocool.environment.MeteocoolEnvironment
-import com.meteocool.location.BackgroundLocationWorker
 import com.meteocool.location.LocationPermissionWarning
 import com.meteocool.notifications.Notifications
 import com.meteocool.ui.map.MapViewModel
@@ -42,6 +41,7 @@ class MeteocoolActivity : AppCompatActivity() {
 
     private var demoNotice: Dialog? = null
     private var locationWarning: Dialog? = null
+    private var acknowledgedNotificationTap = false
 
     /** Settings, even part-way open, the demo notice or the location warning is over the map. */
     val coversMap: Boolean
@@ -104,7 +104,10 @@ class MeteocoolActivity : AppCompatActivity() {
     }
 
     private fun handleNotificationTap(intent: Intent?) {
-        if (Notifications.isFromNotification(intent)) app.registration.acknowledge("notification")
+        if (Notifications.isFromNotification(intent)) {
+            acknowledgedNotificationTap = true
+            app.registration.acknowledge("notification")
+        }
     }
 
     /** A shared map link or a flight's link (App Links on app.meteocool.com); anything else is ignored. */
@@ -132,7 +135,6 @@ class MeteocoolActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        BackgroundLocationWorker.cancel(this)
         app.registration.refreshAuthorization()
     }
 
@@ -140,17 +142,16 @@ class MeteocoolActivity : AppCompatActivity() {
         super.onResume()
         // Being in the app counts as having seen the alert.
         Notifications.clearAll(this)
-        if (app.prefs.pushToken != null) app.registration.acknowledge("foreground")
+        if (acknowledgedNotificationTap) {
+            acknowledgedNotificationTap = false
+        } else if (app.prefs.pushToken != null) {
+            app.registration.acknowledge("foreground")
+        }
         presentDemoNoticeIfNeeded()
         // One alert at a time; the warning waits for the next return.
         if (demoNotice?.isShowing != true && locationWarning?.isShowing != true) {
             locationWarning = LocationPermissionWarning.showIfNeeded(this)
         }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        BackgroundLocationWorker.schedule(this)
     }
 
     /** Demo Mode replays a recorded storm; nobody should take it for today's weather. */

@@ -6,8 +6,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -16,15 +18,15 @@ import java.util.concurrent.TimeUnit
 
 open class RainWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        schedule(context)
-        ids.forEach { refresh(context, it) }
+        schedule(context, delayFirst = true)
+        refresh(context)
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action == REFRESH) {
             val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
-            if (id in ids(context)) refresh(context, id)
+            if (id in ids(context)) refresh(context, id, requireNetwork = false)
         }
     }
 
@@ -54,17 +56,39 @@ open class RainWidgetProvider : AppWidgetProvider() {
             AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, it)).toList()
         }
 
-        fun schedule(context: Context) {
+        fun schedule(context: Context, delayFirst: Boolean = false) {
             if (ids(context).isEmpty()) return
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
-                PeriodicWorkRequestBuilder<WidgetUpdateWorker>(15, TimeUnit.MINUTES).build())
+            val constraints = Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED)
+                .build()
+            val builder = PeriodicWorkRequestBuilder<WidgetUpdateWorker>(15, TimeUnit.MINUTES)
+                .setConstraints(constraints)
+            if (delayFirst) builder.setInitialDelay(15, TimeUnit.MINUTES)
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+                PERIODIC,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                builder.build(),
+            )
         }
 
-        fun refresh(context: Context, id: Int = AppWidgetManager.INVALID_APPWIDGET_ID) {
+        fun refresh(
+            context: Context,
+            id: Int = AppWidgetManager.INVALID_APPWIDGET_ID,
+            requireNetwork: Boolean = true,
+        ) {
             if (id == AppWidgetManager.INVALID_APPWIDGET_ID && ids(context).isEmpty()) return
-            WorkManager.getInstance(context).enqueueUniqueWork("widget-$id", ExistingWorkPolicy.REPLACE,
-                OneTimeWorkRequestBuilder<WidgetUpdateWorker>()
-                    .setInputData(workDataOf(AppWidgetManager.EXTRA_APPWIDGET_ID to id)).build())
+            val builder = OneTimeWorkRequestBuilder<WidgetUpdateWorker>()
+                .setInputData(workDataOf(AppWidgetManager.EXTRA_APPWIDGET_ID to id))
+            if (requireNetwork) {
+                builder.setConstraints(
+                    Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+                )
+            }
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                "widget-$id",
+                ExistingWorkPolicy.REPLACE,
+                builder.build(),
+            )
         }
     }
 }
