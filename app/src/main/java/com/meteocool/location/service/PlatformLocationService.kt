@@ -5,6 +5,7 @@ import android.content.Context
 import android.location.Location
 import android.location.LocationManager
 import android.os.CancellationSignal
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.core.util.Consumer
 import androidx.core.location.LocationListenerCompat
@@ -27,6 +28,8 @@ class PlatformLocationService(context: Context) : ForegroundLocationService(cont
 
     private val listener = LocationListenerCompat { location -> if (isRunning) deliver(location) }
 
+    private var currentSignal: CancellationSignal? = null
+
     @SuppressLint("MissingPermission")
     override fun start() {
         if (isRunning || !PermUtils.isLocationPermissionGranted(context)) return
@@ -35,22 +38,30 @@ class PlatformLocationService(context: Context) : ForegroundLocationService(cont
             .setMinUpdateIntervalMillis(fastestUpdateInterval)
             .setQuality(LocationRequestCompat.QUALITY_HIGH_ACCURACY)
             .build()
+        val signal = CancellationSignal().also { currentSignal = it }
         try {
             LocationManagerCompat.getCurrentLocation(
-                locationManager, provider, null as CancellationSignal?, ContextCompat.getMainExecutor(context),
-                Consumer<Location?> { location -> if (location != null && isRunning) deliver(location) },
+                locationManager, provider, signal, ContextCompat.getMainExecutor(context),
+                Consumer<Location?> { location ->
+                    if (currentSignal === signal) currentSignal = null
+                    if (location != null && isRunning) deliver(location)
+                },
             )
             LocationManagerCompat.requestLocationUpdates(
                 locationManager, provider, request, ContextCompat.getMainExecutor(context), listener
             )
             isRunning = true
         } catch (e: SecurityException) {
+            signal.cancel()
+            if (currentSignal === signal) currentSignal = null
             Timber.w(e)
         }
     }
 
     @SuppressLint("MissingPermission") // Removing updates needs no permission; lint cannot tell.
     override fun stop() {
+        currentSignal?.cancel()
+        currentSignal = null
         if (!isRunning) return
         LocationManagerCompat.removeUpdates(locationManager, listener)
         isRunning = false
@@ -77,17 +88,34 @@ class PlatformLocationService(context: Context) : ForegroundLocationService(cont
             if (!PermUtils.isLocationPermissionGranted(context)) return null
             val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
             val provider = bestProvider(context, locationManager) ?: return null
+            val nowElapsedNanos = SystemClock.elapsedRealtimeNanos()
+            try {
+                locationManager.getLastKnownLocation(provider)
+                    ?.takeIf { nowElapsedNanos - it.elapsedRealtimeNanos in 0..60_000_000_000L && it.hasAccuracy() }
+                    ?.let { return MeteocoolLocation.from(it) }
+            } catch (_: SecurityException) {
+                return null
+            }
+            val request = android.location.LocationRequest.Builder(0)
+                .setQuality(android.location.LocationRequest.QUALITY_BALANCED_POWER_ACCURACY)
+                .setDurationMillis(30_000)
+                .build()
             return withTimeoutOrNull(30_000) {
                 suspendCancellableCoroutine { continuation ->
                     val signal = CancellationSignal()
                     continuation.invokeOnCancellation { signal.cancel() }
                     try {
-                        LocationManagerCompat.getCurrentLocation(
-                            locationManager, provider, signal, ContextCompat.getMainExecutor(context),
-                            Consumer<Location?> { location -> continuation.resume(location?.let { MeteocoolLocation.from(it) }) },
+                        locationManager.getCurrentLocation(
+                            provider,
+                            request,
+                            signal,
+                            ContextCompat.getMainExecutor(context),
+                            java.util.function.Consumer<Location?> { location ->
+                                if (continuation.isActive) continuation.resume(location?.let { MeteocoolLocation.from(it) })
+                            },
                         )
                     } catch (e: SecurityException) {
-                        continuation.resume(null)
+                        if (continuation.isActive) continuation.resume(null)
                     }
                 }
             }

@@ -26,12 +26,22 @@ class Prefs(val sp: SharedPreferences) {
         const val RADAR_COLOR_MAPPING = "radar_color_mapping"
         const val ENVIRONMENT = "environment"
         const val REGISTRATION_ORIGIN = "registration_origin"
+        const val REGISTRATION_FINGERPRINT = "registration_fingerprint"
         const val PUSH_TOKEN = "push_token"
         const val ONBOARDING_DONE = "onboarding_done"
         private const val LAST_LAT = "last_latitude"
         private const val LAST_LON = "last_longitude"
         private const val LAST_ACCURACY = "last_accuracy"
         private const val LAST_TIME = "last_location_time"
+        private const val LAST_POSTED_LAT = "last_posted_latitude"
+        private const val LAST_POSTED_LON = "last_posted_longitude"
+        private const val LAST_POSTED_ALT = "last_posted_altitude"
+        private const val LAST_POSTED_ACCURACY = "last_posted_accuracy"
+        private const val LAST_POSTED_VERTICAL_ACCURACY = "last_posted_vertical_accuracy"
+        private const val LAST_POSTED_SPEED = "last_posted_speed"
+        private const val LAST_POSTED_COURSE = "last_posted_course"
+        private const val LAST_POSTED_TIME = "last_posted_time"
+        private const val LAST_POSTED_ELAPSED_NANOS = "last_posted_elapsed_nanos"
         const val ALERT_MUTE = "alert_mute"
         const val STORM_LOG = "storm_log_enabled"
         const val SETTINGS_VERSION = "settings_version"
@@ -50,9 +60,14 @@ class Prefs(val sp: SharedPreferences) {
         /** Keys the web map reads through injectSettings(). A change of Mode reloads the map instead. */
         val WEB_SETTINGS = setOf(MAP_ROTATE, BASE_LAYER, RADAR_COLOR_MAPPING)
 
-        /** Keys the push registration carries. */
+        /**
+         * Keys the push registration carries whose preference listener triggers a
+         * refresh. [ALERT_MUTE] is omitted because [com.meteocool.preferences.SettingsFragment]
+         * refreshes explicitly after saving and [com.meteocool.notifications.RegistrationManager]
+         * updates it inside `postLocked()`.
+         */
         val REGISTRATION_SETTINGS = setOf(NOTIFICATION_DETAILS, NOTIFICATION_INTENSITY, NOTIFICATION_TIME,
-            ALERT_MUTE, STORM_LOG, "storm_log_wipe_pending", "storm_log_context")
+            STORM_LOG, "storm_log_wipe_pending", "storm_log_context")
 
         /** The backend accepts only 0 < ahead <= 60; the settings offer 5..45 in steps of 5. */
         fun clampAhead(minutes: Int?): Int {
@@ -98,6 +113,11 @@ class Prefs(val sp: SharedPreferences) {
         get() = sp.getString(REGISTRATION_ORIGIN, null)
         set(value) = sp.edit { if (value == null) remove(REGISTRATION_ORIGIN) else putString(REGISTRATION_ORIGIN, value) }
 
+    /** Fingerprint of the last successfully posted registration origin and settings. */
+    var registrationFingerprint: String?
+        get() = sp.getString(REGISTRATION_FINGERPRINT, null)
+        set(value) = sp.edit { if (value == null) remove(REGISTRATION_FINGERPRINT) else putString(REGISTRATION_FINGERPRINT, value) }
+
     var pushToken: String?
         get() = sp.getString(PUSH_TOKEN, null)?.takeIf { it.isNotEmpty() }
         set(value) = sp.edit { if (value == null) remove(PUSH_TOKEN) else putString(PUSH_TOKEN, value) }
@@ -127,6 +147,46 @@ class Prefs(val sp: SharedPreferences) {
             lon !in -180.0..180.0 || !accuracy.isFinite() || accuracy < 0) return null
         return MeteocoolLocation(lat, lon, -1.0, accuracy, -1f, -1f, -1f, time, 0)
     }
+
+    /** Full location from the last successful `post_location`, surviving process restarts. */
+    var lastPostedLocation: MeteocoolLocation?
+        get() {
+            if (!sp.contains(LAST_POSTED_LAT) || !sp.contains(LAST_POSTED_LON) || !sp.contains(LAST_POSTED_TIME)) return null
+            val lat = java.lang.Double.longBitsToDouble(sp.getLong(LAST_POSTED_LAT, 0L))
+            val lon = java.lang.Double.longBitsToDouble(sp.getLong(LAST_POSTED_LON, 0L))
+            val alt = java.lang.Double.longBitsToDouble(sp.getLong(LAST_POSTED_ALT, java.lang.Double.doubleToRawLongBits(-1.0)))
+            val accuracy = sp.getFloat(LAST_POSTED_ACCURACY, -1f)
+            val verticalAccuracy = sp.getFloat(LAST_POSTED_VERTICAL_ACCURACY, -1f)
+            val speed = sp.getFloat(LAST_POSTED_SPEED, -1f)
+            val course = sp.getFloat(LAST_POSTED_COURSE, -1f)
+            val time = sp.getLong(LAST_POSTED_TIME, 0L)
+            val elapsedNanos = sp.getLong(LAST_POSTED_ELAPSED_NANOS, 0L)
+            if (lat !in -90.0..90.0 || lon !in -180.0..180.0 || !accuracy.isFinite() || accuracy < 0f) return null
+            return MeteocoolLocation(lat, lon, alt, accuracy, verticalAccuracy, speed, course, time, elapsedNanos)
+        }
+        set(value) = sp.edit {
+            if (value == null) {
+                remove(LAST_POSTED_LAT)
+                remove(LAST_POSTED_LON)
+                remove(LAST_POSTED_ALT)
+                remove(LAST_POSTED_ACCURACY)
+                remove(LAST_POSTED_VERTICAL_ACCURACY)
+                remove(LAST_POSTED_SPEED)
+                remove(LAST_POSTED_COURSE)
+                remove(LAST_POSTED_TIME)
+                remove(LAST_POSTED_ELAPSED_NANOS)
+            } else {
+                putLong(LAST_POSTED_LAT, java.lang.Double.doubleToRawLongBits(value.latitude))
+                putLong(LAST_POSTED_LON, java.lang.Double.doubleToRawLongBits(value.longitude))
+                putLong(LAST_POSTED_ALT, java.lang.Double.doubleToRawLongBits(value.altitude))
+                putFloat(LAST_POSTED_ACCURACY, value.accuracy)
+                putFloat(LAST_POSTED_VERTICAL_ACCURACY, value.verticalAccuracy)
+                putFloat(LAST_POSTED_SPEED, value.speed)
+                putFloat(LAST_POSTED_COURSE, value.course)
+                putLong(LAST_POSTED_TIME, value.timeMillis)
+                putLong(LAST_POSTED_ELAPSED_NANOS, value.elapsedRealtimeNanos)
+            }
+        }
 
     /**
      * Drops every setting an older version wrote, and onboarding with them:

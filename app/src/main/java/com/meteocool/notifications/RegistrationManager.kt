@@ -3,6 +3,7 @@ package com.meteocool.notifications
 import android.content.Context
 import android.os.SystemClock
 import androidx.core.os.ConfigurationCompat
+import com.meteocool.app.DebugHooks
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.location.LocationPermissionWarning
 import com.meteocool.location.MeteocoolLocation
@@ -10,9 +11,11 @@ import com.meteocool.network.ApiClient
 import com.meteocool.network.ApiClient.Endpoint
 import com.meteocool.permissions.PermUtils
 import com.meteocool.preferences.Prefs
+import com.meteocool.push.PushSupport
 import com.meteocool.sensors.PressureReader
-import com.meteocool.weather.WeatherData
 import com.meteocool.stormlog.StormLogRules
+import com.meteocool.weather.RainForecast
+import com.meteocool.weather.WeatherData
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -33,14 +36,54 @@ import java.util.Locale
  * remembered, so switching environment removes it there before registering
  * on the new one -- otherwise the old deployment goes on notifying.
  */
-class RegistrationManager(
-    private val context: Context,
+class RegistrationManager internal constructor(
     private val prefs: Prefs,
     private val api: ApiClient,
-    private val pressure: PressureReader,
     private val scope: CoroutineScope,
     private val currentLocation: suspend () -> MeteocoolLocation?,
+    private val platform: Platform,
 ) {
+    constructor(
+        context: Context,
+        prefs: Prefs,
+        api: ApiClient,
+        pressure: PressureReader,
+        scope: CoroutineScope,
+        currentLocation: suspend () -> MeteocoolLocation?,
+    ) : this(prefs, api, scope, currentLocation, AndroidPlatform(context.applicationContext, pressure))
+
+    internal interface Platform {
+        fun pushSupported(prefs: Prefs): Boolean
+        fun areNotificationsEnabled(): Boolean
+        fun isLocationPermissionGranted(): Boolean
+        fun isBackgroundLocationPermissionGranted(): Boolean
+        fun reportedPermission(): String
+        fun language(): String
+        suspend fun readPressure(): Float
+        suspend fun forecast(lat: Double, lon: Double): RainForecast?
+        fun clearNotifications()
+        fun elapsedRealtimeNanos(): Long
+        fun currentTimeMillis(): Long
+    }
+
+    private class AndroidPlatform(
+        private val context: Context,
+        private val pressure: PressureReader,
+    ) : Platform {
+        override fun pushSupported(prefs: Prefs): Boolean = PushSupport.available || DebugHooks.hasTestToken(prefs)
+        override fun areNotificationsEnabled(): Boolean = PermUtils.areNotificationsEnabled(context)
+        override fun isLocationPermissionGranted(): Boolean = PermUtils.isLocationPermissionGranted(context)
+        override fun isBackgroundLocationPermissionGranted(): Boolean = PermUtils.isBackgroundLocationPermissionGranted(context)
+        override fun reportedPermission(): String = LocationPermissionWarning.reported(context)
+        override fun language(): String =
+            Registration.lang(ConfigurationCompat.getLocales(context.resources.configuration)[0]?.language ?: "en")
+        override suspend fun readPressure(): Float = pressure.read()
+        override suspend fun forecast(lat: Double, lon: Double): RainForecast? = WeatherData.forecast(context, lat, lon)
+        override fun clearNotifications() = Notifications.clearAll(context)
+        override fun elapsedRealtimeNanos(): Long = SystemClock.elapsedRealtimeNanos()
+        override fun currentTimeMillis(): Long = System.currentTimeMillis()
+    }
+
     private val mutex = Mutex()
 
     private val _syncFailed = MutableStateFlow(false)
@@ -58,9 +101,9 @@ class RegistrationManager(
     private var lastFix: MeteocoolLocation? = null
 
     @Volatile
-    private var lastPosted: MeteocoolLocation? = null
+    private var lastPosted: MeteocoolLocation? = prefs.lastPostedLocation
 
-    /** What the last successful post carried, so an identical refresh is not sent twice. */
+    /** Canonical payload (without volatile `pressure`) of the last successful post. */
     private var lastPostedBody: Map<String, Any?>? = null
 
     private val currentApi: String get() = MeteocoolEnvironment.currentApiBase
@@ -71,26 +114,32 @@ class RegistrationManager(
      * open is enough; "Allow all the time" only adds updates while it is closed.
      */
     fun canRegister(): Boolean =
-        prefs.notification &&
-            PermUtils.areNotificationsEnabled(context) &&
-            PermUtils.isLocationPermissionGranted(context) &&
+        platform.pushSupported(prefs) &&
+            prefs.notification &&
+            platform.areNotificationsEnabled() &&
+            platform.isLocationPermissionGranted() &&
             Registration.isValidToken(prefs.pushToken) &&
             prefs.registrationOrigin.let { it == null || it == currentApi }
 
-    private fun settings(token: String) = RegistrationSettings(
-        token = token,
-        aheadMinutes = prefs.aheadMinutes,
-        intensityDbz = prefs.intensityDbz,
-        withDbz = prefs.withDbz,
-        experimental = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING,
-        lang = Registration.lang(ConfigurationCompat.getLocales(context.resources.configuration)[0]?.language ?: "en"),
-        locationPermission = LocationPermissionWarning.reported(context),
-        pausedUntil = AlertMute.active(prefs)?.until,
-        stormLog = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING &&
-            StormLogRules.collectionEnabled(prefs.sp, currentApi, token),
-    )
+    /** Whether background periodic location registration can run. */
+    fun canRegisterInBackground(): Boolean =
+        canRegister() && platform.isBackgroundLocationPermissionGranted()
 
-    private fun isFresh(fix: MeteocoolLocation) = Registration.isFresh(fix, SystemClock.elapsedRealtimeNanos())
+    private fun settings(token: String, pausedUntil: Long? = AlertMute.active(prefs, platform.currentTimeMillis() / 1000)?.until) =
+        RegistrationSettings(
+            token = token,
+            aheadMinutes = prefs.aheadMinutes,
+            intensityDbz = prefs.intensityDbz,
+            withDbz = prefs.withDbz,
+            experimental = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING,
+            lang = platform.language(),
+            locationPermission = platform.reportedPermission(),
+            pausedUntil = pausedUntil,
+            stormLog = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING &&
+                StormLogRules.collectionEnabled(prefs.sp, currentApi, token),
+        )
+
+    private fun isFresh(fix: MeteocoolLocation) = Registration.isFresh(fix, platform.elapsedRealtimeNanos())
 
     /** A new token from FCM, or null when there is none. */
     fun setToken(token: String?) {
@@ -111,9 +160,26 @@ class RegistrationManager(
         lastFix = fix
         if (!canRegister()) return false
         return mutex.withLock {
-            if (!background && !Registration.isSignificant(fix, lastPosted)) return@withLock true
+            if (!background) {
+                if (!Registration.isSignificant(fix, lastPosted)) return@withLock true
+            } else if (shouldSkipBackgroundPostLocked(fix)) {
+                return@withLock true
+            }
             postLocked(fix, readPressure = true)
         }
+    }
+
+    private fun shouldSkipBackgroundPostLocked(fix: MeteocoolLocation): Boolean {
+        if (!isFresh(fix) || checkCoverage) return false
+        val posted = lastPosted ?: prefs.lastPostedLocation ?: return false
+        val token = prefs.pushToken ?: return false
+        val base = currentApi
+        if (prefs.registrationOrigin != base) return false
+        val mute = AlertMute.active(prefs, platform.currentTimeMillis() / 1000)
+        if (mute?.length == "rain") return false
+        val fingerprint = Registration.fingerprint(base, settings(token, mute?.until))
+        if (prefs.registrationFingerprint != fingerprint) return false
+        return !Registration.isSignificant(fix, posted)
     }
 
     /** Re-sends the registration, e.g. after a settings change. */
@@ -161,7 +227,7 @@ class RegistrationManager(
     /** The user turned alerts off. */
     fun disable() {
         prefs.notification = false
-        Notifications.clearAll(context)
+        platform.clearNotifications()
         unregister()
     }
 
@@ -172,27 +238,40 @@ class RegistrationManager(
     private suspend fun postLocked(fix: MeteocoolLocation, readPressure: Boolean): Boolean {
         val token = prefs.pushToken
         if (token == null || !canRegister() || !isFresh(fix)) return false
-        val hpa = if (readPressure) pressure.read() else -1f
+        val hpa = if (readPressure) platform.readPressure() else -1f
         // The reading can take two seconds; alerts may have gone off meanwhile.
         if (!canRegister() || prefs.pushToken != token || !isFresh(fix)) return false
         val base = currentApi
-        val mute = AlertMute.active(prefs)
-        if (mute?.length == "rain" && System.currentTimeMillis() - followedMuteAt > 600_000) {
-            val forecast = WeatherData.forecast(context, fix.latitude, fix.longitude)
-            if (forecast != null && base == currentApi && AlertMute.active(prefs) == mute) {
-                followedMuteAt = System.currentTimeMillis()
-                val next = mute.following(forecast, System.currentTimeMillis() / 1000)
+        val nowMillis = platform.currentTimeMillis()
+        val mute = AlertMute.active(prefs, nowMillis / 1000)
+        if (mute?.length == "rain" && nowMillis - followedMuteAt > 600_000) {
+            val forecast = platform.forecast(fix.latitude, fix.longitude)
+            if (forecast != null && base == currentApi && AlertMute.active(prefs, nowMillis / 1000) == mute) {
+                followedMuteAt = nowMillis
+                val next = mute.following(forecast, nowMillis / 1000)
                 if (next != mute) AlertMute.save(prefs, next)
             }
         }
         if (!canRegister() || prefs.pushToken != token || base != currentApi || !isFresh(fix)) return false
-        val body = Registration.payload(fix, hpa, settings(token))
+        val activeMute = AlertMute.active(prefs, platform.currentTimeMillis() / 1000)
+        val currentSettings = settings(token, activeMute?.until)
+        val fingerprint = Registration.fingerprint(base, currentSettings)
+        val body = Registration.payload(fix, hpa, currentSettings)
+        val canonicalBody = Registration.canonicalPayload(body)
         // Launch, onboarding and a settings screen writing its defaults all ask at once.
-        if (!readPressure && !checkCoverage && body == lastPostedBody && prefs.registrationOrigin == base) return true
+        val priorLocation = lastPosted ?: prefs.lastPostedLocation
+        val matchesPrior =
+            (canonicalBody == lastPostedBody || (fix == priorLocation && fingerprint == prefs.registrationFingerprint)) &&
+                prefs.registrationOrigin == base
+        if (!readPressure && !checkCoverage && matchesPrior) return true
         prefs.registrationOrigin = base
         val ok = api.post(base, Endpoint.POST_LOCATION, body)
-        lastPosted = if (ok) fix else null
-        lastPostedBody = if (ok) body else null
+        if (ok) {
+            lastPosted = fix
+            lastPostedBody = canonicalBody
+            prefs.lastPostedLocation = fix
+            prefs.registrationFingerprint = fingerprint
+        }
         _syncFailed.value = !ok
         if (ok && checkCoverage && base == currentApi && prefs.notification && prefs.pushToken == token) {
             val response = api.request(base, String.format(Locale.ROOT,
@@ -206,7 +285,7 @@ class RegistrationManager(
             }
         }
         // Alerts were turned off while the request was out.
-        if (!prefs.notification || !PermUtils.areNotificationsEnabled(context)) unregisterLocked()
+        if (!prefs.notification || !platform.areNotificationsEnabled()) unregisterLocked()
         return ok
     }
 
@@ -214,6 +293,8 @@ class RegistrationManager(
         _outsideCoverage.value = false
         lastPosted = null
         lastPostedBody = null
+        prefs.lastPostedLocation = null
+        prefs.registrationFingerprint = null
         val origin = prefs.registrationOrigin
         val token = prefs.pushToken
         if (token == null) {

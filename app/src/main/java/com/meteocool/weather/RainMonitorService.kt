@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import com.meteocool.R
+import com.meteocool.app.app
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.permissions.PermUtils
@@ -34,25 +35,30 @@ class RainMonitorService : Service() {
         running = scope.launch {
             val origin = MeteocoolEnvironment.currentApiBase
             val began = android.os.SystemClock.elapsedRealtime()
+            val policy = MonitorPolicy()
             try {
                 while (isActive && android.os.SystemClock.elapsedRealtime() - began < 2 * 60 * 60 * 1000 &&
                     origin == MeteocoolEnvironment.currentApiBase && PermUtils.areNotificationsEnabled(this@RainMonitorService)) {
                     val fix = LocationProviders.currentLocation(this@RainMonitorService)
-                    val forecast = fix?.takeIf { System.currentTimeMillis() - it.timeMillis in 0..60_000 && it.accuracy in 0f..1000f }
-                        ?.let { WeatherData.forecast(this@RainMonitorService, it.latitude, it.longitude) }
+                    val validFix = fix?.takeIf { System.currentTimeMillis() - it.timeMillis in 0..60_000 && it.accuracy in 0f..1000f }
+                    if (validFix != null) app.prefs.saveLastLocation(validFix)
+                    val forecast = validFix?.let { WeatherData.forecast(this@RainMonitorService, it.latitude, it.longitude) }
                     if (origin != MeteocoolEnvironment.currentApiBase) break
-                    val phase = forecast?.phase()
                     val text = forecast?.let { RainText.summary(this@RainMonitorService, it) } ?: getString(R.string.rain_unavailable)
-                    getSystemService(NotificationManager::class.java).notify(ID, notification(text))
-                    if (phase == RainForecast.Phase.Dry) break
-                    delay(60_000)
+                    val decision = policy.onTick(forecast?.phase())
+                    val timeout = (decision as? TickDecision.Delay)?.timeoutAfterMs ?: MIN_TIMEOUT_MS
+                    getSystemService(NotificationManager::class.java).notify(ID, notification(text, timeout))
+                    when (decision) {
+                        TickDecision.Stop -> break
+                        is TickDecision.Delay -> delay(decision.delayMs)
+                    }
                 }
             } finally { stopSelf() }
         }
         return START_NOT_STICKY
     }
 
-    private fun notification(text: String): android.app.Notification {
+    private fun notification(text: String, timeoutAfterMs: Long = MIN_TIMEOUT_MS): android.app.Notification {
         val stop = PendingIntent.getService(this, 0, Intent(this, RainMonitorService::class.java).setAction(STOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val open = PendingIntent.getActivity(this, 0, Intent(this, RainStatusActivity::class.java),
@@ -61,15 +67,63 @@ class RainMonitorService : Service() {
             .setContentTitle(getString(R.string.rain_monitor)).setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text)).setOngoing(true)
             .setOnlyAlertOnce(true).setRequestPromotedOngoing(true).setContentIntent(open).setDeleteIntent(stop)
-            .addAction(0, getString(R.string.rain_stop), stop).setTimeoutAfter(3 * 60_000).build()
+            .addAction(0, getString(R.string.rain_stop), stop).setTimeoutAfter(timeoutAfterMs).build()
     }
 
     override fun onTimeout(startId: Int, fgsType: Int) { stopSelf() }
     override fun onDestroy() { scope.cancel(); stopForeground(STOP_FOREGROUND_REMOVE); super.onDestroy() }
 
+    internal sealed interface TickDecision {
+        data class Delay(val delayMs: Long, val timeoutAfterMs: Long) : TickDecision
+        data object Stop : TickDecision
+    }
+
+    internal class MonitorPolicy {
+        private var failures = 0
+        private var unavailable = 0
+
+        fun onTick(phase: RainForecast.Phase?): TickDecision = when (phase) {
+            RainForecast.Phase.Dry -> TickDecision.Stop
+            is RainForecast.Phase.Raining, is RainForecast.Phase.Approaching -> {
+                failures = 0
+                unavailable = 0
+                TickDecision.Delay(ACTIVE_INTERVAL_MS, timeoutFor(ACTIVE_INTERVAL_MS))
+            }
+            RainForecast.Phase.Unavailable -> {
+                unavailable += 1
+                failures += 1
+                if (unavailable >= MAX_CONSECUTIVE_UNAVAILABLE || failures >= MAX_CONSECUTIVE_FAILURES) {
+                    TickDecision.Stop
+                } else {
+                    val delay = backoffDelay(maxOf(failures, unavailable))
+                    TickDecision.Delay(delay, timeoutFor(delay))
+                }
+            }
+            null -> {
+                failures += 1
+                if (failures >= MAX_CONSECUTIVE_FAILURES) {
+                    TickDecision.Stop
+                } else {
+                    val delay = backoffDelay(maxOf(failures, unavailable))
+                    TickDecision.Delay(delay, timeoutFor(delay))
+                }
+            }
+        }
+    }
+
     companion object {
         const val ID = 702
         const val CHANNEL = "rain_monitor"
         const val STOP = "com.meteocool.STOP_RAIN"
+        const val ACTIVE_INTERVAL_MS = 60_000L
+        const val MAX_BACKOFF_MS = 300_000L
+        const val MIN_TIMEOUT_MS = 3 * 60_000L
+        const val MAX_CONSECUTIVE_FAILURES = 6
+        const val MAX_CONSECUTIVE_UNAVAILABLE = 3
+
+        fun backoffDelay(consecutiveErrors: Int): Long =
+            minOf(MAX_BACKOFF_MS, ACTIVE_INTERVAL_MS shl (consecutiveErrors - 1).coerceIn(0, 3))
+
+        fun timeoutFor(nextDelayMs: Long): Long = maxOf(MIN_TIMEOUT_MS, nextDelayMs + 2 * 60_000L)
     }
 }

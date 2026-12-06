@@ -90,9 +90,9 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
             row.setContentDescription(R.id.widget_place_row, "$name. $status")
             if (valid != null) {
                 newest = minOf(newest ?: Long.MAX_VALUE, valid.at((valid.observed - 1).coerceAtLeast(0)))
-                val picture = if (kind == WidgetKind.CLOCK) WidgetGraphics.clock(context, valid, config.dialHours)
-                    else WidgetGraphics.chart(context, valid, if (kind == WidgetKind.RADAR) WidgetRange.HOUR else config.range, kind == WidgetKind.PLACES)
                 if (kind != WidgetKind.RADAR || config.overlay == 2) {
+                    val picture = if (kind == WidgetKind.CLOCK) WidgetGraphics.clock(context, valid, config.dialHours)
+                        else WidgetGraphics.chart(context, valid, if (kind == WidgetKind.RADAR) WidgetRange.HOUR else config.range, kind == WidgetKind.PLACES)
                     row.setImageViewBitmap(R.id.widget_chart, picture)
                     row.setViewVisibility(R.id.widget_chart, View.VISIBLE)
                     if (kind == WidgetKind.CLOCK) {

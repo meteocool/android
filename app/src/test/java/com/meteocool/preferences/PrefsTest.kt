@@ -1,8 +1,10 @@
 package com.meteocool.preferences
 
+import com.meteocool.location.MeteocoolLocation
 import com.meteocool.testing.FakeSharedPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -45,5 +47,26 @@ class PrefsTest {
         val current = FakeSharedPreferences(Prefs.SETTINGS_VERSION to 4, "onboarding_done" to true)
         assertFalse(Prefs(current).resetOldSettings(FakeSharedPreferences()))
         assertTrue(Prefs(current).onboardingDone)
+    }
+
+    @Test
+    fun `lastPostedLocation persists full coordinates independently of lastLocation`() {
+        val prefs = Prefs(FakeSharedPreferences())
+        val posted = MeteocoolLocation(48.137154, 11.576124, 520.5, 12.5f, 3.2f, 1.5f, 90f, 1_790_000_000_123L, 42_000_000_000L)
+        prefs.lastPostedLocation = posted
+        prefs.registrationFingerprint = "fp-1"
+        assertEquals(posted, prefs.lastPostedLocation)
+        assertEquals("fp-1", prefs.registrationFingerprint)
+        assertNull(prefs.lastLocation(300_000))
+
+        prefs.lastPostedLocation = null
+        prefs.registrationFingerprint = null
+        assertNull(prefs.lastPostedLocation)
+        assertNull(prefs.registrationFingerprint)
+    }
+
+    @Test
+    fun `alert mute is not in listener-triggered registration settings`() {
+        assertFalse(Prefs.ALERT_MUTE in Prefs.REGISTRATION_SETTINGS)
     }
 }

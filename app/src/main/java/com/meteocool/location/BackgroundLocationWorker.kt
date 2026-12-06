@@ -1,8 +1,10 @@
 package com.meteocool.location
 
 import android.content.Context
+import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
@@ -24,29 +26,39 @@ class BackgroundLocationWorker(context: Context, params: WorkerParameters) : Cor
         if (!PermUtils.isBackgroundLocationPermissionGranted(applicationContext)) {
             // Taken back since the worker was scheduled; say so once.
             LocationPermissionWarning.notifyIfNeeded(applicationContext)
+        }
+        if (!app.registration.canRegister()) {
+            if (app.prefs.registrationOrigin != null) {
+                app.registration.refreshAuthorization().join()
+            }
             return Result.success()
         }
-        if (!app.registration.canRegister()) return Result.success()
-        val fix = LocationProviders.currentLocation(applicationContext) ?: return Result.retry()
+        if (!app.registration.canRegisterInBackground()) return Result.success()
+        val fix = LocationProviders.currentLocation(applicationContext) ?: return Result.success()
         app.prefs.saveLastLocation(fix)
         val ok = app.registration.submit(fix, background = true)
         Timber.i("Background location update ${if (ok) "sent" else "failed"}")
-        return if (ok) Result.success() else Result.retry()
+        return if (ok || runAttemptCount >= 1) Result.success() else Result.retry()
     }
 
     companion object {
         private const val NAME = "location_updater"
 
         /** Scheduled only when alerts are on and the app may use location while closed. */
-        fun schedule(context: Context) {
+        fun schedule(context: Context, delayFirst: Boolean = false) {
             val app = context.app
-            if (!app.prefs.notification || !PermUtils.isBackgroundLocationPermissionGranted(context)) {
+            if (!app.registration.canRegisterInBackground()) {
                 cancel(context)
                 return
             }
-            val request = PeriodicWorkRequestBuilder<BackgroundLocationWorker>(15, TimeUnit.MINUTES).build()
+            val constraints = Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED)
+                .build()
+            val builder = PeriodicWorkRequestBuilder<BackgroundLocationWorker>(15, TimeUnit.MINUTES)
+                .setConstraints(constraints)
+            if (delayFirst) builder.setInitialDelay(15, TimeUnit.MINUTES)
             WorkManager.getInstance(context)
-                .enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.KEEP, request)
+                .enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.UPDATE, builder.build())
         }
 
         /** Debug builds: run the worker now rather than in 15 minutes. */

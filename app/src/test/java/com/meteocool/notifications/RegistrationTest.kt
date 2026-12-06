@@ -108,9 +108,32 @@ class RegistrationTest {
     }
 
     @Test
-    fun `a more accurate fix is significant`() {
+    fun `a more accurate fix is significant only when improvement exceeds a metre`() {
         assertTrue(Registration.isSignificant(fix(accuracy = 10f), fix(accuracy = 20f)))
+        assertTrue(Registration.isSignificant(fix(accuracy = 18.5f), fix(accuracy = 20f)))
+        assertFalse(Registration.isSignificant(fix(accuracy = 19.5f), fix(accuracy = 20f)))
         assertFalse(Registration.isSignificant(fix(accuracy = 20f), fix(accuracy = 20f)))
+    }
+
+    @Test
+    fun `moving after reboot falls back to wall clock elapsed time`() {
+        val beforeReboot = MeteocoolLocation(48.14, 11.58, 520.0, 20f, -1f, -1f, -1f, 1_790_000_000_000L, 500 * second)
+        val afterRebootMoved = MeteocoolLocation(48.15, 11.58, 520.0, 20f, -1f, -1f, -1f, 1_790_000_090_000L, 10 * second)
+        assertTrue(Registration.isSignificant(afterRebootMoved, beforeReboot))
+    }
+
+    @Test
+    fun `canonical payload excludes volatile pressure and fingerprint tracks settings`() {
+        val a = Registration.payload(fix(), 1013.2f, settings)
+        val b = Registration.payload(fix(), -1f, settings)
+        assertEquals(Registration.canonicalPayload(a), Registration.canonicalPayload(b))
+
+        val fpBase = Registration.fingerprint("https://app.meteocool.com/", settings)
+        assertEquals(fpBase, Registration.fingerprint("https://app.meteocool.com/", settings.copy()))
+        assertFalse(fpBase == Registration.fingerprint("https://api-next.meteocool.com/", settings))
+        assertFalse(fpBase == Registration.fingerprint("https://app.meteocool.com/", settings.copy(aheadMinutes = 30)))
+        assertFalse(fpBase == Registration.fingerprint("https://app.meteocool.com/", settings.copy(pausedUntil = 1_900_000_000L)))
+        assertFalse(fpBase == Registration.fingerprint("https://app.meteocool.com/", settings.copy(locationPermission = "whenInUse")))
     }
 
     @Test

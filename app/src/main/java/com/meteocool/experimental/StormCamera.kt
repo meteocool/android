@@ -139,11 +139,21 @@ internal class StormOrientation(context: Context, private val changed: (FloatArr
     private val sensor = manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
     private val matrix = FloatArray(9)
     private var lastFrame = 0L
+    private var started = false
     val available get() = sensor != null
     fun start() {
-        if (sensor == null || !manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)) changed(null, false)
+        if (started) return
+        if (sensor == null || !manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)) {
+            changed(null, false)
+            return
+        }
+        started = true
     }
-    fun stop() { manager.unregisterListener(this) }
+    fun stop() {
+        if (!started) return
+        manager.unregisterListener(this)
+        started = false
+    }
     override fun onSensorChanged(event: SensorEvent) {
         if (event.values.any { !it.isFinite() } || event.timestamp - lastFrame < 33_000_000L) return
         lastFrame = event.timestamp
