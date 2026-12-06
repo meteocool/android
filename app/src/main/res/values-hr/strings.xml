@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Besplatno i otvorenog koda</string>
     <string name="onboarding_feature_free_text">Razvijaju ga i održavaju volonteri u slobodno vrijeme.</string>
     <string name="location_access">Pristup lokaciji</string>
-    <string name="onboarding_location_permission">Da bismo prikazali tvoju trenutačnu lokaciju na karti, trebamo tvoje dopuštenje.\n\nTvoje podatke o lokaciji nikada nećemo dijeliti ni pohranjivati.</string>
+    <string name="onboarding_location_permission">Da bismo prikazali tvoju trenutačnu lokaciju na karti, trebamo tvoje dopuštenje.\n\nTvoje podatke o lokaciji nikada nećemo dijeliti.</string>
     <string name="allow_location_access">Dopusti pristup lokaciji</string>
-    <string name="onboarding_notification_text">Primi obavijest malo prije nego što počne kišiti ondje gdje jesi, čak i kad je meteocool zatvoren.\n\nZa to će tvoj uređaj zatražiti i pristup lokaciji u pozadini. Bez brige, to ti neće isprazniti bateriju.</string>
+    <string name="onboarding_notification_text">Primi obavijest malo prije nego što počne kišiti ondje gdje jesi, čak i kad je meteocool zatvoren.\n\nZa to će tvoj uređaj zatražiti i pristup lokaciji u pozadini. Bez brige, to ti neće isprazniti bateriju.\n\nmeteocool nije službena služba za upozorenja.</string>
     <string name="tell_me_before_it_rains">Javi mi prije kiše!</string>
     <string name="onboarding_settings_footnote">To uvijek možeš promijeniti u Postavkama.</string>
     <string name="background_location_title">Upozorenja dok je meteocool zatvoren</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Slaba kiša</string>
     <string name="level_rain">Kiša</string>
     <string name="level_heavy_rain">Jaka kiša</string>
-    <string name="notifications_explanation">Ako želiš, možemo te upozoriti na oborinu koja se približava tvojoj trenutačnoj lokaciji. Za to aplikacija u pozadini šalje tvoju lokaciju našim poslužiteljima.</string>
+    <string name="notifications_explanation">Ako želiš, možemo te upozoriti na oborinu koja se približava tvojoj trenutačnoj lokaciji. Za to aplikacija u pozadini šalje tvoju lokaciju našim poslužiteljima.\n\nmeteocool nije službena služba za upozorenja. Obavijesti mogu kasniti ili izostati. Kod opasnog vremena prati upozorenja svoje nacionalne meteorološke službe.</string>
     <string name="meteorological_details_help">Prag jačine:\nObavijesti samo o oborini za koju se očekuje da će biti barem ovoliko jaka.\n\nObavijest unaprijed:\nKoliko prije oborine želiš dobiti obavijest.</string>
     <string name="notification_permissions_title">Provjeri dopuštenja</string>
     <string name="notification_permissions_help">Upozorenja na kišu trebaju obavijesti i pristup lokaciji. Za upozorenja dok se krećeš, a aplikacija je zatvorena, u Postavkama postavi pristup lokaciji na „Dopusti cijelo vrijeme”. Kartu možeš pregledavati i bez tih dopuštenja.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Poljska · CC BY 4.0. Izvor podataka je Institut za meteorologiju i vodno gospodarstvo – Nacionalni istraživački institut (IMGW-PIB). Podatke IMGW-PIB-a obradio je meteocool.</string>
     <string name="source_noaa">Radar SAD i južna Kanada · javno dobro. Kompozit, maksimum stupca, vrhovi odjeka, VIL i 3D volumeni iz mozaika MRMS NOAA-ina laboratorija NSSL; vlastita snimanja svakog američkog radara proizvodi su NEXRAD Level III NOAA-ine službe National Weather Service. Podatke je obradio meteocool, pa to nisu izvorni podaci NOAA-e. NOAA ne podržava meteocool.</string>
     <string name="source_environment_canada">Radar južna Kanada, u mozaiku MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Munje</string>
+    <string name="source_blitzortung">Munje · CC BY-SA 4.0, izmijenjeno</string>
     <string name="source_openmeteo">Usporedba modela · CC BY 4.0</string>
     <string name="source_osm">Podaci podloge karte · ODbL</string>
     <string name="source_protomaps">Pločice podloge karte</string>

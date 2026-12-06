@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Ilmainen ja avointa lähdekoodia</string>
     <string name="onboarding_feature_free_text">Vapaaehtoisten vapaa-ajallaan tekemä ja ylläpitämä.</string>
     <string name="location_access">Sijainnin käyttö</string>
-    <string name="onboarding_location_permission">Tarvitsemme lupasi, jotta voimme näyttää nykyisen sijaintisi kartalla.\n\nEmme koskaan jaa tai tallenna sijaintitietojasi.</string>
+    <string name="onboarding_location_permission">Tarvitsemme lupasi, jotta voimme näyttää nykyisen sijaintisi kartalla.\n\nEmme koskaan jaa sijaintitietojasi.</string>
     <string name="allow_location_access">Salli sijainnin käyttö</string>
-    <string name="onboarding_notification_text">Saat ilmoituksen vähän ennen kuin sijainnissasi alkaa sataa, myös silloin kun meteocool on suljettu.\n\nTätä varten laitteesi pyytää lisäksi lupaa käyttää sijaintia taustalla. Älä huoli, se ei kuluta akkua.</string>
+    <string name="onboarding_notification_text">Saat ilmoituksen vähän ennen kuin sijainnissasi alkaa sataa, myös silloin kun meteocool on suljettu.\n\nTätä varten laitteesi pyytää lisäksi lupaa käyttää sijaintia taustalla. Älä huoli, se ei kuluta akkua.\n\nmeteocool ei ole virallinen varoituspalvelu.</string>
     <string name="tell_me_before_it_rains">Kerro ennen kuin sataa!</string>
     <string name="onboarding_settings_footnote">Voit muuttaa tätä milloin tahansa asetuksissa.</string>
     <string name="background_location_title">Hälytykset, kun meteocool on suljettu</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Heikko sade</string>
     <string name="level_rain">Sade</string>
     <string name="level_heavy_rain">Rankkasade</string>
-    <string name="notifications_explanation">Halutessasi voimme varoittaa sinua sateesta, joka on tulossa nykyiseen sijaintiisi. Tätä varten sovellus lähettää sijaintisi taustalla palvelimillemme.</string>
+    <string name="notifications_explanation">Halutessasi voimme varoittaa sinua sateesta, joka on tulossa nykyiseen sijaintiisi. Tätä varten sovellus lähettää sijaintisi taustalla palvelimillemme.\n\nmeteocool ei ole virallinen varoituspalvelu. Ilmoitukset voivat myöhästyä tai jäädä tulematta. Vaarallisella säällä noudata kansallisen sääpalvelusi varoituksia.</string>
     <string name="meteorological_details_help">Voimakkuuden kynnys:\nIlmoita vain sateesta, jonka odotetaan olevan vähintään näin voimakasta.\n\nEnnakkoaika:\nKuinka paljon ennen sadetta haluat ilmoituksen.</string>
     <string name="notification_permissions_title">Tarkista luvat</string>
     <string name="notification_permissions_help">Sadehälytykset tarvitsevat ilmoitukset ja sijainnin käyttöoikeuden. Jos haluat hälytykset liikkuessasi myös sovelluksen ollessa suljettuna, aseta sijainnin käyttöoikeudeksi asetuksissa \"Salli aina\". Karttaa voit selata ilman näitäkin lupia.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Tutka Puola · CC BY 4.0. Tietojen lähde on Puolan meteorologian ja vesitalouden instituutti – kansallinen tutkimuslaitos (IMGW-PIB). meteocool on käsitellyt IMGW-PIB:n tietoja.</string>
     <string name="source_noaa">Tutka Yhdysvallat ja Etelä-Kanada · public domain. Yhdistelmäkuva, pylväsmaksimi, kaikukorkeudet, VIL ja 3D-tilavuudet ovat NOAA NSSL:n MRMS-mosaiikista; kunkin Yhdysvaltojen tutkan omat keilaukset ovat NEXRAD Level III -tuotteita NOAA:n National Weather Serviceltä. meteocool on käsitellyt tiedot, joten ne eivät ole NOAA:n alkuperäisiä tietoja. NOAA ei ole suosittanut meteocoolia.</string>
     <string name="source_environment_canada">Tutka Etelä-Kanada, osana MRMS-mosaiikkia · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Salamat</string>
+    <string name="source_blitzortung">Salamat · CC BY-SA 4.0, muokattu</string>
     <string name="source_openmeteo">Mallivertailu · CC BY 4.0</string>
     <string name="source_osm">Taustakartan tiedot · ODbL</string>
     <string name="source_protomaps">Taustakartan tiilet</string>

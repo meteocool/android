@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Kostenlos und Open Source</string>
     <string name="onboarding_feature_free_text">Von Freiwilligen in ihrer Freizeit entwickelt und betrieben.</string>
     <string name="location_access">Standort-Zugriff</string>
-    <string name="onboarding_location_permission">Um Deinen aktuellen Standort auf der Karte anzeigen zu können, benötigen wir den Zugriff auf Deinen Standort.\n\nWir werden deine Standortdaten nicht speichern oder weitergeben.</string>
+    <string name="onboarding_location_permission">Um Deinen aktuellen Standort auf der Karte anzeigen zu können, benötigen wir den Zugriff auf Deinen Standort.\n\nWir werden deine Standortdaten nicht weitergeben.</string>
     <string name="allow_location_access">Zugriff auf Standort erlauben</string>
-    <string name="onboarding_notification_text">Lass Dich kurz vor dem Regen an Deinem Standort benachrichtigen, auch wenn meteocool geschlossen ist.\n\nDafür fragt Dein Gerät zusätzlich nach dem Standort-Zugriff im Hintergrund. Keine Sorge, Deine Akkulaufzeit wird dadurch nicht verkürzt.</string>
+    <string name="onboarding_notification_text">Lass Dich kurz vor dem Regen an Deinem Standort benachrichtigen, auch wenn meteocool geschlossen ist.\n\nDafür fragt Dein Gerät zusätzlich nach dem Standort-Zugriff im Hintergrund. Keine Sorge, Deine Akkulaufzeit wird dadurch nicht verkürzt.\n\nmeteocool ist kein amtlicher Warndienst.</string>
     <string name="tell_me_before_it_rains">Warne mich vor Regen!</string>
     <string name="onboarding_settings_footnote">Du kannst das jederzeit in den Einstellungen ändern.</string>
     <string name="background_location_title">Warnungen bei geschlossener App</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Leichter Regen</string>
     <string name="level_rain">Regen</string>
     <string name="level_heavy_rain">Starker Regen</string>
-    <string name="notifications_explanation">Wenn du möchtest, warnen wir dich vor Niederschlag, der auf deinen aktuellen Standort zukommt. Dafür sendet die App deinen Standort im Hintergrund an unsere Server. Standort-Daten werden nur zu diesem Zweck verwendet und nicht protokolliert oder weitergegeben. Mit der Benutzung dieser Funktion stimmst du unseren Datenschutzbestimmungen (s.u.) zu.</string>
+    <string name="notifications_explanation">Wenn du möchtest, warnen wir dich vor Niederschlag, der auf deinen aktuellen Standort zukommt. Dafür sendet die App deinen Standort im Hintergrund an unsere Server. Standort-Daten werden nur zu diesem Zweck verwendet und nicht protokolliert oder weitergegeben. Mit der Benutzung dieser Funktion stimmst du unseren Datenschutzbestimmungen (s.u.) zu.\n\nmeteocool ist kein amtlicher Warndienst. Benachrichtigungen können verspätet kommen oder ausbleiben. Bei Unwetter gelten die Warnungen deines nationalen Wetterdienstes.</string>
     <string name="meteorological_details_help">Schwellenwert:\nBenachrichtigt nur bei Niederschlag, der voraussichtlich mindestens so stark ist.\n\nVorabzeitraum:\nWie lange vor dem Niederschlag du benachrichtigt werden möchtest. Kürzere Zeiträume sind genauer.\n\nMit der Nutzung der Benachrichtigungen stimmst du unseren Datenschutzbestimmungen (s.u.) zu. Standort-Daten werden nicht protokolliert oder weitergegeben.</string>
     <string name="notification_permissions_title">Berechtigungen prüfen</string>
     <string name="notification_permissions_help">Regenwarnungen benötigen Mitteilungen und Standortzugriff. Für Warnungen unterwegs bei geschlossener App stelle den Standortzugriff in den Einstellungen auf „Immer zulassen“. Die Karte kannst du auch ohne diese Berechtigungen nutzen.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datenquelle ist das Institut für Meteorologie und Wasserwirtschaft – Nationales Forschungsinstitut (IMGW-PIB). Die Daten wurden von meteocool verarbeitet.</string>
     <string name="source_noaa">Radar USA und südliches Kanada · gemeinfrei. Komposit, Säulenmaximum, Echotops, VIL und 3D-Volumen aus dem MRMS-Mosaik des NOAA NSSL; die Scans der einzelnen US-Radare sind NEXRAD Level III vom National Weather Service der NOAA. Von meteocool verarbeitet, also nicht die Originaldaten der NOAA. Die NOAA befürwortet meteocool nicht.</string>
     <string name="source_environment_canada">Radar südliches Kanada, im MRMS-Mosaik · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Blitze</string>
+    <string name="source_blitzortung">Blitze · CC BY-SA 4.0, bearbeitet</string>
     <string name="source_openmeteo">Modellvergleich · CC BY 4.0</string>
     <string name="source_osm">Kartendaten · ODbL</string>
     <string name="source_protomaps">Kartenkacheln</string>

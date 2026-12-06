@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Nemokama ir atvirojo kodo</string>
     <string name="onboarding_feature_free_text">Kuriama ir palaikoma savanorių jų laisvalaikiu.</string>
     <string name="location_access">Vietovės prieiga</string>
-    <string name="onboarding_location_permission">Kad galėtume parodyti tavo dabartinę vietą žemėlapyje, mums reikia tavo leidimo.\n\nNiekada nebendrinsime ir nesaugosime tavo vietovės duomenų.</string>
+    <string name="onboarding_location_permission">Kad galėtume parodyti tavo dabartinę vietą žemėlapyje, mums reikia tavo leidimo.\n\nNiekada nebendrinsime tavo vietovės duomenų.</string>
     <string name="allow_location_access">Leisti vietovės prieigą</string>
-    <string name="onboarding_notification_text">Gauk pranešimą prieš pat pradedant lyti ten, kur esi, net kai meteocool uždaryta.\n\nTam tavo įrenginys dar paprašys leidimo naudoti vietovę fone. Nesijaudink, baterijos tai neiškraus.</string>
+    <string name="onboarding_notification_text">Gauk pranešimą prieš pat pradedant lyti ten, kur esi, net kai meteocool uždaryta.\n\nTam tavo įrenginys dar paprašys leidimo naudoti vietovę fone. Nesijaudink, baterijos tai neiškraus.\n\nmeteocool nėra oficiali perspėjimų tarnyba.</string>
     <string name="tell_me_before_it_rains">Pranešk prieš lietų!</string>
     <string name="onboarding_settings_footnote">Tai bet kada gali pakeisti nustatymuose.</string>
     <string name="background_location_title">Įspėjimai, kai meteocool uždaryta</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Nedidelis lietus</string>
     <string name="level_rain">Lietus</string>
     <string name="level_heavy_rain">Smarkus lietus</string>
-    <string name="notifications_explanation">Jei nori, galime įspėti tave apie kritulius, artėjančius prie tavo dabartinės vietos. Tam programėlė fone siunčia tavo vietą į mūsų serverius.</string>
+    <string name="notifications_explanation">Jei nori, galime įspėti tave apie kritulius, artėjančius prie tavo dabartinės vietos. Tam programėlė fone siunčia tavo vietą į mūsų serverius.\n\nmeteocool nėra oficiali perspėjimų tarnyba. Pranešimai gali vėluoti arba visai neateiti. Esant pavojingiems orams vadovaukis savo nacionalinės meteorologijos tarnybos perspėjimais.</string>
     <string name="meteorological_details_help">Intensyvumo riba:\nPranešti tik apie kritulius, kurie turėtų būti bent tokio intensyvumo.\n\nĮspėjimo laikas:\nKiek laiko prieš kritulius nori gauti pranešimą.</string>
     <string name="notification_permissions_title">Patikrink leidimus</string>
     <string name="notification_permissions_help">Įspėjimams apie lietų reikia pranešimų ir vietovės prieigos. Kad gautum įspėjimus judėdamas, kai programėlė uždaryta, nustatymuose vietovės prieigą pakeisk į „Leisti visą laiką“. Žemėlapį gali naršyti ir be šių leidimų.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Lenkijos radaras · CC BY 4.0. Duomenų šaltinis – Meteorologijos ir vandentvarkos institutas – Nacionalinis mokslinių tyrimų institutas (IMGW-PIB). IMGW-PIB duomenis apdorojo meteocool.</string>
     <string name="source_noaa">JAV ir pietų Kanados radaras · viešasis domenas. Kompozitas, stulpelio maksimumas, aido viršūnės, VIL ir 3D tūriai – iš NOAA NSSL MRMS mozaikos; kiekvieno JAV radaro nuskaitymai – NOAA Nacionalinės orų tarnybos (National Weather Service) NEXRAD Level III produktai. Duomenis apdorojo meteocool, todėl tai ne originalūs NOAA duomenys. NOAA neremia meteocool.</string>
     <string name="source_environment_canada">Pietų Kanados radarai, MRMS mozaikoje · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Žaibai</string>
+    <string name="source_blitzortung">Žaibai · CC BY-SA 4.0, su pakeitimais</string>
     <string name="source_openmeteo">Modelių palyginimas · CC BY 4.0</string>
     <string name="source_osm">Fono žemėlapio duomenys · ODbL</string>
     <string name="source_protomaps">Fono žemėlapio plytelės</string>

@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Bezpłatnie i open source</string>
     <string name="onboarding_feature_free_text">Tworzone i utrzymywane przez wolontariuszy w ich wolnym czasie.</string>
     <string name="location_access">Dostęp do lokalizacji</string>
-    <string name="onboarding_location_permission">Aby pokazać twoją aktualną lokalizację na mapie, potrzebujemy twojej zgody.\n\nNigdy nie udostępniamy ani nie przechowujemy twoich danych o lokalizacji.</string>
+    <string name="onboarding_location_permission">Aby pokazać twoją aktualną lokalizację na mapie, potrzebujemy twojej zgody.\n\nNigdy nie udostępniamy twoich danych o lokalizacji.</string>
     <string name="allow_location_access">Zezwól na dostęp do lokalizacji</string>
-    <string name="onboarding_notification_text">Otrzymuj ostrzeżenie tuż przed tym, jak zacznie padać tam, gdzie jesteś, nawet gdy meteocool jest zamknięte.\n\nDlatego urządzenie poprosi też o dostęp do lokalizacji w tle. Bez obaw, nie rozładuje to baterii.</string>
+    <string name="onboarding_notification_text">Otrzymuj ostrzeżenie tuż przed tym, jak zacznie padać tam, gdzie jesteś, nawet gdy meteocool jest zamknięte.\n\nDlatego urządzenie poprosi też o dostęp do lokalizacji w tle. Bez obaw, nie rozładuje to baterii.\n\nmeteocool nie jest oficjalnym serwisem ostrzegawczym.</string>
     <string name="tell_me_before_it_rains">Ostrzeż mnie przed deszczem!</string>
     <string name="onboarding_settings_footnote">Możesz to zmienić w każdej chwili w ustawieniach.</string>
     <string name="background_location_title">Ostrzeżenia przy zamkniętym meteocool</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Słaby deszcz</string>
     <string name="level_rain">Deszcz</string>
     <string name="level_heavy_rain">Silny deszcz</string>
-    <string name="notifications_explanation">Jeśli chcesz, możemy ostrzegać cię przed opadami zbliżającymi się do miejsca, w którym jesteś. W tym celu aplikacja wysyła w tle twoją lokalizację na nasze serwery.</string>
+    <string name="notifications_explanation">Jeśli chcesz, możemy ostrzegać cię przed opadami zbliżającymi się do miejsca, w którym jesteś. W tym celu aplikacja wysyła w tle twoją lokalizację na nasze serwery.\n\nmeteocool nie jest oficjalnym serwisem ostrzegawczym. Powiadomienia mogą przyjść z opóźnieniem lub wcale. Przy groźnej pogodzie kieruj się ostrzeżeniami krajowej służby meteorologicznej.</string>
     <string name="meteorological_details_help">Próg intensywności:\nOstrzega tylko przed opadami, które mają być co najmniej tak intensywne.\n\nWyprzedzenie ostrzeżenia:\nIle czasu przed opadami chcesz dostać ostrzeżenie.</string>
     <string name="notification_permissions_title">Sprawdź uprawnienia</string>
     <string name="notification_permissions_help">Ostrzeżenia przed deszczem wymagają powiadomień i dostępu do lokalizacji. Aby dostawać ostrzeżenia w drodze przy zamkniętej aplikacji, ustaw w ustawieniach dostęp do lokalizacji na „Zezwalaj zawsze”. Z mapy możesz korzystać także bez tych uprawnień.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Polska · CC BY 4.0. Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane IMGW-PIB zostały przetworzone przez meteocool.</string>
     <string name="source_noaa">Radar USA i południowa Kanada · domena publiczna. Kompozyt, maksimum kolumny, wierzchołki echa, VIL i wolumeny 3D z mozaiki MRMS laboratorium NOAA NSSL; własne skany poszczególnych radarów w USA to produkty NEXRAD Level III z National Weather Service (NOAA). Dane przetworzone przez meteocool, więc nie są to oryginalne dane NOAA. NOAA nie popiera meteocool.</string>
     <string name="source_environment_canada">Radar południowa Kanada, w mozaice MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Wyładowania</string>
+    <string name="source_blitzortung">Wyładowania · CC BY-SA 4.0, zmodyfikowane</string>
     <string name="source_openmeteo">Porównanie modeli · CC BY 4.0</string>
     <string name="source_osm">Dane mapy · ODbL</string>
     <string name="source_protomaps">Kafelki mapy</string>

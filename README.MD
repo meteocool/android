@@ -23,3 +23,14 @@ the native API directly.
 [<img src="metadata/en_google_play.png"
     alt="Download on Google Play Store"
     height="80">](https://play.google.com/store/apps/details?id=com.meteocool)
+
+## Licence
+
+The code is licensed under the AGPL-3.0 (see [LICENSE](LICENSE)).
+Third-party material in this repository (the artwork from Freepik and
+other sources, and the bundled open-source packages) is not covered by it
+and stays under its authors' own terms. The app lists it under
+Settings → Data Sources & Licences.
+
+Contributions are welcome under the project's
+[Contributor Licence Agreement](CLA.md); see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -93,13 +93,13 @@ class SettingsFragment : PreferenceFragmentCompat() {
             DataSource("NOAA/NWS, NOAA/NSSL MRMS", R.string.source_noaa, "https://www.weather.gov/disclaimer"),
             // MRMS takes in Canada's radars; NOAA's terms give the credit's wording, so its sentence stays in English everywhere.
             DataSource("Environment Canada", R.string.source_environment_canada, "https://www.canada.ca/en/environment-climate-change.html"),
-            DataSource("© Blitzortung.org and its contributors", R.string.source_blitzortung, "https://www.blitzortung.org/"),
+            DataSource("© Blitzortung.org", R.string.source_blitzortung, "https://www.blitzortung.org/en/contact.php"),
             DataSource("© Open-Meteo.com", R.string.source_openmeteo, "https://open-meteo.com/en/licence"),
             DataSource("© OpenStreetMap contributors", R.string.source_osm, "https://www.openstreetmap.org/copyright"),
             DataSource("© Protomaps", R.string.source_protomaps, "https://protomaps.com"),
             DataSource("© Mapterhorn", R.string.source_mapterhorn, "https://mapterhorn.com/attribution"),
-            DataSource("Freepik · Flaticon", R.string.source_freepik, "https://www.flaticon.com"),
-            DataSource("Vitaly Gorbachev · Flaticon", R.string.source_gorbachev, "https://www.flaticon.com/authors/vitaly-gorbachev"),
+            DataSource("Freepik", R.string.source_freepik, "https://www.freepik.com"),
+            DataSource("Vitaly Gorbachev · Freepik", R.string.source_gorbachev, "https://www.freepik.com/author/vitaly-gorbachev"),
         )
 
         /** The names in assets/licences.json (scripts/licences.py) that are translated. */

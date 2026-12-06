@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Gratuito e open source</string>
     <string name="onboarding_feature_free_text">Sviluppato e gestito da volontari nel loro tempo libero.</string>
     <string name="location_access">Accesso alla posizione</string>
-    <string name="onboarding_location_permission">Per mostrare la tua posizione attuale sulla mappa, ci serve il tuo permesso.\n\nNon condivideremo né conserveremo mai i tuoi dati di posizione.</string>
+    <string name="onboarding_location_permission">Per mostrare la tua posizione attuale sulla mappa, ci serve il tuo permesso.\n\nNon condivideremo mai i tuoi dati di posizione.</string>
     <string name="allow_location_access">Consenti l\'accesso alla posizione</string>
-    <string name="onboarding_notification_text">Ricevi un avviso poco prima che inizi a piovere dove ti trovi, anche quando meteocool è chiuso.\n\nPer questo il dispositivo chiederà anche l\'accesso alla posizione in background. Non preoccuparti, la batteria non ne risentirà.</string>
+    <string name="onboarding_notification_text">Ricevi un avviso poco prima che inizi a piovere dove ti trovi, anche quando meteocool è chiuso.\n\nPer questo il dispositivo chiederà anche l\'accesso alla posizione in background. Non preoccuparti, la batteria non ne risentirà.\n\nmeteocool non è un servizio di allerta ufficiale.</string>
     <string name="tell_me_before_it_rains">Avvisami prima che piova!</string>
     <string name="onboarding_settings_footnote">Puoi cambiarlo in qualsiasi momento nelle impostazioni.</string>
     <string name="background_location_title">Avvisi con meteocool chiuso</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Pioggia debole</string>
     <string name="level_rain">Pioggia</string>
     <string name="level_heavy_rain">Pioggia forte</string>
-    <string name="notifications_explanation">Se vuoi, possiamo avvisarti delle precipitazioni in arrivo sulla tua posizione attuale. Per questo l\'app invia la tua posizione ai nostri server in background.</string>
+    <string name="notifications_explanation">Se vuoi, possiamo avvisarti delle precipitazioni in arrivo sulla tua posizione attuale. Per questo l\'app invia la tua posizione ai nostri server in background.\n\nmeteocool non è un servizio di allerta ufficiale. Le notifiche possono arrivare in ritardo o non arrivare affatto. In caso di maltempo pericoloso, segui le allerte del tuo servizio meteorologico nazionale.</string>
     <string name="meteorological_details_help">Soglia di intensità:\nAvvisa solo delle precipitazioni previste almeno così intense.\n\nAnticipo dell\'avviso:\nQuanto tempo prima delle precipitazioni vuoi essere avvisato.</string>
     <string name="notification_permissions_title">Controlla i permessi</string>
     <string name="notification_permissions_help">Gli avvisi pioggia richiedono le notifiche e l\'accesso alla posizione. Per ricevere avvisi in movimento con l\'app chiusa, imposta l\'accesso alla posizione su «Consenti sempre» nelle impostazioni. Puoi usare la mappa anche senza questi permessi.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Polonia · CC BY 4.0. La fonte dei dati è l\'Istituto di meteorologia e gestione delle acque – Istituto nazionale di ricerca (IMGW-PIB). I dati sono stati elaborati da meteocool.</string>
     <string name="source_noaa">Radar Stati Uniti e Canada meridionale · pubblico dominio. Composito, massimo della colonna, top dell\'eco, VIL e volumi 3D dal mosaico MRMS del NOAA NSSL; le scansioni dei singoli radar statunitensi sono prodotti NEXRAD Level III del National Weather Service della NOAA. Dati elaborati da meteocool, quindi non sono i dati originali della NOAA. La NOAA non approva meteocool.</string>
     <string name="source_environment_canada">Radar Canada meridionale, nel mosaico MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Fulmini</string>
+    <string name="source_blitzortung">Fulmini · CC BY-SA 4.0, modificato</string>
     <string name="source_openmeteo">Confronto dei modelli · CC BY 4.0</string>
     <string name="source_osm">Dati della mappa · ODbL</string>
     <string name="source_protomaps">Tasselli della mappa</string>

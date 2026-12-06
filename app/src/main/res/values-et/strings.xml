@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Tasuta ja avatud lähtekoodiga</string>
     <string name="onboarding_feature_free_text">Vabatahtlikud teevad ja haldavad seda oma vabast ajast.</string>
     <string name="location_access">Juurdepääs asukohale</string>
-    <string name="onboarding_location_permission">Et näidata kaardil sinu praegust asukohta, vajame sinu luba.\n\nMe ei jaga ega salvesta kunagi sinu asukohaandmeid.</string>
+    <string name="onboarding_location_permission">Et näidata kaardil sinu praegust asukohta, vajame sinu luba.\n\nMe ei jaga kunagi sinu asukohaandmeid.</string>
     <string name="allow_location_access">Luba juurdepääs asukohale</string>
-    <string name="onboarding_notification_text">Saad teavituse veidi enne, kui sinu asukohas vihma hakkab sadama, isegi kui meteocool on suletud.\n\nSelleks küsib sinu seade ka luba asukohale taustal juurde pääseda. Ära muretse, see ei tühjenda akut.</string>
+    <string name="onboarding_notification_text">Saad teavituse veidi enne, kui sinu asukohas vihma hakkab sadama, isegi kui meteocool on suletud.\n\nSelleks küsib sinu seade ka luba asukohale taustal juurde pääseda. Ära muretse, see ei tühjenda akut.\n\nmeteocool ei ole ametlik hoiatusteenus.</string>
     <string name="tell_me_before_it_rains">Anna teada enne vihma!</string>
     <string name="onboarding_settings_footnote">Seda saad igal ajal seadetes muuta.</string>
     <string name="background_location_title">Hoiatused, kui meteocool on suletud</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Nõrk vihm</string>
     <string name="level_rain">Vihm</string>
     <string name="level_heavy_rain">Tugev vihm</string>
-    <string name="notifications_explanation">Soovi korral hoiatame sind sademete eest, mis sinu praeguse asukoha poole liiguvad. Selleks saadab rakendus taustal sinu asukoha meie serveritesse.</string>
+    <string name="notifications_explanation">Soovi korral hoiatame sind sademete eest, mis sinu praeguse asukoha poole liiguvad. Selleks saadab rakendus taustal sinu asukoha meie serveritesse.\n\nmeteocool ei ole ametlik hoiatusteenus. Teavitused võivad hilineda või tulemata jääda. Ohtliku ilma korral järgi oma riikliku ilmateenistuse hoiatusi.</string>
     <string name="meteorological_details_help">Tugevuse lävi:\nTeavita ainult sademetest, mis on eeldatavasti vähemalt nii tugevad.\n\nEtteteatamisaeg:\nKui palju aega enne sademeid soovid teavitust saada.</string>
     <string name="notification_permissions_title">Kontrolli lubasid</string>
     <string name="notification_permissions_help">Vihmahoiatused vajavad teavituste ja asukoha luba. Et saada hoiatusi liikumise ajal ka siis, kui rakendus on suletud, määra seadetes asukoha loaks „Luba kogu aeg”. Kaarti saad sirvida ka ilma nende lubadeta.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Poola · CC BY 4.0. Andmete allikas on Meteoroloogia ja Veemajanduse Instituut – Riiklik Teadusinstituut. IMGW-PIB andmeid on töödelnud meteocool.</string>
     <string name="source_noaa">Radar Ameerika Ühendriigid ja Lõuna-Kanada · avalik omand. Koondpilt, sambamaksimum, kaja ülapiirid, VIL ja 3D-mahud pärinevad NOAA NSSL-i MRMS-mosaiigist; iga USA radari enda skaneeringud on NOAA National Weather Service\'i NEXRAD Level III andmed. meteocool on andmeid töödelnud, seega pole need NOAA algandmed. NOAA ei toeta meteocooli.</string>
     <string name="source_environment_canada">Radar Lõuna-Kanada, MRMS-mosaiigis · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Välk</string>
+    <string name="source_blitzortung">Välk · CC BY-SA 4.0, muudetud</string>
     <string name="source_openmeteo">Mudelite võrdlus · CC BY 4.0</string>
     <string name="source_osm">Aluskaardi andmed · ODbL</string>
     <string name="source_protomaps">Aluskaardi paanid</string>

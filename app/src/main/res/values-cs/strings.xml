@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Zdarma a open source</string>
     <string name="onboarding_feature_free_text">Vyvíjí a provozují ho dobrovolníci ve svém volném čase.</string>
     <string name="location_access">Přístup k poloze</string>
-    <string name="onboarding_location_permission">Abychom mohli ukázat tvou aktuální polohu na mapě, potřebujeme tvé svolení.\n\nTvá data o poloze nikdy nesdílíme ani neukládáme.</string>
+    <string name="onboarding_location_permission">Abychom mohli ukázat tvou aktuální polohu na mapě, potřebujeme tvé svolení.\n\nTvá data o poloze nikdy nesdílíme.</string>
     <string name="allow_location_access">Povolit přístup k poloze</string>
-    <string name="onboarding_notification_text">Nech se upozornit krátce předtím, než tam, kde jsi, začne pršet, i když je meteocool zavřený.\n\nZařízení se proto zeptá také na přístup k poloze na pozadí. Neboj, baterii to nevybije.</string>
+    <string name="onboarding_notification_text">Nech se upozornit krátce předtím, než tam, kde jsi, začne pršet, i když je meteocool zavřený.\n\nZařízení se proto zeptá také na přístup k poloze na pozadí. Neboj, baterii to nevybije.\n\nmeteocool není oficiální výstražná služba.</string>
     <string name="tell_me_before_it_rains">Upozorni mě před deštěm!</string>
     <string name="onboarding_settings_footnote">Kdykoli to můžeš změnit v nastavení.</string>
     <string name="background_location_title">Upozornění při zavřeném meteocool</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Slabý déšť</string>
     <string name="level_rain">Déšť</string>
     <string name="level_heavy_rain">Silný déšť</string>
-    <string name="notifications_explanation">Pokud chceš, upozorníme tě na srážky, které se blíží k místu, kde právě jsi. Aplikace k tomu na pozadí odesílá tvou polohu na naše servery.</string>
+    <string name="notifications_explanation">Pokud chceš, upozorníme tě na srážky, které se blíží k místu, kde právě jsi. Aplikace k tomu na pozadí odesílá tvou polohu na naše servery.\n\nmeteocool není oficiální výstražná služba. Upozornění mohou přijít pozdě nebo vůbec. Při nebezpečném počasí se řiď výstrahami své národní meteorologické služby.</string>
     <string name="meteorological_details_help">Práh intenzity:\nUpozorní jen na srážky, které mají mít alespoň tuto intenzitu.\n\nPředstih upozornění:\nJak dlouho před srážkami chceš být upozorněn.</string>
     <string name="notification_permissions_title">Zkontrolovat oprávnění</string>
     <string name="notification_permissions_help">Upozornění na déšť potřebují notifikace a přístup k poloze. Pro upozornění na cestách při zavřené aplikaci nastav v nastavení přístup k poloze na „Povolit vždy“. Mapu můžeš používat i bez těchto oprávnění.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Polsko · CC BY 4.0. Zdrojem dat je Institut meteorologie a vodního hospodářství – Národní výzkumný ústav (IMGW-PIB). Data zpracoval meteocool.</string>
     <string name="source_noaa">Radar USA a jižní Kanada · volné dílo. Kompozit, maximum sloupce, echotopy, VIL a 3D objemy z mozaiky MRMS laboratoře NOAA NSSL; vlastní skeny jednotlivých radarů v USA jsou NEXRAD Level III od National Weather Service (NOAA). Zpracováno meteocoolem, takže nejde o původní data NOAA. NOAA meteocool nepodporuje.</string>
     <string name="source_environment_canada">Radar jižní Kanada, v mozaice MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Blesky</string>
+    <string name="source_blitzortung">Blesky · CC BY-SA 4.0, upraveno</string>
     <string name="source_openmeteo">Srovnání modelů · CC BY 4.0</string>
     <string name="source_osm">Mapová data · ODbL</string>
     <string name="source_protomaps">Mapové dlaždice</string>

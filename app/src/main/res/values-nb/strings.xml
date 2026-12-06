@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Gratis og åpen kildekode</string>
     <string name="onboarding_feature_free_text">Utviklet og drevet av frivillige på fritiden.</string>
     <string name="location_access">Tilgang til posisjon</string>
-    <string name="onboarding_location_permission">For å vise hvor du er på kartet, trenger vi tillatelse til å bruke posisjonen din.\n\nVi kommer aldri til å dele eller lagre posisjonsdataene dine.</string>
+    <string name="onboarding_location_permission">For å vise hvor du er på kartet, trenger vi tillatelse til å bruke posisjonen din.\n\nVi kommer aldri til å dele posisjonsdataene dine.</string>
     <string name="allow_location_access">Gi tilgang til posisjon</string>
-    <string name="onboarding_notification_text">Få et varsel like før det begynner å regne der du er, også når meteocool er lukket.\n\nDa vil enheten også be om tilgang til posisjonen din i bakgrunnen. Ikke bekymre deg, det tapper ikke batteriet.</string>
+    <string name="onboarding_notification_text">Få et varsel like før det begynner å regne der du er, også når meteocool er lukket.\n\nDa vil enheten også be om tilgang til posisjonen din i bakgrunnen. Ikke bekymre deg, det tapper ikke batteriet.\n\nmeteocool er ikke en offisiell varslingstjeneste.</string>
     <string name="tell_me_before_it_rains">Si fra før det regner!</string>
     <string name="onboarding_settings_footnote">Du kan endre dette når som helst i Innstillinger.</string>
     <string name="background_location_title">Varslinger når meteocool er lukket</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Lett regn</string>
     <string name="level_rain">Regn</string>
     <string name="level_heavy_rain">Kraftig regn</string>
-    <string name="notifications_explanation">Hvis du vil, kan vi varsle deg om nedbør som er på vei mot der du er. Da sender appen posisjonen din til serverne våre i bakgrunnen.</string>
+    <string name="notifications_explanation">Hvis du vil, kan vi varsle deg om nedbør som er på vei mot der du er. Da sender appen posisjonen din til serverne våre i bakgrunnen.\n\nmeteocool er ikke en offisiell varslingstjeneste. Varsler kan komme for sent eller utebli. Følg farevarslene fra din nasjonale værtjeneste ved farlig vær.</string>
     <string name="meteorological_details_help">Intensitetsgrense:\nVarsle bare om nedbør som ventes å bli minst så kraftig.\n\nVarslingstid:\nHvor lenge før nedbøren du vil få varsel.</string>
     <string name="notification_permissions_title">Sjekk tillatelsene</string>
     <string name="notification_permissions_help">Regnvarsling krever varslinger og tilgang til posisjon. Hvis du vil ha varslinger mens du er på farten og appen er lukket, setter du posisjonstilgangen til «Tillat hele tiden» i Innstillinger. Du kan bruke kartet også uten disse tillatelsene.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datakilden er Instituttet for meteorologi og vannforvaltning – nasjonalt forskningsinstitutt (IMGW-PIB). Dataene fra IMGW-PIB er bearbeidet av meteocool.</string>
     <string name="source_noaa">Radar USA og det sørlige Canada · allemannseie. Kompositt, kolonnemaksimum, ekkotopper, VIL og 3D-volumer fra MRMS-mosaikken til NOAA NSSL; hver amerikansk radars egne skann er NEXRAD Level III fra NOAAs National Weather Service. Bearbeidet av meteocool, så det er ikke NOAAs originaldata. NOAA står ikke bak meteocool.</string>
     <string name="source_environment_canada">Radar det sørlige Canada, i MRMS-mosaikken · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Lyn</string>
+    <string name="source_blitzortung">Lyn · CC BY-SA 4.0, bearbeidet</string>
     <string name="source_openmeteo">Modellsammenligning · CC BY 4.0</string>
     <string name="source_osm">Kartdata for bakgrunnskart · ODbL</string>
     <string name="source_protomaps">Kartfliser for bakgrunnskart</string>

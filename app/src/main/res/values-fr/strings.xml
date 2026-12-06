@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Gratuit et open source</string>
     <string name="onboarding_feature_free_text">Développé et exploité par des bénévoles sur leur temps libre.</string>
     <string name="location_access">Accès à la position</string>
-    <string name="onboarding_location_permission">Pour afficher votre position actuelle sur la carte, nous avons besoin de votre autorisation.\n\nNous ne partagerons ni ne conserverons jamais vos données de position.</string>
+    <string name="onboarding_location_permission">Pour afficher votre position actuelle sur la carte, nous avons besoin de votre autorisation.\n\nNous ne partagerons jamais vos données de position.</string>
     <string name="allow_location_access">Autoriser l\'accès à la position</string>
-    <string name="onboarding_notification_text">Soyez averti peu avant qu\'il ne commence à pleuvoir là où vous êtes, même quand meteocool est fermé.\n\nPour cela, votre appareil demandera aussi l\'accès à la position en arrière-plan. Pas d\'inquiétude, cela ne videra pas votre batterie.</string>
+    <string name="onboarding_notification_text">Soyez averti peu avant qu\'il ne commence à pleuvoir là où vous êtes, même quand meteocool est fermé.\n\nPour cela, votre appareil demandera aussi l\'accès à la position en arrière-plan. Pas d\'inquiétude, cela ne videra pas votre batterie.\n\nmeteocool n\'est pas un service d\'alerte officiel.</string>
     <string name="tell_me_before_it_rains">Prévenez-moi avant la pluie !</string>
     <string name="onboarding_settings_footnote">Vous pouvez modifier cela à tout moment dans les paramètres.</string>
     <string name="background_location_title">Alertes quand meteocool est fermé</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Pluie faible</string>
     <string name="level_rain">Pluie</string>
     <string name="level_heavy_rain">Pluie forte</string>
-    <string name="notifications_explanation">Si vous le souhaitez, nous pouvons vous avertir des précipitations qui arrivent sur votre position actuelle. Pour cela, l\'application envoie votre position à nos serveurs en arrière-plan.</string>
+    <string name="notifications_explanation">Si vous le souhaitez, nous pouvons vous avertir des précipitations qui arrivent sur votre position actuelle. Pour cela, l\'application envoie votre position à nos serveurs en arrière-plan.\n\nmeteocool n\'est pas un service d\'alerte officiel. Les notifications peuvent arriver en retard ou ne pas arriver. En cas de temps dangereux, suivez les alertes de votre service météorologique national.</string>
     <string name="meteorological_details_help">Seuil d\'intensité :\nNe prévenir que des précipitations attendues au moins aussi intenses.\n\nDélai d\'avertissement :\nCombien de temps avant les précipitations vous souhaitez être averti.</string>
     <string name="notification_permissions_title">Vérifier les autorisations</string>
     <string name="notification_permissions_help">Les alertes pluie nécessitent les notifications et l\'accès à la position. Pour être alerté en déplacement quand l\'application est fermée, réglez l\'accès à la position sur « Toujours autoriser » dans les paramètres. Vous pouvez utiliser la carte sans ces autorisations.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Pologne · CC BY 4.0. Les données proviennent de l\'Institut de météorologie et de gestion de l\'eau – Institut national de recherche (IMGW-PIB). Elles ont été traitées par meteocool.</string>
     <string name="source_noaa">Radar États-Unis et sud du Canada · domaine public. Composite, maximum de colonne, sommets d\'écho, VIL et volumes 3D issus de la mosaïque MRMS du NOAA NSSL ; les balayages propres à chaque radar américain sont des produits NEXRAD Level III du National Weather Service de la NOAA. Données traitées par meteocool, ce ne sont donc pas les données originales de la NOAA. La NOAA ne cautionne pas meteocool.</string>
     <string name="source_environment_canada">Radar sud du Canada, dans la mosaïque MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Foudre</string>
+    <string name="source_blitzortung">Foudre · CC BY-SA 4.0, modifié</string>
     <string name="source_openmeteo">Comparaison des modèles · CC BY 4.0</string>
     <string name="source_osm">Données cartographiques · ODbL</string>
     <string name="source_protomaps">Tuiles de la carte</string>

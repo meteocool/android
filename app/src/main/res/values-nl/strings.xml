@@ -24,9 +24,9 @@
     <string name="onboarding_feature_free_title">Gratis en open source</string>
     <string name="onboarding_feature_free_text">Gemaakt en draaiende gehouden door vrijwilligers in hun vrije tijd.</string>
     <string name="location_access">Locatietoegang</string>
-    <string name="onboarding_location_permission">Om je huidige locatie op de kaart te tonen, hebben we je toestemming nodig.\n\nWe delen of bewaren je locatiegegevens nooit.</string>
+    <string name="onboarding_location_permission">Om je huidige locatie op de kaart te tonen, hebben we je toestemming nodig.\n\nWe delen je locatiegegevens nooit.</string>
     <string name="allow_location_access">Locatietoegang toestaan</string>
-    <string name="onboarding_notification_text">Krijg een melding kort voordat het gaat regenen waar je bent, ook als meteocool gesloten is.\n\nDaarvoor vraagt je apparaat ook om locatietoegang op de achtergrond. Geen zorgen, dat kost je batterij nauwelijks iets.</string>
+    <string name="onboarding_notification_text">Krijg een melding kort voordat het gaat regenen waar je bent, ook als meteocool gesloten is.\n\nDaarvoor vraagt je apparaat ook om locatietoegang op de achtergrond. Geen zorgen, dat kost je batterij nauwelijks iets.\n\nmeteocool is geen officiële waarschuwingsdienst.</string>
     <string name="tell_me_before_it_rains">Waarschuw me voor regen!</string>
     <string name="onboarding_settings_footnote">Je kunt dit altijd wijzigen in Instellingen.</string>
     <string name="background_location_title">Meldingen als meteocool gesloten is</string>
@@ -59,7 +59,7 @@
     <string name="level_light">Lichte regen</string>
     <string name="level_rain">Regen</string>
     <string name="level_heavy_rain">Zware regen</string>
-    <string name="notifications_explanation">Als je wilt, waarschuwen we je voor neerslag die op je huidige locatie afkomt. Daarvoor stuurt de app je locatie op de achtergrond naar onze servers.</string>
+    <string name="notifications_explanation">Als je wilt, waarschuwen we je voor neerslag die op je huidige locatie afkomt. Daarvoor stuurt de app je locatie op de achtergrond naar onze servers.\n\nmeteocool is geen officiële waarschuwingsdienst. Meldingen kunnen te laat komen of uitblijven. Volg bij gevaarlijk weer de waarschuwingen van je nationale weerdienst.</string>
     <string name="meteorological_details_help">Drempelwaarde:\nAlleen een melding bij neerslag die naar verwachting minstens zo hevig is.\n\nTijd vooraf:\nHoe lang voor de neerslag je een melding wilt krijgen.</string>
     <string name="notification_permissions_title">Toestemmingen controleren</string>
     <string name="notification_permissions_help">Regenmeldingen hebben meldingen en locatietoegang nodig. Wil je onderweg meldingen terwijl de app gesloten is, zet locatietoegang dan in Instellingen op \"Altijd toestaan\". De kaart kun je ook zonder deze toestemmingen gebruiken.</string>
@@ -106,7 +106,7 @@
     <string name="source_imgw">Radar Polen · CC BY 4.0. De gegevens zijn afkomstig van het Instituut voor Meteorologie en Waterbeheer – Nationaal Onderzoeksinstituut (IMGW-PIB). De gegevens van IMGW-PIB zijn door meteocool verwerkt.</string>
     <string name="source_noaa">Radar Verenigde Staten en Zuid-Canada · publiek domein. Composiet, kolommaximum, echotoppen, VIL en 3D-volumes uit het MRMS-mozaïek van NOAA NSSL; de eigen scans van elke Amerikaanse radar zijn NEXRAD Level III van de National Weather Service van NOAA. Door meteocool verwerkt, dus niet de oorspronkelijke gegevens van NOAA. NOAA steunt meteocool niet uitdrukkelijk.</string>
     <string name="source_environment_canada">Radar Zuid-Canada, in het MRMS-mozaïek · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Bliksem</string>
+    <string name="source_blitzortung">Bliksem · CC BY-SA 4.0, bewerkt</string>
     <string name="source_openmeteo">Modelvergelijking · CC BY 4.0</string>
     <string name="source_osm">Basiskaartgegevens · ODbL</string>
     <string name="source_protomaps">Basiskaarttegels</string>

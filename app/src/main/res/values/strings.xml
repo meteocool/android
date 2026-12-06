@@ -27,9 +27,9 @@
     <string name="onboarding_feature_free_title">Free and Open Source</string>
     <string name="onboarding_feature_free_text">Built and run by volunteers in their spare time.</string>
     <string name="location_access">Location Access</string>
-    <string name="onboarding_location_permission">To show your current location on the map, we need your permission.\n\nWe won\'t ever share or store your location data.</string>
+    <string name="onboarding_location_permission">To show your current location on the map, we need your permission.\n\nWe won\'t ever share your location data.</string>
     <string name="allow_location_access">Allow Location Access</string>
-    <string name="onboarding_notification_text">Get notified shortly before it starts raining where you are, even while meteocool is closed.\n\nFor that, your device will also ask for background location access. Don\'t worry, this won\'t drain your battery.</string>
+    <string name="onboarding_notification_text">Get notified shortly before it starts raining where you are, even while meteocool is closed.\n\nFor that, your device will also ask for background location access. Don\'t worry, this won\'t drain your battery.\n\nmeteocool is not an official warning service.</string>
     <string name="tell_me_before_it_rains">Tell Me Before It Rains!</string>
     <string name="onboarding_settings_footnote">You can change this anytime in Settings.</string>
     <string name="background_location_title">Alerts While meteocool Is Closed</string>
@@ -62,7 +62,7 @@
     <string name="level_light">Light rain</string>
     <string name="level_rain">Rain</string>
     <string name="level_heavy_rain">Heavy rain</string>
-    <string name="notifications_explanation">If you like, we can warn you about precipitation coming to your current location. For this, the app sends your location to our servers in the background.</string>
+    <string name="notifications_explanation">If you like, we can warn you about precipitation coming to your current location. For this, the app sends your location to our servers in the background.\n\nmeteocool is not an official warning service. Alerts can be late or missing. For severe weather, follow your national weather service\'s warnings.</string>
     <string name="meteorological_details_help">Intensity Threshold:\nNotify only about precipitation expected to be at least this intense.\n\nNotification Timeframe:\nHow far ahead of the precipitation you want to be notified.</string>
     <string name="notification_permissions_title">Check Permissions</string>
     <string name="notification_permissions_help">Rain alerts need notifications and location access. For alerts as you move while the app is closed, set location access to \"Allow all the time\" in Settings. You can still browse the map without these permissions.</string>
@@ -113,11 +113,11 @@
     <string name="source_imgw">Radar Poland · CC BY 4.0. The source of data is the Institute of Meteorology and Water Management – National Research Institute. Data from IMGW-PIB has been processed by meteocool.</string>
     <string name="source_noaa">Radar United States and southern Canada · public domain. Composite, column maximum, echo tops, VIL and 3D volumes from NOAA NSSL\'s MRMS mosaic; each US radar\'s own scans are NEXRAD Level III from NOAA\'s National Weather Service. Processed by meteocool, so not NOAA\'s original data. NOAA does not endorse meteocool.</string>
     <string name="source_environment_canada">Radar southern Canada, within the MRMS mosaic · Canadian radar data was provided courtesy of Environment Canada</string>
-    <string name="source_blitzortung">Lightning</string>
+    <string name="source_blitzortung">Lightning · CC BY-SA 4.0, modified</string>
     <string name="source_openmeteo">Model comparison · CC BY 4.0</string>
     <string name="source_osm">Base map data · ODbL</string>
     <string name="source_protomaps">Base map tiles</string>
-    <string name="source_freepik" translatable="false">Artwork designed by Freepik from Flaticon</string>
+    <string name="source_freepik" translatable="false">Artwork designed by Freepik</string>
 
     <string name="level_intense_rain">Intense rain</string>
     <string name="map_view_explanation">Two-Finger Map Rotation:\nTurn the map with two fingers. When off, north always stays up.\n\nAuto-Zoom After Start:\nZoom to your location whenever the app opens or comes back to the foreground. Needs location access.</string>
