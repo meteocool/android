@@ -35,7 +35,7 @@
 
     <!-- Map -->
     <string name="map_layers">Kartlager</string>
-    <string name="layers_new">Ny</string>
+    <string name="layers_new">Nytt</string>
     <string name="location_button">Plats</string>
     <string name="location_button_off">Av</string>
     <string name="location_button_active">Visar din plats</string>
@@ -54,8 +54,8 @@
     <string name="level_light">Lätt regn</string>
     <string name="level_rain">Regn</string>
     <string name="level_heavy_rain">Kraftigt regn</string>
-    <string name="notifications_explanation">Om du vill kan vi varna dig för nederbörd som är på väg mot din nuvarande plats. Då skickar appen din plats till våra servrar i bakgrunden.\n\nmeteocool är ingen officiell varningstjänst. Notiser kan komma för sent eller utebli. Följ din nationella vädertjänsts varningar vid farligt väder.</string>
-    <string name="meteorological_details_help">Intensitetströskel:\nAvisera bara om nederbörd som väntas bli minst så här intensiv.\n\nFörvarningstid:\nHur lång tid före nederbörden du vill få en avisering.</string>
+    <string name="notifications_explanation">Om du vill kan vi varna dig för nederbörd som är på väg mot din nuvarande plats. Då skickar appen din plats till våra servrar i bakgrunden. Genom att använda den här funktionen godkänner du vår integritetspolicy (se nedan).\n\nmeteocool är ingen officiell varningstjänst. Notiser kan komma för sent eller utebli. Följ din nationella vädertjänsts varningar vid farligt väder.</string>
+    <string name="meteorological_details_help">Intensitetströskel:\nAvisera bara om nederbörd som väntas bli minst så här intensiv.\n\nFörvarningstid:\nHur lång tid före nederbörden du vill få en avisering.\n\nGenom att använda aviseringar godkänner du vår integritetspolicy (se nedan).</string>
     <string name="notification_permissions_title">Kontrollera behörigheter</string>
     <string name="notification_permissions_help">Regnvarningar kräver aviseringar och platsåtkomst. Om du vill få varningar när du rör dig medan appen är stängd, ställ in platsåtkomsten på ”Tillåt alltid” i Inställningar. Du kan fortfarande titta på kartan utan dessa behörigheter.</string>
     <string name="notification_sync_failed">Ändringarna av aviseringarna kunde inte nå servern. Varningarna kan fortfarande använda dina tidigare inställningar. Kontrollera anslutningen och öppna appen igen för att försöka på nytt.</string>

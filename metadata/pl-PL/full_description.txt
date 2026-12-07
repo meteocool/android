@@ -11,7 +11,7 @@ Nie chcesz zmoknąć albo chcesz śledzić burzę? meteocool pokazuje deszcz i b
 <li>Mapy bazowe: zgodnie z systemem, jasna, ciemna, OpenStreetMap lub CyclOSM dla rowerzystów</li>
 <li>Palety kolorów radaru, w tym dwie dla osób z deficytem widzenia barw</li>
 <li>Twoja lokalizacja na mapie, śledzona, gdy się przemieszczasz</li>
-<li>Polski, niemiecki, angielski, francuski, włoski, czeski, niderlandzki, duński, szwedzki, norweski, fiński, estoński, litewski i chorwacki</li>
+<li>Polski, niemiecki, angielski, francuski, włoski, czeski, słowacki, niderlandzki, duński, szwedzki, norweski, fiński, estoński, litewski i chorwacki</li>
 </ul>
 
 Ostrzeżenia przed deszczem, czyli powiadomienie, zanim dotrze do ciebie deszcz, wymagają usługi push Google i są dostępne tylko w wersji z Google Play.

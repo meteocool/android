@@ -54,8 +54,8 @@
     <string name="level_light">Pluie faible</string>
     <string name="level_rain">Pluie</string>
     <string name="level_heavy_rain">Pluie forte</string>
-    <string name="notifications_explanation">Si vous le souhaitez, nous pouvons vous avertir des précipitations qui arrivent sur votre position actuelle. Pour cela, l\'application envoie votre position à nos serveurs en arrière-plan.\n\nmeteocool n\'est pas un service d\'alerte officiel. Les notifications peuvent arriver en retard ou ne pas arriver. En cas de temps dangereux, suivez les alertes de votre service météorologique national.</string>
-    <string name="meteorological_details_help">Seuil d\'intensité :\nNe prévenir que des précipitations attendues au moins aussi intenses.\n\nDélai d\'avertissement :\nCombien de temps avant les précipitations vous souhaitez être averti.</string>
+    <string name="notifications_explanation">Si vous le souhaitez, nous pouvons vous avertir des précipitations qui arrivent sur votre position actuelle. Pour cela, l\'application envoie votre position à nos serveurs en arrière-plan. En utilisant cette fonction, vous acceptez notre politique de confidentialité (voir ci-dessous).\n\nmeteocool n\'est pas un service d\'alerte officiel. Les notifications peuvent arriver en retard ou ne pas arriver. En cas de temps dangereux, suivez les alertes de votre service météorologique national.</string>
+    <string name="meteorological_details_help">Seuil d\'intensité :\nNe prévenir que des précipitations attendues au moins aussi intenses.\n\nDélai d\'avertissement :\nCombien de temps avant les précipitations vous souhaitez être averti.\n\nEn utilisant les notifications, vous acceptez notre politique de confidentialité (voir ci-dessous).</string>
     <string name="notification_permissions_title">Vérifier les autorisations</string>
     <string name="notification_permissions_help">Les alertes pluie nécessitent les notifications et l\'accès à la position. Pour être alerté en déplacement quand l\'application est fermée, réglez l\'accès à la position sur « Toujours autoriser » dans les paramètres. Vous pouvez utiliser la carte sans ces autorisations.</string>
     <string name="notification_sync_failed">Les modifications des notifications n\'ont pas pu être envoyées au serveur. Les alertes utilisent peut-être encore vos anciens réglages. Vérifiez votre connexion et rouvrez l\'application pour réessayer.</string>
@@ -82,11 +82,11 @@
     <string name="feedback_and_support">Commentaires et assistance</string>
     <string name="feedback_body">Décrivez votre problème ou votre suggestion ici :\n</string>
     <string name="imprint_privacy">Mentions légales et confidentialité</string>
-    <string name="experimental_features">Fonctions expérimentales</string>
+    <string name="experimental_features">Fonctionnalités expérimentales</string>
     <string name="mode">Mode</string>
     <string name="mode_production">Production</string>
     <string name="mode_production_detail">Météo actuelle. Recommandé.</string>
-    <string name="mode_experimental_detail">Météo actuelle, avec des fonctions encore en développement. Peut provoquer des comportements inattendus. 🐛</string>
+    <string name="mode_experimental_detail">Météo actuelle, avec des fonctionnalités encore en développement. Peut provoquer des comportements inattendus. 🐛</string>
     <string name="mode_footer">Prend effet immédiatement : la carte se recharge, et les alertes pluie viennent du mode choisi.</string>
 
     <!-- Settings: data sources -->

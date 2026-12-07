@@ -31,10 +31,10 @@
     <string name="experimental_ar_label_age">skenavimas prieš %d min</string>
     <string name="experimental_ar_open_settings">Nustatymai</string>
     <string name="experimental_point_menu_ar">Žiūrėti AR</string>
-    <string name="experimental_safety">Jei girdite griaustinį, eikite į vidų. Įverčiai ir trūkstami duomenys nereiškia saugumo.</string>
+    <string name="experimental_safety">Jei girdi griaustinį, eik į vidų. Įverčiai ir trūkstami duomenys nereiškia, kad saugu.</string>
     <string name="experimental_no_thunder">Per 60 s griaustinis neužfiksuotas. Atstumas nežinomas.</string>
-    <string name="experimental_ar_accuracy">Kompaso kryptis apytikslė. Vilkite, kad pakoreguotumėte.</string>
-    <string name="experimental_volume_hint">Vilkite, kad pasuktumėte. Mastelį keiskite dviem pirštais.</string>
+    <string name="experimental_ar_accuracy">Kompaso kryptis apytikslė. Vilk, kad pakoreguotum.</string>
+    <string name="experimental_volume_hint">Vilk, kad pasuktum. Mastelį keisk dviem pirštais.</string>
     <string name="experimental_ar_marker">Žymeklis</string>
     <string name="experimental_ar_marker_from_map">Pažymėta žemėlapyje</string>
     <string name="experimental_ar_marker_remove">Pašalinti žymeklį</string>
@@ -42,7 +42,7 @@
     <string name="experimental_ar_mode_turn">Pasukti pjūvį</string>
     <string name="experimental_ar_mode_track">Išilgai trajektorijos</string>
     <string name="experimental_ar_mode_floor">Grindys (CAPPI)</string>
-    <string name="experimental_ar_mode_shells">Kevalai</string>
+    <string name="experimental_ar_mode_shells">Lukštai</string>
     <string name="experimental_ar_mode_shaft">Lietaus stulpas</string>
     <string name="experimental_ar_mode_tops">Viršūnės</string>
     <string name="experimental_partial_volumes">Rodoma %1$d iš %2$d radaro tūrių.</string>

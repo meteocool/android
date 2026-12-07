@@ -7,13 +7,13 @@
     <string name="widget_current_location">Position actuelle</string>
     <string name="widget_range">Période</string>
     <string name="widget_area">Zone de la carte</string>
-    <string name="widget_overlay">Prévision</string>
+    <string name="widget_overlay">Prévision sur la carte</string>
     <string name="widget_dial">Cadran</string>
     <string name="widget_intensity">Intensité</string>
     <string name="widget_show_map">Afficher la carte radar</string>
     <string name="widget_refresh">Actualiser</string>
     <string name="widget_configure">Configurer le widget</string>
-    <string name="widget_location_help">Choisissez un lieu ou votre position actuelle. Une autorisation et une position récente sont nécessaires. Ouvrez meteocool si elle manque. Un widget haut affiche six lieux, les plus petits en affichent moins.</string>
+    <string name="widget_location_help">Choisissez un lieu ou votre position actuelle. Votre position actuelle nécessite l’autorisation et une localisation récente ; ouvrez meteocool si elle manque. Un widget Lieux haut affiche jusqu’à six lieux, les formats plus petits en affichent moins.</string>
     <string name="widget_search_hint">Ville ou lieu</string>
     <string name="widget_search">Rechercher</string>
     <string name="widget_search_failed">La recherche de lieux est indisponible. Vérifiez la connexion ou utilisez votre position actuelle.</string>
@@ -35,7 +35,7 @@
     <string name="car_loading">Chargement…</string>
     <string name="car_location_help">À l’arrêt, ouvrez meteocool sur votre téléphone et autorisez la position.</string>
     <string name="widget_clock_hours">%1$d h</string>
-    <string name="car_retry">@string/widget_refresh_help</string>
+    <string name="car_retry">Touchez Actualiser pour réessayer.</string>
     <string-array name="widget_ranges">
         <item>Prochaine heure</item>
         <item>2 prochaines heures</item>
@@ -43,10 +43,10 @@
         <item>2 dernières heures et 2 prochaines heures</item>
     </string-array>
     <string-array name="widget_areas">
-        <item>Local · 40 km</item>
-        <item>Régional · 150 km</item>
-        <item>Large · 400 km</item>
-        <item>Pays · 1,200 km</item>
+        <item>Local · environ 40 km</item>
+        <item>Régional · environ 150 km</item>
+        <item>Large · environ 400 km</item>
+        <item>Pays · environ 1200 km</item>
     </string-array>
     <string-array name="widget_overlays">
         <item>Carte seule</item>
@@ -59,11 +59,11 @@
     </string-array>
     <string-array name="widget_intensities">
         <item>Comme dans l’application</item>
-        <item>Bruine</item>
-        <item>Pluie faible</item>
-        <item>Pluie</item>
-        <item>Pluie intense</item>
-        <item>Pluie forte</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Pour actualiser votre position quand meteocool est fermé, choisissez Position → Toujours autoriser dans les paramètres Android de l’application. Les alertes pluie ne sont pas nécessaires.</string>
 </resources>

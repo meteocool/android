@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="widget_radar">Regenradar</string>
+    <string name="widget_radar">Radarkarte</string>
     <string name="widget_forecast">Regenvorhersage</string>
     <string name="widget_clock">Regenuhr</string>
     <string name="widget_places">Orte</string>
     <string name="widget_configure">Widget einrichten</string>
     <string name="widget_current_location">Aktueller Standort</string>
-    <string name="widget_location_help">Wähle einen Ort oder deinen aktuellen Standort. Dafür sind die Standortberechtigung und ein aktueller Standort nötig. Öffne meteocool, falls er fehlt. Ein hohes Orte-Widget zeigt bis zu sechs Orte, kleinere Größen zeigen weniger.</string>
+    <string name="widget_location_help">Wähle einen Ort oder deinen aktuellen Standort. Dafür sind die Standortberechtigung und eine frische Ortung nötig. Öffne meteocool, falls er fehlt. Ein hohes Orte-Widget zeigt bis zu sechs Orte, kleinere Größen zeigen weniger.</string>
     <string name="widget_search_hint">Stadt oder Ort</string>
     <string name="widget_search">Suchen</string>
     <string name="widget_search_failed">Die Ortssuche ist nicht verfügbar. Prüfe deine Verbindung oder nutze deinen aktuellen Standort.</string>
@@ -18,7 +18,7 @@
     <string name="widget_overlay">Vorhersage auf der Karte</string>
     <string name="widget_dial">Zifferblatt</string>
     <string name="widget_intensity">Intensität</string>
-    <string name="widget_show_map">Regenradar anzeigen</string>
+    <string name="widget_show_map">Radarkarte zeigen</string>
     <string name="widget_save">Widget speichern</string>
     <string name="widget_refresh">Aktualisieren</string>
     <string name="widget_rain_until">Regen bis %1$s</string>
@@ -34,7 +34,7 @@
     <string name="car_rain_status">Regen an deinem Standort</string>
     <string name="car_observation">Letzte Radarmessung</string>
     <string name="car_loading">Wird geladen…</string>
-    <string name="car_location_help">Öffne im geparkten Fahrzeug meteocool auf deinem Smartphone und erlaube den Standortzugriff.</string>
+    <string name="car_location_help">Öffne im geparkten Fahrzeug meteocool auf deinem Handy und erlaube den Standortzugriff.</string>
     <string name="car_retry">Mit Aktualisieren erneut versuchen.</string>
     <string-array name="widget_ranges">
         <item>Nächste Stunde</item>
@@ -59,11 +59,11 @@
     </string-array>
     <string-array name="widget_intensities">
         <item>Wie in der App</item>
-        <item>Nieselregen</item>
-        <item>Leichter Regen</item>
-        <item>Regen</item>
-        <item>Intensiver Regen</item>
-        <item>Starker Regen</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Für Standortaktualisierungen bei geschlossener App wähle in den Android-App-Einstellungen Standort → Immer zulassen. Regenwarnungen müssen dafür nicht aktiviert sein.</string>
 </resources>

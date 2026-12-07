@@ -1,4 +1,4 @@
-Nechceš zmoknout, nebo chceš sledovat bouřku? meteocool ukazuje déšť a bouřky v reálném čase a kam se posouvají dál.
+Nechceš zmoknout, nebo chceš sledovat bouřku? meteocool ukazuje déšť a bouřky v reálném čase i to, kam se posouvají dál.
 
 <b>Funkce</b>
 <ul>
@@ -11,7 +11,7 @@ Nechceš zmoknout, nebo chceš sledovat bouřku? meteocool ukazuje déšť a bou
 <li>Podkladové mapy: podle systému, světlá, tmavá, OpenStreetMap nebo CyclOSM pro cyklisty</li>
 <li>Barevné škály radaru, z toho dvě pro poruchy barvocitu</li>
 <li>Tvá poloha na mapě, sledovaná, když se pohybuješ</li>
-<li>Čeština, němčina, angličtina, francouzština, italština, polština, nizozemština, dánština, švédština, norština, finština, estonština, litevština a chorvatština</li>
+<li>Čeština, němčina, angličtina, francouzština, italština, polština, slovenština, nizozemština, dánština, švédština, norština, finština, estonština, litevština a chorvatština</li>
 </ul>
 
 Upozornění na déšť, tedy varování předtím, než k tobě dorazí déšť, potřebují push službu Googlu a jsou jen ve verzi z Google Play.

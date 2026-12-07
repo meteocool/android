@@ -45,8 +45,8 @@
     <string name="location_permission_general">Chceš-li používat tlačítko polohy nebo automatické přiblížení, povol v nastavení zařízení přístup k poloze. Žádné údaje o poloze neukládáme ani nesdílíme.</string>
 
     <!-- Settings: rain alerts -->
-    <string name="settings_notifications">Push notifikace</string>
-    <string name="enable_notifications">Zapnout notifikace</string>
+    <string name="settings_notifications">Push oznámení</string>
+    <string name="enable_notifications">Zapnout oznámení</string>
     <string name="show_meteorological_details">Zobrazit meteorologické detaily</string>
     <string name="intensity_threshold">Práh intenzity</string>
     <string name="notification_timeframe">Předstih upozornění</string>
@@ -54,17 +54,17 @@
     <string name="level_light">Slabý déšť</string>
     <string name="level_rain">Déšť</string>
     <string name="level_heavy_rain">Silný déšť</string>
-    <string name="notifications_explanation">Pokud chceš, upozorníme tě na srážky, které se blíží k místu, kde právě jsi. Aplikace k tomu na pozadí odesílá tvou polohu na naše servery.\n\nmeteocool není oficiální výstražná služba. Upozornění mohou přijít pozdě nebo vůbec. Při nebezpečném počasí se řiď výstrahami své národní meteorologické služby.</string>
-    <string name="meteorological_details_help">Práh intenzity:\nUpozorní jen na srážky, které mají mít alespoň tuto intenzitu.\n\nPředstih upozornění:\nJak dlouho před srážkami chceš být upozorněn.</string>
+    <string name="notifications_explanation">Pokud chceš, upozorníme tě na srážky, které se blíží k místu, kde právě jsi. Aplikace k tomu na pozadí odesílá tvou polohu na naše servery. Používáním této funkce souhlasíš s našimi zásadami ochrany osobních údajů (viz níže).\n\nmeteocool není oficiální výstražná služba. Upozornění mohou přijít pozdě nebo vůbec. Při nebezpečném počasí se řiď výstrahami své národní meteorologické služby.</string>
+    <string name="meteorological_details_help">Práh intenzity:\nUpozorní jen na srážky, které mají mít alespoň tuto intenzitu.\n\nPředstih upozornění:\nJak dlouho před srážkami má upozornění přijít.\n\nPoužíváním oznámení souhlasíš s našimi zásadami ochrany osobních údajů (viz níže).</string>
     <string name="notification_permissions_title">Zkontrolovat oprávnění</string>
-    <string name="notification_permissions_help">Upozornění na déšť potřebují notifikace a přístup k poloze. Pro upozornění na cestách při zavřené aplikaci nastav v nastavení přístup k poloze na „Povolit vždy“. Mapu můžeš používat i bez těchto oprávnění.</string>
-    <string name="notification_sync_failed">Změny notifikací se nepodařilo odeslat na server. Upozornění možná stále používají tvé předchozí nastavení. Zkontroluj připojení a otevři aplikaci znovu.</string>
+    <string name="notification_permissions_help">Upozornění na déšť potřebují oznámení a přístup k poloze. Pro upozornění na cestách při zavřené aplikaci nastav v nastavení přístup k poloze na „Povolit vždy“. Mapu můžeš používat i bez těchto oprávnění.</string>
+    <string name="notification_sync_failed">Změny oznámení se nepodařilo odeslat na server. Upozornění možná stále používají tvé předchozí nastavení. Zkontroluj připojení a otevři aplikaci znovu.</string>
 
     <!-- Settings: map -->
     <string name="settings_map_view">Mapa</string>
     <string name="two_finger_rotation">Otáčení mapy dvěma prsty</string>
     <string name="auto_zoom_after_start">Automatické přiblížení po spuštění</string>
-    <string name="base_map_layer">Podkladová vrstva mapy</string>
+    <string name="base_map_layer">Podkladová mapa</string>
     <string name="basemap_system">Podle systému</string>
     <string name="basemap_light">Světlá</string>
     <string name="basemap_dark">Tmavá</string>
@@ -92,7 +92,7 @@
     <!-- Settings: data sources -->
     <string name="data_sources_header">Zdroje dat a licence</string>
     <string name="data_sources_footer">Poskytovatelé meteocool nepodporují a neposkytují žádnou záruku. Klepnutím na zdroj zobrazíš jeho licenci.</string>
-    <string name="source_dwd">Radar Německo, bouřkové buňky, mezocyklóny, mapy počasí, měření meteorologických stanic · CC BY 4.0, upraveno</string>
+    <string name="source_dwd">Radar Německo, bouřkové buňky, mezocyklóny, mapy počasí, měření meteostanic · CC BY 4.0, upraveno</string>
     <string name="source_meteoswiss">Radar Švýcarsko · CC BY 4.0, upraveno</string>
     <string name="source_meteofrance">Radar Francie · Licence Ouverte 2.0 (Etalab), upraveno</string>
     <string name="source_chmi">Radar Česko · CC BY 4.0, upraveno</string>
@@ -106,13 +106,13 @@
 
     <string name="level_intense_rain">Silnější déšť</string>
     <string name="map_view_explanation">Otáčení mapy dvěma prsty:\nOtáčej mapou dvěma prsty. Když je vypnuté, sever zůstává vždy nahoře.\n\nAutomatické přiblížení po spuštění:\nPřiblíží mapu na tvou polohu pokaždé, když se aplikace otevře nebo vrátí do popředí. Vyžaduje přístup k poloze.</string>
-    <string name="basemap_system_explanation">Použije světlou nebo tmavou podle vzhledu zařízení. Vypni, chceš-li vybrat mapu sám.</string>
+    <string name="basemap_system_explanation">Použije světlou nebo tmavou podle vzhledu telefonu. Vypni, chceš-li si mapu vybrat.</string>
     <string name="basemap_explanation">Všechny mapy jsou tlumené, aby radar zůstal čitelný.\n\nSvětlá a Tmavá:\nPevnina, voda, dálnice a hranice, málo dalšího.\n\nOpenStreetMap:\nJako klasická OpenStreetMap, s využitím území, všemi silnicemi, budovami a regionálními hranicemi.\n\nCyclOSM (cyklistika):\nNa ven: lesy a parky barevně, cesty a stezky zakreslené, dálnice upozaděné.</string>
     <string name="source_eumetnet">Radar Švýcarsko, Francie, Česko, Polsko, Belgie, Slovensko, Litva, Estonsko, Irsko, Chorvatsko, Dánsko, Nizozemsko, Finsko, Švédsko a Norsko, získaný jeho prostřednictvím</string>
     <string name="source_mapterhorn">Terén ve 3D mapě · otevřená výšková data, většinou CC BY 4.0. Klepnutím zobrazíš všechny zdroje.</string>
     <string name="source_gorbachev">Ikony legendy</string>
     <string name="location_permission_downgraded_title">Upozornění na déšť tě nesledují</string>
-    <string name="location_permission_downgraded_body">meteocool smí používat tvou polohu jen, když je otevřený, takže upozornění platí pro místo, kde jsi ho naposledy otevřel. Chceš-li upozornění všude, kde jsi, nastav v nastavení přístup k poloze na „Povolit vždy“.</string>
+    <string name="location_permission_downgraded_body">meteocool smí používat tvou polohu, jen když je otevřený, takže upozornění platí pro místo, kde byl otevřený naposledy. Chceš-li upozornění všude, kde jsi, nastav v nastavení přístup k poloze na „Povolit vždy“.</string>
     <string name="map_share">Sdílet</string>
     <string name="show_radar">Zobrazit radarovou mapu</string>
     <string name="open_source_header">Licence open source</string>

@@ -11,7 +11,7 @@ Non vuoi bagnarti, o vuoi seguire un temporale? meteocool mostra pioggia e tempo
 <li>Mappe di base: come il sistema, chiara, scura, OpenStreetMap o CyclOSM per la bici</li>
 <li>Scale colori del radar, di cui due per il daltonismo</li>
 <li>La tua posizione sulla mappa, seguita mentre ti sposti</li>
-<li>Italiano, tedesco, francese, inglese, polacco, ceco, olandese, danese, svedese, norvegese, finlandese, estone, lituano e croato (la mappa stessa non è ancora in italiano)</li>
+<li>Italiano, tedesco, francese, inglese, polacco, ceco, slovacco, olandese, danese, svedese, norvegese, finlandese, estone, lituano e croato</li>
 </ul>
 
 Gli avvisi pioggia, l'avviso prima che la pioggia ti raggiunga, richiedono il servizio push di Google e sono disponibili solo nella versione Google Play.

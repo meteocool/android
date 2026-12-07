@@ -11,7 +11,7 @@ Don't want to get wet, or want to follow a thunderstorm? meteocool shows rain an
 <li>Base maps: match system, light, dark, OpenStreetMap or CyclOSM for biking</li>
 <li>Radar colour maps, including two for colour vision deficiency</li>
 <li>Your location on the map, followed as you move</li>
-<li>English, German, French, Italian, Polish, Czech, Dutch, Danish, Swedish, Norwegian, Finnish, Estonian, Lithuanian and Croatian</li>
+<li>English, German, French, Italian, Polish, Czech, Slovak, Dutch, Danish, Swedish, Norwegian, Finnish, Estonian, Lithuanian and Croatian</li>
 </ul>
 
 Rain alerts, the notification before rain reaches you, need Google's push service and are only in the Google Play version.

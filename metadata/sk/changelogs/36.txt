@@ -1,0 +1,6 @@
+meteocool 4.0, od základov nový:
+• Nová mapa s radarom pre viac krajín, búrkovými bunkami v 3D, bleskami a predpoveďami modelov
+• Tlačidlo polohy: zobrazí tvoju polohu alebo ju sleduje, keď sa pohybuješ
+• Nové nastavenia: podkladová mapa (aj podľa systému), farebné škály, zdroje údajov a licencie
+• Nové trojstránkové uvítanie; teraz aj po francúzsky, taliansky, poľsky a česky
+• Funguje na Androide 16; zostava pre F-Droid neobsahuje žiadny kód Googlu

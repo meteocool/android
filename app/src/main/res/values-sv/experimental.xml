@@ -7,12 +7,12 @@
     <string name="experimental_flash_bang_thunder_hint">Tryck när du hör åskan</string>
     <string name="experimental_flash_bang_about">Cirka %s km bort</string>
     <string name="experimental_flash_bang_counted_about">Räknade %1$s s: cirka %2$s km</string>
-    <string name="experimental_flash_bang_searching">Letar efter nedslaget i livedata …</string>
+    <string name="experimental_flash_bang_searching">Letar efter nedslaget i livedata…</string>
     <string name="experimental_flash_bang_matched">Nedslag kl. %1$s, %2$s</string>
     <string name="experimental_flash_bang_close">nära träff</string>
     <string name="experimental_flash_bang_fair">god träff</string>
     <string name="experimental_flash_bang_loose">grov träff</string>
-    <string name="experimental_flash_bang_no_match">Inget nedslag i data stämmer: nätverket fångar inte alla.</string>
+    <string name="experimental_flash_bang_no_match">Inget nedslag i livedata stämde: nätverket fångar inte alla.</string>
     <string name="experimental_flash_bang_shelter">Blixten kan nå dig här: gå inomhus nu.</string>
     <string name="experimental_flash_bang_show">Visa på kartan</string>
     <string name="experimental_ar_open_on_map">Öppna på kartan</string>
@@ -38,7 +38,7 @@
     <string name="experimental_ar_marker">Markör</string>
     <string name="experimental_ar_marker_from_map">Markerad på kartan</string>
     <string name="experimental_ar_marker_remove">Ta bort markör</string>
-    <string name="experimental_ar_label_poorly_seen">dåligt sedd av radarn</string>
+    <string name="experimental_ar_label_poorly_seen">syns dåligt på radarn</string>
     <string name="experimental_ar_mode_turn">Vrid snittet</string>
     <string name="experimental_ar_mode_track">Längs banan</string>
     <string name="experimental_ar_mode_floor">Golv (CAPPI)</string>
@@ -47,7 +47,7 @@
     <string name="experimental_ar_mode_tops">Toppar</string>
     <string name="experimental_partial_volumes">Visar %1$d av %2$d radarvolymer.</string>
     <string name="experimental_ar_menu_extrapolate">Flytta åskvädren till nu</string>
-    <string name="experimental_ar_label_extrapolated">framflyttad %d min</string>
+    <string name="experimental_ar_label_extrapolated">framflyttat %d min</string>
     <string name="experimental_ar_menu_sun_fix">Rikta in efter solen</string>
     <string name="experimental_ar_sun_fix_instructions">Tryck på solen. Titta inte rakt in i den.</string>
     <string name="experimental_ar_sun_fix_done">Inriktad efter solen (%+.0f°).</string>

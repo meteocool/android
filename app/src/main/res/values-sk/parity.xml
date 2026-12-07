@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_alerts">Stíšiť upozornenia</string>
+    <string name="mute_day">Na 1 deň</string>
+    <string name="mute_week">Na 1 týždeň</string>
+    <string name="mute_rain">Kým dážď neprejde</string>
+    <string name="mute_unmute">Zrušiť stíšenie</string>
+    <string name="mute_until">Stíšené do %1$s</string>
+    <string name="mute_no_rain">Predpoveď tu neukazuje dážď, takže nie je čo stíšiť.</string>
+    <string name="mute_no_forecast">Predpoveď pre tvoju polohu sa nepodarilo načítať. Skús to neskôr.</string>
+    <string name="past_alerts">Minulé upozornenia</string>
+    <string name="past_alerts_empty">Zatiaľ žiadne upozornenia</string>
+    <string name="past_alerts_clear">Vymazať minulé upozornenia</string>
+    <string name="past_alerts_clear_confirm">Vymazať minulé upozornenia</string>
+    <string name="notifications_outside">Notifikácie meteocool na tvojej polohe nefungujú, pretože je mimo oblasti, ktorú pokrývajú naše radarové údaje. Zostanú zapnuté a začnú chodiť, keď budeš v pokrytej oblasti.</string>
+    <string name="notifications_outside_title">Notifikácie tu nie sú dostupné</string>
+    <string name="rain_unavailable">Predpoveď dažďa nie je dostupná</string>
+    <string name="rain_checking">Zisťuje sa dážď…</string>
+    <string name="rain_refresh">Obnoviť</string>
+    <string name="rain_starts">Začne o %1$s</string>
+    <string name="rain_until">Prší do %1$s</string>
+    <string name="rain_continues">Trvá počas celej predpovede</string>
+    <string name="rain_dry_through">Do %1$s sa dážď neočakáva</string>
+    <string name="data_licences">Licencie údajov</string>
+    <string name="source_rmi">Radar Belgicko (Jabbeke, Wideumont) · CC BY 4.0, upravené</string>
+    <string name="source_vmm">Radar Belgicko (Helchteren) · CC BY 4.0 / Modellicentie Gratis Hergebruik v1.0, upravené</string>
+    <string name="source_shmu">Radar Slovensko · CC BY 4.0, upravené</string>
+    <string name="source_lhmt">Radar Litva · CC BY 4.0 / CC BY-SA 4.0, upravené</string>
+    <string name="source_kaur">Radar Estónsko · CC BY 4.0, upravené</string>
+    <string name="source_met_eireann">Radar Írsko · Copyright Met Éireann. Zdroj: www.met.ie. Zverejnené pod licenciou Creative Commons Attribution 4.0 International (CC BY 4.0). Údaje boli upravené: meteocool ich zložil do kompozitu, previedol do inej projekcie, zbavil pozemného rušenia a šumu a zafarbil.</string>
+    <string name="source_dhmz">Radar Chorvátsko · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, upravené, naposledy v čase skenu uvedenom na mape</string>
+    <string name="source_dmi">Radar Dánsko · CC BY 4.0, upravené</string>
+    <string name="source_knmi">Radar Holandsko (Den Helder, Herwijnen) · CC BY 4.0, upravené</string>
+    <string name="source_fmi">Radar Fínsko · CC BY 4.0, upravené</string>
+    <string name="source_smhi">Radar Švédsko · CC BY 4.0, upravené</string>
+    <string name="source_met_norway">Radar Nórsko · Na základe údajov MET Norway. NLOD 2.0 / CC BY 4.0, upravené</string>
+    <string name="weather_tools">Nástroje počasia</string>
+    <string name="rain_monitor">Stav dažďa</string>
+    <string name="rain_track">Sledovať tento dážď</string>
+    <string name="rain_stop">Ukončiť sledovanie</string>
+    <string name="rain_tracking">Dážď sa sleduje najviac dve hodiny.</string>
+    <string name="rain_monitor_help">Počas sledovania každú minútu skontroluje dážď na tvojej aktuálnej polohe. Skončí, keď dážď ustane, alebo po dvoch hodinách. Zastaviť ho môžeš kedykoľvek.</string>
+    <string name="rain_continues_until">Dážď sa očakáva do %1$s</string>
+</resources>

@@ -1,4 +1,4 @@
-Ne želiš pokisnuti ili želiš pratiti grmljavinsko nevrijeme? meteocool prikazuje kišu i oluje dok se događaju i kamo se kreću.
+Ne želiš pokisnuti ili želiš pratiti grmljavinsko nevrijeme? meteocool prikazuje kišu i oluje dok se događaju te kamo se dalje kreću.
 
 <b>Značajke</b>
 <ul>
@@ -11,7 +11,7 @@ Ne želiš pokisnuti ili želiš pratiti grmljavinsko nevrijeme? meteocool prika
 <li>Podloge karte: prema sustavu, svijetla, tamna, OpenStreetMap ili CyclOSM za biciklizam</li>
 <li>Palete boja radara, uključujući dvije za poremećaj raspoznavanja boja</li>
 <li>Tvoja lokacija na karti, praćena dok se krećeš</li>
-<li>Hrvatski, engleski, njemački, francuski, talijanski, poljski, češki, nizozemski, danski, švedski, norveški, finski, estonski i litavski</li>
+<li>Hrvatski, engleski, njemački, francuski, talijanski, poljski, češki, slovački, nizozemski, danski, švedski, norveški, finski, estonski i litavski</li>
 </ul>
 
 Upozorenja na kišu, odnosno obavijest prije nego što kiša stigne do tebe, trebaju Googleovu uslugu push obavijesti i dostupna su samo u verziji s Google Playa.

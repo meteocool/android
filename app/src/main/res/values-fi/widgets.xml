@@ -7,13 +7,13 @@
     <string name="widget_current_location">Nykyinen sijainti</string>
     <string name="widget_range">Aikaväli</string>
     <string name="widget_area">Kartta-alue</string>
-    <string name="widget_overlay">Ennuste</string>
+    <string name="widget_overlay">Ennuste kartan päällä</string>
     <string name="widget_dial">Kellotaulu</string>
     <string name="widget_intensity">Voimakkuus</string>
     <string name="widget_show_map">Näytä tutkakartta</string>
-    <string name="widget_refresh">Päivitä sade</string>
+    <string name="widget_refresh">Päivitä</string>
     <string name="widget_configure">Määritä widget</string>
-    <string name="widget_location_help">Valitse paikka tai nykyinen sijaintisi. Se vaatii sijaintiluvan ja tuoreen sijainnin. Avaa meteocool, jos sijainti puuttuu. Korkea widget näyttää kuusi paikkaa, pienemmät vähemmän.</string>
+    <string name="widget_location_help">Valitse paikka tai käytä nykyistä sijaintiasi. Nykyinen sijainti vaatii sijaintiluvan ja tuoreen paikannuksen; avaa meteocool, jos se puuttuu. Korkeaan Paikat-widgetiin mahtuu enintään kuusi paikkaa, pienempiin vähemmän.</string>
     <string name="widget_search_hint">Kaupunki tai paikka</string>
     <string name="widget_search">Hae</string>
     <string name="widget_search_failed">Paikkahaku ei ole käytettävissä. Tarkista yhteys tai käytä nykyistä sijaintiasi.</string>
@@ -24,11 +24,11 @@
     <string name="widget_rain_until">Sadetta klo %1$s asti</string>
     <string name="widget_rain_continues">Sade jatkuu ennustejakson ajan</string>
     <string name="widget_rain_at">Sadetta alkaen klo %1$s</string>
-    <string name="widget_dry_through">Sadetta ei odoteta ennen klo %1$s</string>
+    <string name="widget_dry_through">Sadetta ei odoteta klo %1$s asti</string>
     <string name="widget_unavailable">Säätiedot puuttuvat tai ovat vanhentuneet</string>
     <string name="widget_no_location">Sijainti puuttuu. Avaa meteocool.</string>
     <string name="widget_as_of">Ennuste klo %1$s · Päivitä nykyinen sää</string>
-    <string name="widget_refresh_help">Yritä uudelleen napauttamalla päivitä</string>
+    <string name="widget_refresh_help">Yritä uudelleen napauttamalla Päivitä</string>
     <string name="widget_map_description">Sadetutka paikan %1$s ympärillä</string>
     <string name="car_rain_status">Sade sijainnissasi</string>
     <string name="car_observation">Viimeisin tutkahavainto</string>
@@ -43,10 +43,10 @@
         <item>Edelliset 2 tuntia ja seuraavat 2 tuntia</item>
     </string-array>
     <string-array name="widget_areas">
-        <item>Paikallinen · 40 km</item>
-        <item>Alueellinen · 150 km</item>
-        <item>Laaja · 400 km</item>
-        <item>Maa · 1,200 km</item>
+        <item>Paikallinen · noin 40 km</item>
+        <item>Alueellinen · noin 150 km</item>
+        <item>Laaja · noin 400 km</item>
+        <item>Maa · noin 1200 km</item>
     </string-array>
     <string-array name="widget_overlays">
         <item>Vain kartta</item>
@@ -59,11 +59,11 @@
     </string-array>
     <string-array name="widget_intensities">
         <item>Kuten apissa</item>
-        <item>Tihku</item>
-        <item>Heikko sade</item>
-        <item>Sade</item>
-        <item>Voimakas sade</item>
-        <item>Rankkasade</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Päivitä sijainti myös meteocoolin ollessa suljettuna valitsemalla Androidin sovellusasetuksista Sijainti → Salli aina. Sadehälytysten ei tarvitse olla käytössä.</string>
 </resources>

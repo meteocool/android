@@ -54,8 +54,8 @@
     <string name="level_light">Nõrk vihm</string>
     <string name="level_rain">Vihm</string>
     <string name="level_heavy_rain">Tugev vihm</string>
-    <string name="notifications_explanation">Soovi korral hoiatame sind sademete eest, mis sinu praeguse asukoha poole liiguvad. Selleks saadab rakendus taustal sinu asukoha meie serveritesse.\n\nmeteocool ei ole ametlik hoiatusteenus. Teavitused võivad hilineda või tulemata jääda. Ohtliku ilma korral järgi oma riikliku ilmateenistuse hoiatusi.</string>
-    <string name="meteorological_details_help">Tugevuse lävi:\nTeavita ainult sademetest, mis on eeldatavasti vähemalt nii tugevad.\n\nEtteteatamisaeg:\nKui palju aega enne sademeid soovid teavitust saada.</string>
+    <string name="notifications_explanation">Soovi korral hoiatame sind sademete eest, mis sinu praeguse asukoha poole liiguvad. Selleks saadab rakendus taustal sinu asukoha meie serveritesse. Seda funktsiooni kasutades nõustud meie privaatsuspoliitikaga (vt allpool).\n\nmeteocool ei ole ametlik hoiatusteenus. Teavitused võivad hilineda või tulemata jääda. Ohtliku ilma korral järgi oma riikliku ilmateenistuse hoiatusi.</string>
+    <string name="meteorological_details_help">Tugevuse lävi:\nTeavita ainult sademetest, mis on eeldatavasti vähemalt nii tugevad.\n\nEtteteatamisaeg:\nKui palju aega enne sademeid soovid teavitust saada.\n\nTeavitusi kasutades nõustud meie privaatsuspoliitikaga (vt allpool).</string>
     <string name="notification_permissions_title">Kontrolli lubasid</string>
     <string name="notification_permissions_help">Vihmahoiatused vajavad teavituste ja asukoha luba. Et saada hoiatusi liikumise ajal ka siis, kui rakendus on suletud, määra seadetes asukoha loaks „Luba kogu aeg”. Kaarti saad sirvida ka ilma nende lubadeta.</string>
     <string name="notification_sync_failed">Teavituste muudatused ei jõudnud serverisse. Hoiatused võivad veel kasutada sinu varasemaid seadeid. Kontrolli ühendust ja ava rakendus uuesti, et uuesti proovida.</string>
@@ -108,7 +108,7 @@
     <string name="map_view_explanation">Kaardi pööramine kahe sõrmega:\nPööra kaarti kahe sõrmega. Kui see on väljas, jääb põhi alati üles.\n\nAutomaatne suum käivitamisel:\nSuumib sinu asukohale alati, kui rakendus avaneb või uuesti esiplaanile tuleb. Vajab juurdepääsu asukohale.</string>
     <string name="basemap_system_explanation">Kasutab valikut Hele või Tume vastavalt sinu telefoni välimusele. Lülita see välja, et kaart ise valida.</string>
     <string name="basemap_explanation">Kõik kaardid on hoitud tagasihoidlikud, et radar jääks loetavaks.\n\nHele ja Tume:\nMaa, vesi, kiirteed ja piirid, peaaegu mitte midagi muud.\n\nOpenStreetMap:\nNagu klassikaline OpenStreetMap, maakasutuse, kõigi teede, hoonete ja piirkondlike piiridega.\n\nCyclOSM (rattasõit):\nVäljas liikumiseks: metsad ja pargid värviliselt, rajad ja teerajad joonistatud, kiirteed tagaplaanil.</string>
-    <string name="source_eumetnet">Radar Šveits, Prantsusmaa, Tšehhi, Poola, Belgia, Slovakkia, Leedu, Eesti, Iirimaa, Horvaatia, Taani, Madalmaad, Soome, Rootsi ja Norra, edastatud selle kaudu</string>
+    <string name="source_eumetnet">Radar Šveits, Prantsusmaa, Tšehhi, Poola, Belgia, Slovakkia, Leedu, Eesti, Iirimaa, Horvaatia, Taani, Holland, Soome, Rootsi ja Norra, edastatud selle kaudu</string>
     <string name="source_mapterhorn">Maastik 3D-kaardil · avatud kõrgusandmed, enamasti CC BY 4.0. Puuduta, et näha kõiki allikaid.</string>
     <string name="source_gorbachev">Legendi ikoonid</string>
     <string name="location_permission_downgraded_title">Vihmahoiatused ei saa sind järgida</string>

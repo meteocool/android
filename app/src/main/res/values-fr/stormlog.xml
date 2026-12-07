@@ -19,7 +19,7 @@
     <string name="storm_log_onboarding_footnote">Le journal démarre vide. Activez les alertes pluie et autorisez toujours la localisation.</string>
     <string name="storm_log_onboarding_message">Un journal des orages passant au-dessus ou à moins de 10 km de votre position et de vos lieux.</string>
     <string name="storm_log_onboarding_off_text">La désactivation supprime le journal du serveur. Désactiver les alertes pluie le supprime également.</string>
-    <string name="storm_log_onboarding_saves_text">Pour chaque orage : arrivée, départ, distance minimale, intensité, altitude, grêle, éclairs à proximité et trajectoire.</string>
+    <string name="storm_log_onboarding_saves_text">Pour chaque orage : arrivée, départ, distance minimale, intensité, hauteur, grêle, foudre à proximité et trajectoire.</string>
     <string name="storm_log_onboarding_server_text">Le journal est calculé et conservé sur le serveur meteocool pendant environ 13 mois, associé à l’identifiant de notification de ce téléphone. Le téléphone ne conserve que votre choix et l’ordre de tri, aucune copie du journal.</string>
     <string name="storm_log_ongoing">Encore à proximité</string>
     <string name="storm_log_ongoing_footer">L’orage est encore à proximité ; cette entrée est actualisée à mesure qu’il se déplace.</string>
@@ -32,13 +32,13 @@
     <string name="storm_log_sort">Trier par</string>
     <string name="storm_log_sort_closest">Les plus proches</string>
     <string name="storm_log_sort_duration">Les plus longs</string>
-    <string name="storm_log_sort_lightning">Le plus d’éclairs</string>
+    <string name="storm_log_sort_lightning">Le plus de foudre</string>
     <string name="storm_log_sort_recent">Les plus récents</string>
     <string name="storm_log_sort_severity">Intensité</string>
-    <string name="storm_log_strikes_label">Éclairs à moins de 10 km</string>
+    <string name="storm_log_strikes_label">Foudre à moins de 10 km</string>
     <string name="storm_log_strong">Orage fort</string>
     <string name="storm_log_title">Journal des orages</string>
-    <string name="storm_log_top_label">Sommet de l’écho</string>
+    <string name="storm_log_top_label">Sommet d’écho</string>
     <string name="storm_log_track">Trajectoire de l’orage</string>
     <string name="storm_log_turn_off">Désactiver le journal</string>
     <string name="storm_log_turn_off_confirm">Désactiver</string>

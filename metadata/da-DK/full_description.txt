@@ -2,7 +2,7 @@ Vil du undgå at blive våd, eller vil du følge et tordenvejr? meteocool viser 
 
 <b>Funktioner</b>
 <ul>
-<li>Live-radar, opdateret hvert par minutter: Tyskland, Schweiz, Frankrig, Tjekkiet, Polen, Belgien, Slovakiet, Litauen, Estland, Irland, Kroatien, Danmark, Nederlandene, Finland, Sverige, Norge og USA</li>
+<li>Live-radar, opdateret med få minutters mellemrum: Tyskland, Schweiz, Frankrig, Tjekkiet, Polen, Belgien, Slovakiet, Litauen, Estland, Irland, Kroatien, Danmark, Nederlandene, Finland, Sverige, Norge og USA</li>
 <li>Korttidsprognose: se, hvor regnen bevæger sig hen de næste 2 timer. Vores erfaring er, at de første 45 minutter rammer ret præcist</li>
 <li>Lynnedslag live fra Blitzortung.org</li>
 <li>Uvejrsceller med en 3D-radarvisning af hver enkelt</li>
@@ -11,7 +11,7 @@ Vil du undgå at blive våd, eller vil du følge et tordenvejr? meteocool viser 
 <li>Baggrundskort: følg systemet, lyst, mørkt, OpenStreetMap eller CyclOSM til cykling</li>
 <li>Radarfarveskalaer, heriblandt to til farvesynsdefekt</li>
 <li>Din placering på kortet, som følges, mens du bevæger dig</li>
-<li>Dansk, engelsk, tysk, fransk, italiensk, polsk, tjekkisk, nederlandsk, svensk, norsk, finsk, estisk, litauisk og kroatisk</li>
+<li>Dansk, engelsk, tysk, fransk, italiensk, polsk, tjekkisk, slovakisk, nederlandsk, svensk, norsk, finsk, estisk, litauisk og kroatisk</li>
 </ul>
 
 Regnvarsler, notifikationen før regnen når dig, kræver Googles pushtjeneste og findes kun i Google Play-versionen.

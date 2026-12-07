@@ -3,7 +3,7 @@
 
     <!-- Notification channel -->
     <string name="notification_channel_name">Regnvarsler</string>
-    <string name="notification_channel_description">Et varsel kort før regnen når dig.</string>
+    <string name="notification_channel_description">Et varsel, kort før regnen når dig.</string>
 
     <!-- Common -->
     <string name="action_continue">Fortsæt</string>
@@ -17,7 +17,7 @@
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Velkommen til meteocool</string>
     <string name="onboarding_feature_radar_title">Live-radar</string>
-    <string name="onboarding_feature_radar_text">Regn og tordenvejr, mens det sker, opdateret hvert par minutter.</string>
+    <string name="onboarding_feature_radar_text">Regn og tordenvejr, mens det sker, opdateret med få minutters mellemrum.</string>
     <string name="onboarding_feature_nowcast_title">Korttidsprognose</string>
     <string name="onboarding_feature_nowcast_text">Følg, hvor regnen er på vej hen. Vores erfaring er, at de første 45 minutter rammer ret præcist.</string>
     <string name="rain_alerts">Regnvarsler</string>
@@ -27,7 +27,7 @@
     <string name="location_access">Adgang til placering</string>
     <string name="onboarding_location_permission">For at vise din aktuelle placering på kortet skal vi have din tilladelse.\n\nVi deler aldrig dine placeringsdata.</string>
     <string name="allow_location_access">Tillad adgang til placering</string>
-    <string name="onboarding_notification_text">Få besked kort før det begynder at regne, hvor du er, også når meteocool er lukket.\n\nDerfor beder din enhed også om adgang til din placering i baggrunden. Bare rolig, det dræner ikke dit batteri.\n\nmeteocool er ikke en officiel varslingstjeneste.</string>
+    <string name="onboarding_notification_text">Få besked, kort før det begynder at regne, hvor du er, også når meteocool er lukket.\n\nDerfor beder din enhed også om adgang til din placering i baggrunden. Bare rolig, det dræner ikke dit batteri.\n\nmeteocool er ikke en officiel varslingstjeneste.</string>
     <string name="tell_me_before_it_rains">Sig til, før det regner!</string>
     <string name="onboarding_settings_footnote">Du kan altid ændre det i Indstillinger.</string>
     <string name="background_location_title">Varsler, mens meteocool er lukket</string>
@@ -54,10 +54,10 @@
     <string name="level_light">Let regn</string>
     <string name="level_rain">Regn</string>
     <string name="level_heavy_rain">Kraftig regn</string>
-    <string name="notifications_explanation">Hvis du vil, kan vi advare dig om nedbør, der er på vej mod din aktuelle placering. Til det sender appen din placering til vores servere i baggrunden.\n\nmeteocool er ikke en officiel varslingstjeneste. Varsler kan komme for sent eller helt udeblive. Følg din nationale vejrtjenestes varsler ved farligt vejr.</string>
-    <string name="meteorological_details_help">Intensitetsgrænse:\nGiv kun besked om nedbør, der forventes at være mindst så kraftig.\n\nVarslingstid:\nHvor lang tid før nedbøren du vil have besked.</string>
+    <string name="notifications_explanation">Hvis du vil, kan vi advare dig om nedbør, der er på vej mod din aktuelle placering. Til det sender appen din placering til vores servere i baggrunden. Når du bruger denne funktion, accepterer du vores privatlivspolitik (se nedenfor).\n\nmeteocool er ikke en officiel varslingstjeneste. Varsler kan komme for sent eller helt udeblive. Følg din nationale vejrtjenestes varsler ved farligt vejr.</string>
+    <string name="meteorological_details_help">Intensitetsgrænse:\nGiv kun besked om nedbør, der forventes at være mindst så kraftig.\n\nVarslingstid:\nHvor lang tid før nedbøren du vil have besked.\n\nNår du bruger notifikationer, accepterer du vores privatlivspolitik (se nedenfor).</string>
     <string name="notification_permissions_title">Tjek tilladelser</string>
-    <string name="notification_permissions_help">Regnvarsler kræver notifikationer og adgang til placering. Hvis du vil have varsler, mens du er på farten og appen er lukket, skal du sætte adgangen til placering til »Tillad hele tiden« i Indstillinger. Du kan stadig bruge kortet uden disse tilladelser.</string>
+    <string name="notification_permissions_help">Regnvarsler kræver notifikationer og adgang til placering. Hvis du vil have varsler, mens du er på farten, og appen er lukket, skal du sætte adgangen til placering til »Tillad hele tiden« i Indstillinger. Du kan stadig bruge kortet uden disse tilladelser.</string>
     <string name="notification_sync_failed">Ændringerne af notifikationer kunne ikke nå serveren. Varslerne bruger måske stadig dine tidligere indstillinger. Tjek din forbindelse, og åbn appen igen for at prøve igen.</string>
 
     <!-- Settings: map -->

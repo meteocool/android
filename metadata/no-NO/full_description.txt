@@ -11,7 +11,7 @@ Vil du holde deg tørr, eller vil du følge et tordenvær? meteocool viser regn 
 <li>Bakgrunnskart: som systemet, lyst, mørkt, OpenStreetMap eller CyclOSM for sykling</li>
 <li>Fargeskalaer for radaren, blant dem to for fargesvaksyn</li>
 <li>Posisjonen din på kartet, som følger deg når du beveger deg</li>
-<li>Norsk, engelsk, tysk, fransk, italiensk, polsk, tsjekkisk, nederlandsk, dansk, svensk, finsk, estisk, litauisk og kroatisk</li>
+<li>Norsk, engelsk, tysk, fransk, italiensk, polsk, tsjekkisk, slovakisk, nederlandsk, dansk, svensk, finsk, estisk, litauisk og kroatisk</li>
 </ul>
 
 Regnvarsling, varselet før regnet når deg, krever Googles push-tjeneste og finnes bare i Google Play-versjonen.

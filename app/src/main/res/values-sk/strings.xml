@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Notification channel -->
+    <string name="notification_channel_name">Upozornenia na dážď</string>
+    <string name="notification_channel_description">Upozornenie krátko predtým, než k tebe dážď dorazí.</string>
+
+    <!-- Common -->
+    <string name="action_continue">Pokračovať</string>
+    <string name="action_not_now">Teraz nie</string>
+    <string name="dismiss">Zavrieť</string>
+    <string name="change_in_settings">Zmeniť v Nastaveniach</string>
+    <string name="title_settings">Nastavenia</string>
+    <string name="version_label">Verzia: %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Vitaj v meteocool</string>
+    <string name="onboarding_feature_radar_title">Radar naživo</string>
+    <string name="onboarding_feature_radar_text">Dážď a búrky v reálnom čase, aktualizované každých pár minút.</string>
+    <string name="onboarding_feature_nowcast_title">Nowcasting</string>
+    <string name="onboarding_feature_nowcast_text">Sleduj, kam dážď smeruje. Podľa našich skúseností je prvých 45 minút celkom presných.</string>
+    <string name="rain_alerts">Upozornenia na dážď</string>
+    <string name="onboarding_feature_alerts_text">Dáme ti vedieť, kým k tebe dážď dorazí. Hneď ako prestane, upozornenie zmizne.</string>
+    <string name="onboarding_feature_free_title">Zadarmo a open source</string>
+    <string name="onboarding_feature_free_text">Vytvárajú a prevádzkujú ho dobrovoľníci vo voľnom čase.</string>
+    <string name="location_access">Prístup k polohe</string>
+    <string name="onboarding_location_permission">Aby sme mohli na mape zobraziť tvoju aktuálnu polohu, potrebujeme tvoje povolenie.\n\nÚdaje o tvojej polohe nikdy nebudeme zdieľať ani ukladať.</string>
+    <string name="allow_location_access">Povoliť prístup k polohe</string>
+    <string name="onboarding_notification_text">Dostaneš upozornenie krátko predtým, než u teba začne pršať, aj keď je meteocool zatvorený.\n\nZariadenie si na to vyžiada aj prístup k polohe na pozadí. Neboj sa, batériu to nevybije.</string>
+    <string name="tell_me_before_it_rains">Daj vedieť, než začne pršať!</string>
+    <string name="onboarding_settings_footnote">Kedykoľvek to môžeš zmeniť v Nastaveniach.</string>
+    <string name="background_location_title">Upozornenia pri zatvorenom meteocool</string>
+    <string name="background_location_rationale">Upozornenia na dážď kontrolujú tvoju polohu, aj keď je meteocool zatvorený, asi každých 15 minút. Na ďalšej obrazovke zvoľ „Povoliť vždy“.\n\nBez toho ťa upozornenia sledujú, len kým je aplikácia otvorená.</string>
+
+    <!-- Map -->
+    <string name="map_layers">Mapové vrstvy</string>
+    <string name="layers_new">Nové</string>
+    <string name="location_button">Poloha</string>
+    <string name="location_button_off">Vypnutá</string>
+    <string name="location_button_active">Zobrazuje sa tvoja poloha</string>
+    <string name="location_button_tracking">Sleduje sa tvoja poloha</string>
+    <string name="map_load_failed">Mapa sa nenačítala. Skúša sa to znova…</string>
+    <string name="location_permission_required">Vyžaduje sa povolenie polohy</string>
+    <string name="location_permission_general">Ak chceš používať tlačidlo polohy alebo priblíženie po spustení, povoľ v Nastaveniach zariadenia prístup k polohe. Údaje o polohe nebudeme ukladať ani zdieľať.</string>
+
+    <!-- Demo mode -->
+    <string name="demo_notice_title">Toto nie je skutočná búrka</string>
+    <string name="demo_notice_message">Režim demo je zapnutý: mapa prehráva búrku zo záznamu, akoby sa diala práve teraz. Nič, čo ukazuje, nie je aktuálne počasie.</string>
+    <string name="demo_notice_disable">Vypnúť režim demo</string>
+    <string name="demo_notice_continue">Pokračovať do dema</string>
+
+    <!-- Settings: rain alerts -->
+    <string name="settings_notifications">Push notifikácie</string>
+    <string name="enable_notifications">Zapnúť notifikácie</string>
+    <string name="show_meteorological_details">Zobraziť meteorologické podrobnosti</string>
+    <string name="intensity_threshold">Prah intenzity</string>
+    <string name="notification_timeframe">Predstih notifikácií</string>
+    <string name="level_drizzle">Mrholenie</string>
+    <string name="level_light">Slabý dážď</string>
+    <string name="level_rain">Dážď</string>
+    <string name="level_heavy_rain">Silný dážď</string>
+    <string name="notifications_explanation">Ak chceš, upozorníme ťa na zrážky, ktoré mieria na tvoju aktuálnu polohu. Aplikácia na to na pozadí posiela tvoju polohu na naše servery. Používaním tejto funkcie súhlasíš s našimi zásadami ochrany osobných údajov (pozri nižšie).</string>
+    <string name="meteorological_details_help">Prah intenzity:\nUpozorniť len na zrážky, ktoré majú byť aspoň takto intenzívne.\n\nPredstih notifikácií:\nAko dlho pred zrážkami chceš dostať upozornenie.\n\nPoužívaním notifikácií súhlasíš s našimi zásadami ochrany osobných údajov (pozri nižšie).</string>
+    <string name="notification_permissions_title">Skontroluj povolenia</string>
+    <string name="notification_permissions_help">Upozornenia na dážď potrebujú notifikácie a prístup k polohe. Ak ich chceš dostávať aj na cestách pri zatvorenej aplikácii, nastav v Nastaveniach prístup k polohe na „Povoliť vždy“. Mapu môžeš prezerať aj bez týchto povolení.</string>
+    <string name="notification_sync_failed">Zmeny notifikácií sa nedostali na server. Upozornenia sa môžu ďalej riadiť predošlými nastaveniami. Skontroluj pripojenie a otvor aplikáciu znova.</string>
+
+    <!-- Settings: map -->
+    <string name="settings_map_view">Zobrazenie mapy</string>
+    <string name="two_finger_rotation">Otáčanie mapy dvomi prstami</string>
+    <string name="auto_zoom_after_start">Priblížiť po spustení</string>
+    <string name="base_map_layer">Podkladová mapa</string>
+    <string name="basemap_system">Podľa systému</string>
+    <string name="basemap_light">Svetlá</string>
+    <string name="basemap_dark">Tmavá</string>
+    <string name="basemap_cyclosm">CyclOSM (cyklistika)</string>
+    <string name="system_detail">Teraz: %1$s</string>
+    <string name="radar_color_map">Farby radaru</string>
+    <string name="colormap_classic">Klasická</string>
+    <string name="colormap_homeyer">Homeyer (vhodná pri poruche farbocitu)</string>
+    <string name="colormap_lang">Lang</string>
+    <string name="colormap_explanation">Zmení farby zrážok na mape. Každý pruh ide od mrholenia vľavo po krúpy vpravo.\n\nKlasická:\nVlastná škála meteocool. Mrholenie sa postupne objaví, potom modrá, zelená, žltá a červená a pre krúpy biela až fialová.\n\nNWS Reflectivity:\nFarby americkej National Weather Service. Podobné škále Klasická, ale mrholenie je plné namiesto postupného.\n\nPyArt StepSeq:\nZo súpravy radarových nástrojov Py-ART. Hnedé, zelené, modré a fialové pásma, každé od svetlej po tmavú, aby vynikli aj malé zmeny intenzity.\n\nHomeyer (vhodná pri poruche farbocitu):\nOd zelenej cez žltú a oranžovú po tmavočervenú, navrhnutá tak, aby zostala čitateľná aj pri poruche farbocitu.\n\nLang:\nOd svetlomodrej cez žltú po hnedú, tiež čitateľná pri poruche farbocitu.</string>
+
+    <!-- Settings: about -->
+    <string name="settings_about">O aplikácii</string>
+    <string name="contribute_on_github">Prispieť na GitHube</string>
+    <string name="feedback_and_support">Spätná väzba a podpora</string>
+    <string name="feedback_body">Opíš svoj problém alebo návrh tu:\n</string>
+    <string name="imprint_privacy">Impressum a ochrana osobných údajov</string>
+    <string name="experimental_features">Experimentálne funkcie</string>
+    <string name="mode">Režim</string>
+    <string name="mode_production">Produkcia</string>
+    <string name="mode_production_detail">Aktuálne počasie. Odporúčané.</string>
+    <string name="mode_experimental_detail">Aktuálne počasie s funkciami, ktoré sú ešte vo vývoji. Môže sa správať neočakávane. 🐛</string>
+    <string name="mode_demo">Demo</string>
+    <string name="mode_demo_detail">Búrka zo záznamu, prehrávaná, akoby sa diala práve teraz. Nie je to aktuálne počasie.</string>
+    <string name="mode_footer">Platí okamžite: mapa sa znova načíta a upozornenia na dážď prichádzajú zo zvoleného režimu.</string>
+
+    <!-- Settings: data sources -->
+    <string name="data_sources_header">Zdroje údajov a licencie</string>
+    <string name="data_sources_footer">Poskytovatelia meteocool neodporúčajú a neposkytujú žiadnu záruku. Ťuknutím na zdroj zobrazíš jeho licenciu.</string>
+    <string name="source_dwd">Radar Nemecko, búrkové bunky, mezocyklóny, poveternostné mapy, merania z meteostaníc · CC BY 4.0, upravené</string>
+    <string name="source_meteoswiss">Radar Švajčiarsko · CC BY 4.0, upravené</string>
+    <string name="source_meteofrance">Radar Francúzsko · Licence Ouverte 2.0 (Etalab), upravené</string>
+    <string name="source_chmi">Radar Česko · CC BY 4.0, upravené</string>
+    <string name="source_imgw">Radar Poľsko · CC BY 4.0. Zdrojom údajov je Institute of Meteorology and Water Management – National Research Institute. Údaje z IMGW-PIB spracoval meteocool.</string>
+    <string name="source_noaa">Radar Spojené štáty · verejná doména. Kompozit, maximum stĺpca, echotopy, VIL a 3D objemy z mozaiky MRMS od NOAA NSSL; vlastné skeny jednotlivých radarov sú NEXRAD Level III od National Weather Service NOAA. Spracoval meteocool, nejde teda o pôvodné údaje NOAA. NOAA meteocool neodporúča.</string>
+    <string name="source_blitzortung">Blesky</string>
+    <string name="source_openmeteo">Porovnanie modelov · CC BY 4.0</string>
+    <string name="source_osm">Údaje podkladovej mapy · ODbL</string>
+    <string name="source_protomaps">Dlaždice podkladovej mapy</string>
+
+    <string name="level_intense_rain">Silnejší dážď</string>
+    <string name="map_view_explanation">Otáčanie mapy dvomi prstami:\nMapu otočíš dvomi prstami. Ak je vypnuté, sever zostáva vždy hore.\n\nPriblížiť po spustení:\nPriblíži mapu na tvoju polohu vždy, keď aplikáciu otvoríš alebo sa vráti do popredia. Vyžaduje prístup k polohe.</string>
+    <string name="basemap_system_explanation">Použije svetlú alebo tmavú mapu podľa vzhľadu tvojho telefónu. Ak si chceš mapu vybrať, vypni to.</string>
+    <string name="basemap_explanation">Všetky mapy sú zámerne tlmené, aby radar zostal čitateľný.\n\nSvetlá a Tmavá:\nPevnina, voda, diaľnice a hranice, inak takmer nič.\n\nOpenStreetMap:\nAko klasická OpenStreetMap, s využitím územia, všetkými cestami, budovami a hranicami regiónov.\n\nCyclOSM (cyklistika):\nDo prírody: farebné lesy a parky, vyznačené chodníky a cesty, diaľnice v úzadí.</string>
+    <string name="source_eumetnet">Doručuje radarové údaje pre Švajčiarsko, Francúzsko, Česko, Poľsko, Belgicko, Slovensko, Litvu, Estónsko, Írsko, Chorvátsko, Dánsko, Holandsko, Fínsko, Švédsko a Nórsko</string>
+    <string name="source_mapterhorn">Terén v 3D mape · otvorené výškové údaje, väčšinou CC BY 4.0. Ťuknutím zobrazíš všetky zdroje.</string>
+    <string name="source_gorbachev">Ikony legendy</string>
+    <string name="location_permission_downgraded_title">Upozornenia na dážď ťa nemôžu sledovať</string>
+    <string name="location_permission_downgraded_body">meteocool môže používať tvoju polohu, len kým je otvorený, preto upozornenia na dážď platia pre miesto, kde bol otvorený naposledy. Ak ich chceš všade, nastav v Nastaveniach prístup k polohe na „Povoliť vždy“.</string>
+    <string name="map_share">Zdieľať</string>
+    <string name="show_radar">Zobraziť radarovú mapu</string>
+    <string name="open_source_header">Open source licencie</string>
+    <string name="open_source_footer">Licencie meteocool a softvéru, na ktorom je postavený. Ťuknutím si ktorúkoľvek prečítaš.</string>
+    <string name="licence_android_libraries">Knižnice pre Android</string>
+    <string name="licence_pyart">Farebné škály Py-ART</string>
+    <string name="licence_web_map">Knižnice webových máp</string>
+
+</resources>

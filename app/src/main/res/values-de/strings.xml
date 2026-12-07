@@ -3,7 +3,7 @@
 
     <!-- Notification channel -->
     <string name="notification_channel_name">Regenwarnungen</string>
-    <string name="notification_channel_description">Ein Hinweis kurz, bevor der Regen bei Dir ankommt.</string>
+    <string name="notification_channel_description">Ein Hinweis kurz, bevor der Regen bei dir ankommt.</string>
 
     <!-- Common -->
     <string name="action_continue">Weiter</string>
@@ -21,28 +21,28 @@
     <string name="onboarding_feature_nowcast_title">Kurzzeitvorhersage</string>
     <string name="onboarding_feature_nowcast_text">Sieh, wohin der Regen zieht. Die ersten 45 Minuten sind erfahrungsgemäß sehr genau.</string>
     <string name="rain_alerts">Regenwarnungen</string>
-    <string name="onboarding_feature_alerts_text">Ein Hinweis, bevor der Regen bei Dir ankommt – er verschwindet, sobald es aufhört.</string>
+    <string name="onboarding_feature_alerts_text">Ein Hinweis, bevor der Regen bei dir ankommt – er verschwindet, sobald es aufhört.</string>
     <string name="onboarding_feature_free_title">Kostenlos und Open Source</string>
     <string name="onboarding_feature_free_text">Von Freiwilligen in ihrer Freizeit entwickelt und betrieben.</string>
-    <string name="location_access">Standort-Zugriff</string>
-    <string name="onboarding_location_permission">Um Deinen aktuellen Standort auf der Karte anzeigen zu können, benötigen wir den Zugriff auf Deinen Standort.\n\nWir werden deine Standortdaten nicht weitergeben.</string>
+    <string name="location_access">Standortzugriff</string>
+    <string name="onboarding_location_permission">Um deinen aktuellen Standort auf der Karte anzuzeigen, brauchen wir deine Erlaubnis.\n\nWir werden deine Standortdaten niemals weitergeben.</string>
     <string name="allow_location_access">Zugriff auf Standort erlauben</string>
-    <string name="onboarding_notification_text">Lass Dich kurz vor dem Regen an Deinem Standort benachrichtigen, auch wenn meteocool geschlossen ist.\n\nDafür fragt Dein Gerät zusätzlich nach dem Standort-Zugriff im Hintergrund. Keine Sorge, Deine Akkulaufzeit wird dadurch nicht verkürzt.\n\nmeteocool ist kein amtlicher Warndienst.</string>
+    <string name="onboarding_notification_text">Lass dich kurz vor dem Regen an deinem Standort benachrichtigen, auch wenn meteocool geschlossen ist.\n\nDafür fragt dein Gerät zusätzlich nach dem Standortzugriff im Hintergrund. Keine Sorge, deine Akkulaufzeit wird dadurch nicht verkürzt.\n\nmeteocool ist kein amtlicher Warndienst.</string>
     <string name="tell_me_before_it_rains">Warne mich vor Regen!</string>
     <string name="onboarding_settings_footnote">Du kannst das jederzeit in den Einstellungen ändern.</string>
     <string name="background_location_title">Warnungen bei geschlossener App</string>
-    <string name="background_location_rationale">Regenwarnungen prüfen Deinen Standort auch, wenn meteocool geschlossen ist, etwa alle 15 Minuten. Wähle auf dem nächsten Bildschirm „Immer zulassen“.\n\nOhne diese Berechtigung folgen Dir Warnungen nur, solange die App geöffnet ist.</string>
+    <string name="background_location_rationale">Regenwarnungen prüfen deinen Standort auch, wenn meteocool geschlossen ist, etwa alle 15 Minuten. Wähle auf dem nächsten Bildschirm „Immer zulassen“.\n\nOhne diese Berechtigung folgen dir Warnungen nur, solange die App geöffnet ist.</string>
 
     <!-- Map -->
     <string name="map_layers">Kartenebenen</string>
     <string name="layers_new">Neu</string>
     <string name="location_button">Standort</string>
     <string name="location_button_off">Aus</string>
-    <string name="location_button_active">Zeigt Deinen Standort</string>
-    <string name="location_button_tracking">Folgt Deinem Standort</string>
+    <string name="location_button_active">Zeigt deinen Standort</string>
+    <string name="location_button_tracking">Folgt deinem Standort</string>
     <string name="map_load_failed">Die Karte konnte nicht geladen werden. Neuer Versuch …</string>
-    <string name="location_permission_required">Zugriff auf Deinen Standort benötigt</string>
-    <string name="location_permission_general">Um die Ortungsfunktion oder den Automatischen Zoom zu verwenden, musst Du den Zugriff auf Deinen Standort erlauben. Wir werden Deinen Standort niemals speichern oder weitergeben.</string>
+    <string name="location_permission_required">Zugriff auf deinen Standort benötigt</string>
+    <string name="location_permission_general">Um die Standort-Taste oder den Auto-Zoom zu verwenden, musst du den Standortzugriff in den Einstellungen deines Geräts erlauben. Wir werden deine Standortdaten weder speichern noch weitergeben.</string>
 
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Benachrichtigungen</string>
@@ -54,15 +54,15 @@
     <string name="level_light">Leichter Regen</string>
     <string name="level_rain">Regen</string>
     <string name="level_heavy_rain">Starker Regen</string>
-    <string name="notifications_explanation">Wenn du möchtest, warnen wir dich vor Niederschlag, der auf deinen aktuellen Standort zukommt. Dafür sendet die App deinen Standort im Hintergrund an unsere Server. Standort-Daten werden nur zu diesem Zweck verwendet und nicht protokolliert oder weitergegeben. Mit der Benutzung dieser Funktion stimmst du unseren Datenschutzbestimmungen (s.u.) zu.\n\nmeteocool ist kein amtlicher Warndienst. Benachrichtigungen können verspätet kommen oder ausbleiben. Bei Unwetter gelten die Warnungen deines nationalen Wetterdienstes.</string>
-    <string name="meteorological_details_help">Schwellenwert:\nBenachrichtigt nur bei Niederschlag, der voraussichtlich mindestens so stark ist.\n\nVorabzeitraum:\nWie lange vor dem Niederschlag du benachrichtigt werden möchtest. Kürzere Zeiträume sind genauer.\n\nMit der Nutzung der Benachrichtigungen stimmst du unseren Datenschutzbestimmungen (s.u.) zu. Standort-Daten werden nicht protokolliert oder weitergegeben.</string>
+    <string name="notifications_explanation">Wenn du möchtest, warnen wir dich vor Niederschlag, der auf deinen aktuellen Standort zukommt. Dafür sendet die App deinen Standort im Hintergrund an unsere Server. Mit der Benutzung dieser Funktion stimmst du unserer Datenschutzerklärung (s. u.) zu.\n\nmeteocool ist kein amtlicher Warndienst. Benachrichtigungen können verspätet kommen oder ausbleiben. Bei Unwetter gelten die Warnungen deines nationalen Wetterdienstes.</string>
+    <string name="meteorological_details_help">Schwellenwert:\nBenachrichtigt nur bei Niederschlag, der voraussichtlich mindestens so stark ist.\n\nVorabzeitraum:\nWie lange vor dem Niederschlag du benachrichtigt werden möchtest.\n\nMit der Nutzung der Benachrichtigungen stimmst du unserer Datenschutzerklärung (s. u.) zu.</string>
     <string name="notification_permissions_title">Berechtigungen prüfen</string>
-    <string name="notification_permissions_help">Regenwarnungen benötigen Mitteilungen und Standortzugriff. Für Warnungen unterwegs bei geschlossener App stelle den Standortzugriff in den Einstellungen auf „Immer zulassen“. Die Karte kannst du auch ohne diese Berechtigungen nutzen.</string>
-    <string name="notification_sync_failed">Die Mitteilungseinstellungen konnten nicht an den Server gesendet werden. Warnungen verwenden möglicherweise noch die bisherigen Einstellungen. Prüfe die Verbindung und öffne die App erneut.</string>
+    <string name="notification_permissions_help">Regenwarnungen benötigen Benachrichtigungen und Standortzugriff. Für Warnungen unterwegs bei geschlossener App stelle den Standortzugriff in den Einstellungen auf „Immer zulassen“. Die Karte kannst du auch ohne diese Berechtigungen nutzen.</string>
+    <string name="notification_sync_failed">Die Benachrichtigungseinstellungen konnten nicht an den Server gesendet werden. Warnungen verwenden möglicherweise noch die bisherigen Einstellungen. Prüfe die Verbindung und öffne die App erneut.</string>
 
     <!-- Settings: map -->
     <string name="settings_map_view">Karte</string>
-    <string name="two_finger_rotation">Rotation der Karte</string>
+    <string name="two_finger_rotation">Drehen mit zwei Fingern</string>
     <string name="auto_zoom_after_start">Auto-Zoom nach dem Start</string>
     <string name="base_map_layer">Basiskarte</string>
     <string name="basemap_system">Wie System</string>
@@ -72,21 +72,21 @@
     <string name="system_detail">Derzeit %1$s</string>
     <string name="radar_color_map">Radar-Farbschema</string>
     <string name="colormap_classic">Klassisch</string>
-    <string name="colormap_homeyer">Homeyer (Farbenfehlsichtigkeit)</string>
-    <string name="colormap_lang">Lang (Farbenfehlsichtigkeit)</string>
-    <string name="colormap_explanation">Ändert die Farbskala des Niederschlags auf der Karte. Jeder Balken reicht von Niesel links bis Hagel rechts.\n\nKlassisch:\nDie eigene von meteocool. Niesel wird eingeblendet, dann Blau, Grün, Gelb und Rot, und Weiß bis Lila für Hagel.\n\nNWS Reflectivity:\nDie Farben des US-Wetterdienstes. Ähnlich wie Klassisch, aber Niesel wird gleich deckend gezeichnet.\n\nPyArt StepSeq:\nAus dem Radar-Toolkit Py-ART. Braune, grüne, blaue und lila Bänder, jedes von hell nach dunkel, so fallen kleine Unterschiede in der Stärke auf.\n\nHomeyer (Farbenfehlsichtigkeit):\nVon Grün über Gelb und Orange zu Dunkelrot, gemacht, um auch bei Farbenfehlsichtigkeit lesbar zu bleiben.\n\nLang (Farbenfehlsichtigkeit):\nVon Hellblau über Gelb zu Braun, ebenfalls bei Farbenfehlsichtigkeit lesbar.</string>
+    <string name="colormap_homeyer">Homeyer (Farbsehschwäche)</string>
+    <string name="colormap_lang">Lang</string>
+    <string name="colormap_explanation">Ändert die Farbskala des Niederschlags auf der Karte. Jeder Balken reicht von Niesel links bis Hagel rechts.\n\nKlassisch:\nDie eigene von meteocool. Niesel wird eingeblendet, dann Blau, Grün, Gelb und Rot, und Weiß bis Lila für Hagel.\n\nNWS Reflectivity:\nDie Farben des US-Wetterdienstes. Ähnlich wie Klassisch, aber Niesel wird gleich deckend gezeichnet.\n\nPyArt StepSeq:\nAus dem Radar-Toolkit Py-ART. Braune, grüne, blaue und lila Bänder, jedes von hell nach dunkel, so fallen kleine Unterschiede in der Stärke auf.\n\nHomeyer (Farbsehschwäche):\nVon Grün über Gelb und Orange zu Dunkelrot, gemacht, um auch bei Farbsehschwäche lesbar zu bleiben.\n\nLang:\nVon Hellblau über Gelb zu Braun, ebenfalls bei Farbsehschwäche lesbar.</string>
 
     <!-- Settings: about -->
     <string name="settings_about">Über</string>
     <string name="contribute_on_github">Mitmachen auf GitHub</string>
     <string name="feedback_and_support">Feedback und Support</string>
     <string name="feedback_body">Beschreibe hier dein Problem oder deinen Vorschlag:\n</string>
-    <string name="imprint_privacy">Impressum &amp; Datenschutz</string>
+    <string name="imprint_privacy">Impressum &amp; Datenschutzerklärung</string>
     <string name="experimental_features">Experimentelle Funktionen</string>
     <string name="mode">Modus</string>
     <string name="mode_production">Produktion</string>
     <string name="mode_production_detail">Aktuelles Wetter. Empfohlen.</string>
-    <string name="mode_experimental_detail">Aktuelles Wetter, mit Funktionen, die noch in Entwicklung sind. Kann Fehler enthalten. 🐛</string>
+    <string name="mode_experimental_detail">Aktuelles Wetter, mit Funktionen, die noch in Entwicklung sind. Kann zu unerwartetem Verhalten führen. 🐛</string>
     <string name="mode_footer">Wirkt sofort: Die Karte lädt neu, und Regenwarnungen kommen ab dann aus dem gewählten Modus.</string>
 
     <!-- Settings: data sources -->
@@ -105,9 +105,9 @@
     <string name="source_protomaps">Kartenkacheln</string>
 
     <string name="level_intense_rain">Stärkerer Regen</string>
-    <string name="map_view_explanation">Rotation der Karte:\nDreht die Karte mit zwei Fingern. Ausgeschaltet bleibt Norden immer oben.\n\nAuto-Zoom nach dem Start:\nZoomt auf deinen Standort, sobald die App startet oder wieder in den Vordergrund kommt. Benötigt Standortzugriff.</string>
+    <string name="map_view_explanation">Drehen mit zwei Fingern:\nDreht die Karte mit zwei Fingern. Ausgeschaltet bleibt Norden immer oben.\n\nAuto-Zoom nach dem Start:\nZoomt auf deinen Standort, sobald die App startet oder wieder in den Vordergrund kommt. Benötigt Standortzugriff.</string>
     <string name="basemap_system_explanation">Nimmt Hell oder Dunkel passend zum Erscheinungsbild deines Geräts. Ausschalten, um selbst eine Karte zu wählen.</string>
-    <string name="basemap_explanation">Alle Karten sind zurückhaltend gestaltet, damit das Radar lesbar bleibt.\n\nHell und Dunkel:\nLand, Wasser, Autobahnen und Grenzen, kaum mehr.\n\nOpenStreetMap:\nWie die klassische OpenStreetMap, mit Landnutzung, allen Straßen, Gebäuden und regionalen Grenzen.\n\nCyclOSM (Fahrrad):\nFür draußen: Wälder und Parks in Farbe, Feld- und Radwege eingezeichnet, Autobahnen zurückgenommen.</string>
+    <string name="basemap_explanation">Alle Karten sind zurückhaltend gestaltet, damit das Radar lesbar bleibt.\n\nHell und Dunkel:\nLand, Wasser, Autobahnen und Grenzen, kaum mehr.\n\nOpenStreetMap:\nWie die klassische OpenStreetMap, mit Landnutzung, allen Straßen, Gebäuden und regionalen Grenzen.\n\nCyclOSM (Fahrrad):\nFür draußen: Wälder und Parks in Farbe, Feldwege und Pfade eingezeichnet, Autobahnen zurückgenommen.</string>
     <string name="source_eumetnet">Radar Schweiz, Frankreich, Tschechien, Polen, Belgien, Slowakei, Litauen, Estland, Irland, Kroatien, Dänemark, Niederlande, Finnland, Schweden und Norwegen, darüber bezogen</string>
     <string name="source_mapterhorn">Gelände in der 3D-Karte · offene Höhendaten, meist CC BY 4.0. Tippe für alle Quellen.</string>
     <string name="source_gorbachev">Legenden-Symbole</string>

@@ -10,7 +10,7 @@
     <string name="storm_log_empty">Još nema oluja. Oluja se bilježi kad prijeđe preko lokacije za koju primaš upozorenja na kišu ili preko jednog od tvojih mjesta, ili im se približi na 10 km. Za to obavijesti moraju biti uključene, a lokacija uvijek dopuštena.</string>
     <string name="storm_log_extreme">Ekstremna oluja</string>
     <string name="storm_log_failed">Dnevnik oluja nije moguće učitati.</string>
-    <string name="storm_log_footer">Oluje koje su se približile tvojoj lokaciji ili tvojim mjestima na 10 km, čuvaju se oko 13 mjeseci.</string>
+    <string name="storm_log_footer">Oluje koje su se približile tvojoj lokaciji ili tvojim mjestima na 10 km; čuvaju se oko 13 mjeseci.</string>
     <string name="storm_log_hail">Tuča</string>
     <string name="storm_log_meso">Mezociklone</string>
     <string name="storm_log_moderate">Umjerena oluja</string>
@@ -48,6 +48,6 @@
     <string name="storm_log_unregistered">Oluja se bilježi kad prijeđe preko lokacije za koju primaš upozorenja na kišu. Uključi obavijesti i uvijek dopusti lokaciju.</string>
     <string name="storm_log_weak">Slaba oluja</string>
     <string name="storm_log_when">Kada</string>
-    <string name="storm_log_wipe_pending">Bilježenje je isključeno. Prethodni zapisi još nisu izbrisani. Pokušaj ponovno.</string>
+    <string name="storm_log_wipe_pending">Bilježenje je isključeno. Prethodni unosi još nisu izbrisani. Pokušaj ponovno da dovršiš brisanje.</string>
     <string name="storm_log_yes">Da</string>
 </resources>

@@ -54,8 +54,8 @@
     <string name="level_light">Pioggia debole</string>
     <string name="level_rain">Pioggia</string>
     <string name="level_heavy_rain">Pioggia forte</string>
-    <string name="notifications_explanation">Se vuoi, possiamo avvisarti delle precipitazioni in arrivo sulla tua posizione attuale. Per questo l\'app invia la tua posizione ai nostri server in background.\n\nmeteocool non è un servizio di allerta ufficiale. Le notifiche possono arrivare in ritardo o non arrivare affatto. In caso di maltempo pericoloso, segui le allerte del tuo servizio meteorologico nazionale.</string>
-    <string name="meteorological_details_help">Soglia di intensità:\nAvvisa solo delle precipitazioni previste almeno così intense.\n\nAnticipo dell\'avviso:\nQuanto tempo prima delle precipitazioni vuoi essere avvisato.</string>
+    <string name="notifications_explanation">Se vuoi, possiamo avvisarti delle precipitazioni in arrivo sulla tua posizione attuale. Per questo l\'app invia la tua posizione ai nostri server in background. Usando questa funzione accetti la nostra informativa sulla privacy (vedi sotto).\n\nmeteocool non è un servizio di allerta ufficiale. Le notifiche possono arrivare in ritardo o non arrivare affatto. In caso di maltempo pericoloso, segui le allerte del tuo servizio meteorologico nazionale.</string>
+    <string name="meteorological_details_help">Soglia di intensità:\nAvvisa solo delle precipitazioni previste almeno così intense.\n\nAnticipo dell\'avviso:\nQuanto tempo prima delle precipitazioni vuoi essere avvisato.\n\nUsando le notifiche accetti la nostra informativa sulla privacy (vedi sotto).</string>
     <string name="notification_permissions_title">Controlla i permessi</string>
     <string name="notification_permissions_help">Gli avvisi pioggia richiedono le notifiche e l\'accesso alla posizione. Per ricevere avvisi in movimento con l\'app chiusa, imposta l\'accesso alla posizione su «Consenti sempre» nelle impostazioni. Puoi usare la mappa anche senza questi permessi.</string>
     <string name="notification_sync_failed">Le modifiche alle notifiche non sono arrivate al server. Gli avvisi potrebbero usare ancora le impostazioni precedenti. Controlla la connessione e riapri l\'app per riprovare.</string>
@@ -96,13 +96,13 @@
     <string name="source_meteoswiss">Radar Svizzera · CC BY 4.0, modificato</string>
     <string name="source_meteofrance">Radar Francia · Licence Ouverte 2.0 (Etalab), modificato</string>
     <string name="source_chmi">Radar Cechia · CC BY 4.0, modificato</string>
-    <string name="source_imgw">Radar Polonia · CC BY 4.0. La fonte dei dati è l\'Istituto di meteorologia e gestione delle acque – Istituto nazionale di ricerca (IMGW-PIB). I dati sono stati elaborati da meteocool.</string>
+    <string name="source_imgw">Radar Polonia · CC BY 4.0. La fonte dei dati è l’Istituto di meteorologia e gestione delle acque – Istituto nazionale di ricerca (IMGW-PIB). I dati dell’IMGW-PIB sono stati elaborati da meteocool.</string>
     <string name="source_noaa">Radar Stati Uniti e Canada meridionale · pubblico dominio. Composito, massimo della colonna, top dell\'eco, VIL e volumi 3D dal mosaico MRMS del NOAA NSSL; le scansioni dei singoli radar statunitensi sono prodotti NEXRAD Level III del National Weather Service della NOAA. Dati elaborati da meteocool, quindi non sono i dati originali della NOAA. La NOAA non approva meteocool.</string>
     <string name="source_environment_canada">Radar Canada meridionale, nel mosaico MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
     <string name="source_blitzortung">Fulmini · CC BY-SA 4.0, modificato</string>
     <string name="source_openmeteo">Confronto dei modelli · CC BY 4.0</string>
-    <string name="source_osm">Dati della mappa · ODbL</string>
-    <string name="source_protomaps">Tasselli della mappa</string>
+    <string name="source_osm">Dati della mappa di base · ODbL</string>
+    <string name="source_protomaps">Tasselli della mappa di base</string>
 
     <string name="level_intense_rain">Pioggia sostenuta</string>
     <string name="map_view_explanation">Rotazione della mappa con due dita:\nRuota la mappa con due dita. Se disattivata, il nord resta sempre in alto.\n\nZoom automatico all\'avvio:\nIngrandisce sulla tua posizione ogni volta che l\'app si apre o torna in primo piano. Richiede l\'accesso alla posizione.</string>
@@ -118,7 +118,7 @@
     <string name="open_source_header">Licenze open source</string>
     <string name="open_source_footer">Le licenze di meteocool e del software su cui si basa. Toccane una per leggerla.</string>
     <string name="licence_android_libraries">Librerie Android</string>
-    <string name="licence_pyart">Scale di colori Py-ART</string>
+    <string name="licence_pyart">Scale colori Py-ART</string>
     <string name="licence_web_map">Librerie della mappa web</string>
 
 </resources>

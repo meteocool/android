@@ -48,6 +48,6 @@
     <string name="storm_log_unregistered">Äike logitakse, kui see liigub üle asukoha, mille kohta saad vihmahoiatusi. Lülita teavitused sisse ja luba asukohta alati kasutada.</string>
     <string name="storm_log_weak">Nõrk äike</string>
     <string name="storm_log_when">Millal</string>
-    <string name="storm_log_wipe_pending">Salvestamine on välja lülitatud. Varasemad kirjed pole veel kustutatud. Proovi uuesti.</string>
+    <string name="storm_log_wipe_pending">Logimine on välja lülitatud. Varasemaid kirjeid pole veel kustutatud. Lõpetamiseks proovi uuesti.</string>
     <string name="storm_log_yes">Jah</string>
 </resources>

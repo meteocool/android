@@ -7,7 +7,7 @@
     <string name="storm_log_delete">Elimina registro</string>
     <string name="storm_log_delete_message">Tutte le voci vengono eliminate, comprese quelle dei tuoi luoghi. I temporali successivi verranno registrati di nuovo.</string>
     <string name="storm_log_delete_title">Eliminare il registro dei temporali?</string>
-    <string name="storm_log_empty">Nessun temporale. Viene registrato un temporale quando passa sopra o entro 10 km dalla posizione degli avvisi pioggia o da uno dei tuoi luoghi. Attiva le notifiche e consenti sempre la posizione.</string>
+    <string name="storm_log_empty">Ancora nessun temporale. Viene registrato un temporale quando passa sopra o entro 10 km dalla posizione degli avvisi pioggia o da uno dei tuoi luoghi. Attiva le notifiche e consenti sempre la posizione.</string>
     <string name="storm_log_extreme">Temporale estremo</string>
     <string name="storm_log_failed">Impossibile caricare il registro dei temporali.</string>
     <string name="storm_log_footer">Temporali passati entro 10 km dalla tua posizione o dai tuoi luoghi, conservati per circa 13 mesi.</string>
@@ -38,7 +38,7 @@
     <string name="storm_log_strikes_label">Fulmini entro 10 km</string>
     <string name="storm_log_strong">Temporale forte</string>
     <string name="storm_log_title">Registro dei temporali</string>
-    <string name="storm_log_top_label">Cima dell’eco</string>
+    <string name="storm_log_top_label">Echo top</string>
     <string name="storm_log_track">Percorso del temporale</string>
     <string name="storm_log_turn_off">Disattiva registro</string>
     <string name="storm_log_turn_off_confirm">Disattiva</string>

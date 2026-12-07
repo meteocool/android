@@ -7,13 +7,13 @@
     <string name="widget_current_location">Posizione attuale</string>
     <string name="widget_range">Intervallo</string>
     <string name="widget_area">Area della mappa</string>
-    <string name="widget_overlay">Previsione</string>
+    <string name="widget_overlay">Previsione sovrapposta</string>
     <string name="widget_dial">Quadrante</string>
     <string name="widget_intensity">Intensità</string>
     <string name="widget_show_map">Mostra mappa radar</string>
     <string name="widget_refresh">Aggiorna</string>
     <string name="widget_configure">Configura widget</string>
-    <string name="widget_location_help">Scegli un luogo o la posizione attuale. Servono il permesso e una posizione recente. Apri meteocool se manca. Un widget alto mostra sei luoghi, quelli più piccoli ne mostrano meno.</string>
+    <string name="widget_location_help">Scegli un luogo o usa la posizione attuale. La posizione attuale richiede il permesso e un rilevamento recente; se non è disponibile, apri meteocool. Un widget Luoghi alto mostra fino a sei luoghi; i formati più piccoli ne mostrano meno.</string>
     <string name="widget_search_hint">Città o luogo</string>
     <string name="widget_search">Cerca</string>
     <string name="widget_search_failed">Ricerca dei luoghi non disponibile. Controlla la connessione o usa la posizione attuale.</string>
@@ -43,10 +43,10 @@
         <item>Ultime 2 ore e prossime 2 ore</item>
     </string-array>
     <string-array name="widget_areas">
-        <item>Locale · 40 km</item>
-        <item>Regionale · 150 km</item>
-        <item>Ampia · 400 km</item>
-        <item>Paese · 1,200 km</item>
+        <item>Locale · circa 40 km</item>
+        <item>Regionale · circa 150 km</item>
+        <item>Ampia · circa 400 km</item>
+        <item>Paese · circa 1200 km</item>
     </string-array>
     <string-array name="widget_overlays">
         <item>Solo mappa</item>
@@ -59,11 +59,11 @@
     </string-array>
     <string-array name="widget_intensities">
         <item>Come nell’app</item>
-        <item>Pioviggine</item>
-        <item>Pioggia leggera</item>
-        <item>Pioggia</item>
-        <item>Pioggia intensa</item>
-        <item>Pioggia forte</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
     </string-array>
-    <string name="widget_background_location_help">Per aggiornare la posizione quando meteocool è chiuso, scegli Posizione → Consenti sempre nelle impostazioni Android dell’app. Non occorre attivare gli avvisi di pioggia.</string>
+    <string name="widget_background_location_help">Per aggiornare la posizione attuale quando meteocool è chiuso, scegli Posizione → Consenti sempre nelle impostazioni Android dell’app. Non occorre attivare gli avvisi pioggia.</string>
 </resources>

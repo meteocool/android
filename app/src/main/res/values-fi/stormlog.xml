@@ -38,8 +38,8 @@
     <string name="storm_log_strikes_label">Salamat 10 km:n säteellä</string>
     <string name="storm_log_strong">Voimakas ukkonen</string>
     <string name="storm_log_title">Ukkospäiväkirja</string>
-    <string name="storm_log_top_label">Kaikujen huippu</string>
-    <string name="storm_log_track">Ukkosen kulkureitti</string>
+    <string name="storm_log_top_label">Kaikukorkeus</string>
+    <string name="storm_log_track">Yleiskuva ukkosen reitistä</string>
     <string name="storm_log_turn_off">Laita ukkospäiväkirja pois</string>
     <string name="storm_log_turn_off_confirm">Laita pois</string>
     <string name="storm_log_turn_off_message">Kaikki merkinnät poistetaan palvelimelta, myös paikkojesi. Voit laittaa sen myöhemmin taas päälle.</string>
@@ -48,6 +48,6 @@
     <string name="storm_log_unregistered">Ukkonen kirjataan, kun se kulkee sen sijainnin yli, josta saat sadehälytyksiä. Laita ilmoitukset päälle ja salli sijainti aina.</string>
     <string name="storm_log_weak">Heikko ukkonen</string>
     <string name="storm_log_when">Milloin</string>
-    <string name="storm_log_wipe_pending">Tallennus on pois päältä. Aiempia merkintöjä ei ole vielä poistettu. Yritä uudelleen.</string>
+    <string name="storm_log_wipe_pending">Tallennus on pois päältä. Aiempia merkintöjä ei ole vielä poistettu. Viimeistele poisto yrittämällä uudelleen.</string>
     <string name="storm_log_yes">Kyllä</string>
 </resources>

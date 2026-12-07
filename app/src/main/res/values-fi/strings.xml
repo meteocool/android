@@ -54,8 +54,8 @@
     <string name="level_light">Heikko sade</string>
     <string name="level_rain">Sade</string>
     <string name="level_heavy_rain">Rankkasade</string>
-    <string name="notifications_explanation">Halutessasi voimme varoittaa sinua sateesta, joka on tulossa nykyiseen sijaintiisi. Tätä varten sovellus lähettää sijaintisi taustalla palvelimillemme.\n\nmeteocool ei ole virallinen varoituspalvelu. Ilmoitukset voivat myöhästyä tai jäädä tulematta. Vaarallisella säällä noudata kansallisen sääpalvelusi varoituksia.</string>
-    <string name="meteorological_details_help">Voimakkuuden kynnys:\nIlmoita vain sateesta, jonka odotetaan olevan vähintään näin voimakasta.\n\nEnnakkoaika:\nKuinka paljon ennen sadetta haluat ilmoituksen.</string>
+    <string name="notifications_explanation">Halutessasi voimme varoittaa sinua sateesta, joka on tulossa nykyiseen sijaintiisi. Tätä varten sovellus lähettää sijaintisi taustalla palvelimillemme. Käyttämällä tätä toimintoa hyväksyt tietosuojaselosteemme (ks. alla).\n\nmeteocool ei ole virallinen varoituspalvelu. Ilmoitukset voivat myöhästyä tai jäädä tulematta. Vaarallisella säällä noudata kansallisen sääpalvelusi varoituksia.</string>
+    <string name="meteorological_details_help">Voimakkuuden kynnys:\nIlmoita vain sateesta, jonka odotetaan olevan vähintään näin voimakasta.\n\nEnnakkoaika:\nKuinka paljon ennen sadetta haluat ilmoituksen.\n\nKäyttämällä ilmoituksia hyväksyt tietosuojaselosteemme (ks. alla).</string>
     <string name="notification_permissions_title">Tarkista luvat</string>
     <string name="notification_permissions_help">Sadehälytykset tarvitsevat ilmoitukset ja sijainnin käyttöoikeuden. Jos haluat hälytykset liikkuessasi myös sovelluksen ollessa suljettuna, aseta sijainnin käyttöoikeudeksi asetuksissa \"Salli aina\". Karttaa voit selata ilman näitäkin lupia.</string>
     <string name="notification_sync_failed">Ilmoitusasetusten muutokset eivät menneet perille palvelimelle. Hälytykset saattavat yhä käyttää aiempia asetuksiasi. Tarkista yhteys ja yritä uudelleen avaamalla sovellus uudestaan.</string>
@@ -91,7 +91,7 @@
 
     <!-- Settings: data sources -->
     <string name="data_sources_header">Tietolähteet ja lisenssit</string>
-    <string name="data_sources_footer">Palveluntarjoajat eivät ole suosittaneet meteocoolia eivätkä anna mitään takuuta. Napauta lähdettä nähdäksesi sen lisenssin.</string>
+    <string name="data_sources_footer">Tietojen tarjoajat eivät tue tai suosittele meteocoolia eivätkä anna mitään takuuta. Napauta lähdettä nähdäksesi sen lisenssin.</string>
     <string name="source_dwd">Tutka Saksa, ukkossolut, mesosyklonit, sääkartat, sääasemien havainnot · CC BY 4.0, muokattu</string>
     <string name="source_meteoswiss">Tutka Sveitsi · CC BY 4.0, muokattu</string>
     <string name="source_meteofrance">Tutka Ranska · Licence Ouverte 2.0 (Etalab), muokattu</string>

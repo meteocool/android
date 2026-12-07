@@ -54,8 +54,8 @@
     <string name="level_light">Lett regn</string>
     <string name="level_rain">Regn</string>
     <string name="level_heavy_rain">Kraftig regn</string>
-    <string name="notifications_explanation">Hvis du vil, kan vi varsle deg om nedbør som er på vei mot der du er. Da sender appen posisjonen din til serverne våre i bakgrunnen.\n\nmeteocool er ikke en offisiell varslingstjeneste. Varsler kan komme for sent eller utebli. Følg farevarslene fra din nasjonale værtjeneste ved farlig vær.</string>
-    <string name="meteorological_details_help">Intensitetsgrense:\nVarsle bare om nedbør som ventes å bli minst så kraftig.\n\nVarslingstid:\nHvor lenge før nedbøren du vil få varsel.</string>
+    <string name="notifications_explanation">Hvis du vil, kan vi varsle deg om nedbør som er på vei mot der du er. Da sender appen posisjonen din til serverne våre i bakgrunnen. Når du bruker denne funksjonen, godtar du personvernerklæringen vår (se nedenfor).\n\nmeteocool er ikke en offisiell varslingstjeneste. Varsler kan komme for sent eller utebli. Følg farevarslene fra din nasjonale værtjeneste ved farlig vær.</string>
+    <string name="meteorological_details_help">Intensitetsgrense:\nVarsle bare om nedbør som ventes å bli minst så kraftig.\n\nVarslingstid:\nHvor lenge før nedbøren du vil få varsel.\n\nNår du bruker varslinger, godtar du personvernerklæringen vår (se nedenfor).</string>
     <string name="notification_permissions_title">Sjekk tillatelsene</string>
     <string name="notification_permissions_help">Regnvarsling krever varslinger og tilgang til posisjon. Hvis du vil ha varslinger mens du er på farten og appen er lukket, setter du posisjonstilgangen til «Tillat hele tiden» i Innstillinger. Du kan bruke kartet også uten disse tillatelsene.</string>
     <string name="notification_sync_failed">Endringene i varslingene nådde ikke fram til serveren. Varslingene kan fortsatt bruke de forrige innstillingene dine. Sjekk tilkoblingen og åpne appen på nytt for å prøve igjen.</string>

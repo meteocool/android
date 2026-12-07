@@ -27,7 +27,7 @@
     <string name="source_shmu">Radar Slowakei · CC BY 4.0, bearbeitet</string>
     <string name="source_lhmt">Radar Litauen · CC BY 4.0 / CC BY-SA 4.0, bearbeitet</string>
     <string name="source_kaur">Radar Estland · CC BY 4.0, bearbeitet</string>
-    <string name="source_met_eireann">Radar Irland · Copyright Met Éireann. Quelle: www.met.ie. Veröffentlicht unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Die Daten wurden bearbeitet: von meteocool zusammengesetzt, umprojiziert, von Bodenechos und Rauschen bereinigt und eingefärbt.</string>
+    <string name="source_met_eireann">Radar Irland · Copyright Met Éireann. Quelle: www.met.ie. Veröffentlicht unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Die Daten wurden bearbeitet: von meteocool zusammengesetzt, umprojiziert, von Bodenechos und Störpunkten bereinigt und eingefärbt.</string>
     <string name="source_dhmz">Radar Kroatien · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, bearbeitet, zuletzt zur Scanzeit auf der Karte</string>
     <string name="source_dmi">Radar Dänemark · CC BY 4.0, bearbeitet</string>
     <string name="source_knmi">Radar Niederlande (Den Helder, Herwijnen) · CC BY 4.0, bearbeitet</string>

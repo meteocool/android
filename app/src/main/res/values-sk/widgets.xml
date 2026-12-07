@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_radar">Radarová mapa</string>
+    <string name="widget_forecast">Predpoveď dažďa</string>
+    <string name="widget_clock">Dažďové hodiny</string>
+    <string name="widget_places">Miesta</string>
+    <string name="widget_configure">Nastaviť widget</string>
+    <string name="widget_current_location">Aktuálna poloha</string>
+    <string name="widget_location_help">Vyber miesto alebo použi svoju aktuálnu polohu. Aktuálna poloha potrebuje povolenie polohy a nedávne určenie polohy; ak nie je dostupná, otvor meteocool. Do vysokého widgetu Miesta sa zmestí až šesť miest, v menších sa ich zobrazí menej.</string>
+    <string name="widget_search_hint">Mesto alebo miesto</string>
+    <string name="widget_search">Hľadať</string>
+    <string name="widget_search_failed">Vyhľadávanie miest nie je dostupné. Skontroluj pripojenie alebo použi svoju aktuálnu polohu.</string>
+    <string name="widget_search_empty">Nenašli sa žiadne miesta. Skús mesto a krajinu.</string>
+    <string name="widget_choose_place">Vyber miesto</string>
+    <string name="widget_remove">Odstrániť</string>
+    <string name="widget_range">Časové rozpätie</string>
+    <string name="widget_area">Oblasť mapy</string>
+    <string name="widget_overlay">Predpoveď na mape</string>
+    <string name="widget_dial">Ciferník</string>
+    <string name="widget_intensity">Intenzita</string>
+    <string name="widget_show_map">Zobraziť radarovú mapu</string>
+    <string name="widget_save">Uložiť widget</string>
+    <string name="widget_refresh">Obnoviť</string>
+    <string name="widget_rain_until">Dážď do %1$s</string>
+    <string name="widget_rain_continues">Dážď trvá počas celej predpovede</string>
+    <string name="widget_rain_at">Dážď od %1$s</string>
+    <string name="widget_dry_through">Do %1$s sa dážď neočakáva</string>
+    <string name="widget_unavailable">Údaje o počasí chýbajú alebo sú zastarané</string>
+    <string name="widget_no_location">Poloha nie je dostupná. Otvor meteocool.</string>
+    <string name="widget_as_of">Predpoveď z %1$s · Obnovením zobrazíš aktuálne počasie</string>
+    <string name="widget_refresh_help">Ťuknutím na obnovenie to skúsiš znova</string>
+    <string name="widget_map_description">Zrážkový radar v okolí miesta %1$s</string>
+    <string name="widget_clock_hours">%1$d h</string>
+    <string name="car_rain_status">Dážď na tvojej polohe</string>
+    <string name="car_observation">Najnovšie radarové meranie</string>
+    <string name="car_loading">Načítava sa…</string>
+    <string name="car_location_help">Po zaparkovaní otvor meteocool v telefóne a povoľ prístup k polohe.</string>
+    <string name="car_retry">Skús to znova cez Obnoviť.</string>
+    <string-array name="widget_ranges">
+        <item>Najbližšia hodina</item>
+        <item>Najbližšie 2 hodiny</item>
+        <item>Posledná polhodina a najbližších 90 minút</item>
+        <item>Posledné 2 hodiny a najbližšie 2 hodiny</item>
+    </string-array>
+    <string-array name="widget_areas">
+        <item>Miestna · asi 40 km</item>
+        <item>Regionálna · asi 150 km</item>
+        <item>Široká · asi 400 km</item>
+        <item>Celá krajina · asi 1200 km</item>
+    </string-array>
+    <string-array name="widget_overlays">
+        <item>Len mapa</item>
+        <item>Najbližší dážď</item>
+        <item>Najbližší dážď a graf</item>
+    </string-array>
+    <string-array name="widget_dials">
+        <item>Jedna hodina</item>
+        <item>Dve hodiny</item>
+    </string-array>
+    <string-array name="widget_intensities">
+        <item>Podľa aplikácie</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
+    </string-array>
+    <string name="widget_background_location_help">Ak chceš aktuálnu polohu aktualizovať aj pri zatvorenom meteocool, zvoľ v nastaveniach aplikácie v Androide Poloha → Povoliť vždy. Upozornenia na dážď nemusia byť zapnuté.</string>
+</resources>

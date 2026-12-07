@@ -11,7 +11,7 @@ Wil je droog blijven, of juist een onweersbui volgen? meteocool toont regen en o
 <li>Basiskaarten: systeeminstelling volgen, licht, donker, OpenStreetMap of CyclOSM voor fietsers</li>
 <li>Radar-kleurenschema's, waaronder twee voor kleurenblindheid</li>
 <li>Je locatie op de kaart, die meebeweegt als jij beweegt</li>
-<li>Nederlands, Engels, Duits, Frans, Italiaans, Pools, Tsjechisch, Deens, Zweeds, Noors, Fins, Estisch, Litouws en Kroatisch</li>
+<li>Nederlands, Engels, Duits, Frans, Italiaans, Pools, Tsjechisch, Slowaaks, Deens, Zweeds, Noors, Fins, Estisch, Litouws en Kroatisch</li>
 </ul>
 
 Regenmeldingen, het seintje voordat de regen bij je is, hebben de pushdienst van Google nodig en zitten alleen in de versie uit Google Play.

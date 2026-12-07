@@ -11,7 +11,7 @@ Etkö halua kastua, vai haluatko seurata ukkosta? meteocool näyttää sateet ja
 <li>Taustakartat: järjestelmän mukaan, vaalea, tumma, OpenStreetMap tai pyöräilyyn CyclOSM</li>
 <li>Tutkan väriasteikot, joista kaksi värinäön poikkeamia varten</li>
 <li>Sijaintisi kartalla, seuraa liikkuessasi</li>
-<li>Suomi, englanti, saksa, ranska, italia, puola, tšekki, hollanti, tanska, ruotsi, norja, viro, liettua ja kroatia</li>
+<li>Suomi, englanti, saksa, ranska, italia, puola, tšekki, slovakki, hollanti, tanska, ruotsi, norja, viro, liettua ja kroatia</li>
 </ul>
 
 Sadehälytykset eli ilmoitukset ennen kuin sade ehtii luoksesi tarvitsevat Googlen push-palvelun, ja ne ovat vain Google Play -versiossa.

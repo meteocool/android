@@ -18,7 +18,7 @@ platform integrations below.
 | Map sharing, screenshot sharing, map links | Native Android share sheet and capture callback; verified HTTPS links and `meteocool://map` links. |
 | Radar data credits and logo confetti | Native settings credits and a three-tap animation respecting disabled system animations. |
 
-New controls use the same 14 app languages as the existing Android interface.
+New controls use the same 15 app languages as the existing Android interface.
 Storm logging requires push registration and is therefore available in the
 Google Play build. Its collection defaults to off. Alert history and widget
 locations are excluded from Android backups.

@@ -11,7 +11,7 @@ Vous ne voulez pas être mouillé, ou vous voulez suivre un orage ? meteocool mo
 <li>Fonds de carte : suivre le système, clair, sombre, OpenStreetMap ou CyclOSM pour le vélo</li>
 <li>Palettes de couleurs radar, dont deux pour le daltonisme</li>
 <li>Votre position sur la carte, suivie pendant vos déplacements</li>
-<li>Français, allemand, anglais, italien, polonais, tchèque, néerlandais, danois, suédois, norvégien, finnois, estonien, lituanien et croate</li>
+<li>Français, allemand, anglais, italien, polonais, tchèque, slovaque, néerlandais, danois, suédois, norvégien, finnois, estonien, lituanien et croate</li>
 </ul>
 
 Les alertes pluie, l'avertissement avant que la pluie ne vous atteigne, nécessitent le service push de Google et ne sont disponibles que dans la version Google Play.

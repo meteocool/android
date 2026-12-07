@@ -11,7 +11,7 @@ Vill du slippa bli blöt, eller vill du följa ett åskväder? meteocool visar r
 <li>Bakgrundskartor: följ systemet, ljus, mörk, OpenStreetMap eller CyclOSM för cykling</li>
 <li>Färgskalor för radarn, varav två för nedsatt färgseende</li>
 <li>Din plats på kartan, som följs medan du rör dig</li>
-<li>Svenska, engelska, tyska, franska, italienska, polska, tjeckiska, nederländska, danska, norska, finska, estniska, litauiska och kroatiska</li>
+<li>Svenska, engelska, tyska, franska, italienska, polska, tjeckiska, slovakiska, nederländska, danska, norska, finska, estniska, litauiska och kroatiska</li>
 </ul>
 
 Regnvarningar, aviseringen innan regnet når dig, kräver Googles pushtjänst och finns bara i versionen från Google Play.

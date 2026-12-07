@@ -54,8 +54,8 @@
     <string name="level_light">Slaba kiša</string>
     <string name="level_rain">Kiša</string>
     <string name="level_heavy_rain">Jaka kiša</string>
-    <string name="notifications_explanation">Ako želiš, možemo te upozoriti na oborinu koja se približava tvojoj trenutačnoj lokaciji. Za to aplikacija u pozadini šalje tvoju lokaciju našim poslužiteljima.\n\nmeteocool nije službena služba za upozorenja. Obavijesti mogu kasniti ili izostati. Kod opasnog vremena prati upozorenja svoje nacionalne meteorološke službe.</string>
-    <string name="meteorological_details_help">Prag jačine:\nObavijesti samo o oborini za koju se očekuje da će biti barem ovoliko jaka.\n\nObavijest unaprijed:\nKoliko prije oborine želiš dobiti obavijest.</string>
+    <string name="notifications_explanation">Ako želiš, možemo te upozoriti na oborinu koja se približava tvojoj trenutačnoj lokaciji. Za to aplikacija u pozadini šalje tvoju lokaciju našim poslužiteljima. Korištenjem ove funkcije prihvaćaš naša pravila privatnosti (vidi dolje).\n\nmeteocool nije službena služba za upozorenja. Obavijesti mogu kasniti ili izostati. Kod opasnog vremena prati upozorenja svoje nacionalne meteorološke službe.</string>
+    <string name="meteorological_details_help">Prag jačine:\nObavijesti samo o oborini za koju se očekuje da će biti barem ovoliko jaka.\n\nObavijest unaprijed:\nKoliko prije oborine želiš dobiti obavijest.\n\nKorištenjem obavijesti prihvaćaš naša pravila privatnosti (vidi dolje).</string>
     <string name="notification_permissions_title">Provjeri dopuštenja</string>
     <string name="notification_permissions_help">Upozorenja na kišu trebaju obavijesti i pristup lokaciji. Za upozorenja dok se krećeš, a aplikacija je zatvorena, u Postavkama postavi pristup lokaciji na „Dopusti cijelo vrijeme”. Kartu možeš pregledavati i bez tih dopuštenja.</string>
     <string name="notification_sync_failed">Promjene obavijesti nisu stigle do poslužitelja. Upozorenja možda još koriste tvoje prethodne postavke. Provjeri vezu i ponovno otvori aplikaciju da pokušaš opet.</string>

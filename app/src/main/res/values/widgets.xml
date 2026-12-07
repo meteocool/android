@@ -59,11 +59,11 @@
     </string-array>
     <string-array name="widget_intensities">
         <item>As in the app</item>
-        <item>Drizzle</item>
-        <item>Light rain</item>
-        <item>Rain</item>
-        <item>Intense rain</item>
-        <item>Heavy rain</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">For current-location updates while meteocool is closed, choose Location → Allow all the time in Android app settings. Rain alerts do not need to be enabled.</string>
 </resources>

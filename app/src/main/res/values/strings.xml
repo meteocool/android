@@ -57,8 +57,8 @@
     <string name="level_light">Light rain</string>
     <string name="level_rain">Rain</string>
     <string name="level_heavy_rain">Heavy rain</string>
-    <string name="notifications_explanation">If you like, we can warn you about precipitation coming to your current location. For this, the app sends your location to our servers in the background.\n\nmeteocool is not an official warning service. Alerts can be late or missing. For severe weather, follow your national weather service\'s warnings.</string>
-    <string name="meteorological_details_help">Intensity Threshold:\nNotify only about precipitation expected to be at least this intense.\n\nNotification Timeframe:\nHow far ahead of the precipitation you want to be notified.</string>
+    <string name="notifications_explanation">If you like, we can warn you about precipitation coming to your current location. For this, the app sends your location to our servers in the background. By using this feature, you agree to our privacy policy (see below).\n\nmeteocool is not an official warning service. Alerts can be late or missing. For severe weather, follow your national weather service\'s warnings.</string>
+    <string name="meteorological_details_help">Intensity Threshold:\nNotify only about precipitation expected to be at least this intense.\n\nNotification Timeframe:\nHow far ahead of the precipitation you want to be notified.\n\nBy using notifications, you agree to our privacy policy (see below).</string>
     <string name="notification_permissions_title">Check Permissions</string>
     <string name="notification_permissions_help">Rain alerts need notifications and location access. For alerts as you move while the app is closed, set location access to \"Allow all the time\" in Settings. You can still browse the map without these permissions.</string>
     <string name="notification_sync_failed">Notification changes could not reach the server. Alerts may still use your previous settings. Check your connection and reopen the app to retry.</string>

@@ -31,7 +31,7 @@
     <string name="tell_me_before_it_rains">Ostrzeż mnie przed deszczem!</string>
     <string name="onboarding_settings_footnote">Możesz to zmienić w każdej chwili w ustawieniach.</string>
     <string name="background_location_title">Ostrzeżenia przy zamkniętym meteocool</string>
-    <string name="background_location_rationale">Ostrzeżenia przed deszczem sprawdzają twoją lokalizację, gdy meteocool jest zamknięte, mniej więcej co 15 minut. Na następnym ekranie wybierz „Zezwalaj zawsze”.\n\nBez tego ostrzeżenia działają tylko wtedy, gdy aplikacja jest otwarta.</string>
+    <string name="background_location_rationale">Ostrzeżenia przed deszczem sprawdzają twoją lokalizację, gdy meteocool jest zamknięte, mniej więcej co 15 minut. Na następnym ekranie wybierz „Zawsze zezwalaj”.\n\nBez tego ostrzeżenia działają tylko wtedy, gdy aplikacja jest otwarta.</string>
 
     <!-- Map -->
     <string name="map_layers">Warstwy mapy</string>
@@ -54,11 +54,11 @@
     <string name="level_light">Słaby deszcz</string>
     <string name="level_rain">Deszcz</string>
     <string name="level_heavy_rain">Silny deszcz</string>
-    <string name="notifications_explanation">Jeśli chcesz, możemy ostrzegać cię przed opadami zbliżającymi się do miejsca, w którym jesteś. W tym celu aplikacja wysyła w tle twoją lokalizację na nasze serwery.\n\nmeteocool nie jest oficjalnym serwisem ostrzegawczym. Powiadomienia mogą przyjść z opóźnieniem lub wcale. Przy groźnej pogodzie kieruj się ostrzeżeniami krajowej służby meteorologicznej.</string>
-    <string name="meteorological_details_help">Próg intensywności:\nOstrzega tylko przed opadami, które mają być co najmniej tak intensywne.\n\nWyprzedzenie ostrzeżenia:\nIle czasu przed opadami chcesz dostać ostrzeżenie.</string>
+    <string name="notifications_explanation">Jeśli chcesz, możemy ostrzegać cię przed opadami zbliżającymi się do miejsca, w którym jesteś. W tym celu aplikacja wysyła w tle twoją lokalizację na nasze serwery. Korzystając z tej funkcji, akceptujesz naszą politykę prywatności (patrz niżej).\n\nmeteocool nie jest oficjalnym serwisem ostrzegawczym. Powiadomienia mogą przyjść z opóźnieniem lub wcale. Przy groźnej pogodzie kieruj się ostrzeżeniami krajowej służby meteorologicznej.</string>
+    <string name="meteorological_details_help">Próg intensywności:\nOstrzega tylko przed opadami, które mają być co najmniej tak intensywne.\n\nWyprzedzenie ostrzeżenia:\nIle czasu przed opadami chcesz dostać ostrzeżenie.\n\nKorzystając z powiadomień, akceptujesz naszą politykę prywatności (patrz niżej).</string>
     <string name="notification_permissions_title">Sprawdź uprawnienia</string>
-    <string name="notification_permissions_help">Ostrzeżenia przed deszczem wymagają powiadomień i dostępu do lokalizacji. Aby dostawać ostrzeżenia w drodze przy zamkniętej aplikacji, ustaw w ustawieniach dostęp do lokalizacji na „Zezwalaj zawsze”. Z mapy możesz korzystać także bez tych uprawnień.</string>
-    <string name="notification_sync_failed">Nie udało się wysłać zmian powiadomień na serwer. Ostrzeżenia mogą nadal używać poprzednich ustawień. Sprawdź połączenie i otwórz aplikację ponownie.</string>
+    <string name="notification_permissions_help">Ostrzeżenia przed deszczem wymagają powiadomień i dostępu do lokalizacji. Aby dostawać ostrzeżenia w drodze przy zamkniętej aplikacji, ustaw w ustawieniach dostęp do lokalizacji na „Zawsze zezwalaj”. Z mapy możesz korzystać także bez tych uprawnień.</string>
+    <string name="notification_sync_failed">Zmiany powiadomień nie dotarły do serwera. Ostrzeżenia mogą nadal używać poprzednich ustawień. Sprawdź połączenie i otwórz aplikację ponownie, aby spróbować jeszcze raz.</string>
 
     <!-- Settings: map -->
     <string name="settings_map_view">Mapa</string>
@@ -112,7 +112,7 @@
     <string name="source_mapterhorn">Ukształtowanie terenu w mapie 3D · otwarte dane wysokościowe, głównie CC BY 4.0. Dotknij, aby zobaczyć wszystkie źródła.</string>
     <string name="source_gorbachev">Ikony legendy</string>
     <string name="location_permission_downgraded_title">Ostrzeżenia przed deszczem nie podążają za tobą</string>
-    <string name="location_permission_downgraded_body">meteocool może używać twojej lokalizacji tylko wtedy, gdy jest otwarte, więc ostrzeżenia dotyczą miejsca, w którym ostatnio je otwarto. Aby dostawać ostrzeżenia tam, gdzie jesteś, ustaw w ustawieniach dostęp do lokalizacji na „Zezwalaj zawsze”.</string>
+    <string name="location_permission_downgraded_body">meteocool może używać twojej lokalizacji tylko wtedy, gdy jest otwarte, więc ostrzeżenia dotyczą miejsca, w którym ostatnio je otwarto. Aby dostawać ostrzeżenia tam, gdzie jesteś, ustaw w ustawieniach dostęp do lokalizacji na „Zawsze zezwalaj”.</string>
     <string name="map_share">Udostępnij</string>
     <string name="show_radar">Pokaż mapę radarową</string>
     <string name="open_source_header">Licencje open source</string>

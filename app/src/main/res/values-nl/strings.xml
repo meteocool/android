@@ -54,8 +54,8 @@
     <string name="level_light">Lichte regen</string>
     <string name="level_rain">Regen</string>
     <string name="level_heavy_rain">Zware regen</string>
-    <string name="notifications_explanation">Als je wilt, waarschuwen we je voor neerslag die op je huidige locatie afkomt. Daarvoor stuurt de app je locatie op de achtergrond naar onze servers.\n\nmeteocool is geen officiële waarschuwingsdienst. Meldingen kunnen te laat komen of uitblijven. Volg bij gevaarlijk weer de waarschuwingen van je nationale weerdienst.</string>
-    <string name="meteorological_details_help">Drempelwaarde:\nAlleen een melding bij neerslag die naar verwachting minstens zo hevig is.\n\nTijd vooraf:\nHoe lang voor de neerslag je een melding wilt krijgen.</string>
+    <string name="notifications_explanation">Als je wilt, waarschuwen we je voor neerslag die op je huidige locatie afkomt. Daarvoor stuurt de app je locatie op de achtergrond naar onze servers. Door deze functie te gebruiken ga je akkoord met ons privacybeleid (zie hieronder).\n\nmeteocool is geen officiële waarschuwingsdienst. Meldingen kunnen te laat komen of uitblijven. Volg bij gevaarlijk weer de waarschuwingen van je nationale weerdienst.</string>
+    <string name="meteorological_details_help">Drempelwaarde:\nAlleen een melding bij neerslag die naar verwachting minstens zo hevig is.\n\nTijd vooraf:\nHoe lang voor de neerslag je een melding wilt krijgen.\n\nDoor meldingen te gebruiken ga je akkoord met ons privacybeleid (zie hieronder).</string>
     <string name="notification_permissions_title">Toestemmingen controleren</string>
     <string name="notification_permissions_help">Regenmeldingen hebben meldingen en locatietoegang nodig. Wil je onderweg meldingen terwijl de app gesloten is, zet locatietoegang dan in Instellingen op \"Altijd toestaan\". De kaart kun je ook zonder deze toestemmingen gebruiken.</string>
     <string name="notification_sync_failed">De wijzigingen in je meldingen konden de server niet bereiken. Meldingen gebruiken mogelijk nog je vorige instellingen. Controleer je verbinding en open de app opnieuw om het nog eens te proberen.</string>

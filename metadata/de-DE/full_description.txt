@@ -7,14 +7,14 @@ Du willst nicht nass werden oder ein Gewitter verfolgen? meteocool zeigt Regen u
 <li>Blitze live, von Blitzortung.org</li>
 <li>Gewitterzellen, mit 3D-Radaransicht für jede einzelne</li>
 <li>Niederschlagsarten, wie das Radar sie erkennt</li>
-<li>Regenvorhersage für Deinen Standort im Vergleich mehrerer Wettermodelle</li>
+<li>Regenvorhersage für deinen Standort im Vergleich mehrerer Wettermodelle</li>
 <li>Basiskarten: wie System, hell, dunkel, OpenStreetMap oder CyclOSM zum Radfahren</li>
 <li>Radar-Farbschemata, darunter zwei für Farbsehschwäche</li>
 <li>Dein Standort auf der Karte, auf Wunsch mitverfolgt</li>
-<li>Deutsch, Englisch, Französisch, Italienisch, Polnisch, Tschechisch, Niederländisch, Dänisch, Schwedisch, Norwegisch, Finnisch, Estnisch, Litauisch und Kroatisch</li>
+<li>Deutsch, Englisch, Französisch, Italienisch, Polnisch, Tschechisch, Slowakisch, Niederländisch, Dänisch, Schwedisch, Norwegisch, Finnisch, Estnisch, Litauisch und Kroatisch</li>
 </ul>
 
-Regenwarnungen, der Hinweis bevor der Regen bei Dir ankommt, brauchen Googles Push-Dienst und gibt es nur in der Google-Play-Version.
+Regenwarnungen, der Hinweis bevor der Regen bei dir ankommt, brauchen Googles Push-Dienst und gibt es nur in der Google-Play-Version.
 
 meteocool ist Open Core und wird von Freiwilligen in ihrer Freizeit entwickelt und betrieben. Diese App ist quelloffen (AGPL-3.0), kostenlos und werbefrei.
 

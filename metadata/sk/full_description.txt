@@ -1,0 +1,21 @@
+Nechceš zmoknúť alebo chceš sledovať búrku? meteocool ukazuje dážď a búrky v reálnom čase a kam smerujú ďalej.
+
+<b>Funkcie</b>
+<ul>
+<li>Radar naživo, aktualizovaný každých pár minút: Nemecko, Švajčiarsko, Francúzsko, Česko, Poľsko, Belgicko, Slovensko, Litva, Estónsko, Írsko, Chorvátsko, Dánsko, Holandsko, Fínsko, Švédsko, Nórsko a Spojené štáty</li>
+<li>Nowcast: sleduj, kam sa dážď presunie v najbližších 2 hodinách. Podľa našich skúseností je prvých 45 minút celkom presných</li>
+<li>Blesky naživo z Blitzortung.org</li>
+<li>Búrkové bunky, každá s 3D radarovým pohľadom</li>
+<li>Typy zrážok, ako ich vidí radar</li>
+<li>Predpoveď dažďa pre tvoju polohu s porovnaním viacerých modelov počasia</li>
+<li>Podkladové mapy: podľa systému, svetlá, tmavá, OpenStreetMap alebo CyclOSM pre cyklistov</li>
+<li>Farebné škály radaru vrátane dvoch vhodných pri poruche farbocitu</li>
+<li>Tvoja poloha na mape, sledovaná, aj keď sa pohybuješ</li>
+<li>Angličtina, nemčina, francúzština, taliančina, poľština, čeština, slovenčina, holandčina, dánčina, švédčina, nórčina, fínčina, estónčina, litovčina a chorvátčina</li>
+</ul>
+
+Upozornenia na dážď, teda notifikácia skôr, než k tebe dážď dorazí, potrebujú push službu Googlu a sú len vo verzii z Google Play.
+
+meteocool je open core, vytvárajú a prevádzkujú ho dobrovoľníci vo voľnom čase. Táto aplikácia je open source (AGPL-3.0), bezplatná a bez reklám.
+
+Radarové údaje od DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway a NOAA; aplikácia uvádza každý zdroj a jeho licenciu v Nastaveniach.
