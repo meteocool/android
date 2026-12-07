@@ -12,6 +12,7 @@
     <string name="change_in_settings">In Einstellungen ändern</string>
     <string name="title_settings">Einstellungen</string>
     <string name="version_label">Version: %1$s</string>
+    <string name="tagline">Das offene Regenradar</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Willkommen bei meteocool</string>

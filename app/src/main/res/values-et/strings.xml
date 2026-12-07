@@ -12,6 +12,7 @@
     <string name="change_in_settings">Muuda seadetes</string>
     <string name="title_settings">Seaded</string>
     <string name="version_label">Versioon: %1$s</string>
+    <string name="tagline">Avatud sademeradar</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Tere tulemast meteocooli</string>

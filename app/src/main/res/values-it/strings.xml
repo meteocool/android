@@ -12,6 +12,7 @@
     <string name="change_in_settings">Modifica nelle impostazioni</string>
     <string name="title_settings">Impostazioni</string>
     <string name="version_label">Versione: %1$s</string>
+    <string name="tagline">Il radar pioggia aperto</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Benvenuto in meteocool</string>

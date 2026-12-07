@@ -12,6 +12,7 @@
     <string name="change_in_settings">Keisti nustatymuose</string>
     <string name="title_settings">Nustatymai</string>
     <string name="version_label">Versija: %1$s</string>
+    <string name="tagline">Atviras kritulių radaras</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Sveiki atvykę į meteocool</string>

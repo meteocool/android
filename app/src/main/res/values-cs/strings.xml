@@ -12,6 +12,7 @@
     <string name="change_in_settings">Změnit v nastavení</string>
     <string name="title_settings">Nastavení</string>
     <string name="version_label">Verze: %1$s</string>
+    <string name="tagline">Otevřený srážkový radar</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Vítej v meteocool</string>

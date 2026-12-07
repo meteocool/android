@@ -30,7 +30,6 @@ import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
-import com.google.gson.Gson
 import com.meteocool.BuildConfig
 import com.meteocool.R
 import com.meteocool.app.app
@@ -47,67 +46,25 @@ import com.meteocool.stormlog.StormLogActivity
 import com.meteocool.experimental.FlashToBangActivity
 import com.meteocool.experimental.ARStormActivity
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import java.util.Locale
 
 /**
- * The settings, shown in the map's drawer: rain alerts, the map's
- * appearance, about, and the data sources the map credits.
+ * The settings, in [SettingsActivity]: rain alerts, the map's
+ * appearance and about, which leads to the data sources the map credits
+ * ([DataSourcesFragment]) and the software licences ([LicencesFragment]).
  */
 class SettingsFragment : PreferenceFragmentCompat() {
 
-    private class DataSource(val name: String, @param:StringRes val detail: Int, val url: String)
-
-    /** One entry of assets/licences.json: the notice a piece of software's licence asks to reproduce. */
-    private class Licence(val name: String, val licence: String, val text: String)
-
     companion object {
+        /**
+         * A preference key: the fragment shows only the section (top-level
+         * category) holding it, a tablet's detail pane. Without it, all of them.
+         */
+        const val ARG_SECTION = "section"
+
         private const val GITHUB_URL = "https://github.com/meteocool/android"
         private const val PRIVACY_URL = "https://meteocool.com/privacy.html"
         private const val SUPPORT_EMAIL = "support@meteocool.com"
-
-        /**
-         * The app hides the web map's attribution, so this list is the only
-         * credit. Keep it in step with core's layers/attributions.ts and the
-         * imprint's #data section.
-         */
-        private val DATA_SOURCES = listOf(
-            DataSource("© Deutscher Wetterdienst (DWD)", R.string.source_dwd, "https://www.dwd.de/EN/service/copyright/copyright_node.html"),
-            DataSource("© MeteoSwiss", R.string.source_meteoswiss, "https://opendatadocs.meteoswiss.ch/general/terms-of-use"),
-            DataSource("© Météo-France", R.string.source_meteofrance, "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"),
-            DataSource("© Český hydrometeorologický ústav (ČHMÚ)", R.string.source_chmi, "https://www.chmi.cz/o-chmu/caste-dotazy-faq/open-data"),
-            DataSource("© IMGW-PIB", R.string.source_imgw, "https://danepubliczne.imgw.pl/regulations"),
-            DataSource("© RMI", R.string.source_rmi, "https://opendata.meteo.be/termsandconditions"),
-            DataSource("© VMM", R.string.source_vmm, "https://creativecommons.org/licenses/by/4.0/"),
-            DataSource("© SHMÚ", R.string.source_shmu, "https://opendata.shmu.sk/README.txt"),
-            DataSource("© LHMT", R.string.source_lhmt, "https://api.meteo.lt/"),
-            DataSource("© Keskkonnaagentuur", R.string.source_kaur, "https://keskkonnaportaal.ee/et/avaandmed/meteoroloogiliste-radarite-andmestik"),
-            DataSource("© Met Éireann", R.string.source_met_eireann, "https://www.met.ie/about-us/specialised-services/open-data"),
-            DataSource("© DHMZ", R.string.source_dhmz, "https://klima.hr/razno/katalog_i_cjenikDHMZ.pdf"),
-            DataSource("© DMI", R.string.source_dmi, "https://www.dmi.dk/friedata/dokumentation/terms-of-use"),
-            DataSource("© KNMI", R.string.source_knmi, "https://creativecommons.org/licenses/by/4.0/"),
-            DataSource("© FMI", R.string.source_fmi, "https://en.ilmatieteenlaitos.fi/open-data-licence"),
-            DataSource("© SMHI", R.string.source_smhi, "https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning"),
-            DataSource("© MET Norway", R.string.source_met_norway, "https://www.met.no/en/free-meteorological-data/Licensing-and-crediting"),
-            DataSource("EUMETNET Open Radar Data", R.string.source_eumetnet, "https://eumetnet.github.io/openradardata-documentation/"),
-            DataSource("NOAA/NWS, NOAA/NSSL MRMS", R.string.source_noaa, "https://www.weather.gov/disclaimer"),
-            // MRMS takes in Canada's radars; NOAA's terms give the credit's wording, so its sentence stays in English everywhere.
-            DataSource("Environment Canada", R.string.source_environment_canada, "https://www.canada.ca/en/environment-climate-change.html"),
-            DataSource("© Blitzortung.org", R.string.source_blitzortung, "https://www.blitzortung.org/en/contact.php"),
-            DataSource("© Open-Meteo.com", R.string.source_openmeteo, "https://open-meteo.com/en/licence"),
-            DataSource("© OpenStreetMap contributors", R.string.source_osm, "https://www.openstreetmap.org/copyright"),
-            DataSource("© Protomaps", R.string.source_protomaps, "https://protomaps.com"),
-            DataSource("© Mapterhorn", R.string.source_mapterhorn, "https://mapterhorn.com/attribution"),
-            DataSource("Freepik", R.string.source_freepik, "https://www.freepik.com"),
-            DataSource("Vitaly Gorbachev · Freepik", R.string.source_gorbachev, "https://www.freepik.com/author/vitaly-gorbachev"),
-        )
-
-        /** The names in assets/licences.json (scripts/licences.py) that are translated. */
-        private val LICENCE_NAMES = mapOf(
-            "Android Libraries" to R.string.licence_android_libraries,
-            "Py-ART Colour Maps" to R.string.licence_pyart,
-            "Web Map Libraries" to R.string.licence_web_map,
-        )
     }
 
     private val prefs get() = requireContext().app.prefs
@@ -144,13 +101,23 @@ class SettingsFragment : PreferenceFragmentCompat() {
         setUpNotifications()
         setUpMap()
         setUpAbout()
-        setUpDataSources()
-        setUpLicences()
         findPreference<Preference>("past_alerts")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), PastAlertsActivity::class.java)); true }
         findPreference<Preference>("rain_status")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), RainStatusActivity::class.java)); true }
         findPreference<Preference>("storm_log")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), StormLogActivity::class.java)); true }
         findPreference<Preference>("flash_bang")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), FlashToBangActivity::class.java)); true }
         findPreference<Preference>("ar_storm")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), ARStormActivity::class.java)); true }
+        arguments?.getString(ARG_SECTION)?.let { showOnlySection(it) }
+    }
+
+    /** Hides every top-level entry but the one holding [key]; the logo goes too, as the sections list shows it. */
+    private fun showOnlySection(key: String) {
+        val screen = preferenceScreen
+        var section: Preference = findPreference(key) ?: return
+        while (section.parent != null && section.parent !== screen) section = section.parent!!
+        for (i in 0 until screen.preferenceCount) {
+            val entry = screen.getPreference(i)
+            if (entry !== section) entry.isVisible = false
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -518,67 +485,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok) { _, _ -> MeteocoolEnvironment.select(selection, prefs) }
             .show()
-    }
-
-    /* ---- data sources --------------------------------------------------- */
-
-    private fun setUpDataSources() {
-        val category = findPreference<PreferenceCategory>("data_sources") ?: return
-        val context = preferenceManager.context
-        DATA_SOURCES.forEach { source ->
-            category.addPreference(Preference(context).apply {
-                title = source.name
-                setSummary(source.detail)
-                isIconSpaceReserved = false
-                isSingleLineTitle = false
-                setOnPreferenceClickListener { open(source.url) }
-            })
-        }
-        category.addPreference(Preference(context).apply {
-            layoutResource = R.layout.preference_footer
-            setSummary(R.string.data_sources_footer)
-            isSelectable = false
-        })
-    }
-
-    /* ---- open-source licences ------------------------------------------- */
-
-    /** Settings ends with the licences, from assets/licences.json, which scripts/licences.py writes. */
-    private fun setUpLicences() {
-        val category = findPreference<PreferenceCategory>("licences") ?: return
-        val context = preferenceManager.context
-        val licences = try {
-            context.assets.open("licences.json").bufferedReader().use {
-                Gson().fromJson(it, Array<Licence>::class.java).toList()
-            }
-        } catch (e: Exception) {
-            Timber.e(e, "licences.json missing or malformed")
-            emptyList()
-        }
-        licences.forEach { licence ->
-            category.addPreference(Preference(context).apply {
-                title = LICENCE_NAMES[licence.name]?.let { getString(it) } ?: licence.name
-                summary = licence.licence
-                isIconSpaceReserved = false
-                isSingleLineTitle = false
-                setOnPreferenceClickListener {
-                    showLicence(title.toString(), licence.text)
-                    true
-                }
-            })
-        }
-        category.addPreference(Preference(context).apply {
-            layoutResource = R.layout.preference_footer
-            setSummary(R.string.open_source_footer)
-            isSelectable = false
-        })
-    }
-
-    private fun showLicence(title: String, text: String) {
-        val builder = MaterialAlertDialogBuilder(requireContext())
-        val view = LayoutInflater.from(builder.context).inflate(R.layout.dialog_licence, null)
-        view.findViewById<TextView>(R.id.text).text = text
-        builder.setTitle(title).setView(view).setPositiveButton(android.R.string.ok, null).show()
     }
 
     private fun open(url: String): Boolean = launch(Intent(Intent.ACTION_VIEW, url.toUri()))

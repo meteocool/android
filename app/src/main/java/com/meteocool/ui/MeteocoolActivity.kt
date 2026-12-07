@@ -7,24 +7,19 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.GravityCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
-import androidx.drawerlayout.widget.DrawerLayout
-import com.meteocool.BuildConfig
 import com.meteocool.R
 import com.meteocool.app.app
 import com.meteocool.databinding.ActivityMeteocoolBinding
 import com.meteocool.location.LocationPermissionWarning
 import com.meteocool.notifications.Notifications
+import com.meteocool.preferences.SettingsActivity
 import com.meteocool.ui.map.MapViewModel
 import com.meteocool.ui.map.SharedLink
 import com.meteocool.ui.map.WebFragment
 import com.meteocool.ui.onboarding.OnboardingActivity
 
 /**
- * The map, with the settings in a drawer.
+ * The map. Settings is a screen of its own, [SettingsActivity].
  */
 class MeteocoolActivity : AppCompatActivity() {
 
@@ -35,10 +30,9 @@ class MeteocoolActivity : AppCompatActivity() {
     private var locationWarning: Dialog? = null
     private var acknowledgedNotificationTap = false
 
-    /** Settings, even part-way open, or the location warning is over the map. */
+    /** The location warning is over the map. */
     val coversMap: Boolean
-        get() = binding.drawerLayout.isDrawerVisible(GravityCompat.START) ||
-            locationWarning?.isShowing == true
+        get() = locationWarning?.isShowing == true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -53,18 +47,9 @@ class MeteocoolActivity : AppCompatActivity() {
         binding = ActivityMeteocoolBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.drawerHeader.appVersion.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.drawer) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            view.updatePadding(left = bars.left, top = bars.top, bottom = bars.bottom)
-            insets
-        }
-
         val back = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when {
-                    binding.drawerLayout.isDrawerOpen(GravityCompat.START) ->
-                        binding.drawerLayout.closeDrawer(GravityCompat.START)
                     mapFragment()?.goBack() == true -> Unit
                     else -> {
                         isEnabled = false
@@ -75,13 +60,6 @@ class MeteocoolActivity : AppCompatActivity() {
             }
         }
         onBackPressedDispatcher.addCallback(this, back)
-        // The map owns horizontal drags; the drawer opens from the settings button.
-        binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
-        binding.drawerLayout.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
-            override fun onDrawerClosed(drawerView: android.view.View) {
-                binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
-            }
-        })
 
         if (savedInstanceState == null) {
             handleNotificationTap(intent)
@@ -115,14 +93,11 @@ class MeteocoolActivity : AppCompatActivity() {
     private fun mapFragment(): WebFragment? = supportFragmentManager.findFragmentById(R.id.map) as? WebFragment
 
     fun openSettings() {
-        binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
-        binding.drawerLayout.openDrawer(GravityCompat.START)
+        startActivity(SettingsActivity.intent(this))
     }
 
     fun openDataLicences() {
-        openSettings()
-        (supportFragmentManager.findFragmentById(R.id.settingsContainer) as? com.meteocool.preferences.SettingsFragment)
-            ?.scrollToPreference("data_sources")
+        startActivity(SettingsActivity.intent(this, page = "data_sources"))
     }
 
     override fun onStart() {

@@ -12,6 +12,7 @@
     <string name="change_in_settings">Promijeni u Postavkama</string>
     <string name="title_settings">Postavke</string>
     <string name="version_label">Verzija: %1$s</string>
+    <string name="tagline">Otvoreni radar oborina</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Dobro došli u meteocool</string>

@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Phones show it all in one list. Tablets show each keyed category as a page
+  of its own, beside a list of them (SettingsSectionsFragment).
+-->
 <androidx.preference.PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+            app:iconSpaceReserved="false"
+            app:key="header"
+            app:layout="@layout/settings_header"
+            app:selectable="false" />
 
     <PreferenceCategory
             app:key="notifications_category"
@@ -48,7 +58,7 @@
                 app:singleLineTitle="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/weather_tools" app:iconSpaceReserved="false">
+    <PreferenceCategory app:key="weather_tools" app:title="@string/weather_tools" app:iconSpaceReserved="false">
         <Preference app:key="rain_status" app:title="@string/rain_monitor" app:iconSpaceReserved="false" />
         <Preference app:key="storm_log" app:title="@string/storm_log_title" app:iconSpaceReserved="false" />
         <Preference app:key="flash_bang" app:title="@string/experimental_flash_bang" app:iconSpaceReserved="false" />
@@ -57,6 +67,7 @@
 
     <PreferenceCategory
             app:iconSpaceReserved="false"
+            app:key="map_view"
             app:title="@string/settings_map_view">
 
         <SwitchPreferenceCompat
@@ -93,6 +104,7 @@
 
     <PreferenceCategory
             app:iconSpaceReserved="false"
+            app:key="about"
             app:title="@string/settings_about">
 
         <Preference
@@ -116,19 +128,23 @@
                 app:persistent="false"
                 app:title="@string/mode" />
 
+        <!-- Pages of their own (DataSourcesFragment, LicencesFragment); SettingsActivity swaps them in. -->
+        <Preference
+                app:fragment="com.meteocool.preferences.DataSourcesFragment"
+                app:iconSpaceReserved="false"
+                app:key="data_sources"
+                app:title="@string/data_sources_header" />
+
+        <Preference
+                app:fragment="com.meteocool.preferences.LicencesFragment"
+                app:iconSpaceReserved="false"
+                app:key="licences"
+                app:title="@string/open_source_header" />
+
         <Preference
                 app:iconSpaceReserved="false"
                 app:key="version"
                 app:selectable="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory
-            app:iconSpaceReserved="false"
-            app:key="data_sources"
-            app:title="@string/data_sources_header" />
-
-    <PreferenceCategory
-            app:iconSpaceReserved="false"
-            app:key="licences"
-            app:title="@string/open_source_header" />
 </androidx.preference.PreferenceScreen>

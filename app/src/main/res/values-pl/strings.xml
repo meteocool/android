@@ -12,6 +12,7 @@
     <string name="change_in_settings">Zmień w ustawieniach</string>
     <string name="title_settings">Ustawienia</string>
     <string name="version_label">Wersja: %1$s</string>
+    <string name="tagline">Otwarty radar opadów</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Witaj w meteocool</string>

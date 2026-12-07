@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="drawer_width">340dp</dimen>
     <dimen name="font_size_logo">22sp</dimen>
     <dimen name="font_size_version">14sp</dimen>
     <dimen name="map_control_margin">12dp</dimen>

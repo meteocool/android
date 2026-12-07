@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The top of Settings: the logo, the name and what meteocool is. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -29,9 +30,9 @@
                 android:textSize="@dimen/font_size_logo" />
 
         <TextView
-                android:id="@+id/appVersion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:text="@string/tagline"
                 android:textColor="?android:attr/textColorSecondary"
                 android:textSize="@dimen/font_size_version" />
     </LinearLayout>

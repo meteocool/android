@@ -12,6 +12,7 @@
     <string name="change_in_settings">Muuta asetuksissa</string>
     <string name="title_settings">Asetukset</string>
     <string name="version_label">Versio: %1$s</string>
+    <string name="tagline">Avoin sadetutka</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Tervetuloa meteocooliin</string>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings as a list of sections beside the open one (list-detail), on tablets. -->
+    <bool name="settings_two_pane">false</bool>
+</resources>

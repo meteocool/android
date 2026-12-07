@@ -774,7 +774,7 @@ class WebFragment : Fragment() {
 
     /**
      * Whether the app has something over the map: the location alert, or
-     * the activity's settings drawer or location warning. Other screens
+     * the activity's location warning. Other screens, Settings among them,
      * pause the fragment, which stops the screenshot watch. Window focus
      * cannot tell: the screenshot preview takes it as the screenshot is taken.
      */
