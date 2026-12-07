@@ -15,7 +15,12 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-    <LinearLayout
+    <!-- The map controls, split between the top corners so neither column
+         reaches the page's sheets at the bottom, even on a short phone.
+         At the end, what the map shows: layers, location, a link to the view.
+         At the start, the app: the logo home, then settings (its drawer opens
+         from this side) and the weather tools. Each group is one surface. -->
+    <FrameLayout
             android:id="@+id/controls"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -23,84 +28,112 @@
             android:layout_marginTop="@dimen/map_control_margin"
             android:layout_marginEnd="@dimen/map_control_margin"
             android:clipChildren="false"
-            android:clipToPadding="false"
-            android:orientation="vertical">
+            android:clipToPadding="false">
 
-        <!-- The layers button, with the bubble for what is new in the page's
-             layer switcher hanging off its corner (WebFragment.showLayersNew). -->
-        <FrameLayout
+        <com.google.android.material.card.MaterialCardView style="@style/MapControlGroup">
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <ImageButton
+                        android:id="@+id/layers"
+                        style="@style/MapControl"
+                        android:contentDescription="@string/map_layers"
+                        android:enabled="false"
+                        app:srcCompat="@drawable/ic_layer" />
+
+                <ImageButton
+                        android:id="@+id/locateMe"
+                        style="@style/MapControl"
+                        android:contentDescription="@string/location_button"
+                        app:srcCompat="@drawable/ic_location_off" />
+
+                <!-- A link to what is on screen; the page's player no longer has a share button in apps. -->
+                <ImageButton
+                        android:id="@+id/share"
+                        style="@style/MapControl"
+                        android:contentDescription="@string/map_share"
+                        android:enabled="false"
+                        app:srcCompat="@drawable/ic_share" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- The bubble for what is new in the page's layer switcher, hanging off
+             the layers button's corner (WebFragment.showLayersNew). Above the
+             group's elevation, or the card would draw over it. -->
+        <TextView
+                android:id="@+id/layersNew"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/map_control_spacing"
-                android:clipChildren="false"
-                android:clipToPadding="false">
+                android:layout_height="18dp"
+                android:layout_gravity="top|end"
+                android:translationX="8dp"
+                android:translationY="-6dp"
+                android:elevation="16dp"
+                android:background="@drawable/new_bubble"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="@string/layers_new"
+                android:textColor="@android:color/white"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+    </FrameLayout>
 
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/layers"
-                    style="@style/MapControl"
-                    android:layout_marginBottom="0dp"
-                    android:contentDescription="@string/map_layers"
-                    android:enabled="false"
-                    app:srcCompat="@drawable/ic_layer" />
-
-            <!-- Over the button's shadow: a FAB's elevation draws it over anything lower. -->
-            <TextView
-                    android:id="@+id/layersNew"
-                    android:layout_width="wrap_content"
-                    android:layout_height="18dp"
-                    android:layout_gravity="top|end"
-                    android:translationX="4dp"
-                    android:translationY="-5dp"
-                    android:elevation="16dp"
-                    android:background="@drawable/new_bubble"
-                    android:gravity="center"
-                    android:importantForAccessibility="no"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
-                    android:text="@string/layers_new"
-                    android:textColor="@android:color/white"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-        </FrameLayout>
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/settings"
-                style="@style/MapControl"
-                android:contentDescription="@string/title_settings"
-                app:srcCompat="@drawable/ic_settings" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/locateMe"
-                style="@style/MapControl"
-                android:contentDescription="@string/location_button"
-                app:srcCompat="@drawable/ic_location_off" />
-
-        <!-- A link to what is on screen; the page's player no longer has a share button in apps. -->
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/share"
-                style="@style/MapControl"
-                android:contentDescription="@string/map_share"
-                android:enabled="false"
-                app:srcCompat="@drawable/ic_share" />
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/weatherTools"
-                style="@style/MapControl"
-                android:contentDescription="@string/weather_tools"
-                app:srcCompat="@drawable/ic_feature_bell" />
-    </LinearLayout>
-
-    <!-- The way home: a tap brings back the radar map. -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/logo"
-            style="@style/MapControl"
+    <LinearLayout
+            android:id="@+id/homeControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_gravity="top|start"
             android:layout_marginStart="@dimen/map_control_margin"
             android:layout_marginTop="@dimen/map_control_margin"
-            android:contentDescription="@string/show_radar"
-            app:maxImageSize="26dp"
-            app:srcCompat="@drawable/rain"
-            app:tint="@null" />
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+        <!-- The way home: a tap brings back the radar map. The same surface as
+             the groups, one button round. -->
+        <com.google.android.material.card.MaterialCardView
+                android:id="@+id/logo"
+                style="@style/MapControlGroup"
+                android:layout_height="@dimen/map_control_size"
+                android:layout_marginBottom="@dimen/map_control_spacing"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/show_radar">
+
+            <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/rain" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView style="@style/MapControlGroup">
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                <ImageButton
+                        android:id="@+id/settings"
+                        style="@style/MapControl"
+                        android:contentDescription="@string/title_settings"
+                        app:srcCompat="@drawable/ic_settings" />
+
+                <ImageButton
+                        android:id="@+id/weatherTools"
+                        style="@style/MapControl"
+                        android:contentDescription="@string/weather_tools"
+                        app:srcCompat="@drawable/ic_feature_bell" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
     <!-- "Trying again" while the map keeps failing to load. Not a button and
          takes no touches: MapRecovery retries on its own. -->

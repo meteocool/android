@@ -16,4 +16,6 @@
     <color name="black_10">#333333</color>
     <color name="black_0">#000000</color>
 
+    <!-- The hairline edge of the map controls. -->
+    <color name="map_control_outline">#1F000000</color>
 </resources>

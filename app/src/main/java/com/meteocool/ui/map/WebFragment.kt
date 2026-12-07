@@ -262,7 +262,7 @@ class WebFragment : Fragment() {
                 topMargin = bars.top + margin
                 marginEnd = bars.right + margin
             }
-            binding.logo.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            binding.homeControls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = bars.top + margin
                 marginStart = bars.left + margin
             }
@@ -491,10 +491,10 @@ class WebFragment : Fragment() {
         applyOrientation()
     }
 
-    /** The controls and the logo stay hidden while the page has something over their corners. */
+    /** The controls in both top corners stay hidden while the page has something over them. */
     private fun refreshControls() {
         _binding?.controls?.isVisible = covers.isEmpty()
-        _binding?.logo?.isVisible = covers.isEmpty()
+        _binding?.homeControls?.isVisible = covers.isEmpty()
         showLayersNew(layersNew)
         setFlying(Cover.FLIGHT in covers)
     }

@@ -6,13 +6,25 @@
         <item name="android:background">?android:attr/listDivider</item>
     </style>
 
-    <style name="MapControl">
-        <item name="android:layout_width">wrap_content</item>
+    <!-- A floating group of map controls: one surface, one shadow, a hairline
+         edge like the page's own cards, ends rounded around the end buttons' icons. -->
+    <style name="MapControlGroup" parent="Widget.MaterialComponents.CardView">
+        <item name="android:layout_width">@dimen/map_control_size</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">@dimen/map_control_spacing</item>
-        <item name="fabSize">mini</item>
-        <item name="backgroundTint">?attr/colorSurface</item>
-        <item name="tint">?attr/colorOnSurface</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardCornerRadius">@dimen/map_control_corner</item>
+        <item name="cardElevation">@dimen/map_control_elevation</item>
+        <item name="strokeColor">@color/map_control_outline</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- A standard icon button in a group: a 24dp filled icon on a 48dp target. -->
+    <style name="MapControl">
+        <item name="android:layout_width">@dimen/map_control_size</item>
+        <item name="android:layout_height">@dimen/map_control_size</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/map_control_icon</item>
     </style>
 
     <!-- The settings sliders in the switches' turquoise rather than the black primary. -->

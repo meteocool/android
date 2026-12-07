@@ -2,6 +2,11 @@
 <resources>
     <dimen name="font_size_logo">22sp</dimen>
     <dimen name="font_size_version">14sp</dimen>
-    <dimen name="map_control_margin">12dp</dimen>
-    <dimen name="map_control_spacing">10dp</dimen>
+    <!-- Map controls (fragment_map): Material's 16dp compact-window margin,
+         48dp touch targets, 12dp between groups, a low elevation (level 2). -->
+    <dimen name="map_control_margin">16dp</dimen>
+    <dimen name="map_control_spacing">12dp</dimen>
+    <dimen name="map_control_size">48dp</dimen>
+    <dimen name="map_control_corner">24dp</dimen>
+    <dimen name="map_control_elevation">3dp</dimen>
 </resources>

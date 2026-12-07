@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shadows barely show on a dark map: the edge carries the controls there. -->
+    <color name="map_control_outline">#33FFFFFF</color>
+</resources>
