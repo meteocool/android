@@ -12,6 +12,7 @@
     <string name="change_in_settings">Zmeniť v Nastaveniach</string>
     <string name="title_settings">Nastavenia</string>
     <string name="version_label">Verzia: %1$s</string>
+    <string name="tagline">Otvorený zrážkový radar</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Vitaj v meteocool</string>
@@ -24,9 +25,9 @@
     <string name="onboarding_feature_free_title">Zadarmo a open source</string>
     <string name="onboarding_feature_free_text">Vytvárajú a prevádzkujú ho dobrovoľníci vo voľnom čase.</string>
     <string name="location_access">Prístup k polohe</string>
-    <string name="onboarding_location_permission">Aby sme mohli na mape zobraziť tvoju aktuálnu polohu, potrebujeme tvoje povolenie.\n\nÚdaje o tvojej polohe nikdy nebudeme zdieľať ani ukladať.</string>
+    <string name="onboarding_location_permission">Aby sme mohli na mape zobraziť tvoju aktuálnu polohu, potrebujeme tvoje povolenie.\n\nÚdaje o tvojej polohe nikdy nebudeme zdieľať.</string>
     <string name="allow_location_access">Povoliť prístup k polohe</string>
-    <string name="onboarding_notification_text">Dostaneš upozornenie krátko predtým, než u teba začne pršať, aj keď je meteocool zatvorený.\n\nZariadenie si na to vyžiada aj prístup k polohe na pozadí. Neboj sa, batériu to nevybije.</string>
+    <string name="onboarding_notification_text">Dostaneš upozornenie krátko predtým, než u teba začne pršať, aj keď je meteocool zatvorený.\n\nZariadenie si na to vyžiada aj prístup k polohe na pozadí. Neboj sa, batériu to nevybije.\n\nmeteocool nie je oficiálna výstražná služba.</string>
     <string name="tell_me_before_it_rains">Daj vedieť, než začne pršať!</string>
     <string name="onboarding_settings_footnote">Kedykoľvek to môžeš zmeniť v Nastaveniach.</string>
     <string name="background_location_title">Upozornenia pri zatvorenom meteocool</string>
@@ -43,11 +44,6 @@
     <string name="location_permission_required">Vyžaduje sa povolenie polohy</string>
     <string name="location_permission_general">Ak chceš používať tlačidlo polohy alebo priblíženie po spustení, povoľ v Nastaveniach zariadenia prístup k polohe. Údaje o polohe nebudeme ukladať ani zdieľať.</string>
 
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Toto nie je skutočná búrka</string>
-    <string name="demo_notice_message">Režim demo je zapnutý: mapa prehráva búrku zo záznamu, akoby sa diala práve teraz. Nič, čo ukazuje, nie je aktuálne počasie.</string>
-    <string name="demo_notice_disable">Vypnúť režim demo</string>
-    <string name="demo_notice_continue">Pokračovať do dema</string>
 
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Push notifikácie</string>
@@ -59,7 +55,7 @@
     <string name="level_light">Slabý dážď</string>
     <string name="level_rain">Dážď</string>
     <string name="level_heavy_rain">Silný dážď</string>
-    <string name="notifications_explanation">Ak chceš, upozorníme ťa na zrážky, ktoré mieria na tvoju aktuálnu polohu. Aplikácia na to na pozadí posiela tvoju polohu na naše servery. Používaním tejto funkcie súhlasíš s našimi zásadami ochrany osobných údajov (pozri nižšie).</string>
+    <string name="notifications_explanation">Ak chceš, upozorníme ťa na zrážky, ktoré mieria na tvoju aktuálnu polohu. Aplikácia na to na pozadí posiela tvoju polohu na naše servery. Používaním tejto funkcie súhlasíš s našimi zásadami ochrany osobných údajov (pozri nižšie).\n\nmeteocool nie je oficiálna výstražná služba. Upozornenia môžu prísť neskoro alebo vôbec. Pri nebezpečnom počasí sa riaď výstrahami svojej národnej meteorologickej služby.</string>
     <string name="meteorological_details_help">Prah intenzity:\nUpozorniť len na zrážky, ktoré majú byť aspoň takto intenzívne.\n\nPredstih notifikácií:\nAko dlho pred zrážkami chceš dostať upozornenie.\n\nPoužívaním notifikácií súhlasíš s našimi zásadami ochrany osobných údajov (pozri nižšie).</string>
     <string name="notification_permissions_title">Skontroluj povolenia</string>
     <string name="notification_permissions_help">Upozornenia na dážď potrebujú notifikácie a prístup k polohe. Ak ich chceš dostávať aj na cestách pri zatvorenej aplikácii, nastav v Nastaveniach prístup k polohe na „Povoliť vždy“. Mapu môžeš prezerať aj bez týchto povolení.</string>
@@ -92,8 +88,6 @@
     <string name="mode_production">Produkcia</string>
     <string name="mode_production_detail">Aktuálne počasie. Odporúčané.</string>
     <string name="mode_experimental_detail">Aktuálne počasie s funkciami, ktoré sú ešte vo vývoji. Môže sa správať neočakávane. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Búrka zo záznamu, prehrávaná, akoby sa diala práve teraz. Nie je to aktuálne počasie.</string>
     <string name="mode_footer">Platí okamžite: mapa sa znova načíta a upozornenia na dážď prichádzajú zo zvoleného režimu.</string>
 
     <!-- Settings: data sources -->
@@ -104,8 +98,9 @@
     <string name="source_meteofrance">Radar Francúzsko · Licence Ouverte 2.0 (Etalab), upravené</string>
     <string name="source_chmi">Radar Česko · CC BY 4.0, upravené</string>
     <string name="source_imgw">Radar Poľsko · CC BY 4.0. Zdrojom údajov je Institute of Meteorology and Water Management – National Research Institute. Údaje z IMGW-PIB spracoval meteocool.</string>
-    <string name="source_noaa">Radar Spojené štáty · verejná doména. Kompozit, maximum stĺpca, echotopy, VIL a 3D objemy z mozaiky MRMS od NOAA NSSL; vlastné skeny jednotlivých radarov sú NEXRAD Level III od National Weather Service NOAA. Spracoval meteocool, nejde teda o pôvodné údaje NOAA. NOAA meteocool neodporúča.</string>
-    <string name="source_blitzortung">Blesky</string>
+    <string name="source_noaa">Radar Spojené štáty a južná Kanada · verejná doména. Kompozit, maximum stĺpca, echotopy, VIL a 3D objemy z mozaiky MRMS od NOAA NSSL; vlastné skeny jednotlivých radarov v USA sú NEXRAD Level III od National Weather Service NOAA. Spracoval meteocool, nejde teda o pôvodné údaje NOAA. NOAA meteocool neodporúča.</string>
+    <string name="source_environment_canada">Radar južná Kanada, v mozaike MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
+    <string name="source_blitzortung">Blesky · CC BY-SA 4.0, upravené</string>
     <string name="source_openmeteo">Porovnanie modelov · CC BY 4.0</string>
     <string name="source_osm">Údaje podkladovej mapy · ODbL</string>
     <string name="source_protomaps">Dlaždice podkladovej mapy</string>
