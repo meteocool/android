@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.Network
@@ -58,6 +59,7 @@ import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.location.MeteocoolLocation
 import com.meteocool.permissions.PermUtils
 import com.meteocool.ui.MeteocoolActivity
+import com.meteocool.ui.ScreenOrientation
 import com.meteocool.ui.map.MapViewModel.LocationButtonState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -88,6 +90,40 @@ class WebFragment : Fragment() {
   if (lm && lm.currentCap !== "radar" && lm.getCapability && lm.getCapability("radar")) lm.setTarget("radar", "map");
 })();"""
         private val gson = Gson()
+
+        /** The page's 3D map, the one map a phone lets turn. */
+        private const val MAP_3D = "cells3d"
+
+        private const val MAP_SHOWN = "mapShown:"
+
+        /**
+         * Tells the app which map the page shows (`mapShown:` and its name),
+         * whenever it switches: the page has no message of its own for it. It
+         * watches for `window.lm` and wraps its setTarget(), which every
+         * switch goes through, the page's own and the apps'. A page without
+         * it says nothing, and the phone stays upright.
+         */
+        private const val MAP_SHOWN_SCRIPT = """(() => {
+  let current;
+  const tell = (cap) => { try { if (cap) Android.postMessage("$MAP_SHOWN" + cap); } catch (e) {} };
+  Object.defineProperty(window, "lm", {
+    configurable: true,
+    enumerable: true,
+    get() { return current; },
+    set(lm) {
+      current = lm;
+      if (!lm || typeof lm.setTarget !== "function" || lm.setTarget.mcWatched) return;
+      const setTarget = lm.setTarget;
+      lm.setTarget = function () {
+        const result = setTarget.apply(this, arguments);
+        tell(this.currentCap);
+        return result;
+      };
+      lm.setTarget.mcWatched = true;
+      tell(lm.currentCap);
+    },
+  });
+})();"""
     }
 
     private var _binding: FragmentMapBinding? = null
@@ -106,6 +142,9 @@ class WebFragment : Fragment() {
     private var pageScripts: ScriptHandler? = null
     private var locationAlert: Dialog? = null
     private var flight: FlightMode? = null
+
+    /** Whether the page shows its 3D map, which turns with a phone where the rest stays upright. */
+    private var showing3D = false
 
     /** Android 14's screenshot callback while the map is resumed; `Any` so older versions never load its class. */
     private var screenCaptureCallback: Any? = null
@@ -271,7 +310,7 @@ class WebFragment : Fragment() {
         pageScripts = WebViewCompat.addDocumentStartJavaScript(
             web, MapShare.CAPABILITIES_SCRIPT +
                 ";window.nativeCapabilities.ar = ${MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING};\n" +
-                MapRecovery.GRAPHICS_WATCH, setOf(origin),
+                MapRecovery.GRAPHICS_WATCH + ";\n" + MAP_SHOWN_SCRIPT, setOf(origin),
         )
     }
 
@@ -337,6 +376,13 @@ class WebFragment : Fragment() {
         if (message.startsWith("openAR:") && MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING) {
             val target = message.substringAfter(':')
             openAR(target.takeIf { com.meteocool.experimental.StormData.validTarget(it) })
+            return
+        }
+        if (message.startsWith(MAP_SHOWN)) {
+            val map = message.removePrefix(MAP_SHOWN)
+            Timber.d("The page shows its %s map", map)
+            showing3D = map == MAP_3D
+            applyOrientation()
             return
         }
         if (message.startsWith(MapShare.MESSAGE_PREFIX)) {
@@ -440,7 +486,9 @@ class WebFragment : Fragment() {
     /** A new page, or none: nothing it drew is open any more. */
     private fun clearCovers() {
         covers.clear()
+        showing3D = false
         refreshControls()
+        applyOrientation()
     }
 
     /** The controls and the logo stay hidden while the page has something over their corners. */
@@ -456,7 +504,25 @@ class WebFragment : Fragment() {
         val mode = flight ?: return
         if (mode.active == flying) return
         if (flying) mode.enter() else mode.leave()
+        applyOrientation()
         _binding?.let { ViewCompat.requestApplyInsets(it.mapRoot) }
+    }
+
+    /**
+     * Upright on a phone, unless the page shows its 3D map; any way round on
+     * a tablet ([ScreenOrientation]). The flight game holds landscape while
+     * it is up, so this waits for it to end.
+     */
+    private fun applyOrientation() {
+        val activity = activity ?: return
+        if (flight?.active == true) return
+        ScreenOrientation.apply(activity, turns = showing3D)
+    }
+
+    /** A foldable opened or closed: the activity handles that itself, so phone or tablet is decided again here. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        applyOrientation()
     }
 
     /** The buttons that call into the page work only while it runs. */
@@ -558,6 +624,8 @@ class WebFragment : Fragment() {
         covers.clear()
         flight?.leave()
         flight = null
+        showing3D = false
+        applyOrientation()
         requireContext().getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)
         recovery = null
         webView?.let {

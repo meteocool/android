@@ -19,6 +19,7 @@ import com.meteocool.notifications.RegistrationManager
 import com.meteocool.preferences.Prefs
 import com.meteocool.push.PushSupport
 import com.meteocool.sensors.PressureReader
+import com.meteocool.ui.ScreenOrientation
 import com.meteocool.widgets.RainWidgetProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,6 +49,7 @@ class MeteocoolApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Timber.plant(if (BuildConfig.DEBUG) DebugTree() else ReleaseTree())
+        ScreenOrientation.install(this)
 
         prefs = Prefs(this)
         val reset = prefs.resetOldSettings(getSharedPreferences("default", MODE_PRIVATE))
