@@ -53,7 +53,11 @@ object AlertHistory {
       catch (e: Exception) { Timber.w("Alert history: ${e.javaClass.simpleName}"); emptyList() }
 
     @Synchronized fun add(context: Context, alert: ReceivedAlert) {
-        save(context, merged(load(context), listOf(alert), System.currentTimeMillis()))
+        val before = load(context)
+        val after = merged(before, listOf(alert), System.currentTimeMillis())
+        // An alert already recorded changes nothing, and so signals nothing: a screen that loads the
+        // history on every signal would otherwise be woken by its own capture of delivered alerts.
+        if (after != before) save(context, after)
     }
 
     /** Changes the alert received for [request], e.g. once its intensity is known; no such alert (any more), no change. */
