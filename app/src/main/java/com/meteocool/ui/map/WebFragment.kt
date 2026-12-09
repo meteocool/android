@@ -373,7 +373,8 @@ class WebFragment : Fragment() {
     }
 
     private fun handleMessage(message: String) {
-        if (message.startsWith("openAR:") && MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING) {
+        if (message.startsWith("openAR:")) {
+            if (!com.meteocool.weather.WeatherTools.ENABLED || MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
             val target = message.substringAfter(':')
             openAR(target.takeIf { com.meteocool.experimental.StormData.validTarget(it) })
             return
@@ -410,7 +411,7 @@ class WebFragment : Fragment() {
     }
 
     private fun openAR(target: String? = null) {
-        if (MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
+        if (!com.meteocool.weather.WeatherTools.ENABLED || MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
         fun show(value: String?, point: String? = null) {
             if (!isResumed || MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
             val intent = Intent(requireContext(), com.meteocool.experimental.ARStormActivity::class.java)
@@ -434,9 +435,10 @@ class WebFragment : Fragment() {
     private fun showWeatherTools() {
         val popup = androidx.appcompat.widget.PopupMenu(requireContext(), binding.weatherTools)
         fun item(label: Int, action: () -> Unit) { popup.menu.add(label).setOnMenuItemClickListener { action(); true } }
-        item(R.string.rain_monitor) { startActivity(Intent(requireContext(), com.meteocool.weather.RainStatusActivity::class.java)) }
+        val tools = com.meteocool.weather.WeatherTools.ENABLED
+        if (tools) item(R.string.rain_monitor) { startActivity(Intent(requireContext(), com.meteocool.weather.RainStatusActivity::class.java)) }
         item(R.string.past_alerts) { startActivity(Intent(requireContext(), com.meteocool.notifications.PastAlertsActivity::class.java)) }
-        if (MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING) {
+        if (tools && MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING) {
             if (com.meteocool.push.PushSupport.available) item(R.string.storm_log_title) {
                 startActivity(Intent(requireContext(), com.meteocool.stormlog.StormLogActivity::class.java))
             }

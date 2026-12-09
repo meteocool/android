@@ -42,6 +42,7 @@ import com.meteocool.location.service.LocationProviders
 import com.meteocool.weather.WeatherData
 import com.meteocool.weather.RainForecast
 import com.meteocool.weather.RainStatusActivity
+import com.meteocool.weather.WeatherTools
 import com.meteocool.stormlog.StormLogActivity
 import com.meteocool.experimental.FlashToBangActivity
 import com.meteocool.experimental.ARStormActivity
@@ -106,6 +107,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         findPreference<Preference>("storm_log")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), StormLogActivity::class.java)); true }
         findPreference<Preference>("flash_bang")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), FlashToBangActivity::class.java)); true }
         findPreference<Preference>("ar_storm")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), ARStormActivity::class.java)); true }
+        findPreference<PreferenceCategory>("weather_tools")?.isVisible = WeatherTools.ENABLED
         arguments?.getString(ARG_SECTION)?.let { showOnlySection(it) }
     }
 
@@ -132,7 +134,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 MeteocoolEnvironment.changes.collect {
                     findPreference<Preference>("mode")?.summary = getString(modeTitle(it))
                     listOf("storm_log", "flash_bang", "ar_storm").forEach { key ->
-                        findPreference<Preference>(key)?.isVisible = it == MeteocoolEnvironment.STAGING && (key != "storm_log" || PushSupport.available)
+                        findPreference<Preference>(key)?.isVisible = WeatherTools.ENABLED && it == MeteocoolEnvironment.STAGING && (key != "storm_log" || PushSupport.available)
                     }
                 }
             }

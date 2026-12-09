@@ -135,7 +135,7 @@ class RegistrationManager internal constructor(
             lang = platform.language(),
             locationPermission = platform.reportedPermission(),
             pausedUntil = pausedUntil,
-            stormLog = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING &&
+            stormLog = com.meteocool.weather.WeatherTools.ENABLED && MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING &&
                 StormLogRules.collectionEnabled(prefs.sp, currentApi, token),
         )
 

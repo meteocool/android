@@ -9,6 +9,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceHeaderFragmentCompat
 import com.meteocool.R
 import com.meteocool.push.PushSupport
+import com.meteocool.weather.WeatherTools
 
 /**
  * Settings on a tablet: the list of sections beside the open one, the
@@ -61,6 +62,7 @@ class SettingsSectionsFragment : PreferenceFragmentCompat() {
             screen.removePreference(category)
             val key = category.key ?: continue
             if (key == "notifications_category" && !PushSupport.available) continue
+            if (key == "weather_tools" && !WeatherTools.ENABLED) continue
             screen.addPreference(Preference(context).apply {
                 this.key = "section_$key"
                 title = category.title
