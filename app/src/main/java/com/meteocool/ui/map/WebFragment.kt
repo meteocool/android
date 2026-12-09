@@ -179,6 +179,9 @@ class WebFragment : Fragment() {
      */
     private var detailsMode = false
 
+    /** The status bar and cutout at the page's top and sides, in pixels, as last laid out; null before the first. */
+    private var pageInsets: Insets? = null
+
     /** How much of the page's bottom its own toolbar and player take, in pixels; the locate button rides above it. */
     private var pageTrayHeight = 0
 
@@ -451,17 +454,15 @@ class WebFragment : Fragment() {
      * controls follow the insets instead. The WebView has no padding.
      *
      * Who clears the status bar for the page's own top controls (its Live
-     * pill, layer switcher): the page, through env(safe-area-inset-top), and
-     * only the page. The WebView is dispatched the real insets, so it can
-     * report them, but with the bottom zeroed: the bottom bar is the
-     * activity's navigation bar, which consumes that inset, and the forecast
-     * sheet sits above it. Were the WebView also padded by these insets, the
-     * page would clear the bars a second time: the Live pill would sit a
-     * status bar's height below the top. This relies on the WebView
-     * reporting the status bar as a safe area, which could not be checked
-     * here; if it only reports the display cutout, the page's pill sits
-     * under the status bar and the fix is the container's top padding, with
-     * the insets consumed again.
+     * pill, layer switcher): the page, and only the page. The WebView is
+     * dispatched the real insets, but with the bottom zeroed: the bottom bar
+     * is the activity's navigation bar, which consumes that inset, and the
+     * forecast sheet sits above it. Were the WebView also padded by these
+     * insets, the page would clear the bars a second time: the Live pill
+     * would sit a status bar's height below the top. The WebView reports the
+     * status bar to the page as env(safe-area-inset-top) = 0, though, so the
+     * top and sides are also handed to the page's own variables
+     * ([PageInsets], [pushPageInsets]).
      *
      * Contract with the activity's navigation bar: it consumes the bottom
      * inset, so this fragment sees a bottom of 0 there. The sheet's own
@@ -479,6 +480,8 @@ class WebFragment : Fragment() {
             val flying = flight?.active == true
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             webView?.let { ViewCompat.dispatchApplyWindowInsets(it, if (flying) insets else withoutBottom(insets)) }
+            pageInsets = Insets.of(bars.left, bars.top, bars.right, 0)
+            pushPageInsets()
             binding.topScrim.updateLayoutParams { height = bars.top + scrimExtra }
             binding.controls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = bars.top + margin
@@ -493,6 +496,12 @@ class WebFragment : Fragment() {
             sheet?.setInsets(bars.left, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
+    }
+
+    /** Hands the page the status bar and cutout it is to clear at the top and sides, see [PageInsets]. */
+    private fun pushPageInsets() {
+        val insets = pageInsets ?: return
+        evaluate(PageInsets.script(insets.top, insets.left, insets.right, resources.displayMetrics.density))
     }
 
     /** The insets as the page gets them: the bottom is the sheet's and the activity's, not the page's. */
@@ -579,6 +588,7 @@ class WebFragment : Fragment() {
         setPageControlsEnabled(true)
         pollRadar()
         injectSettings()
+        pushPageInsets()
         locationActivationPending = true
         activateLocationIfAuthorized()
         // Not clearCovers(): a deep-linked storm can open its sheet first.
