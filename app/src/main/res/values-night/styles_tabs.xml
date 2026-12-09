@@ -3,6 +3,8 @@
 <resources>
     <style name="ThemeOverlay.Meteocool.Tabs" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">#a9c7ff</item>
+        <item name="colorAccent">#a9c7ff</item>
+        <item name="colorControlActivated">#a9c7ff</item>
         <item name="colorOnPrimary">#0b2a55</item>
         <item name="colorPrimaryContainer">#1c4580</item>
         <item name="colorOnPrimaryContainer">#d6e3ff</item>

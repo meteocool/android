@@ -37,7 +37,6 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="-12dp"
             android:layout_marginEnd="-12dp"
-            android:theme="@style/ThemeOverlay.Meteocool.Slider"
             app:labelBehavior="gone"
             app:tickVisible="true" />
 </LinearLayout>

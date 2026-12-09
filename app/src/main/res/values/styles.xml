@@ -21,9 +21,4 @@
         <item name="tint">@color/map_control_icon</item>
     </style>
 
-    <!-- The settings sliders in the switches' turquoise rather than the black primary. -->
-    <style name="ThemeOverlay.Meteocool.Slider" parent="">
-        <item name="colorPrimary">@color/turquoise_cloud_0</item>
-    </style>
-
 </resources>

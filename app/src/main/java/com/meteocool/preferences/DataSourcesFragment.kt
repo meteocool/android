@@ -6,14 +6,13 @@ import android.os.Bundle
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
 import com.meteocool.R
 
 /**
  * The data sources and their licences, a page of their own under Settings,
  * like [LicencesFragment]. Each opens its terms in the browser.
  */
-class DataSourcesFragment : PreferenceFragmentCompat() {
+class DataSourcesFragment : TabPreferenceFragment() {
 
     private class DataSource(val name: String, @param:StringRes val detail: Int, val url: String)
 

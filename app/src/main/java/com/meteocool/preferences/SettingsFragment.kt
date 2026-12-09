@@ -25,7 +25,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
-import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -53,7 +52,7 @@ import java.util.Locale
  * appearance and about, which leads to the data sources the map credits
  * ([DataSourcesFragment]) and the software licences ([LicencesFragment]).
  */
-class SettingsFragment : PreferenceFragmentCompat() {
+class SettingsFragment : TabPreferenceFragment() {
 
     companion object {
         /**

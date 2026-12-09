@@ -49,7 +49,7 @@ class SettingsListDetailFragment : PreferenceHeaderFragmentCompat() {
 }
 
 /** The sections column: the logo, then one row per section of root_preferences.xml. */
-class SettingsSectionsFragment : PreferenceFragmentCompat() {
+class SettingsSectionsFragment : TabPreferenceFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         // The whole of root_preferences.xml, then each section folded into a row that opens it.

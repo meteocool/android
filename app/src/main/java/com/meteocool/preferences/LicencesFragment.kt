@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
 import com.meteocool.R
@@ -15,7 +14,7 @@ import timber.log.Timber
  * [SettingsTabFragment] swaps it in for [SettingsFragment] (the preference's
  * `app:fragment`), and up or back returns to Settings.
  */
-class LicencesFragment : PreferenceFragmentCompat() {
+class LicencesFragment : TabPreferenceFragment() {
 
     /** One entry of assets/licences.json: the notice a piece of software's licence asks to reproduce. */
     private class Licence(val name: String, val licence: String, val text: String)
