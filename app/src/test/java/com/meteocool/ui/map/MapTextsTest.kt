@@ -15,6 +15,7 @@ class MapTextsTest {
     private val texts = MapTexts(
         string = { id, args -> if (args.isEmpty()) "#$id" else "#$id(${args.joinToString()})" },
         clockTime = { seconds -> "t$seconds" },
+        dateTime = { seconds -> "d$seconds" },
     )
 
     private fun s(id: Int, vararg args: Any) = if (args.isEmpty()) "#$id" else "#$id(${args.joinToString()})"
@@ -140,5 +141,12 @@ class MapTextsTest {
             s(R.string.radar_chip, "t${newest - 600}", s(R.string.radar_age_minutes, 12)),
             texts.frame(newest - 600, null, now),
         )
+    }
+
+    @Test
+    fun `the archive names its moment with the day, and its span in clock times`() {
+        assertEquals(s(R.string.archive_headline, "d1000"), texts.archiveHeadline(1000))
+        assertEquals(s(R.string.archive_span, "t100", "t200"), texts.archiveSpan(100, 200))
+        assertEquals(s(R.string.radar_chip_archive, "d500"), texts.archiveFrame(500))
     }
 }

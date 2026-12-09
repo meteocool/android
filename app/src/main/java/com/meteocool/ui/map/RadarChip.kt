@@ -31,6 +31,14 @@ class RadarChip(
         text.setTextColor(context.getColor(if (chip.kind == Kind.OUTDATED) R.color.map_outdated else R.color.map_on_surface))
     }
 
+    /** A frame of the archive: its day and time, in the past's colours. */
+    fun renderArchive(shown: Long) {
+        text.text = texts.archiveFrame(shown)
+        val context = card.context
+        dot.backgroundTintList = ColorStateList.valueOf(context.getColor(dotColour(Kind.PAST)))
+        text.setTextColor(context.getColor(R.color.map_on_surface))
+    }
+
     @ColorRes
     private fun dotColour(kind: Kind): Int = when (kind) {
         Kind.LIVE -> R.color.map_live

@@ -2,6 +2,7 @@ package com.meteocool.ui.map
 
 import android.content.Context
 import android.text.format.DateFormat
+import android.text.format.DateUtils
 import com.meteocool.R
 import com.meteocool.ui.map.ForecastSummary.Duration
 import com.meteocool.ui.map.ForecastSummary.Headline
@@ -17,10 +18,12 @@ import java.util.Date
 class MapTexts(
     private val string: (id: Int, args: List<Any>) -> String,
     private val clockTime: (seconds: Long) -> String,
+    private val dateTime: (seconds: Long) -> String = clockTime,
 ) {
     constructor(context: Context) : this(
         string = { id, args -> context.getString(id, *args.toTypedArray()) },
         clockTime = { seconds -> DateFormat.getTimeFormat(context).format(Date(seconds * 1000)) },
+        dateTime = { seconds -> DateUtils.formatDateTime(context, seconds * 1000, ARCHIVE_DATE_TIME) },
     )
 
     fun headline(headline: Headline): String = when (headline) {
@@ -67,6 +70,15 @@ class MapTexts(
         }
     }
 
+    /** The sheet's headline in the archive: the moment the reader picked, with its day. */
+    fun archiveHeadline(anchor: Long): String = string(R.string.archive_headline, listOf(dateTime(anchor)))
+
+    /** The line under it: the stretch of the archive the player steps through. */
+    fun archiveSpan(start: Long, end: Long): String = string(R.string.archive_span, listOf(clockTime(start), clockTime(end)))
+
+    /** An archive frame, for the chip and the scrubber: a day and a time, as "3 d ago" says less. */
+    fun archiveFrame(step: Long): String = string(R.string.radar_chip_archive, listOf(dateTime(step)))
+
     /** A frame's clock time, as the needle on the chart shows it. */
     fun clock(seconds: Long): String = clockTime(seconds)
 
@@ -94,6 +106,8 @@ class MapTexts(
     private companion object {
         const val SEPARATOR = " · "
         const val MINUS = "−"
+        const val ARCHIVE_DATE_TIME = DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY or
+            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR or DateUtils.FORMAT_SHOW_TIME
 
         /** In the order of [RainIntensity]'s levels. */
         val LEVELS = intArrayOf(

@@ -145,6 +145,17 @@
                 app:icon="@drawable/ic_share" />
 
         <com.google.android.material.button.MaterialButton
+                android:id="@+id/archive"
+                style="@style/MapSheetButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="@string/archive_open"
+                app:icon="@drawable/ic_history" />
+
+        <com.google.android.material.button.MaterialButton
                 android:id="@+id/alertMe"
                 style="@style/MapSheetButton"
                 android:layout_width="0dp"
