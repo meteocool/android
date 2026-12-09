@@ -77,7 +77,5 @@ lint/tmp/
 
 app/schemas/
 
-# Local notes and tool settings
-AGENTS.md
-CLAUDE.md
+# Local tool settings
 .claude/settings.json
