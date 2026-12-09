@@ -1167,8 +1167,14 @@ class WebFragment : Fragment() {
 
     private inner class MapWebViewClient : WebViewClient() {
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-            if (isMapOrigin(request.url)) return false
-            openOutside(request.url)
+            if (!isMapOrigin(request.url)) {
+                openOutside(request.url)
+                return true
+            }
+            // A page-made navigation to the map without `toolbar=no` loads again with it.
+            val restored = if (request.isForMainFrame) MapPage.restoringToolbarOff(request.url.toString()) else null
+            if (restored == null) return false
+            view.post { if (view === webView) view.loadUrl(restored) }
             return true
         }
 
@@ -1179,6 +1185,13 @@ class WebFragment : Fragment() {
          */
         override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
             if (view != webView) return
+            // A reload the page makes itself (its service worker's) does not ask shouldOverrideUrlLoading.
+            val restored = url?.takeIf { isMapOrigin(it.toUri()) }?.let(MapPage::restoringToolbarOff)
+            if (restored != null) {
+                view.stopLoading()
+                view.post { if (view === webView) view.loadUrl(restored) }
+                return
+            }
             navigation++
             viewModel.pageReady = false
             linkFrame = null

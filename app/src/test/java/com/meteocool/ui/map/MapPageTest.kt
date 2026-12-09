@@ -1,6 +1,7 @@
 package com.meteocool.ui.map
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class MapPageTest {
@@ -45,5 +46,27 @@ class MapPageTest {
     @Test
     fun `a bare search for the loaded page keeps the toolbar off`() {
         assertEquals("?t=20261209T1405Z&latLonZ=48.1,11.5,9&toolbar=no", MapPage.withoutToolbar("?t=20261209T1405Z&latLonZ=48.1,11.5,9"))
+    }
+
+    @Test
+    fun `an address that has lost the toolbar setting gets it back`() {
+        assertEquals(
+            "https://app.meteocool.com/android.html?layer=radar&toolbar=no",
+            MapPage.restoringToolbarOff("https://app.meteocool.com/android.html?layer=radar"),
+        )
+        assertEquals("https://h/android.html?toolbar=no#meteoair", MapPage.restoringToolbarOff("https://h/android.html#meteoair"))
+        assertEquals("https://h/android.html?toolbar=no", MapPage.restoringToolbarOff("https://h/android.html?toolbar=yes"))
+    }
+
+    @Test
+    fun `an address that has the setting is left alone, which ends the reload`() {
+        assertNull(MapPage.restoringToolbarOff("https://h/android.html?version=4.2.1&toolbar=no"))
+        assertNull(MapPage.restoringToolbarOff("https://h/android.html?toolbar=no#meteoair"))
+        assertNull(MapPage.restoringToolbarOff(MapPage.withoutToolbar("https://h/android.html?toolbar=yes")))
+    }
+
+    @Test
+    fun `a toolbar setting in the fragment does not count`() {
+        assertEquals("https://h/android.html?toolbar=no#a?toolbar=no", MapPage.restoringToolbarOff("https://h/android.html#a?toolbar=no"))
     }
 }

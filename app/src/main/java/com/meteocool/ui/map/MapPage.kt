@@ -14,6 +14,17 @@ object MapPage {
     private const val SETTING = "toolbar"
 
     /**
+     * [url] with `toolbar=no` put back, or null when it has it. The page can lose it on its own: it
+     * rewrites its address as the view moves, and its service worker reloads that address when a new
+     * frontend is deployed, which would load the page with its own player and toolbar over the app's.
+     */
+    fun restoringToolbarOff(url: String): String? {
+        val base = url.substringBefore('#')
+        val query = if ('?' in base) base.substringAfter('?') else ""
+        return if (query.split('&').contains("$SETTING=no")) null else withoutToolbar(url)
+    }
+
+    /**
      * [url] with `toolbar=no` in its query, before any fragment and in place
      * of any other `toolbar`. Works on a bare search (`?a=b`) as well, which
      * is what the app pushes into a loaded page, so the address the page
