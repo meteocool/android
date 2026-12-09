@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Kaart</string>
+    <string name="tab_alerts">Meldingen</string>
+    <string name="tab_settings">Instellingen</string>
+
+    <string name="alerts_title">Meldingen</string>
+    <string name="alerts_filter_all">14 dagen</string>
+    <string name="alerts_filter_heavy">Alleen zware regen</string>
+    <string name="alerts_clear_history">Geschiedenis wissen</string>
+    <string name="alerts_day_today">Vandaag</string>
+    <string name="alerts_day_yesterday">Gisteren</string>
+    <string name="alerts_unseen">Nieuw</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d melding tegengehouden tijdens de pauze (%2$s)</item>
+        <item quantity="other">%1$d meldingen tegengehouden tijdens de pauze (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Geen meldingen in de afgelopen 14 dagen</string>
+    <string name="alerts_empty_heavy">Geen meldingen van zware regen in de afgelopen 14 dagen</string>
+    <string name="alerts_unavailable">Regenmeldingen zitten alleen in de Google Play-versie van meteocool. Deze versie heeft geen meldingen om te tonen.</string>
+</resources>

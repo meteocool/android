@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Nõrk vihm</string>
+    <string name="forecast_level_rain">Vihm</string>
+    <string name="forecast_level_heavy">Tugev vihm</string>
+    <string name="forecast_level_very_heavy">Väga tugev vihm</string>
+    <string name="forecast_level_extreme">Äärmuslik vihm</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s %2$s pärast</string>
+    <string name="forecast_raining_now">%1$s praegu</string>
+    <string name="forecast_no_location">Lülita asukoht sisse, et näha vihma enda juures</string>
+    <string name="forecast_your_location">Sinu asukoht</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d h</string>
+    <string name="forecast_hours_minutes">%1$d h %2$d min</string>
+    <string name="forecast_lasts">kestab %1$s</string>
+    <string name="forecast_ends_in">lõpeb %1$s pärast</string>
+    <string name="forecast_beyond">jätkub ka pärast prognoosi lõppu</string>
+    <string name="forecast_peak">tipp %1$.1f mm/h</string>
+    <string name="forecast_now">Praegu</string>
+
+    <string name="forecast_play">Esita radar</string>
+    <string name="forecast_pause">Peata</string>
+    <string name="forecast_expand">Näita prognoosi</string>
+    <string name="forecast_collapse">Peida prognoos</string>
+    <string name="forecast_scrub">Radari aeg</string>
+    <string name="forecast_chart">Vihmaprognoos</string>
+    <string name="map_details_mode">Üksikasjade režiim</string>
+    <string name="map_details_mode_summary">Näitab prognoosipaneeli asemel kaardi täielikku mängijat koos radari ajatelje, värvilegendi, arhiivi ja muuga.</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Hoiata mind siin</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · aegunud</string>
+    <string name="radar_chip_forecast">Prognoos %1$s · %2$s</string>
+    <string name="radar_age_now">just praegu</string>
+    <string name="radar_age_minutes">%1$d min tagasi</string>
+    <string name="radar_age_hours">%1$d h tagasi</string>
+    <string name="radar_age_in">%1$d min pärast</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Kaardikihid…</string>
+    <string name="map_overlay_storms">Äikeserakud</string>
+    <string name="map_overlay_lightning">Välgud reaalajas</string>
+    <string name="map_overlay_stations">Ilmajaamad</string>
+    <string name="map_product_title">Radaritoode</string>
+    <string name="map_product_title_current">Radaritoode: %1$s</string>
+    <string name="map_product_hx">Madalaim skaneering: riiklikud komposiidid</string>
+    <string name="map_product_merged">Madalaim skaneering: EL-i komposiit</string>
+    <string name="map_product_dmax">Sambamaksimum: DMAX (ainult DWD)</string>
+    <string name="map_product_colmax">Sambamaksimum: EL-i komposiit</string>
+    <string name="map_product_hx_short">Madalaim skaneering</string>
+    <string name="map_product_merged_short">EL-i komposiit</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">EL-i sambamaks.</string>
+    <string name="map_product_echotop18">Kajatipp 18 dBZ</string>
+    <string name="map_product_echotop45">Kajatipp 45 dBZ</string>
+    <string name="map_product_echotop50">Kajatipp 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Peegelduvus 2 km kõrgusel</string>
+    <string name="map_product_cappi3km">Peegelduvus 3 km kõrgusel</string>
+    <string name="map_product_cappi5km">Peegelduvus 5 km kõrgusel</string>
+    <string name="map_product_cappi8km">Peegelduvus 8 km kõrgusel</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Varem</string>
+    <string name="archive_leave">Reaalajas</string>
+    <string name="archive_open_description">Näita varasema päeva radarit</string>
+    <string name="archive_leave_description">Tagasi reaalajas radarisse</string>
+    <string name="archive_pick_date">Radariarhiiv: päev</string>
+    <string name="archive_unavailable">Radariarhiiv pole praegu kättesaadav</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radar: %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Arhiiv · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radar %1$s</string>
+</resources>

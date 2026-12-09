@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The bottom navigation and the Alerts tab.
-     English and German only for now: the other languages fall back to English, hence the ignore. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+<!-- The bottom navigation and the Alerts tab. -->
+<resources>
     <string name="tab_map">Map</string>
     <string name="tab_alerts">Alerts</string>
     <string name="tab_settings">Settings</string>

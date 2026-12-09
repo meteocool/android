@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Nedidelis lietus</string>
+    <string name="forecast_level_rain">Lietus</string>
+    <string name="forecast_level_heavy">Smarkus lietus</string>
+    <string name="forecast_level_very_heavy">Labai smarkus lietus</string>
+    <string name="forecast_level_extreme">Ekstremalus lietus</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s po %2$s</string>
+    <string name="forecast_raining_now">%1$s dabar</string>
+    <string name="forecast_no_location">Įjunk vietos nustatymą, kad matytum lietų savo vietoje</string>
+    <string name="forecast_your_location">Tavo vieta</string>
+
+    <string name="forecast_minutes">%1$d min.</string>
+    <string name="forecast_hours">%1$d val.</string>
+    <string name="forecast_hours_minutes">%1$d val. %2$d min.</string>
+    <string name="forecast_lasts">truks %1$s</string>
+    <string name="forecast_ends_in">baigsis po %1$s</string>
+    <string name="forecast_beyond">tęsis ir po prognozės pabaigos</string>
+    <string name="forecast_peak">daugiausia %1$.1f mm/h</string>
+    <string name="forecast_now">Dabar</string>
+
+    <string name="forecast_play">Paleisti radarą</string>
+    <string name="forecast_pause">Pristabdyti</string>
+    <string name="forecast_expand">Rodyti prognozę</string>
+    <string name="forecast_collapse">Slėpti prognozę</string>
+    <string name="forecast_scrub">Radaro laikas</string>
+    <string name="forecast_chart">Lietaus prognozė</string>
+    <string name="map_details_mode">Išsamus režimas</string>
+    <string name="map_details_mode_summary">Vietoje prognozės skydelio rodo visą žemėlapio grotuvą su radaro laiko juosta, spalvų legenda, archyvu ir kitkuo.</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Įspėti mane čia</string>
+
+    <string name="radar_chip">Radaras %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radaras %1$s · %2$s · pasenęs</string>
+    <string name="radar_chip_forecast">Prognozė %1$s · %2$s</string>
+    <string name="radar_age_now">ką tik</string>
+    <string name="radar_age_minutes">prieš %1$d min.</string>
+    <string name="radar_age_hours">prieš %1$d val.</string>
+    <string name="radar_age_in">po %1$d min.</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Žemėlapio sluoksniai…</string>
+    <string name="map_overlay_storms">Audrų celės</string>
+    <string name="map_overlay_lightning">Žaibai tiesiogiai</string>
+    <string name="map_overlay_stations">Meteorologijos stotys</string>
+    <string name="map_product_title">Radaro produktas</string>
+    <string name="map_product_title_current">Radaro produktas: %1$s</string>
+    <string name="map_product_hx">Žemiausias skenavimas: nacionaliniai kompozitai</string>
+    <string name="map_product_merged">Žemiausias skenavimas: ES kompozitas</string>
+    <string name="map_product_dmax">Stulpelio maksimumas: DMAX (tik DWD)</string>
+    <string name="map_product_colmax">Stulpelio maksimumas: ES kompozitas</string>
+    <string name="map_product_hx_short">Žemiausias skenavimas</string>
+    <string name="map_product_merged_short">ES kompozitas</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">ES stulpelio maks.</string>
+    <string name="map_product_echotop18">18 dBZ aido viršūnė</string>
+    <string name="map_product_echotop45">45 dBZ aido viršūnė</string>
+    <string name="map_product_echotop50">50 dBZ aido viršūnė</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Atspindys 2 km aukštyje</string>
+    <string name="map_product_cappi3km">Atspindys 3 km aukštyje</string>
+    <string name="map_product_cappi5km">Atspindys 5 km aukštyje</string>
+    <string name="map_product_cappi8km">Atspindys 8 km aukštyje</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Anksčiau</string>
+    <string name="archive_leave">Tiesiogiai</string>
+    <string name="archive_open_description">Rodyti ankstesnės dienos radarą</string>
+    <string name="archive_leave_description">Grįžti į tiesioginį radarą</string>
+    <string name="archive_pick_date">Radaro archyvas: diena</string>
+    <string name="archive_unavailable">Radaro archyvas šiuo metu nepasiekiamas</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radaras: %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Archyvas · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radaras %1$s</string>
+</resources>

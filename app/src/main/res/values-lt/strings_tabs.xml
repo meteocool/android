@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Žemėlapis</string>
+    <string name="tab_alerts">Įspėjimai</string>
+    <string name="tab_settings">Nustatymai</string>
+
+    <string name="alerts_title">Įspėjimai</string>
+    <string name="alerts_filter_all">14 dienų</string>
+    <string name="alerts_filter_heavy">Tik smarkus lietus</string>
+    <string name="alerts_clear_history">Išvalyti istoriją</string>
+    <string name="alerts_day_today">Šiandien</string>
+    <string name="alerts_day_yesterday">Vakar</string>
+    <string name="alerts_unseen">Nauja</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d įspėjimas sulaikytas, kol įspėjimai buvo pristabdyti (%2$s)</item>
+        <item quantity="few">%1$d įspėjimai sulaikyti, kol įspėjimai buvo pristabdyti (%2$s)</item>
+        <item quantity="many">%1$d įspėjimo sulaikyta, kol įspėjimai buvo pristabdyti (%2$s)</item>
+        <item quantity="other">%1$d įspėjimų sulaikyta, kol įspėjimai buvo pristabdyti (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Per pastarąsias 14 dienų įspėjimų nebuvo</string>
+    <string name="alerts_empty_heavy">Per pastarąsias 14 dienų įspėjimų apie smarkų lietų nebuvo</string>
+    <string name="alerts_unavailable">Įspėjimai apie lietų yra tik meteocool versijoje iš Google Play. Šioje versijoje nėra įspėjimų, kuriuos būtų galima parodyti.</string>
+</resources>

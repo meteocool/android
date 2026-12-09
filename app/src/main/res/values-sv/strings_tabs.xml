@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Karta</string>
+    <string name="tab_alerts">Varningar</string>
+    <string name="tab_settings">Inställningar</string>
+
+    <string name="alerts_title">Varningar</string>
+    <string name="alerts_filter_all">14 dagar</string>
+    <string name="alerts_filter_heavy">Bara kraftigt regn</string>
+    <string name="alerts_clear_history">Rensa historik</string>
+    <string name="alerts_day_today">I dag</string>
+    <string name="alerts_day_yesterday">I går</string>
+    <string name="alerts_unseen">Ny</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d varning hölls tillbaka medan varningar var pausade (%2$s)</item>
+        <item quantity="other">%1$d varningar hölls tillbaka medan varningar var pausade (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Inga varningar de senaste 14 dagarna</string>
+    <string name="alerts_empty_heavy">Inga varningar för kraftigt regn de senaste 14 dagarna</string>
+    <string name="alerts_unavailable">Regnvarningar finns bara i Google Play-versionen av meteocool. Den här versionen har inga varningar att visa.</string>
+</resources>

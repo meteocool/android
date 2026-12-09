@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Carte</string>
+    <string name="tab_alerts">Alertes</string>
+    <string name="tab_settings">Paramètres</string>
+
+    <string name="alerts_title">Alertes</string>
+    <string name="alerts_filter_all">14 jours</string>
+    <string name="alerts_filter_heavy">Pluie forte uniquement</string>
+    <string name="alerts_clear_history">Effacer l’historique</string>
+    <string name="alerts_day_today">Aujourd’hui</string>
+    <string name="alerts_day_yesterday">Hier</string>
+    <string name="alerts_unseen">Nouveau</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d alerte retenue pendant la suspension (%2$s)</item>
+        <item quantity="many">%1$d alertes retenues pendant la suspension (%2$s)</item>
+        <item quantity="other">%1$d alertes retenues pendant la suspension (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Aucune alerte ces 14 derniers jours</string>
+    <string name="alerts_empty_heavy">Aucune alerte de pluie forte ces 14 derniers jours</string>
+    <string name="alerts_unavailable">Les alertes pluie n’existent que dans la version Google Play de meteocool. Cette version n’a aucune alerte à afficher.</string>
+</resources>

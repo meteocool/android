@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Kort</string>
+    <string name="tab_alerts">Varsler</string>
+    <string name="tab_settings">Indstillinger</string>
+
+    <string name="alerts_title">Varsler</string>
+    <string name="alerts_filter_all">14 dage</string>
+    <string name="alerts_filter_heavy">Kun kraftig regn</string>
+    <string name="alerts_clear_history">Ryd historik</string>
+    <string name="alerts_day_today">I dag</string>
+    <string name="alerts_day_yesterday">I går</string>
+    <string name="alerts_unseen">Ny</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d varsel tilbageholdt, mens varsler var på pause (%2$s)</item>
+        <item quantity="other">%1$d varsler tilbageholdt, mens varsler var på pause (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Ingen varsler de seneste 14 dage</string>
+    <string name="alerts_empty_heavy">Ingen varsler om kraftig regn de seneste 14 dage</string>
+    <string name="alerts_unavailable">Regnvarsler findes kun i Google Play-versionen af meteocool. Denne version har ingen varsler at vise.</string>
+</resources>

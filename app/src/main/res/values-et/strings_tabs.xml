@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Kaart</string>
+    <string name="tab_alerts">Hoiatused</string>
+    <string name="tab_settings">Seaded</string>
+
+    <string name="alerts_title">Hoiatused</string>
+    <string name="alerts_filter_all">14 päeva</string>
+    <string name="alerts_filter_heavy">Ainult tugev vihm</string>
+    <string name="alerts_clear_history">Kustuta ajalugu</string>
+    <string name="alerts_day_today">Täna</string>
+    <string name="alerts_day_yesterday">Eile</string>
+    <string name="alerts_unseen">Uus</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d hoiatus jäi peatamise ajal saatmata (%2$s)</item>
+        <item quantity="other">%1$d hoiatust jäi peatamise ajal saatmata (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Viimase 14 päeva jooksul hoiatusi pole</string>
+    <string name="alerts_empty_heavy">Viimase 14 päeva jooksul tugeva vihma hoiatusi pole</string>
+    <string name="alerts_unavailable">Vihmahoiatused on ainult meteocooli Google Play versioonis. Selles versioonis pole hoiatusi, mida näidata.</string>
+</resources>

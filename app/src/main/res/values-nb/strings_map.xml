@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Lett regn</string>
+    <string name="forecast_level_rain">Regn</string>
+    <string name="forecast_level_heavy">Kraftig regn</string>
+    <string name="forecast_level_very_heavy">Svært kraftig regn</string>
+    <string name="forecast_level_extreme">Ekstrem regn</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s om %2$s</string>
+    <string name="forecast_raining_now">%1$s nå</string>
+    <string name="forecast_no_location">Slå på posisjon for å se regnet der du er</string>
+    <string name="forecast_your_location">Din posisjon</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d t</string>
+    <string name="forecast_hours_minutes">%1$d t %2$d min</string>
+    <string name="forecast_lasts">varer %1$s</string>
+    <string name="forecast_ends_in">slutter om %1$s</string>
+    <string name="forecast_beyond">fortsetter etter at varselet slutter</string>
+    <string name="forecast_peak">topp %1$.1f mm/t</string>
+    <string name="forecast_now">Nå</string>
+
+    <string name="forecast_play">Spill av radaren</string>
+    <string name="forecast_pause">Pause</string>
+    <string name="forecast_expand">Vis nedbørvarselet</string>
+    <string name="forecast_collapse">Skjul nedbørvarselet</string>
+    <string name="forecast_scrub">Radartid</string>
+    <string name="forecast_chart">Nedbørvarsel</string>
+    <string name="map_details_mode">Detaljmodus</string>
+    <string name="map_details_mode_summary">Viser kartets fulle avspiller med radarens tidslinje, fargeforklaring, arkiv og mer i stedet for varselpanelet.</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Varsle meg her</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · utdatert</string>
+    <string name="radar_chip_forecast">Varsel %1$s · %2$s</string>
+    <string name="radar_age_now">akkurat nå</string>
+    <string name="radar_age_minutes">for %1$d min siden</string>
+    <string name="radar_age_hours">for %1$d t siden</string>
+    <string name="radar_age_in">om %1$d min</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Kartlag…</string>
+    <string name="map_overlay_storms">Tordenceller</string>
+    <string name="map_overlay_lightning">Lyn direkte</string>
+    <string name="map_overlay_stations">Værstasjoner</string>
+    <string name="map_product_title">Radarprodukt</string>
+    <string name="map_product_title_current">Radarprodukt: %1$s</string>
+    <string name="map_product_hx">Laveste skann: nasjonale kompositter</string>
+    <string name="map_product_merged">Laveste skann: EU-kompositt</string>
+    <string name="map_product_dmax">Søylemaksimum: DMAX (bare DWD)</string>
+    <string name="map_product_colmax">Søylemaksimum: EU-kompositt</string>
+    <string name="map_product_hx_short">Laveste skann</string>
+    <string name="map_product_merged_short">EU-kompositt</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">EU-søylemaks.</string>
+    <string name="map_product_echotop18">Ekkotopp 18 dBZ</string>
+    <string name="map_product_echotop45">Ekkotopp 45 dBZ</string>
+    <string name="map_product_echotop50">Ekkotopp 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Reflektivitet i 2 km</string>
+    <string name="map_product_cappi3km">Reflektivitet i 3 km</string>
+    <string name="map_product_cappi5km">Reflektivitet i 5 km</string>
+    <string name="map_product_cappi8km">Reflektivitet i 8 km</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Tidligere</string>
+    <string name="archive_leave">Direkte</string>
+    <string name="archive_open_description">Vis radaren fra en tidligere dag</string>
+    <string name="archive_leave_description">Tilbake til direkteradaren</string>
+    <string name="archive_pick_date">Radararkiv: dag</string>
+    <string name="archive_unavailable">Radararkivet kan ikke nås akkurat nå</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radar %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Arkiv · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radar %1$s</string>
+</resources>
