@@ -7,6 +7,8 @@ import android.util.AtomicFile
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import java.io.File
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import timber.log.Timber
 
 data class ReceivedAlert(
@@ -18,12 +20,20 @@ data class ReceivedAlert(
     @SerializedName("muted") val muted: Boolean = false,
     /** The peak reflectivity the alert was sent for, when its message carries one. */
     @SerializedName("dbz") val dbz: Double? = null,
+    /** Where the alert was sent for, when its message says; the Alerts tab opens the map there. */
+    @SerializedName("latitude") val latitude: Double? = null,
+    @SerializedName("longitude") val longitude: Double? = null,
 )
 
 object AlertHistory {
     private val gson = Gson()
     private const val KEPT = 14L * 24 * 60 * 60 * 1000
     private fun file(context: Context) = AtomicFile(File(context.noBackupFilesDir, "alerts.json"))
+
+    private val version = MutableStateFlow(0)
+
+    /** Counts every change to the history, so an open screen can load it again when an alert arrives or is updated. */
+    val changes: StateFlow<Int> = version
 
     fun merged(existing: List<ReceivedAlert>, new: List<ReceivedAlert>, now: Long): List<ReceivedAlert> {
         val result = existing.toMutableList()
@@ -43,13 +53,29 @@ object AlertHistory {
       catch (e: Exception) { Timber.w("Alert history: ${e.javaClass.simpleName}"); emptyList() }
 
     @Synchronized fun add(context: Context, alert: ReceivedAlert) {
+        val before = load(context)
+        val after = merged(before, listOf(alert), System.currentTimeMillis())
+        // An alert already recorded changes nothing, and so signals nothing: a screen that loads the
+        // history on every signal would otherwise be woken by its own capture of delivered alerts.
+        if (after != before) save(context, after)
+    }
+
+    /** Changes the alert received for [request], e.g. once its intensity is known; no such alert (any more), no change. */
+    @Synchronized fun update(context: Context, request: String, change: (ReceivedAlert) -> ReceivedAlert) {
+        val alerts = load(context)
+        if (alerts.none { it.request == request }) return
+        save(context, alerts.map { if (it.request == request) change(it) else it })
+    }
+
+    private fun save(context: Context, alerts: List<ReceivedAlert>) {
         val target = file(context)
         var stream: java.io.FileOutputStream? = null
         try {
-            val bytes = gson.toJson(merged(load(context), listOf(alert), System.currentTimeMillis())).toByteArray()
+            val bytes = gson.toJson(alerts).toByteArray()
             stream = target.startWrite()
             stream.write(bytes)
             target.finishWrite(stream)
+            version.value++
         } catch (e: Exception) {
             target.failWrite(stream)
             Timber.w("Alert history save: ${e.javaClass.simpleName}")
@@ -68,5 +94,8 @@ object AlertHistory {
         }
     }
 
-    @Synchronized fun clear(context: Context) = file(context).delete()
+    @Synchronized fun clear(context: Context) {
+        file(context).delete()
+        version.value++
+    }
 }

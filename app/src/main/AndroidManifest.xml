@@ -70,8 +70,6 @@
                 <data android:scheme="meteocool" />
             </intent-filter>
         </activity>
-        <activity android:name=".preferences.SettingsActivity" android:exported="false" />
-        <activity android:name=".notifications.PastAlertsActivity" android:exported="false" />
         <activity android:name=".stormlog.StormLogActivity" android:exported="false" />
         <activity android:name=".weather.RainStatusActivity" android:exported="false" />
         <activity android:name=".experimental.FlashToBangActivity" android:exported="false" />

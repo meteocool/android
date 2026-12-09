@@ -49,7 +49,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 /**
- * The settings, in [SettingsActivity]: rain alerts, the map's
+ * The settings, in [SettingsTabFragment]: rain alerts, the map's
  * appearance and about, which leads to the data sources the map credits
  * ([DataSourcesFragment]) and the software licences ([LicencesFragment]).
  */

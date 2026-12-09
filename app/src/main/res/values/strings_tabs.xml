@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bottom navigation and the Alerts tab. -->
+<resources>
+    <string name="tab_map">Map</string>
+    <string name="tab_alerts">Alerts</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="alerts_title">Alerts</string>
+    <string name="alerts_filter_all">14 days</string>
+    <string name="alerts_filter_heavy">Heavy only</string>
+    <string name="alerts_clear_history">Clear history</string>
+    <string name="alerts_day_today">Today</string>
+    <string name="alerts_day_yesterday">Yesterday</string>
+    <string name="alerts_unseen">New</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d alert held back while muted (%2$s)</item>
+        <item quantity="other">%1$d alerts held back while muted (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">No alerts in the last 14 days</string>
+    <string name="alerts_empty_heavy">No heavy rain alerts in the last 14 days</string>
+    <string name="alerts_unavailable">Rain alerts need the Google Play version of meteocool. This build has no alerts to list.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Die untere Navigation und der Tab Warnungen. -->
+<resources>
+    <string name="tab_map">Karte</string>
+    <string name="tab_alerts">Warnungen</string>
+    <string name="tab_settings">Einstellungen</string>
+
+    <string name="alerts_title">Warnungen</string>
+    <string name="alerts_filter_all">14 Tage</string>
+    <string name="alerts_filter_heavy">Nur Starkregen</string>
+    <string name="alerts_clear_history">Verlauf löschen</string>
+    <string name="alerts_day_today">Heute</string>
+    <string name="alerts_day_yesterday">Gestern</string>
+    <string name="alerts_unseen">Neu</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d Warnung zurückgehalten, solange stumm (%2$s)</item>
+        <item quantity="other">%1$d Warnungen zurückgehalten, solange stumm (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Keine Warnungen in den letzten 14 Tagen</string>
+    <string name="alerts_empty_heavy">Keine Starkregenwarnungen in den letzten 14 Tagen</string>
+    <string name="alerts_unavailable">Regenwarnungen gibt es nur in der Google-Play-Version von meteocool. Diese Version hat keine Warnungen zum Anzeigen.</string>
+</resources>

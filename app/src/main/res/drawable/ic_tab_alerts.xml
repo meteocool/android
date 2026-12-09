@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outlined while the tab is off, filled once it is selected. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_nav_alerts_filled" android:state_checked="true" />
+    <item android:drawable="@drawable/ic_nav_alerts" />
+</selector>
