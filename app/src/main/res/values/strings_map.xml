@@ -43,6 +43,25 @@
     <string name="map_overlay_storms">Storm cells</string>
     <string name="map_overlay_lightning">Live lightning</string>
     <string name="map_overlay_stations">Weather stations</string>
+    <string name="map_back_from_3d">Back to main map</string>
+    <string name="map_overlay_mesocyclones">Mesocyclones</string>
+    <string name="map_overlay_motion">Rain motion</string>
+    <string name="map_station_parameter_title">Station parameter</string>
+    <string name="map_station_parameter_current">Station parameter: %1$s</string>
+    <string name="map_station_wind">Wind</string>
+    <string name="map_station_gusts">Gusts</string>
+    <string name="map_station_temperature">Temperature</string>
+    <string name="map_station_precipitation">Rain</string>
+    <string name="map_station_humidity">Humidity</string>
+    <string name="map_station_pressure">Pressure</string>
+    <string name="map_legend_drizzle">Drizzle</string>
+    <string name="map_legend_rain">Rain</string>
+    <string name="map_legend_heavy_rain">Heavy rain</string>
+    <string name="map_legend_hail">Hail</string>
+    <string name="map_legend_show_pictograms">Show pictograms</string>
+    <string name="map_legend_show_dbz">Show dBZ values</string>
+    <!-- A column scale's end value and its unit (MapLegend): "16 km", "70 kg/m²". -->
+    <string name="map_legend_value" translatable="false">%1$s %2$s</string>
     <string name="map_product_title">Radar product</string>
     <string name="map_product_title_current">Radar product: %1$s</string>
     <string name="map_product_hx">Lowest scan: national composites</string>

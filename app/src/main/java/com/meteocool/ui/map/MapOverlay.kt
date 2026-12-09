@@ -5,8 +5,9 @@ import com.google.gson.JsonParser
 import com.google.gson.JsonSyntaxException
 
 /**
- * The radar map's overlays the layers menu switches: the storms, the lightning
- * and the weather stations. With `toolbar=no` the page's own switches for them
+ * The radar map's overlays the layers menu switches: the storms, the
+ * mesocyclones, the lightning, the weather stations and the rain's motion
+ * arrows. With `toolbar=no` the page's own switches for them
  * are gone with its player, so the app offers them instead.
  *
  * They go through core's settings API (`window.settings`, src/lib/Settings.ts),
@@ -14,10 +15,12 @@ import com.google.gson.JsonSyntaxException
  * `OVERLAY_SETTINGS` in src/lib/urlState.ts):
  *
  * - `layerCells`, the storms, on by default;
+ * - `layerMesocyclones`, DWD's mesocyclones, on by default;
  * - `layerLightning`, the strikes, on by default;
  * - `layerStations`, DWD's stations, off by default, with `stationsAuto`
  *   turning them on by themselves over a dry Germany until the reader first
- *   switches them.
+ *   switches them;
+ * - `layerMotion`, the rain's motion arrows, off by default.
  *
  * `injectSettings` switches an overlay on the page at once, with no reload, and
  * the page stores it in its own storage, so the page is the one record: the menu
@@ -27,8 +30,10 @@ import com.google.gson.JsonSyntaxException
  */
 enum class MapOverlay(val setting: String) {
     STORMS("layerCells"),
+    MESOCYCLONES("layerMesocyclones"),
     LIGHTNING("layerLightning"),
     STATIONS("layerStations"),
+    MOTION("layerMotion"),
     ;
 
     companion object {

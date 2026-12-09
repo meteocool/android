@@ -123,6 +123,9 @@ class WebFragment : Fragment() {
         /** The radar product submenu's choices, one group per kind of picture, checked as radio buttons. */
         private const val PRODUCT_GROUP_BASE = 10
 
+        /** The stations' value submenu's choices, checked as radio buttons. */
+        private const val STATION_GROUP = 2
+
         /** The page's newest observation changes every five minutes; half a minute keeps the chip honest cheaply. */
         private const val RADAR_POLL_MILLIS = 30_000L
         private const val CHIP_TICK_MILLIS = 60_000L
@@ -137,9 +140,6 @@ class WebFragment : Fragment() {
 
         /** How long after leaving a window core may still move the map back onto it. */
         private const val ARCHIVE_RESET_SETTLE_MILLIS = 5_000L
-
-        /** The page's 3D map, the one map a phone lets turn. */
-        private const val MAP_3D = "cells3d"
 
         private const val MAP_SHOWN = "mapShown:"
         private const val ARCHIVE_DAY_PICKER = "archiveDay"
@@ -236,6 +236,9 @@ class WebFragment : Fragment() {
     /** Whether the page shows its 3D map, which turns with a phone where the rest stays upright. */
     private var showing3D = false
 
+    /** The last flat map the page showed, where the way back from its 3D map leads ([Map3D]). */
+    private var flatMap: String? = null
+
     /** Android 14's screenshot callback while the map is resumed; `Any` so older versions never load its class. */
     private var screenCaptureCallback: Any? = null
 
@@ -276,6 +279,7 @@ class WebFragment : Fragment() {
         val texts = MapTexts(requireContext())
         radarChip = RadarChip(binding.radarChip, binding.radarChipDot, binding.radarChipText, texts)
         sheet = ForecastSheet(binding.sheet, viewModel.prefs, texts, sheetHost)
+            .also { it.setLegend(legendProduct, legendUnit) }
         newestObservation = null
         shownFrame = null
         linkFrame = null
@@ -286,6 +290,7 @@ class WebFragment : Fragment() {
         binding.locateMe.setOnClickListener { onLocationButtonTapped() }
         binding.muteAlerts.setOnClickListener { toggleMute() }
         binding.info.setOnClickListener { (activity as? MeteocoolActivity)?.openDataLicences() }
+        binding.backFrom3d.setOnClickListener { leave3D() }
         binding.mapRoot.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> moveWithSheet() }
 
         createWebView()
@@ -377,7 +382,7 @@ class WebFragment : Fragment() {
         val chip = _binding?.radarChip ?: return
         val past = shownFrame.takeIf { archive != null }
         if (past != null) radarChip?.renderArchive(past) else radarChip?.render(newestObservation, shownFrame, System.currentTimeMillis() / 1000)
-        chip.isVisible = newestObservation != null && covers.isEmpty()
+        chip.isVisible = newestObservation != null && covers.isEmpty() && !showing3D
     }
 
     private fun showForecast() {
@@ -418,6 +423,33 @@ class WebFragment : Fragment() {
         override fun openArchive() = pickArchiveDay()
 
         override fun leaveArchive() = openArchive(null)
+
+        override fun toggleLegendUnit() {
+            if (!viewModel.pageReady) return
+            val unit = legendUnit.toggled()
+            evaluate("window.settings && window.settings.injectSettings(${gson.toJson(unit.settings())});")
+            legendUnit = unit
+            sheet?.setLegend(legendProduct, unit)
+        }
+    }
+
+    /** What the sheet's legend last showed, from the page's settings (see [readLegend]). */
+    private var legendProduct: RadarProduct? = null
+    private var legendUnit = LegendUnit.PICTOGRAM
+
+    /**
+     * Asks the page which radar product it draws and how its legend names the colours, so the sheet's
+     * legend explains the same map. Page storage stays the single record of both.
+     */
+    private fun readLegend() {
+        if (!viewModel.pageReady) return
+        evaluate(RadarProduct.READ_SCRIPT) { product ->
+            evaluate(LegendUnit.READ_SCRIPT) { unit ->
+                legendProduct = RadarProduct.fromScriptResult(product)
+                legendUnit = LegendUnit.fromScriptResult(unit)
+                sheet?.setLegend(legendProduct, legendUnit)
+            }
+        }
     }
 
     /* ---- the radar archive ---------------------------------------------- */
@@ -588,6 +620,7 @@ class WebFragment : Fragment() {
                 topMargin = bars.top + margin
                 marginStart = bars.left + margin
             }
+            binding.backFrom3d.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = bars.top + margin }
             binding.locateMe.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginEnd = bars.right + margin }
             binding.info.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = bars.left + margin / 2 }
             sheet?.setInsets(bars.left, bars.right, bars.bottom)
@@ -687,6 +720,7 @@ class WebFragment : Fragment() {
         setPageControlsEnabled(true)
         pollRadar()
         injectSettings()
+        readLegend()
         pushPageInsets()
         locationActivationPending = true
         activateLocationIfAuthorized()
@@ -735,7 +769,9 @@ class WebFragment : Fragment() {
         if (message.startsWith(MAP_SHOWN)) {
             val map = message.removePrefix(MAP_SHOWN)
             Timber.d("The page shows its %s map", map)
-            showing3D = map == MAP_3D
+            showing3D = map == Map3D.MAP
+            flatMap = Map3D.remember(flatMap, map)
+            refreshControls()
             applyOrientation()
             return
         }
@@ -746,7 +782,10 @@ class WebFragment : Fragment() {
         when (message) {
             "requestSettings" -> onPageReady()
             "layerSwitcherOpened" -> setCovered(Cover.LAYER_SWITCHER, true)
-            "layerSwitcherClosed" -> setCovered(Cover.LAYER_SWITCHER, false)
+            "layerSwitcherClosed" -> {
+                setCovered(Cover.LAYER_SWITCHER, false)
+                readLegend()
+            }
             "detailSheetExpanded" -> setCovered(Cover.EXPANDED_SHEET, true)
             "detailSheetCollapsed" -> setCovered(Cover.EXPANDED_SHEET, false)
             "drawerOpened" -> setCovered(Cover.DRAWER, true)
@@ -864,6 +903,7 @@ class WebFragment : Fragment() {
     private fun clearCovers() {
         covers.clear()
         showing3D = false
+        flatMap = null
         refreshControls()
         applyOrientation()
     }
@@ -875,7 +915,9 @@ class WebFragment : Fragment() {
         b.controls.isVisible = clear
         b.locateMe.isVisible = clear
         b.info.isVisible = clear
-        b.sheet.root.isVisible = clear
+        // The 3D map is a look at one storm: no forecast or radar age over it, and the app's own way back.
+        b.sheet.root.isVisible = clear && !showing3D
+        b.backFrom3d.isVisible = showing3D && Cover.FLIGHT !in covers
         b.topScrim.isVisible = Cover.FLIGHT !in covers
         renderChip()
         showLayersNew(layersNew)
@@ -927,7 +969,8 @@ class WebFragment : Fragment() {
 
     /**
      * The layers button's menu: the page's layer switcher, and the switches for
-     * the overlays (storms, lightning, stations), which with `toolbar=no` the
+     * the overlays (storms, mesocyclones, lightning, stations, motion arrows) and
+     * the value the stations show, which with `toolbar=no` the
      * page offers nowhere else. The page is asked what is on as the menu opens,
      * so the switches show what the map shows; a page that does not answer gets
      * the layer switcher alone.
@@ -936,14 +979,26 @@ class WebFragment : Fragment() {
         if (!viewModel.pageReady) return
         evaluate(MapOverlay.READ_SCRIPT) { overlays ->
             evaluate(RadarProduct.READ_SCRIPT) { product ->
-                val anchor = _binding?.layers ?: return@evaluate
-                if (!isResumed) return@evaluate
-                showLayersMenu(anchor, MapOverlay.fromScriptResult(overlays), RadarProduct.fromScriptResult(product))
+                evaluate(StationParameter.READ_SCRIPT) { parameter ->
+                    val anchor = _binding?.layers ?: return@evaluate
+                    if (!isResumed) return@evaluate
+                    showLayersMenu(
+                        anchor,
+                        MapOverlay.fromScriptResult(overlays),
+                        RadarProduct.fromScriptResult(product),
+                        StationParameter.fromScriptResult(parameter),
+                    )
+                }
             }
         }
     }
 
-    private fun showLayersMenu(anchor: View, states: Map<MapOverlay, Boolean>, product: RadarProduct?) {
+    private fun showLayersMenu(
+        anchor: View,
+        states: Map<MapOverlay, Boolean>,
+        product: RadarProduct?,
+        stationParameter: StationParameter?,
+    ) {
         val popup = PopupMenu(requireContext(), anchor)
         val menu = popup.menu
         menu.add(Menu.NONE, Menu.NONE, 0, R.string.map_layers_switcher).setOnMenuItemClickListener {
@@ -960,8 +1015,43 @@ class WebFragment : Fragment() {
                     switchOverlay(overlay, !on)
                     true
                 }
+            // What the stations show, right under their switch, while they are on.
+            if (overlay == MapOverlay.STATIONS && on && stationParameter != null) {
+                addStationParameterMenu(menu, overlay.ordinal + 1, stationParameter)
+            }
         }
         popup.show()
+    }
+
+    /** The value the stations show, as a submenu of radio choices under the one shown now. */
+    private fun addStationParameterMenu(menu: Menu, order: Int, chosen: StationParameter) {
+        val title = getString(R.string.map_station_parameter_current, getString(stationParameterLabel(chosen)))
+        val parameters = menu.addSubMenu(Menu.NONE, Menu.NONE, order, title)
+        parameters.setHeaderTitle(R.string.map_station_parameter_title)
+        StationParameter.entries.forEach { parameter ->
+            parameters.add(STATION_GROUP, parameter.ordinal, parameter.ordinal, stationParameterLabel(parameter))
+                .setChecked(parameter == chosen)
+                .setOnMenuItemClickListener {
+                    switchStationParameter(parameter)
+                    true
+                }
+        }
+        parameters.setGroupCheckable(STATION_GROUP, true, true)
+    }
+
+    private fun stationParameterLabel(parameter: StationParameter): Int = when (parameter) {
+        StationParameter.WIND -> R.string.map_station_wind
+        StationParameter.GUSTS -> R.string.map_station_gusts
+        StationParameter.TEMPERATURE -> R.string.map_station_temperature
+        StationParameter.PRECIPITATION -> R.string.map_station_precipitation
+        StationParameter.HUMIDITY -> R.string.map_station_humidity
+        StationParameter.PRESSURE -> R.string.map_station_pressure
+    }
+
+    /** Shows [parameter] at the stations at once; the page stores it as its own picker would (see [StationParameter]). */
+    private fun switchStationParameter(parameter: StationParameter) {
+        if (!viewModel.pageReady) return
+        evaluate("window.settings && window.settings.injectSettings(${gson.toJson(parameter.settings())});")
     }
 
     /**
@@ -1014,12 +1104,15 @@ class WebFragment : Fragment() {
     private fun switchRadarProduct(product: RadarProduct) {
         if (!viewModel.pageReady) return
         evaluate("window.settings && window.settings.injectSettings(${gson.toJson(product.settings())});")
+        readLegend()
     }
 
     private fun overlayLabel(overlay: MapOverlay): Int = when (overlay) {
         MapOverlay.STORMS -> R.string.map_overlay_storms
+        MapOverlay.MESOCYCLONES -> R.string.map_overlay_mesocyclones
         MapOverlay.LIGHTNING -> R.string.map_overlay_lightning
         MapOverlay.STATIONS -> R.string.map_overlay_stations
+        MapOverlay.MOTION -> R.string.map_overlay_motion
     }
 
     /** Switches [overlay] on the page at once; the page stores it as its own switch would (see [MapOverlay]). */
@@ -1165,13 +1258,17 @@ class WebFragment : Fragment() {
     }
 
     /**
-     * Back closes an open forecast sheet first, then steps back through the
-     * page's own history. Returns whether it did either. It is a plain call
+     * Back closes an open forecast sheet first, leaves the 3D map next, then steps back through the
+     * page's own history. Returns whether it did any of them. It is a plain call
      * rather than a back callback of the fragment, so Back on the activity's
      * other tabs is not swallowed here.
      */
     fun goBack(): Boolean {
         if (sheet?.collapseIfExpanded() == true) return true
+        if (showing3D && viewModel.pageReady) {
+            leave3D()
+            return true
+        }
         // The archive was a step forward in the page's history; Back takes the app back to live with it.
         if (archive != null && viewModel.pageReady) {
             openArchive(null)
@@ -1319,6 +1416,11 @@ class WebFragment : Fragment() {
      * page that is down is retried at once instead, and one that has
      * navigated away is replaced by the map.
      */
+    /** Back from the page's 3D map to the flat map shown before it ([Map3D]). */
+    private fun leave3D() {
+        evaluate(Map3D.backScript(flatMap))
+    }
+
     private fun showRadarMap() {
         if (webView?.url?.toUri()?.let(::isMapOrigin) == false) {
             viewModel.reloadMap()

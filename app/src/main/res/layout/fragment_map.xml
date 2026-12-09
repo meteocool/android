@@ -73,6 +73,19 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- The way back from the page's 3D map (Map3D): the page draws none of its own without its toolbar. -->
+    <com.google.android.material.button.MaterialButton
+            android:id="@+id/backFrom3d"
+            style="@style/MapPillButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/map_control_margin"
+            android:text="@string/map_back_from_3d"
+            android:visibility="gone"
+            app:icon="@drawable/ic_arrow_back"
+            tools:visibility="visible" />
+
     <!-- What the map shows: layers and the alerts' mute. Settings and share are
          elsewhere (the Settings tab, the sheet). One surface. -->
     <FrameLayout
