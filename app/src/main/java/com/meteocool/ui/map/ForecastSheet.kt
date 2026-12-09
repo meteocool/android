@@ -174,7 +174,7 @@ class ForecastSheet(
         val forecast = summary
         val around = newestObservation?.let(RadarFrames::around)
         val steps = forecast?.steps ?: around?.steps.orEmpty()
-        liveIndex = if (forecast != null) forecast.liveIndex else around?.liveIndex
+        liveIndex = if (forecast != null) RadarFrames.liveIndex(steps, forecast.liveIndex, newestObservation) else around?.liveIndex
         host.run(playback.update(steps, liveIndex))
         syncPlayback()
     }

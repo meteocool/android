@@ -89,4 +89,27 @@ class ForecastSummaryTest {
         assertEquals(listOf(0, 30, 60, 90), summary.labels.map { it.minutes })
         assertEquals(summary.nowPosition, summary.labels.first().position, 0.0001f)
     }
+
+    @Test
+    fun `the live step is the page's newest observation when the forecast lags behind it`() {
+        val steps = listOf(1_000L, 1_300L, 1_600L, 1_900L)
+        assertEquals(2, RadarFrames.liveIndex(steps, forecastLive = 1, newestObservation = 1_600L))
+        assertEquals(2, RadarFrames.liveIndex(steps, forecastLive = 1, newestObservation = 1_650L))
+    }
+
+    @Test
+    fun `the live step stays the forecast's when it is the newer or the page has not said`() {
+        val steps = listOf(1_000L, 1_300L, 1_600L, 1_900L)
+        assertEquals(2, RadarFrames.liveIndex(steps, forecastLive = 2, newestObservation = 1_300L))
+        assertEquals(2, RadarFrames.liveIndex(steps, forecastLive = 2, newestObservation = null))
+        assertNull(RadarFrames.liveIndex(steps, forecastLive = null, newestObservation = null))
+        assertEquals(1, RadarFrames.liveIndex(steps, forecastLive = null, newestObservation = 1_300L))
+    }
+
+    @Test
+    fun `an observation outside the steps is not one of them`() {
+        val steps = listOf(1_000L, 1_300L, 1_600L, 1_900L)
+        assertEquals(1, RadarFrames.liveIndex(steps, forecastLive = 1, newestObservation = 5_000L))
+        assertEquals(1, RadarFrames.liveIndex(steps, forecastLive = 1, newestObservation = 500L))
+    }
 }

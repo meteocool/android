@@ -142,6 +142,18 @@ data class RadarFrames(val steps: List<Long>, val liveIndex: Int) {
         private const val INTERVAL_SECONDS = 300L
         private const val AHEAD_SECONDS = 2 * 60 * 60L
 
+        /**
+         * The step the map is live on, among a forecast's [steps]: the forecast's own newest observation,
+         * or the page's [newestObservation] where that is newer, as the forecast can lag a frame behind
+         * it. One that falls beyond the steps is no step of them.
+         */
+        fun liveIndex(steps: List<Long>, forecastLive: Int?, newestObservation: Long?): Int? {
+            val page = newestObservation?.let { newest ->
+                steps.indexOfLast { it <= newest }.takeIf { it >= 0 && newest - steps[it] < INTERVAL_SECONDS }
+            }
+            return listOfNotNull(forecastLive, page).maxOrNull()
+        }
+
         fun around(newestObservation: Long): RadarFrames {
             val back = (ForecastSummary.LOOK_BACK_SECONDS / INTERVAL_SECONDS).toInt()
             val ahead = (AHEAD_SECONDS / INTERVAL_SECONDS).toInt()
