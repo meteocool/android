@@ -42,6 +42,23 @@ object ForecastRefresh {
         return metresBetween(current.latitude, current.longitude, fix.latitude, fix.longitude) >= MOVED_METRES
     }
 
+    /** Where and when a place's name was asked for, or found. */
+    data class PlaceLookup(val latitude: Double, val longitude: Double, val atMillis: Long)
+
+    /**
+     * Whether the place's name is to be asked for: not while the one found is for here, and not again
+     * for a place that was tried and gave none, until the reader has moved on or as long has passed as
+     * for the forecast. The geocoder is a network call to whatever backend the device uses.
+     */
+    fun placeLookupDue(found: PlaceLookup?, tried: PlaceLookup?, fix: MeteocoolLocation, nowMillis: Long): Boolean {
+        if (found != null && movedFrom(found, fix) < MOVED_METRES) return false
+        if (tried != null && nowMillis - tried.atMillis in 0 until MAX_AGE_MILLIS && movedFrom(tried, fix) < MOVED_METRES) return false
+        return true
+    }
+
+    private fun movedFrom(lookup: PlaceLookup, fix: MeteocoolLocation) =
+        metresBetween(lookup.latitude, lookup.longitude, fix.latitude, fix.longitude)
+
     /** Great-circle distance, by the haversine formula. */
     fun metresBetween(latA: Double, lonA: Double, latB: Double, lonB: Double): Double {
         val dLat = Math.toRadians(latB - latA)

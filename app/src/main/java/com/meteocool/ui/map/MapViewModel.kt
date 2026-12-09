@@ -51,8 +51,10 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     val place: LiveData<String?> = _place
 
     private var forecastJob: Job? = null
-    private var placeFix: MeteocoolLocation? = null
-    private var lookingUpPlace = false
+    // The geocoder answers on its own thread.
+    @Volatile private var placeFix: MeteocoolLocation? = null
+    @Volatile private var lookingUpPlace = false
+    private var placeAttempt: ForecastRefresh.PlaceLookup? = null
 
     /** Follow every fix. */
     var autoFocus = false
@@ -102,6 +104,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         if (state == LocationButtonState.OFF) {
             forecastJob?.cancel()
             placeFix = null
+            placeAttempt = null
             _place.value = null
             _forecast.value = ForecastState.NoLocation
         } else if (_forecast.value == ForecastState.NoLocation) {
@@ -117,7 +120,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun refreshForecast(fix: MeteocoolLocation, nowMillis: Long = System.currentTimeMillis()) {
         if (_buttonState.value == LocationButtonState.OFF) return
-        lookUpPlace(fix)
+        lookUpPlace(fix, nowMillis)
         if (forecastJob?.isActive == true) return
         val current = _forecast.value ?: ForecastState.NoLocation
         if (!ForecastRefresh.due(current, fix, nowMillis)) return
@@ -148,13 +151,13 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
      * has moved on, not on every fix. Without a geocoder the sheet says
      * "Your location".
      */
-    private fun lookUpPlace(fix: MeteocoolLocation) {
-        val from = placeFix
-        if (_place.value != null && from != null &&
-            ForecastRefresh.metresBetween(from.latitude, from.longitude, fix.latitude, fix.longitude) < ForecastRefresh.MOVED_METRES
-        ) return
+    private fun lookUpPlace(fix: MeteocoolLocation, nowMillis: Long) {
+        val found = placeFix?.takeIf { _place.value != null }?.let { ForecastRefresh.PlaceLookup(it.latitude, it.longitude, nowMillis) }
+        if (!ForecastRefresh.placeLookupDue(found, placeAttempt, fix, nowMillis)) return
         if (lookingUpPlace || !Geocoder.isPresent()) return
         lookingUpPlace = true
+        // Whatever comes of it, not again for this place at once: a place without a name is asked about once.
+        placeAttempt = ForecastRefresh.PlaceLookup(fix.latitude, fix.longitude, nowMillis)
         try {
             Geocoder(getApplication(), Locale.getDefault()).getFromLocation(
                 fix.latitude, fix.longitude, 1,

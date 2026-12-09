@@ -48,4 +48,30 @@ class ForecastRefreshTest {
         assertEquals(111_195.0, ForecastRefresh.metresBetween(48.0, 11.0, 49.0, 11.0), 100.0)
         assertEquals(0.0, ForecastRefresh.metresBetween(48.0, 11.0, 48.0, 11.0), 0.0)
     }
+
+    private val tried = ForecastRefresh.PlaceLookup(48.0, 11.0, 1_000_000L)
+
+    @Test
+    fun `a place is asked for when nothing was tried or found`() {
+        assertTrue(ForecastRefresh.placeLookupDue(found = null, tried = null, fix = fix(), nowMillis = 1_000_000L))
+    }
+
+    @Test
+    fun `a place found for here is not asked for again`() {
+        assertFalse(ForecastRefresh.placeLookupDue(found = tried, tried = tried, fix = fix(latitude = 48.005), nowMillis = 9_000_000L))
+        assertTrue(ForecastRefresh.placeLookupDue(found = tried, tried = null, fix = fix(latitude = 48.02), nowMillis = 9_000_000L))
+    }
+
+    @Test
+    fun `a place that gave no name is not asked for again at once`() {
+        assertFalse(ForecastRefresh.placeLookupDue(found = null, tried = tried, fix = fix(), nowMillis = 1_000_000L + 60_000))
+        assertFalse(ForecastRefresh.placeLookupDue(found = null, tried = tried, fix = fix(latitude = 48.005), nowMillis = 1_000_000L + 60_000))
+    }
+
+    @Test
+    fun `a place that gave no name is asked for again once the reader moved or the time passed`() {
+        assertTrue(ForecastRefresh.placeLookupDue(found = null, tried = tried, fix = fix(latitude = 48.02), nowMillis = 1_000_000L + 60_000))
+        assertTrue(ForecastRefresh.placeLookupDue(found = null, tried = tried, fix = fix(), nowMillis = 1_000_000L + 5 * 60_000))
+        assertTrue(ForecastRefresh.placeLookupDue(found = null, tried = tried, fix = fix(), nowMillis = 1_000_000L - 1))
+    }
 }
