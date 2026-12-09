@@ -9,4 +9,6 @@
     <dimen name="map_control_size">48dp</dimen>
     <dimen name="map_control_corner">24dp</dimen>
     <dimen name="map_control_elevation">3dp</dimen>
+    <!-- The Data Licenses line, where the strip under the page is shorter or a button bar is below. -->
+    <dimen name="map_licences_line">20dp</dimen>
 </resources>

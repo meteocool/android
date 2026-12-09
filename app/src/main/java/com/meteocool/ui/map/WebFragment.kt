@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
@@ -50,12 +51,17 @@ import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.meteocool.BuildConfig
 import com.meteocool.network.UserAgent
 import com.meteocool.R
 import com.meteocool.databinding.FragmentMapBinding
+import com.meteocool.app.app
 import com.meteocool.environment.MeteocoolEnvironment
+import com.meteocool.notifications.AlertMute
+import com.meteocool.preferences.Prefs
+import com.meteocool.push.PushSupport
 import com.meteocool.location.MeteocoolLocation
 import com.meteocool.permissions.PermUtils
 import com.meteocool.ui.MeteocoolActivity
@@ -194,7 +200,8 @@ class WebFragment : Fragment() {
             showRadarMap()
             if (logoTaps.tap(android.os.SystemClock.elapsedRealtime())) LogoConfetti.burst(binding.mapRoot, binding.logo)
         }
-        binding.weatherTools.setOnClickListener { showWeatherTools() }
+        binding.muteAlerts.setOnClickListener { toggleMute() }
+        binding.dataLicences.setOnClickListener { (activity as? MeteocoolActivity)?.openDataLicences() }
 
         createWebView()
         recovery = MapRecovery(
@@ -265,6 +272,15 @@ class WebFragment : Fragment() {
             binding.homeControls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = bars.top + margin
                 marginStart = bars.left + margin
+            }
+            // Data Licenses: in the strip under the page, beside the gesture
+            // handle; over a navigation bar with buttons, just above it instead.
+            val buttons = insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom > 0
+            val line = resources.getDimensionPixelSize(R.dimen.map_licences_line)
+            binding.dataLicences.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                height = if (buttons || bars.bottom < line) line else bars.bottom
+                bottomMargin = if (buttons) bars.bottom else 0
+                marginEnd = bars.right + margin / 2
             }
             WindowInsetsCompat.CONSUMED
         }
@@ -432,21 +448,42 @@ class WebFragment : Fragment() {
         }
     }
 
-    private fun showWeatherTools() {
-        val popup = androidx.appcompat.widget.PopupMenu(requireContext(), binding.weatherTools)
-        fun item(label: Int, action: () -> Unit) { popup.menu.add(label).setOnMenuItemClickListener { action(); true } }
-        val tools = com.meteocool.weather.WeatherTools.ENABLED
-        if (tools) item(R.string.rain_monitor) { startActivity(Intent(requireContext(), com.meteocool.weather.RainStatusActivity::class.java)) }
-        item(R.string.past_alerts) { startActivity(Intent(requireContext(), com.meteocool.notifications.PastAlertsActivity::class.java)) }
-        if (tools && MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING) {
-            if (com.meteocool.push.PushSupport.available) item(R.string.storm_log_title) {
-                startActivity(Intent(requireContext(), com.meteocool.stormlog.StormLogActivity::class.java))
-            }
-            item(R.string.experimental_flash_bang) { startActivity(Intent(requireContext(), com.meteocool.experimental.FlashToBangActivity::class.java)) }
-            item(R.string.experimental_point_menu_ar) { openAR() }
+    /** Mutes the alerts for a day, or unmutes them; the snackbar takes a mute back. */
+    private fun toggleMute() {
+        val prefs = viewModel.prefs
+        val mute = if (AlertMute.active(prefs) == null) AlertMute.timed(1) else null
+        AlertMute.save(prefs, mute)
+        requireContext().app.registration.refreshRegistration()
+        renderMute()
+        binding.muteAlerts.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        if (mute != null) {
+            val until = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT)
+                .format(java.util.Date(mute.until * 1000))
+            Snackbar.make(binding.mapRoot, getString(R.string.mute_until, until), Snackbar.LENGTH_LONG)
+                .setAnchorView(binding.dataLicences)
+                .setActionTextColor(requireContext().getColor(R.color.turquoise_cloud_0))
+                .setAction(R.string.mute_unmute) { if (AlertMute.active(prefs) != null) toggleMute() }
+                .show()
         }
-        item(R.string.data_licences) { (activity as? MeteocoolActivity)?.openDataLicences() }
-        popup.show()
+    }
+
+    /** The mute button: only while alerts are on, a crossed-out bell while they are muted. */
+    private fun renderMute() {
+        val button = _binding?.muteAlerts ?: return
+        val prefs = viewModel.prefs
+        val mute = AlertMute.active(prefs)
+        button.isVisible = PushSupport.available && prefs.notification
+        button.setImageResource(if (mute != null) R.drawable.ic_notifications_off else R.drawable.ic_feature_bell)
+        button.contentDescription = getString(if (mute != null) R.string.mute_unmute else R.string.mute_alerts)
+        // The bell comes back by itself when the mute runs out.
+        button.removeCallbacks(muteExpired)
+        if (mute != null) button.postDelayed(muteExpired, (mute.until * 1000 - System.currentTimeMillis()).coerceAtLeast(0) + 1000)
+    }
+
+    private val muteExpired = Runnable { renderMute() }
+
+    private val muteListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == Prefs.ALERT_MUTE || key == Prefs.NOTIFICATION) renderMute()
     }
 
     /**
@@ -497,6 +534,7 @@ class WebFragment : Fragment() {
     private fun refreshControls() {
         _binding?.controls?.isVisible = covers.isEmpty()
         _binding?.homeControls?.isVisible = covers.isEmpty()
+        _binding?.dataLicences?.isVisible = Cover.FLIGHT !in covers
         showLayersNew(layersNew)
         setFlying(Cover.FLIGHT in covers)
     }
@@ -568,6 +606,8 @@ class WebFragment : Fragment() {
 
     override fun onStart() {
         super.onStart()
+        viewModel.prefs.sp.registerOnSharedPreferenceChangeListener(muteListener)
+        renderMute()
         resumeWebViewIfPaused()
         if (!PermUtils.isLocationPermissionGranted(requireContext()) &&
             viewModel.buttonState.value != LocationButtonState.OFF
@@ -601,6 +641,8 @@ class WebFragment : Fragment() {
 
     override fun onStop() {
         super.onStop()
+        viewModel.prefs.sp.unregisterOnSharedPreferenceChangeListener(muteListener)
+        _binding?.muteAlerts?.removeCallbacks(muteExpired)
         recovery?.becameInactive()
         viewModel.linkPlacedView = false
         viewModel.locationService.stop()

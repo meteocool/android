@@ -19,7 +19,7 @@
          reaches the page's sheets at the bottom, even on a short phone.
          At the end, what the map shows: layers, location, a link to the view.
          At the start, the app: the logo home, then settings (its drawer opens
-         from this side) and the weather tools. Each group is one surface. -->
+         from this side) and the alerts' mute. Each group is one surface. -->
     <FrameLayout
             android:id="@+id/controls"
             android:layout_width="wrap_content"
@@ -126,14 +126,36 @@
                         android:contentDescription="@string/title_settings"
                         app:srcCompat="@drawable/ic_settings" />
 
+                <!-- Mutes the rain alerts for a day, or unmutes them, in one tap.
+                     Only while alerts are on (WebFragment.renderMute). -->
                 <ImageButton
-                        android:id="@+id/weatherTools"
+                        android:id="@+id/muteAlerts"
                         style="@style/MapControl"
-                        android:contentDescription="@string/weather_tools"
+                        android:contentDescription="@string/mute_alerts"
                         app:srcCompat="@drawable/ic_feature_bell" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
+
+    <!-- Data Licenses as small print in the bottom corner, as iOS has it
+         across from Apple's Legal link. WebFragment.applyInsets puts it in
+         the strip under the page, beside the gesture handle, or just above
+         a navigation bar with buttons. -->
+    <TextView
+            android:id="@+id/dataLicences"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:shadowColor="?android:attr/colorBackground"
+            android:shadowRadius="2"
+            android:text="@string/data_licences"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
 
     <!-- "Trying again" while the map keeps failing to load. Not a button and
          takes no touches: MapRecovery retries on its own. -->
