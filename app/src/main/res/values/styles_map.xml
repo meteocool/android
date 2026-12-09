@@ -55,6 +55,12 @@
         <item name="tint">@color/map_mute_icon</item>
     </style>
 
+    <!-- The details mode button: tonal in the blue while it is selected (on). -->
+    <style name="MapControl.Details">
+        <item name="android:background">@drawable/map_details_background</item>
+        <item name="tint">@color/map_details_icon</item>
+    </style>
+
     <!-- The sheet's own buttons: outlined, in the mockup's blue. -->
     <style name="MapSheetButton" parent="Widget.MaterialComponents.Button.OutlinedButton.Icon">
         <item name="android:textColor">@color/map_primary</item>

@@ -26,6 +26,8 @@
     <string name="forecast_collapse">Vorhersage ausblenden</string>
     <string name="forecast_scrub">Radarzeit</string>
     <string name="forecast_chart">Regenvorhersage</string>
+    <string name="map_details_mode">Detailmodus</string>
+    <string name="map_details_mode_summary">Zeigt statt des Vorhersage-Panels den vollständigen Player der Karte mit Radar-Zeitleiste, Farblegende, Archiv und mehr.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Hier benachrichtigen</string>
 

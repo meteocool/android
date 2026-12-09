@@ -88,4 +88,10 @@ class SharedLinkTest {
         assertEquals("$search&toolbar=no", Gson().fromJson(literal, String::class.java))
         assertFalse(script, script.contains("</script>"))
     }
+
+    @Test
+    fun `in details mode the search keeps the page's toolbar`() {
+        val literal = SharedLink.openScript("?a=b", detailsMode = true).substringAfterLast("})(").substringBeforeLast(");")
+        assertEquals("?a=b", Gson().fromJson(literal, String::class.java))
+    }
 }

@@ -22,6 +22,7 @@ class Prefs(val sp: SharedPreferences, private val clock: () -> Long = System::c
         const val NOTIFICATION_TIME = "notification_time"
         const val MAP_ROTATE = "map_rotate"
         const val MAP_ZOOM = "map_zoom"
+        const val MAP_DETAILS_MODE = "map_details_mode"
         const val BASE_LAYER = "base_layer"
         const val RADAR_COLOR_MAPPING = "radar_color_mapping"
         const val ENVIRONMENT = "environment"
@@ -96,6 +97,14 @@ class Prefs(val sp: SharedPreferences, private val clock: () -> Long = System::c
     var mapZoom: Boolean
         get() = sp.getBoolean(MAP_ZOOM, false)
         set(value) = sp.edit { putBoolean(MAP_ZOOM, value) }
+
+    /**
+     * The map shows the page's own player and toolbar, with every detail of it, instead of the native forecast
+     * sheet. The map's toolbar button and the Settings switch write this one key; changing it loads the page again.
+     */
+    var mapDetailsMode: Boolean
+        get() = sp.getBoolean(MAP_DETAILS_MODE, false)
+        set(value) = sp.edit { putBoolean(MAP_DETAILS_MODE, value) }
 
     var baseLayer: String
         get() = sp.getString(BASE_LAYER, null)?.takeIf { it in BASE_LAYERS } ?: "system"
