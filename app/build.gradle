@@ -19,6 +19,12 @@ android {
         versionName "4.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    // The release workflow passes -PplayVersionCode so that every merge to main
+    // reaches Play with a new, higher versionCode. Builds without it (local
+    // builds, F-Droid) keep the literal above, which F-Droid's update check reads.
+    if (project.hasProperty("playVersionCode")) {
+        defaultConfig.versionCode = project.property("playVersionCode") as int
+    }
     buildTypes {
         release {
             minifyEnabled true
