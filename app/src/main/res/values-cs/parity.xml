@@ -8,12 +8,9 @@
     <string name="mute_until">Ztlumeno do %1$s</string>
     <string name="mute_no_rain">Předpověď tu žádný déšť neukazuje, takže není co ztlumit.</string>
     <string name="mute_no_forecast">Předpověď pro tvou polohu se nepodařilo načíst. Zkus to později.</string>
-    <string name="past_alerts">Minulá upozornění</string>
-    <string name="past_alerts_empty">Zatím žádná upozornění</string>
     <string name="past_alerts_clear">Smazat minulá upozornění</string>
     <string name="past_alerts_clear_confirm">Smazat minulá upozornění</string>
     <string name="notifications_outside">Oznámení meteocool v tvé poloze nefungují, protože leží mimo oblast, kterou pokrývají naše radarová data. Oznámení zůstanou zapnutá a začnou fungovat, jakmile budeš v pokryté oblasti.</string>
-    <string name="notifications_outside_title">Oznámení tu nejsou k dispozici</string>
     <string name="rain_unavailable">Předpověď srážek není k dispozici</string>
     <string name="rain_checking">Zjišťuje se déšť…</string>
     <string name="rain_refresh">Obnovit</string>
@@ -37,5 +34,4 @@
     <string name="weather_tools">Nástroje počasí</string>
     <string name="rain_monitor">Stav deště</string>
     <string name="rain_monitor_help">Během sledování kontroluje každou minutu déšť v tvé aktuální poloze. Končí po dešti nebo po dvou hodinách. Sledování můžeš kdykoli ukončit.</string>
-    <string name="rain_continues_until">Déšť očekáván do %1$s</string>
 </resources>

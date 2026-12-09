@@ -8,12 +8,9 @@
     <string name="mute_until">Peatatud kuni %1$s</string>
     <string name="mute_no_rain">Prognoos ei näita siin vihma, seega pole midagi peatada.</string>
     <string name="mute_no_forecast">Sinu asukoha prognoosi ei õnnestunud laadida. Proovi hiljem uuesti.</string>
-    <string name="past_alerts">Varasemad hoiatused</string>
-    <string name="past_alerts_empty">Hoiatusi veel pole</string>
     <string name="past_alerts_clear">Kustuta varasemad hoiatused</string>
     <string name="past_alerts_clear_confirm">Kustuta varasemad hoiatused</string>
     <string name="notifications_outside">meteocooli teavitused sinu asukohas ei tööta, sest see jääb väljapoole meie radariandmete kattealat. Teavitused jäävad sisse ja hakkavad tööle, kui jõuad kaetud alale.</string>
-    <string name="notifications_outside_title">Siin teavitusi ei ole</string>
     <string name="rain_unavailable">Vihmaprognoos pole saadaval</string>
     <string name="rain_checking">Kontrollin vihma…</string>
     <string name="rain_refresh">Värskenda</string>
@@ -37,5 +34,4 @@
     <string name="weather_tools">Ilmatööriistad</string>
     <string name="rain_monitor">Vihma olek</string>
     <string name="rain_monitor_help">Jälgimise ajal kontrollib iga minuti järel vihma sinu praeguses asukohas. Lõpeb pärast vihma või kahe tunni möödumisel. Võid igal ajal lõpetada.</string>
-    <string name="rain_continues_until">Vihma on oodata kuni %1$s</string>
 </resources>

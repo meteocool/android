@@ -8,12 +8,9 @@
     <string name="mute_until">Pristabdyta iki %1$s</string>
     <string name="mute_no_rain">Prognozė čia nerodo lietaus, todėl nėra ką pristabdyti.</string>
     <string name="mute_no_forecast">Nepavyko įkelti tavo vietovės prognozės. Bandyk vėliau.</string>
-    <string name="past_alerts">Ankstesni įspėjimai</string>
-    <string name="past_alerts_empty">Įspėjimų dar nėra</string>
     <string name="past_alerts_clear">Išvalyti ankstesnius įspėjimus</string>
     <string name="past_alerts_clear_confirm">Išvalyti ankstesnius įspėjimus</string>
     <string name="notifications_outside">meteocool pranešimai tavo vietovėje neveikia, nes ji yra už mūsų radarų duomenų aprėpties ribų. Pranešimai lieka įjungti ir pradės veikti, kai būsi aprėpiamoje vietovėje.</string>
-    <string name="notifications_outside_title">Čia pranešimų nėra</string>
     <string name="rain_unavailable">Lietaus prognozė nepasiekiama</string>
     <string name="rain_checking">Tikrinamas lietus…</string>
     <string name="rain_refresh">Atnaujinti</string>
@@ -37,5 +34,4 @@
     <string name="weather_tools">Orų įrankiai</string>
     <string name="rain_monitor">Lietaus būsena</string>
     <string name="rain_monitor_help">Stebėjimo metu kas minutę tikrina lietų tavo dabartinėje vietoje. Baigia lietui pasibaigus arba po dviejų valandų. Gali bet kada sustabdyti.</string>
-    <string name="rain_continues_until">Lietus numatomas iki %1$s</string>
 </resources>

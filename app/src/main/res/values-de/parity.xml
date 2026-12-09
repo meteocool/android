@@ -8,12 +8,9 @@
     <string name="mute_until">Stumm bis %1$s</string>
     <string name="mute_no_rain">Die Vorhersage zeigt hier keinen Regen, es gibt also nichts stummzuschalten.</string>
     <string name="mute_no_forecast">Die Vorhersage für deinen Standort konnte nicht geladen werden. Versuche es später noch einmal.</string>
-    <string name="past_alerts">Vergangene Warnungen</string>
-    <string name="past_alerts_empty">Noch keine Warnungen</string>
     <string name="past_alerts_clear">Vergangene Warnungen löschen</string>
     <string name="past_alerts_clear_confirm">Vergangene Warnungen löschen</string>
     <string name="notifications_outside">meteocool-Benachrichtigungen funktionieren an deinem Standort nicht, weil er außerhalb des Gebiets liegt, das unsere Radardaten abdecken. Die Benachrichtigungen bleiben an und starten, sobald du in einem abgedeckten Gebiet bist.</string>
-    <string name="notifications_outside_title">Hier keine Benachrichtigungen</string>
     <string name="rain_unavailable">Regenvorhersage nicht verfügbar</string>
     <string name="rain_checking">Regen wird geprüft…</string>
     <string name="rain_refresh">Aktualisieren</string>
@@ -37,5 +34,4 @@
     <string name="weather_tools">Wetterwerkzeuge</string>
     <string name="rain_monitor">Regenstatus</string>
     <string name="rain_monitor_help">Prüft beim Verfolgen jede Minute den Regen an deinem aktuellen Standort. Endet nach dem Regen oder nach zwei Stunden. Du kannst jederzeit beenden.</string>
-    <string name="rain_continues_until">Regen erwartet bis %1$s</string>
 </resources>
