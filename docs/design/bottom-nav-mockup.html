@@ -1,0 +1,261 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>meteocool bottom nav proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+<style>
+body{margin:0;font-family:var(--font-sans,system-ui,sans-serif);background:var(--background,#fff);color:var(--foreground,#171717)}
+.row{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cap{font-size:13px;color:var(--muted-foreground,#666);max-width:270px;text-align:center;line-height:1.4}
+.cap b{color:var(--foreground,#171717)}
+.hint{font-size:13px;color:var(--muted-foreground,#666);margin:0 0 14px}
+.tog{font:inherit;font-size:12px;padding:5px 10px;border-radius:var(--radius,8px);border:1px solid var(--border,#ddd);background:var(--card,#fff);color:var(--card-foreground,#171717);cursor:pointer}
+.tog:hover{background:var(--accent,#f3f3f3);color:var(--accent-foreground,#171717)}
+.notes{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.note{background:var(--card,#fff);color:var(--card-foreground,#171717);border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);padding:12px 14px;font-size:13px;line-height:1.45}
+.note .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f08c00;color:#fff;font-size:11px;font-weight:700;margin-right:6px}
+.note b{font-weight:600}
+.note p{margin:4px 0 0;color:var(--muted-foreground,#666)}
+
+/* ---------- phone mock: fixed palette, scoped ---------- */
+.phone{--p:#2a6fc4;--on-p:#fff;--pc:#d6e3ff;--s:#fdfbff;--s2:#f1f3f9;--t:#1a1c20;--sub:#5d626c;--line:#e1e3ea;
+  width:270px;height:570px;border-radius:32px;border:8px solid #1b1f27;position:relative;overflow:hidden;background:#d3e1d6;
+  box-shadow:0 6px 24px rgba(0,0,0,.18);color:var(--t);font-size:12px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;
+  text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';
+  font-variation-settings:'FILL' 0,'opsz' 24}
+.fill{font-variation-settings:'FILL' 1,'opsz' 24}
+.map{position:absolute;inset:0;background:
+  radial-gradient(ellipse 60px 40px at 72% 34%,rgba(120,40,200,.55),rgba(0,0,0,0) 70%),
+  radial-gradient(ellipse 70px 48px at 70% 36%,rgba(40,90,220,.7),rgba(40,90,220,0) 70%),
+  radial-gradient(ellipse 100px 64px at 62% 40%,rgba(60,170,90,.55),rgba(60,170,90,0) 70%),
+  radial-gradient(ellipse 130px 90px at 55% 44%,rgba(140,210,120,.4),rgba(0,0,0,0) 70%),
+  linear-gradient(115deg,transparent 48%,#f4f1e8 48% 50%,transparent 50%),
+  linear-gradient(30deg,transparent 60%,#f4f1e8 60% 61.5%,transparent 61.5%),
+  linear-gradient(#dfe8dc,#d3e1d6)}
+.scrim{position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0))}
+.status{position:absolute;left:0;right:0;top:0;height:24px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:11px;font-weight:600;z-index:3}
+.status .ms{font-size:13px}
+.dot{position:absolute;left:46%;top:44%;width:12px;height:12px;border-radius:50%;background:var(--p);border:3px solid #fff;box-shadow:0 0 0 7px rgba(42,111,196,.2)}
+
+.chip{position:absolute;top:34px;left:12px;height:32px;padding:0 12px 0 10px;border-radius:16px;background:var(--s);box-shadow:0 1px 3px rgba(0,0,0,.2);
+  display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600}
+.chip .live{width:8px;height:8px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.2)}
+.chip span.age{font-weight:400;color:var(--sub)}
+.tools{position:absolute;top:34px;right:12px;background:var(--s);border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.2);display:flex;flex-direction:column;padding:2px}
+.ib{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;color:var(--t);cursor:pointer}
+.ib.on{background:#ffe1d6;color:#8a2a00}
+.fab{position:absolute;right:12px;width:48px;height:48px;border-radius:16px;background:var(--pc);color:#0b2a55;display:grid;place-items:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.25);transition:bottom .3s ease}
+.fab .ms{font-size:22px}
+.attr{position:absolute;left:12px;width:24px;height:24px;border-radius:12px;background:rgba(255,255,255,.8);display:grid;place-items:center;color:#334;transition:bottom .3s ease}
+.attr .ms{font-size:15px}
+
+.sheet{position:absolute;left:0;right:0;bottom:64px;background:var(--s);border-radius:24px 24px 0 0;box-shadow:0 -2px 10px rgba(0,0,0,.14);
+  padding:6px 16px 12px;transition:transform .3s ease}
+.handle{width:32px;height:4px;border-radius:2px;background:#c4c7cf;margin:4px auto 10px;cursor:pointer}
+.hd{display:flex;align-items:center;gap:10px}
+.hd .ttl{flex:1}
+.hd h4{margin:0;font-size:14px}
+.hd .sub{color:var(--sub);font-size:11px;margin-top:1px}
+.play{width:40px;height:40px;border-radius:20px;background:var(--p);color:var(--on-p);display:grid;place-items:center;flex:none;cursor:pointer}
+.body{margin-top:10px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:40px;border-bottom:1px solid var(--line);position:relative}
+.chart i{flex:1;border-radius:3px 3px 0 0}
+.chart .now{position:absolute;left:33%;top:-4px;bottom:-4px;width:2px;background:var(--t);border-radius:1px}
+.times{display:flex;justify-content:space-between;color:var(--sub);font-size:10px;margin:4px 0 8px}
+.track{height:16px;position:relative;margin:0 2px}
+.track:before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:var(--line)}
+.track:after{content:"";position:absolute;left:0;width:33%;top:6px;height:4px;border-radius:2px;background:var(--p)}
+.track b{position:absolute;left:33%;top:0;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--p);z-index:1}
+.legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;color:var(--sub)}
+.legend .scale{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#b7e4a6,#4bb36b,#2a6fc4,#7b3fc4,#d43c3c)}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--t)}
+.btn .ms{font-size:16px}
+
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--s2);display:flex;padding-bottom:6px;box-sizing:border-box}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--sub);font-size:10.5px;font-weight:500;cursor:pointer}
+.nav .ic{width:52px;height:28px;border-radius:14px;display:grid;place-items:center;position:relative}
+.nav .on{color:var(--t);font-weight:700}
+.nav .on .ic{background:var(--pc);color:#0b2a55}
+.nav .on .ms{font-variation-settings:'FILL' 1,'opsz' 24}
+.badge:after{content:"2";position:absolute;top:0;right:9px;min-width:14px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#ba1a1a;color:#fff;font:700 9px/14px system-ui;text-align:center}
+.gesture{position:absolute;bottom:3px;left:50%;width:90px;height:3px;margin-left:-45px;border-radius:2px;background:#1a1c20;opacity:.45}
+
+.screen{position:absolute;inset:0 0 64px 0;background:var(--s);overflow:hidden}
+.appbar{padding:34px 16px 6px;font-size:20px;font-weight:600}
+.filters{display:flex;gap:6px;padding:4px 16px 8px}
+.fc{height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500}
+.fc.sel{background:var(--pc);border-color:var(--pc);color:#0b2a55}
+.fc .ms{font-size:14px}
+.sec{padding:10px 16px 4px;font-size:11px;font-weight:600;color:var(--p)}
+.al{display:flex;gap:12px;align-items:center;padding:8px 16px}
+.al .em{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;flex:none}
+.al .t{font-weight:600;font-size:12.5px}
+.al .d{color:var(--sub);font-size:11px;margin-top:1px}
+.al .tm{margin-left:auto;color:var(--sub);font-size:10.5px;text-align:right}
+.al .unseen{display:block;width:8px;height:8px;border-radius:4px;background:var(--p);margin:4px 0 0 auto}
+.held{margin:8px 16px;background:var(--s2);border-radius:12px;padding:10px 12px;font-size:11px;color:var(--sub);display:flex;gap:8px;align-items:center}
+.held .ms{font-size:18px;color:var(--t)}
+.set .li{display:flex;align-items:center;gap:14px;padding:11px 16px;font-size:12.5px}
+.set .li .ms{color:var(--sub)}
+.set .li small{display:block;color:var(--sub);font-size:10.5px}
+
+.mk{position:absolute;width:18px;height:18px;border-radius:50%;background:#f08c00;color:#fff;font:700 11px/18px system-ui;text-align:center;z-index:9;box-shadow:0 0 0 2px #fff;pointer-events:none;transition:opacity .2s}
+.hide-mk .mk{opacity:0}
+</style></head><body>
+
+<p class="hint">Bottom nav proposal. The first phone is live: swipe handle / tap header to collapse and expand the sheet, use the nav. Orange numbers map to the notes below.
+ <button class="tog" id="mkbtn">Hide numbers</button></p>
+
+<div class="row">
+
+<!-- 1: live -->
+<div class="col">
+<div class="phone" id="live">
+  <div class="map"></div><div class="scrim"></div><div class="dot"></div>
+  <div class="status"><span>14:07</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_5_bar</span></span></div>
+  <div id="mapUi">
+    <div class="chip"><span class="live"></span>Radar 14:05 <span class="age">· 2 min ago</span></div>
+    <div class="tools">
+      <div class="ib" title="Layers"><span class="ms">layers</span></div>
+      <div class="ib on" id="mute" title="Alerts muted"><span class="ms fill">notifications_off</span></div>
+    </div>
+    <div class="fab" id="fab" style="bottom:300px"><span class="ms">my_location</span></div>
+    <div class="attr" id="attr" style="bottom:312px"><span class="ms">info</span></div>
+
+    <div class="sheet" id="sheet">
+      <div class="handle" id="handle"></div>
+      <div class="hd" id="hd">
+        <div class="ttl"><h4>Light rain in 25 min</h4><div class="sub">Munich · lasts ~40 min · peak 3 mm/h</div></div>
+        <div class="play"><span class="ms fill">play_arrow</span></div>
+      </div>
+      <div class="body" id="body">
+        <div class="chart">
+          <i style="height:4%;background:#b7e4a6"></i><i style="height:4%;background:#b7e4a6"></i><i style="height:10%;background:#b7e4a6"></i><i style="height:30%;background:#4bb36b"></i><i style="height:55%;background:#4bb36b"></i><i style="height:80%;background:#2a6fc4"></i><i style="height:65%;background:#2a6fc4"></i><i style="height:45%;background:#4bb36b"></i><i style="height:25%;background:#4bb36b"></i><i style="height:12%;background:#b7e4a6"></i><i style="height:5%;background:#b7e4a6"></i><i style="height:3%;background:#b7e4a6"></i>
+          <span class="now"></span>
+        </div>
+        <div class="times"><span>-30</span><span>now</span><span>+30</span><span>+60</span><span>+90</span></div>
+        <div class="track"><b></b></div>
+        <div class="legend"><span>light</span><span class="scale"></span><span>heavy</span></div>
+        <div class="actions"><div class="btn"><span class="ms">share</span>Share</div><div class="btn"><span class="ms">notifications_active</span>Alert me here</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="alerts" style="display:none">
+    <div class="appbar">Alerts</div>
+    <div class="filters"><div class="fc sel"><span class="ms">check</span>14 days</div><div class="fc">Heavy only</div></div>
+    <div class="sec">Today</div>
+    <div class="al"><div class="em" style="background:#d6e3ff;color:#0b2a55"><span class="ms">rainy</span></div><div><div class="t">Rain in 15 min</div><div class="d">Moderate · ~40 min</div></div><div class="tm">14:05<span class="unseen"></span></div></div>
+    <div class="al"><div class="em" style="background:#ffdad6;color:#8c1d18"><span class="ms">thunderstorm</span></div><div><div class="t">Heavy rain in 10 min</div><div class="d">Peak 18 mm/h</div></div><div class="tm">09:42<span class="unseen"></span></div></div>
+    <div class="sec">Yesterday</div>
+    <div class="al"><div class="em" style="background:#d6e3ff;color:#0b2a55"><span class="ms">rainy_light</span></div><div><div class="t">Light rain in 20 min</div><div class="d">Short shower · ~10 min</div></div><div class="tm">17:20</div></div>
+    <div class="held"><span class="ms">notifications_paused</span>2 alerts held back while muted (22:00–07:00)</div>
+  </div>
+
+  <div class="screen set" id="settings" style="display:none">
+    <div class="appbar">Settings</div>
+    <div class="li"><span class="ms">notifications</span><div>Rain alerts<small>On · muted until 07:00</small></div></div>
+    <div class="li"><span class="ms">location_on</span><div>Location<small>Background, precise</small></div></div>
+    <div class="li"><span class="ms">map</span><div>Base map<small>Light</small></div></div>
+    <div class="li"><span class="ms">dark_mode</span><div>Theme<small>System</small></div></div>
+    <div class="li"><span class="ms">widgets</span><div>Widgets</div></div>
+    <div class="li"><span class="ms">info</span><div>About &amp; data licenses</div></div>
+  </div>
+
+  <div class="nav">
+    <div class="on" data-tab="map"><span class="ic"><span class="ms">map</span></span>Map</div>
+    <div data-tab="alerts"><span class="ic badge" id="bdg"><span class="ms">notifications</span></span>Alerts</div>
+    <div data-tab="settings"><span class="ic"><span class="ms">settings</span></span>Settings</div>
+  </div>
+  <div class="gesture"></div>
+
+  <div class="mk" style="top:28px;left:6px">1</div>
+  <div class="mk" style="top:28px;right:6px">2</div>
+  <div class="mk" style="top:20px;left:70px">3</div>
+  <div class="mk" id="mk4" style="bottom:340px;right:6px">4</div>
+  <div class="mk" id="mk5" style="bottom:258px;left:6px">5</div>
+  <div class="mk" id="mk6" style="bottom:200px;right:6px">6</div>
+  <div class="mk" style="bottom:52px;right:6px">7</div>
+</div>
+<div class="cap"><b>Map, sheet expanded.</b> Live.</div>
+</div>
+
+<!-- 2: collapsed -->
+<div class="col">
+<div class="phone">
+  <div class="map"></div><div class="scrim"></div><div class="dot"></div>
+  <div class="status"><span>14:07</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_5_bar</span></span></div>
+  <div class="chip"><span class="live"></span>Radar 14:05 <span class="age">· 2 min ago</span></div>
+  <div class="tools"><div class="ib"><span class="ms">layers</span></div><div class="ib on"><span class="ms fill">notifications_off</span></div></div>
+  <div class="fab" style="bottom:148px"><span class="ms">my_location</span></div>
+  <div class="attr" style="bottom:160px"><span class="ms">info</span></div>
+  <div class="sheet"><div class="handle"></div>
+    <div class="hd"><div class="ttl"><h4>Light rain in 25 min</h4><div class="sub">Munich · lasts ~40 min · peak 3 mm/h</div></div><div class="play"><span class="ms fill">play_arrow</span></div></div>
+  </div>
+  <div class="nav"><div class="on"><span class="ic"><span class="ms">map</span></span>Map</div><div><span class="ic badge"><span class="ms">notifications</span></span>Alerts</div><div><span class="ic"><span class="ms">settings</span></span>Settings</div></div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>Sheet collapsed to its peek.</b> Swipe down, or back gesture. Same component, not a separate pill, so the answer and play button stay visible.</div>
+</div>
+
+<!-- 3: alerts -->
+<div class="col">
+<div class="phone">
+  <div class="screen" style="inset:0 0 64px 0">
+    <div class="status" style="color:var(--t)"><span>14:07</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_5_bar</span></span></div>
+    <div class="appbar">Alerts</div>
+    <div class="filters"><div class="fc sel"><span class="ms">check</span>14 days</div><div class="fc">Heavy only</div></div>
+    <div class="sec">Today</div>
+    <div class="al"><div class="em" style="background:#d6e3ff;color:#0b2a55"><span class="ms">rainy</span></div><div><div class="t">Rain in 15 min</div><div class="d">Moderate · ~40 min</div></div><div class="tm">14:05<span class="unseen"></span></div></div>
+    <div class="al"><div class="em" style="background:#ffdad6;color:#8c1d18"><span class="ms">thunderstorm</span></div><div><div class="t">Heavy rain in 10 min</div><div class="d">Peak 18 mm/h</div></div><div class="tm">09:42<span class="unseen"></span></div></div>
+    <div class="sec">Yesterday</div>
+    <div class="al"><div class="em" style="background:#d6e3ff;color:#0b2a55"><span class="ms">rainy_light</span></div><div><div class="t">Light rain in 20 min</div><div class="d">Short shower · ~10 min</div></div><div class="tm">17:20</div></div>
+    <div class="held"><span class="ms">notifications_paused</span>2 alerts held back while muted (22:00–07:00)</div>
+  </div>
+  <div class="nav"><div><span class="ic"><span class="ms">map</span></span>Map</div><div class="on"><span class="ic"><span class="ms">notifications</span></span>Alerts</div><div><span class="ic"><span class="ms">settings</span></span>Settings</div></div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>Alerts tab.</b> List items with leading icon, unseen dot, filter chips. Tap → Map at that moment.</div>
+</div>
+
+</div>
+
+<div class="notes">
+  <div class="note"><span class="n">1</span><b>Logo → radar freshness chip.</b><p>The logo card took the most-seen corner for branding. Today a tap on it = “show radar” (+ confetti egg). That moves to re-tapping the Map tab, the standard reset in a nav bar. The chip shows how old the radar frame is, which matters more in a nowcast app.</p></div>
+  <div class="note"><span class="n">2</span><b>Fewer floating controls.</b><p>Was 2 cards with 5 buttons. Now one toolbar: layers + mute toggle, with a filled tonal state when muted. Settings went to the nav, share went into the sheet.</p></div>
+  <div class="note"><span class="n">3</span><b>Edge-to-edge.</b><p>Map draws under a transparent status bar with a light scrim; controls follow the system insets. Android 15+ enforces this for apps targeting SDK 35.</p></div>
+  <div class="note"><span class="n">4</span><b>Locate-me as a FAB within thumb reach.</b><p>Moved from the top-right to the bottom-right, riding on top of the sheet the way Google Maps does it. 48dp, tonal container.</p></div>
+  <div class="note"><span class="n">5</span><b>Attribution as an ⓘ.</b><p>The “Data Licenses” text competed with the map. A small info button opens the same screen and is also listed in Settings.</p></div>
+  <div class="note"><span class="n">6</span><b>The sheet answers first.</b><p>Headline (“rain in 25 min”), place, duration, peak; then the chart coloured by intensity, a “now” marker, a legend, and actions as outlined buttons. Collapse goes to a peek (BottomSheetBehavior peekHeight) instead of a custom pill; predictive back collapses it.</p></div>
+  <div class="note"><span class="n">7</span><b>Three tabs, not two.</b><p>M3 recommends 3–5 nav destinations; two looks like a tab bar. Settings is the natural third. Nav uses the pill indicator, filled icon when selected, labels always shown, and a count badge for unseen alerts.</p></div>
+  <div class="note"><span class="n">+</span><b>Also applied.</b><p>Material Symbols instead of emoji; all targets ≥ 48dp; colour is never the only signal (text headline + legend); M3 type scale (title 14/600, body 12, label 10.5).</p></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let open=true;
+function setSheet(o){open=o;
+  $('body').style.display=o?'block':'none';
+  const h=$('sheet').offsetHeight+64;
+  $('fab').style.bottom=(h+12)+'px';$('attr').style.bottom=(h+24)+'px';
+  $('mk4').style.bottom=(h+52)+'px';$('mk5').style.bottom=(h-30)+'px';$('mk6').style.bottom=(h-88)+'px';
+}
+$('handle').onclick=$('hd').onclick=()=>setSheet(!open);
+$('mute').onclick=e=>{const m=$('mute');m.classList.toggle('on');m.firstElementChild.textContent=m.classList.contains('on')?'notifications_off':'notifications';e.stopPropagation()};
+document.querySelectorAll('#live .nav div').forEach(t=>t.onclick=()=>{
+  const tab=t.dataset.tab;
+  document.querySelectorAll('#live .nav div').forEach(n=>n.classList.toggle('on',n===t));
+  $('mapUi').style.display=tab==='map'?'block':'none';
+  $('alerts').style.display=tab==='alerts'?'block':'none';
+  $('settings').style.display=tab==='settings'?'block':'none';
+  document.querySelector('#live .status').style.color=tab==='map'?'#fff':'#1a1c20';
+  if(tab==='alerts')$('bdg').classList.remove('badge');
+  $('live').classList.toggle('hide-mk',tab!=='map'||!mk);
+});
+let mk=true;
+$('mkbtn').onclick=()=>{mk=!mk;document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('hide-mk',!mk));$('mkbtn').textContent=mk?'Hide numbers':'Show numbers'};
+setTimeout(()=>setSheet(true),50);
+</script>
+</body></html>
