@@ -129,3 +129,23 @@ data class ForecastSummary(
         }
     }
 }
+
+/**
+ * The frames the player steps through when there is no forecast to take them
+ * from (location off, or the forecast not loaded): the look-back and the
+ * nowcast's usual two hours, on the radar's five-minute grid from the newest
+ * observation. A frame the page does not have is ignored by `setSource`, so
+ * a horizon shorter than assumed only makes the loop end sooner.
+ */
+data class RadarFrames(val steps: List<Long>, val liveIndex: Int) {
+    companion object {
+        private const val INTERVAL_SECONDS = 300L
+        private const val AHEAD_SECONDS = 2 * 60 * 60L
+
+        fun around(newestObservation: Long): RadarFrames {
+            val back = (ForecastSummary.LOOK_BACK_SECONDS / INTERVAL_SECONDS).toInt()
+            val ahead = (AHEAD_SECONDS / INTERVAL_SECONDS).toInt()
+            return RadarFrames((-back..ahead).map { newestObservation + it * INTERVAL_SECONDS }, liveIndex = back)
+        }
+    }
+}

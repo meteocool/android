@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Leichter Regen</string>
+    <string name="forecast_level_rain">Regen</string>
+    <string name="forecast_level_heavy">Starker Regen</string>
+    <string name="forecast_level_very_heavy">Sehr starker Regen</string>
+    <string name="forecast_level_extreme">Extremer Regen</string>
+
+    <string name="forecast_starts_in">%1$s in %2$s</string>
+    <string name="forecast_raining_now">%1$s jetzt</string>
+    <string name="forecast_no_location">Schalte den Standort ein, um den Regen bei dir zu sehen</string>
+    <string name="forecast_your_location">Dein Standort</string>
+
+    <string name="forecast_minutes">%1$d Min.</string>
+    <string name="forecast_hours">%1$d Std.</string>
+    <string name="forecast_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="forecast_lasts">dauert %1$s</string>
+    <string name="forecast_ends_in">endet in %1$s</string>
+    <string name="forecast_beyond">geht über die Vorhersage hinaus</string>
+    <string name="forecast_peak">Spitze %1$.1f mm/h</string>
+    <string name="forecast_now">Jetzt</string>
+
+    <string name="forecast_play">Radar abspielen</string>
+    <string name="forecast_pause">Pause</string>
+    <string name="forecast_scrub">Radarzeit</string>
+    <string name="forecast_chart">Regenvorhersage</string>
+    <string name="forecast_legend_light">Leicht</string>
+    <string name="forecast_legend_heavy">Stark</string>
+    <string name="forecast_alert_me">Hier benachrichtigen</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · veraltet</string>
+    <string name="radar_chip_forecast">Vorhersage %1$s · %2$s</string>
+    <string name="radar_age_now">gerade eben</string>
+    <string name="radar_age_minutes">vor %1$d Min.</string>
+    <string name="radar_age_hours">vor %1$d Std.</string>
+    <string name="radar_age_in">in %1$d Min.</string>
+</resources>

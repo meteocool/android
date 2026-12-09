@@ -1,0 +1,98 @@
+package com.meteocool.ui.map
+
+import android.content.Context
+import android.text.format.DateFormat
+import com.meteocool.R
+import com.meteocool.ui.map.ForecastSummary.Duration
+import com.meteocool.ui.map.ForecastSummary.Headline
+import com.meteocool.ui.map.RadarClock.Age
+import com.meteocool.ui.map.RadarClock.Kind
+import java.util.Date
+
+/**
+ * The words of the forecast sheet and the radar chip, put to what
+ * [ForecastSummary] and [RadarClock] decided. They take string lookup and the
+ * clock as functions, so what is said can be tested without resources.
+ */
+class MapTexts(
+    private val string: (id: Int, args: List<Any>) -> String,
+    private val clockTime: (seconds: Long) -> String,
+) {
+    constructor(context: Context) : this(
+        string = { id, args -> context.getString(id, *args.toTypedArray()) },
+        clockTime = { seconds -> DateFormat.getTimeFormat(context).format(Date(seconds * 1000)) },
+    )
+
+    fun headline(headline: Headline): String = when (headline) {
+        is Headline.StartsIn -> string(R.string.forecast_starts_in, listOf(level(headline.level), duration(headline.minutes)))
+        is Headline.RainingNow -> string(R.string.forecast_raining_now, listOf(level(headline.level)))
+        is Headline.Dry -> string(R.string.rain_dry_through, listOf(clockTime(headline.throughSeconds)))
+        Headline.Unavailable -> string(R.string.rain_unavailable, emptyList())
+    }
+
+    /** Place, how long the rain lasts and how hard it gets, as one line. [summary] is null while there is no forecast. */
+    fun subLine(summary: ForecastSummary?, place: String?): String {
+        val parts = listOfNotNull(
+            place ?: string(R.string.forecast_your_location, emptyList()),
+            when (val duration = summary?.duration) {
+                is Duration.Lasts -> string(R.string.forecast_lasts, listOf(duration(duration.minutes)))
+                is Duration.EndsIn -> string(R.string.forecast_ends_in, listOf(duration(duration.minutes)))
+                Duration.BeyondForecast -> string(R.string.forecast_beyond, emptyList())
+                null -> null
+            },
+            summary?.peakMmPerHour?.let { string(R.string.forecast_peak, listOf(it)) },
+        )
+        return parts.joinToString(SEPARATOR)
+    }
+
+    fun noLocation(): String = string(R.string.forecast_no_location, emptyList())
+
+    fun checking(): String = string(R.string.rain_checking, emptyList())
+
+    fun unavailable(): String = string(R.string.rain_unavailable, emptyList())
+
+    /** A tick under the chart: "Now", "+30 min", "−30 min", "+1 h". */
+    fun label(minutes: Int): String = when {
+        minutes == 0 -> string(R.string.forecast_now, emptyList())
+        minutes > 0 -> "+" + duration(minutes)
+        else -> MINUS + duration(-minutes)
+    }
+
+    fun chip(chip: RadarClock.Chip): String {
+        val args = listOf(clockTime(chip.time), age(chip.age))
+        return when (chip.kind) {
+            Kind.LIVE, Kind.PAST -> string(R.string.radar_chip, args)
+            Kind.OUTDATED -> string(R.string.radar_chip_outdated, args)
+            Kind.FORECAST -> string(R.string.radar_chip_forecast, args)
+        }
+    }
+
+    private fun level(level: Int): String = string(LEVELS[level], emptyList())
+
+    private fun duration(minutes: Int): String = when {
+        minutes < 60 -> string(R.string.forecast_minutes, listOf(minutes))
+        minutes % 60 == 0 -> string(R.string.forecast_hours, listOf(minutes / 60))
+        else -> string(R.string.forecast_hours_minutes, listOf(minutes / 60, minutes % 60))
+    }
+
+    private fun age(age: Age): String = when (age) {
+        Age.JustNow -> string(R.string.radar_age_now, emptyList())
+        is Age.MinutesAgo -> string(R.string.radar_age_minutes, listOf(age.minutes))
+        is Age.HoursAgo -> string(R.string.radar_age_hours, listOf(age.hours))
+        is Age.InMinutes -> string(R.string.radar_age_in, listOf(age.minutes))
+    }
+
+    private companion object {
+        const val SEPARATOR = " · "
+        const val MINUS = "−"
+
+        /** In the order of [RainIntensity]'s levels. */
+        val LEVELS = intArrayOf(
+            R.string.forecast_level_light,
+            R.string.forecast_level_rain,
+            R.string.forecast_level_heavy,
+            R.string.forecast_level_very_heavy,
+            R.string.forecast_level_extreme,
+        )
+    }
+}

@@ -73,6 +73,16 @@ class ForecastSummaryTest {
     }
 
     @Test
+    fun `without a forecast the player steps from half an hour back to two hours ahead of the newest observation`() {
+        val frames = RadarFrames.around(start)
+
+        assertEquals(start - 1800, frames.steps.first())
+        assertEquals(start + 7200, frames.steps.last())
+        assertEquals(start, frames.steps[frames.liveIndex])
+        assertEquals(31, frames.steps.size)
+    }
+
+    @Test
     fun `labels fall every half hour from now`() {
         val summary = ForecastSummary.of(dry, now)
 

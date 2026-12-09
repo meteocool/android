@@ -41,7 +41,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -68,6 +67,7 @@ import com.meteocool.ui.MeteocoolActivity
 import com.meteocool.ui.ScreenOrientation
 import com.meteocool.ui.map.MapViewModel.LocationButtonState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -75,9 +75,13 @@ import java.io.File
 import kotlin.math.abs
 
 /**
- * The map: a WebView showing meteocool/core's android.html, with native
- * layer, settings, location and share buttons floating on top, and the logo
- * that leads back to the radar.
+ * The map: a WebView showing meteocool/core's android.html behind the system
+ * bars, with native controls floating on top: a radar-age chip, one toolbar
+ * (layers and mute), the locate button, the data licences button and the
+ * [ForecastSheet] with the forecast and the player. The page's own toolbar
+ * and player are off (`toolbar=no`, see [MapPage]); these replace them.
+ *
+ * The tab bar's reselect leads back to the radar ([reselected]).
  *
  * The page talks back through the `Android` JavaScript interface:
  * requestSettings() when it is ready, and postMessage() with the same
@@ -89,13 +93,18 @@ class WebFragment : Fragment() {
     companion object {
         private const val WEB_CACHE_LIMIT_BYTES = 100L * 1024 * 1024
 
-        /** What the logo runs; written for WebViews too old for `?.`. */
+        /** What reselecting the map tab runs; written for WebViews too old for `?.`. */
         private const val SHOW_RADAR_SCRIPT = """(() => {
   window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   const lm = window.lm;
   if (lm && lm.currentCap !== "radar" && lm.getCapability && lm.getCapability("radar")) lm.setTarget("radar", "map");
 })();"""
         private val gson = Gson()
+
+        /** The page's newest observation changes every five minutes; half a minute keeps the chip honest cheaply. */
+        private const val RADAR_POLL_MILLIS = 30_000L
+        private const val CHIP_TICK_MILLIS = 60_000L
+        private const val FORECAST_TICK_MILLIS = 60_000L
 
         /** The page's 3D map, the one map a phone lets turn. */
         private const val MAP_3D = "cells3d"
@@ -148,6 +157,15 @@ class WebFragment : Fragment() {
     private var pageScripts: ScriptHandler? = null
     private var locationAlert: Dialog? = null
     private var flight: FlightMode? = null
+    private var sheet: ForecastSheet? = null
+    private var radarChip: RadarChip? = null
+    private val repeatedTaps = TapRun()
+
+    /** The newest radar observation the page has, unix seconds, or null until it has said. */
+    private var newestObservation: Long? = null
+
+    /** The frame the player or the scrubber shows, or null while the map follows the newest observation. */
+    private var shownFrame: Long? = null
 
     /** Whether the page shows its 3D map, which turns with a phone where the rest stays upright. */
     private var showing3D = false
@@ -189,19 +207,18 @@ class WebFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         flight = FlightMode(requireActivity())
+        val texts = MapTexts(requireContext())
+        radarChip = RadarChip(binding.radarChip, binding.radarChipDot, binding.radarChipText, texts)
+        sheet = ForecastSheet(binding.sheet, viewModel.prefs, texts, sheetHost)
+        newestObservation = null
+        shownFrame = null
         applyInsets()
 
         binding.layers.setOnClickListener { openLayerSwitcher() }
-        binding.settings.setOnClickListener { (activity as? MeteocoolActivity)?.openSettings() }
         binding.locateMe.setOnClickListener { onLocationButtonTapped() }
-        binding.share.setOnClickListener { shareMap() }
-        val logoTaps = TapRun()
-        binding.logo.setOnClickListener {
-            showRadarMap()
-            if (logoTaps.tap(android.os.SystemClock.elapsedRealtime())) LogoConfetti.burst(binding.mapRoot, binding.logo)
-        }
         binding.muteAlerts.setOnClickListener { toggleMute() }
-        binding.dataLicences.setOnClickListener { (activity as? MeteocoolActivity)?.openDataLicences() }
+        binding.info.setOnClickListener { (activity as? MeteocoolActivity)?.openDataLicences() }
+        binding.mapRoot.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> moveWithSheet() }
 
         createWebView()
         recovery = MapRecovery(
@@ -230,6 +247,8 @@ class WebFragment : Fragment() {
         viewModel.fixes.observe(viewLifecycleOwner) { onFix(it) }
         viewModel.webSettingsVersion.observe(viewLifecycleOwner) { injectSettings() }
         viewModel.link.observe(viewLifecycleOwner) { openPendingLink() }
+        viewModel.forecast.observe(viewLifecycleOwner) { showForecast() }
+        viewModel.place.observe(viewLifecycleOwner) { showForecast() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -238,52 +257,150 @@ class WebFragment : Fragment() {
                 }
             }
         }
+        // Three clocks while the map is on screen, each on its own pace.
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    while (true) {
+                        pollRadar()
+                        delay(RADAR_POLL_MILLIS)
+                    }
+                }
+                launch {
+                    // The age counts minutes, so a tick a minute is all it needs.
+                    while (true) {
+                        renderChip()
+                        delay(CHIP_TICK_MILLIS)
+                    }
+                }
+                launch {
+                    // A new frame comes every five minutes; the fix may not move to ask for it.
+                    while (true) {
+                        delay(FORECAST_TICK_MILLIS)
+                        lastFix?.let(viewModel::refreshForecast)
+                        showForecast()
+                    }
+                }
+            }
+        }
+    }
+
+    /** Asks the page for its newest observation, which is what the chip and the player's frames start from. */
+    private fun pollRadar() {
+        if (!viewModel.pageReady) return
+        evaluate(RadarClock.OBSERVATION_SCRIPT) { result ->
+            newestObservation = RadarClock.parseObservation(result)
+            sheet?.setNewestObservation(newestObservation)
+            renderChip()
+        }
+    }
+
+    private fun renderChip() {
+        val chip = _binding?.radarChip ?: return
+        radarChip?.render(newestObservation, shownFrame, System.currentTimeMillis() / 1000)
+        chip.isVisible = newestObservation != null && covers.isEmpty()
+    }
+
+    private fun showForecast() {
+        sheet?.show(viewModel.forecast.value ?: ForecastState.NoLocation, viewModel.place.value, System.currentTimeMillis() / 1000)
+    }
+
+    /** What the sheet asks of the map and of the app. */
+    private val sheetHost = object : ForecastSheet.Host {
+        override fun run(commands: List<ForecastPlayback.Command>) {
+            if (!viewModel.pageReady) return
+            commands.forEach { command ->
+                evaluate(
+                    when (command) {
+                        is ForecastPlayback.Command.Show -> RadarClock.showScript(command.step)
+                        ForecastPlayback.Command.ResetToLatest -> RadarClock.RESET_SCRIPT
+                    },
+                )
+            }
+        }
+
+        override fun shownFrame(step: Long?) {
+            if (shownFrame == step) return
+            shownFrame = step
+            renderChip()
+        }
+
+        override fun share() = shareMap()
+
+        override fun alertMe() {
+            (activity as? MeteocoolActivity)?.openSettings()
+        }
+
+        override fun edgeMoved() = moveWithSheet()
+    }
+
+    /** The locate and licences buttons ride on the sheet's top edge as it is dragged. */
+    private fun moveWithSheet() {
+        val b = _binding ?: return
+        val sheetView = b.sheet.root
+        if (sheetView.height <= 0) return
+        val lift = (sheetView.top - b.mapRoot.height).toFloat()
+        b.locateMe.translationY = lift
+        b.info.translationY = lift
     }
 
     /**
-     * The map fills the screen between the system bars; the buttons clear the
-     * status bar and cutout.
+     * The map runs edge to edge, behind a transparent status bar; the native
+     * controls follow the insets instead. The WebView has no padding.
      *
-     * The insets stop here. A WebView that receives them reports them to the
-     * page as env(safe-area-inset-*) even though it already sits inside this
-     * padding, and the page would clear the bars a second time: the Live pill
-     * would sit a status bar's height below the top, and the toolbar as far
-     * above the bottom.
+     * Who clears the status bar for the page's own top controls (its Live
+     * pill, layer switcher): the page, through env(safe-area-inset-top), and
+     * only the page. The WebView is dispatched the real insets, so it can
+     * report them, but with the bottom zeroed: the bottom bar is the
+     * activity's navigation bar, which consumes that inset, and the forecast
+     * sheet sits above it. Were the WebView also padded by these insets, the
+     * page would clear the bars a second time: the Live pill would sit a
+     * status bar's height below the top. This relies on the WebView
+     * reporting the status bar as a safe area, which could not be checked
+     * here; if it only reports the display cutout, the page's pill sits
+     * under the status bar and the fix is the container's top padding, with
+     * the insets consumed again.
+     *
+     * Contract with the activity's navigation bar: it consumes the bottom
+     * inset, so this fragment sees a bottom of 0 there. The sheet's own
+     * bottom padding still follows [Insets.bottom], for a host that does not.
      *
      * In flight the map fills the whole screen, cutout included, and the
-     * WebView gets the insets so the game can clear the cutout itself. They
-     * are handed to it directly, and consumed ones outside flight: stopped
+     * WebView gets the full insets so the game can clear the cutout itself.
+     * They are handed to it directly, and this view consumes them: stopped
      * here, the WebView would keep the cutout of the last flight.
      */
     private fun applyInsets() {
         val margin = resources.getDimensionPixelSize(R.dimen.map_control_margin)
+        val scrimExtra = resources.getDimensionPixelSize(R.dimen.map_scrim_extra)
         ViewCompat.setOnApplyWindowInsetsListener(binding.mapRoot) { _, insets ->
             val flying = flight?.active == true
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            val padding = if (flying) Insets.NONE else bars
-            binding.webContainer.updatePadding(
-                left = padding.left, top = padding.top, right = padding.right, bottom = padding.bottom,
-            )
-            webView?.let { ViewCompat.dispatchApplyWindowInsets(it, if (flying) insets else WindowInsetsCompat.CONSUMED) }
+            webView?.let { ViewCompat.dispatchApplyWindowInsets(it, if (flying) insets else withoutBottom(insets)) }
+            binding.topScrim.updateLayoutParams { height = bars.top + scrimExtra }
             binding.controls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = bars.top + margin
                 marginEnd = bars.right + margin
             }
-            binding.homeControls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            binding.radarChip.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 topMargin = bars.top + margin
                 marginStart = bars.left + margin
             }
-            // Data Licenses: in the strip under the page, beside the gesture
-            // handle; over a navigation bar with buttons, just above it instead.
-            val buttons = insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom > 0
-            val line = resources.getDimensionPixelSize(R.dimen.map_licences_line)
-            binding.dataLicences.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                height = if (buttons || bars.bottom < line) line else bars.bottom
-                bottomMargin = if (buttons) bars.bottom else 0
-                marginEnd = bars.right + margin / 2
-            }
+            binding.locateMe.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginEnd = bars.right + margin }
+            binding.info.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = bars.left + margin / 2 }
+            sheet?.setInsets(bars.left, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
+    }
+
+    /** The insets as the page gets them: the bottom is the sheet's and the activity's, not the page's. */
+    private fun withoutBottom(insets: WindowInsetsCompat): WindowInsetsCompat {
+        val builder = WindowInsetsCompat.Builder(insets)
+        for (type in intArrayOf(WindowInsetsCompat.Type.systemBars(), WindowInsetsCompat.Type.displayCutout())) {
+            val inset = insets.getInsets(type)
+            builder.setInsets(type, Insets.of(inset.left, inset.top, inset.right, 0))
+        }
+        return builder.build()
     }
 
     @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
@@ -357,6 +474,7 @@ class WebFragment : Fragment() {
         viewModel.pageReady = true
         b.webContainer.visibility = View.VISIBLE
         setPageControlsEnabled(true)
+        pollRadar()
         injectSettings()
         locationActivationPending = true
         activateLocationIfAuthorized()
@@ -458,7 +576,7 @@ class WebFragment : Fragment() {
         binding.muteAlerts.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         if (mute != null) {
             Snackbar.make(binding.mapRoot, mute.untilText(requireContext()), Snackbar.LENGTH_LONG)
-                .setAnchorView(binding.dataLicences)
+                .setAnchorView(binding.sheet.root)
                 .setActionTextColor(requireContext().getColor(R.color.turquoise_cloud_0))
                 .setAction(R.string.mute_unmute) { if (AlertMute.active(prefs) != null) toggleMute() }
                 .show()
@@ -471,6 +589,9 @@ class WebFragment : Fragment() {
         val prefs = viewModel.prefs
         val mute = AlertMute.active(prefs)
         button.isVisible = PushSupport.available && prefs.notification
+        sheet?.setAlertAction(PushSupport.available && !prefs.notification)
+        // Muted is the filled, tonal state (map_mute_background).
+        button.isSelected = mute != null
         button.setImageResource(if (mute != null) R.drawable.ic_notifications_off else R.drawable.ic_feature_bell)
         button.contentDescription = getString(if (mute != null) R.string.mute_unmute else R.string.mute_alerts)
         // The bell comes back by itself when the mute runs out.
@@ -528,11 +649,16 @@ class WebFragment : Fragment() {
         applyOrientation()
     }
 
-    /** The controls in both top corners stay hidden while the page has something over them. */
+    /** The controls stay hidden while the page has something over them; in flight the whole screen is the game's. */
     private fun refreshControls() {
-        _binding?.controls?.isVisible = covers.isEmpty()
-        _binding?.homeControls?.isVisible = covers.isEmpty()
-        _binding?.dataLicences?.isVisible = Cover.FLIGHT !in covers
+        val b = _binding ?: return
+        val clear = covers.isEmpty()
+        b.controls.isVisible = clear
+        b.locateMe.isVisible = clear
+        b.info.isVisible = clear
+        b.sheet.root.isVisible = clear
+        b.topScrim.isVisible = Cover.FLIGHT !in covers
+        renderChip()
         showLayersNew(layersNew)
         setFlying(Cover.FLIGHT in covers)
     }
@@ -566,7 +692,7 @@ class WebFragment : Fragment() {
     /** The buttons that call into the page work only while it runs. */
     private fun setPageControlsEnabled(enabled: Boolean) {
         _binding?.layers?.isEnabled = enabled
-        _binding?.share?.isEnabled = enabled
+        sheet?.setMapReady(enabled)
     }
 
     private fun evaluate(script: String, callback: ((String?) -> Unit)? = null) {
@@ -639,6 +765,8 @@ class WebFragment : Fragment() {
 
     override fun onStop() {
         super.onStop()
+        // The page leaves the foreground next: put its radar back on the newest frame first.
+        sheet?.stop()
         viewModel.prefs.sp.unregisterOnSharedPreferenceChangeListener(muteListener)
         _binding?.muteAlerts?.removeCallbacks(muteExpired)
         recovery?.becameInactive()
@@ -679,11 +807,20 @@ class WebFragment : Fragment() {
             it.destroy()
         }
         webView = null
+        sheet?.stop(resetMap = false)
+        sheet = null
+        radarChip = null
         _binding = null
     }
 
-    /** Back steps back through the page's own history first. Returns whether it did. */
+    /**
+     * Back closes an open forecast sheet first, then steps back through the
+     * page's own history. Returns whether it did either. It is a plain call
+     * rather than a back callback of the fragment, so Back on the activity's
+     * other tabs is not swallowed here.
+     */
     fun goBack(): Boolean {
+        if (sheet?.collapseIfExpanded() == true) return true
         val web = webView ?: return false
         if (!web.canGoBack()) return false
         web.goBack()
@@ -694,6 +831,7 @@ class WebFragment : Fragment() {
 
     private fun onFix(fix: MeteocoolLocation) {
         lastFix = fix
+        viewModel.refreshForecast(fix)
         sendFix(fix)
     }
 
@@ -804,7 +942,18 @@ class WebFragment : Fragment() {
             .show()
     }
 
-    /* ---- the logo ------------------------------------------------------ */
+    /* ---- the radar map -------------------------------------------------- */
+
+    /**
+     * The map tab was tapped while it was showing: back to the radar map, and
+     * a run of quick taps throws confetti from the radar chip, where the logo
+     * used to be.
+     */
+    fun reselected() {
+        val b = _binding ?: return
+        showRadarMap()
+        if (repeatedTaps.tap(android.os.SystemClock.elapsedRealtime())) LogoConfetti.burst(b.mapRoot, b.radarChip)
+    }
 
     /**
      * Leaves whatever the page shows for the radar map, as the iOS app's logo
