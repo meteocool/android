@@ -1,0 +1,233 @@
+package com.meteocool.ui.map
+
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.widget.LinearLayout
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.meteocool.R
+import com.meteocool.databinding.ForecastSheetBinding
+import com.meteocool.preferences.Prefs
+
+/**
+ * The forecast sheet over the map: what the rain is about to do, a chart of
+ * it, and the play button and scrubber that move the page's radar through
+ * the same frames.
+ *
+ * The sheet draws what it is given ([show]) and tells its [Host] what to do
+ * with the map; it owns the play timer, the collapsed or expanded state
+ * (kept in [Prefs.forecastSheetCollapsed]) and where the sheet's top edge is,
+ * which the buttons above it follow.
+ */
+class ForecastSheet(
+    private val views: ForecastSheetBinding,
+    private val prefs: Prefs,
+    private val texts: MapTexts,
+    private val host: Host,
+) {
+    interface Host {
+        /** Runs these on the page's radar. */
+        fun run(commands: List<ForecastPlayback.Command>)
+
+        /** The frame the map is showing, or null while it follows the newest observation. */
+        fun shownFrame(step: Long?)
+
+        fun share()
+
+        fun alertMe()
+
+        /** The sheet's top edge moved: while dragging, and when its content changed height. */
+        fun edgeMoved()
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val playback = ForecastPlayback()
+    private val behavior = BottomSheetBehavior.from(views.root)
+    private val basePadding = views.root.paddingBottom
+
+    private var state: ForecastState = ForecastState.NoLocation
+    private var place: String? = null
+    private var summary: ForecastSummary? = null
+    private var newestObservation: Long? = null
+
+    /** Where the newest observation is among the steps, which is what the map shows while it is live. */
+    private var liveIndex: Int? = null
+    private var mapReady = false
+    private var peekPending = false
+
+    private val tick = object : Runnable {
+        override fun run() {
+            host.run(playback.tick())
+            syncPlayback()
+            if (playback.playing) handler.postDelayed(this, STEP_MILLIS)
+        }
+    }
+
+    val view: View get() = views.root
+
+    /** Whether the sheet is up and fully open. */
+    val expanded: Boolean get() = behavior.state == BottomSheetBehavior.STATE_EXPANDED
+
+    init {
+        behavior.isHideable = false
+        behavior.state = if (prefs.forecastSheetCollapsed) BottomSheetBehavior.STATE_COLLAPSED else BottomSheetBehavior.STATE_EXPANDED
+        behavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
+            override fun onStateChanged(sheet: View, newState: Int) {
+                // Dragging and settling are on their way to one of these two.
+                if (newState == BottomSheetBehavior.STATE_COLLAPSED) prefs.forecastSheetCollapsed = true
+                if (newState == BottomSheetBehavior.STATE_EXPANDED) prefs.forecastSheetCollapsed = false
+                host.edgeMoved()
+            }
+
+            override fun onSlide(sheet: View, slideOffset: Float) = host.edgeMoved()
+        })
+        views.root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            fitPeek()
+            host.edgeMoved()
+        }
+        RainIntensity.COLOURS.forEach { colour ->
+            views.legend.addView(View(views.root.context).apply { setBackgroundColor(colour) }, LinearLayout.LayoutParams(0, MATCH, 1f))
+        }
+        views.play.setOnClickListener { togglePlay() }
+        views.scrub.addOnChangeListener { _, value, fromUser -> if (fromUser) seek(value.toInt()) }
+        views.chart.onScrub = { position -> seek((position * (summary?.bars?.size ?: 0)).toInt()) }
+        views.share.setOnClickListener { host.share() }
+        views.alertMe.setOnClickListener { host.alertMe() }
+        render()
+    }
+
+    /** The system bars' room beside and under the sheet; the sheet's surface runs behind them. */
+    fun setInsets(left: Int, right: Int, bottom: Int) {
+        val side = views.root.resources.getDimensionPixelSize(R.dimen.map_sheet_padding)
+        views.root.updatePadding(left = side + left, right = side + right, bottom = basePadding + bottom)
+    }
+
+    fun show(state: ForecastState, place: String?, nowSeconds: Long) {
+        this.state = state
+        this.place = place
+        summary = (state as? ForecastState.Loaded)?.let { ForecastSummary.of(it.forecast, nowSeconds) }
+        updateFrames()
+        render()
+    }
+
+    /** The newest observation the page has, which is where the player's frames are when there is no forecast. */
+    fun setNewestObservation(time: Long?) {
+        if (time == newestObservation) return
+        newestObservation = time
+        updateFrames()
+        render()
+    }
+
+    /** The map's buttons work only while the page runs; so do the ones here that call into it. */
+    fun setMapReady(ready: Boolean) {
+        mapReady = ready
+        views.play.isEnabled = ready
+        views.scrub.isEnabled = ready
+        views.chart.isEnabled = ready
+        views.share.isEnabled = ready
+        if (!ready) stop(resetMap = false)
+    }
+
+    /** "Alert me here" is for someone who has no alerts yet. */
+    fun setAlertAction(visible: Boolean) {
+        views.alertMe.isVisible = visible
+    }
+
+    /** Back closes an open sheet before it leaves anything else. Returns whether it did. */
+    fun collapseIfExpanded(): Boolean {
+        if (!views.root.isVisible || !expanded) return false
+        behavior.state = BottomSheetBehavior.STATE_COLLAPSED
+        return true
+    }
+
+    /** Ends the loop and, unless the page is gone, puts the map back on the newest observation. */
+    fun stop(resetMap: Boolean = true) {
+        handler.removeCallbacks(tick)
+        val commands = playback.stop()
+        if (resetMap) host.run(commands)
+        syncPlayback()
+    }
+
+    private fun updateFrames() {
+        val forecast = summary
+        val around = newestObservation?.let(RadarFrames::around)
+        val steps = forecast?.steps ?: around?.steps.orEmpty()
+        liveIndex = if (forecast != null) forecast.liveIndex else around?.liveIndex
+        host.run(playback.update(steps, liveIndex))
+        syncPlayback()
+    }
+
+    private fun render() {
+        val forecast = summary
+        val located = state != ForecastState.NoLocation
+        views.headline.text = when (val current = state) {
+            ForecastState.NoLocation -> texts.noLocation()
+            ForecastState.Loading -> texts.checking()
+            ForecastState.Failed -> texts.unavailable()
+            is ForecastState.Loaded -> texts.headline(forecast?.headline ?: ForecastSummary.Headline.Unavailable)
+        }
+        views.subLine.text = if (located) texts.subLine(forecast, place) else ""
+        views.subLine.isVisible = located
+        views.chart.isVisible = forecast != null
+        views.legend.parent.let { (it as View).isVisible = forecast != null }
+        forecast?.let { views.chart.show(it.bars, it.nowPosition, it.labels.map { label -> label.position to texts.label(label.minutes) }) }
+        syncPlayback()
+    }
+
+    private fun togglePlay() {
+        handler.removeCallbacks(tick)
+        if (playback.playing) {
+            playback.pause()
+        } else {
+            host.run(playback.play())
+            if (playback.playing) handler.postDelayed(tick, STEP_MILLIS)
+        }
+        syncPlayback()
+    }
+
+    private fun seek(position: Int) {
+        // Dragging takes over from the loop.
+        handler.removeCallbacks(tick)
+        playback.pause()
+        host.run(playback.seek(position))
+        syncPlayback()
+    }
+
+    /** Button, track, needle and the chip all say what the map shows. */
+    private fun syncPlayback() {
+        val steps = playback.steps
+        val index = playback.index
+        views.play.setImageResource(if (playback.playing) R.drawable.ic_pause else R.drawable.ic_play_arrow)
+        views.play.contentDescription = views.root.context.getString(if (playback.playing) R.string.forecast_pause else R.string.forecast_play)
+        views.scrub.isVisible = steps.size >= 2
+        if (steps.size >= 2) {
+            val last = (steps.size - 1).toFloat()
+            val shown = (index ?: liveIndex ?: 0).toFloat().coerceIn(0f, last)
+            if (views.scrub.value > last) views.scrub.value = last
+            views.scrub.valueTo = last
+            views.scrub.value = shown
+        }
+        views.chart.setNeedle(index?.let { summary?.position(steps[it]) })
+        host.shownFrame(index?.let { steps[it] })
+    }
+
+    private fun fitPeek() {
+        // The peek is what is above the content: the handle and the header, and the room under the sheet.
+        val peek = views.sheetHeader.bottom + views.root.paddingBottom
+        if (peek <= 0 || peek == behavior.peekHeight || peekPending) return
+        peekPending = true
+        // Not inside the layout pass that reported it.
+        views.root.post {
+            peekPending = false
+            behavior.setPeekHeight(views.sheetHeader.bottom + views.root.paddingBottom, false)
+        }
+    }
+
+    private companion object {
+        /** About a frame every half second: the whole hour and a half in under a minute. */
+        const val STEP_MILLIS = 500L
+        const val MATCH = LinearLayout.LayoutParams.MATCH_PARENT
+    }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark counterparts of values/styles_map.xml, tonal as Material 3's dark scheme. -->
+<resources>
+    <color name="map_primary">#a9c7ff</color>
+    <color name="map_on_primary">#0b2a55</color>
+    <color name="map_primary_container">#1c4580</color>
+    <color name="map_on_primary_container">#d6e3ff</color>
+    <color name="map_surface">#1a1c20</color>
+    <color name="map_on_surface">#e3e2e6</color>
+    <color name="map_on_surface_variant">#c2c7d0</color>
+    <color name="map_outline">#43474e</color>
+
+    <color name="map_muted_container">#5c2a14</color>
+    <color name="map_on_muted_container">#ffb59a</color>
+
+    <color name="map_live">#6fd58f</color>
+    <color name="map_outdated">#ffc15a</color>
+
+    <color name="map_scrim_top">#d91a1c20</color>
+    <color name="map_scrim_clear">#001a1c20</color>
+
+    <color name="map_info_background">#cc1a1c20</color>
+</resources>

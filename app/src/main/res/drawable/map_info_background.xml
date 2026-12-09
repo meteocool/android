@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A 32dp disc inside the 48dp touch target. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?android:attr/colorControlHighlight">
+    <item>
+        <inset android:inset="8dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/map_info_background" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

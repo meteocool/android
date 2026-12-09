@@ -73,7 +73,7 @@ class SharedLinkTest {
         val search = "?a=\"</script>"
         val script = SharedLink.openScript(search)
         val literal = script.substringAfterLast("})(").substringBeforeLast(");")
-        assertEquals(search, Gson().fromJson(literal, String::class.java))
+        assertEquals("$search&toolbar=no", Gson().fromJson(literal, String::class.java))
         assertFalse(script, script.contains("</script>"))
     }
 }

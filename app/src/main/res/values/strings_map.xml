@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The map's forecast sheet and radar chip. Kept apart from strings.xml, which the other map screens edit.
+     English and German only for now: the other languages fall back to English, hence the ignore. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="forecast_level_light">Light rain</string>
+    <string name="forecast_level_rain">Rain</string>
+    <string name="forecast_level_heavy">Heavy rain</string>
+    <string name="forecast_level_very_heavy">Very heavy rain</string>
+    <string name="forecast_level_extreme">Extreme rain</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s in %2$s</string>
+    <string name="forecast_raining_now">%1$s now</string>
+    <string name="forecast_no_location">Turn on location to see the rain at your place</string>
+    <string name="forecast_your_location">Your location</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d h</string>
+    <string name="forecast_hours_minutes">%1$d h %2$d min</string>
+    <string name="forecast_lasts">lasts %1$s</string>
+    <string name="forecast_ends_in">ends in %1$s</string>
+    <string name="forecast_beyond">continues beyond the forecast</string>
+    <string name="forecast_peak">peak %1$.1f mm/h</string>
+    <string name="forecast_now">Now</string>
+
+    <string name="forecast_play">Play the radar</string>
+    <string name="forecast_pause">Pause</string>
+    <string name="forecast_scrub">Radar time</string>
+    <string name="forecast_chart">Rain forecast</string>
+    <string name="forecast_legend_light">Light</string>
+    <string name="forecast_legend_heavy">Heavy</string>
+    <string name="forecast_alert_me">Alert me here</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · outdated</string>
+    <string name="radar_chip_forecast">Forecast %1$s · %2$s</string>
+    <string name="radar_age_now">just now</string>
+    <string name="radar_age_minutes">%1$d min ago</string>
+    <string name="radar_age_hours">%1$d h ago</string>
+    <string name="radar_age_in">in %1$d min</string>
+</resources>

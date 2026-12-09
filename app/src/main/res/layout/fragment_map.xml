@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The map fills the screen, behind the system bars. Over it, in z-order:
+     a veil under the status bar, the radar chip (top start), the floating
+     toolbar (top end), the locate button and the data licences button riding
+     on the forecast sheet's top edge, and the sheet itself (a bottom sheet in
+     this CoordinatorLayout). WebFragment.applyInsets places them all. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/mapRoot"
@@ -15,11 +20,61 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-    <!-- The map controls, split between the top corners so neither column
-         reaches the page's sheets at the bottom, even on a short phone.
-         At the end, what the map shows: layers, location, a link to the view.
-         At the start, the app: the logo home, then settings (its drawer opens
-         from this side) and the alerts' mute. Each group is one surface. -->
+    <!-- Lightens the map under the status bar; its height is set from the inset. -->
+    <View
+            android:id="@+id/topScrim"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/map_scrim_extra"
+            android:layout_gravity="top"
+            android:background="@drawable/map_top_scrim"
+            android:importantForAccessibility="no" />
+
+    <!-- How old the radar is, where the logo was. Hidden until the page has told us. -->
+    <com.google.android.material.card.MaterialCardView
+            android:id="@+id/radarChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/map_control_margin"
+            android:layout_marginTop="@dimen/map_control_margin"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/map_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="@dimen/map_control_elevation"
+            app:strokeColor="@color/map_outline"
+            app:strokeWidth="1dp"
+            tools:visibility="visible">
+
+        <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
+
+            <View
+                    android:id="@+id/radarChipDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/map_chip_dot"
+                    android:importantForAccessibility="no" />
+
+            <TextView
+                    android:id="@+id/radarChipText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:accessibilityLiveRegion="none"
+                    android:textColor="@color/map_on_surface"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="Radar 14:05 · 2 min ago" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- What the map shows: layers, and the alerts' mute. Settings and share are
+         elsewhere (the Settings tab, the sheet). One surface. -->
     <FrameLayout
             android:id="@+id/controls"
             android:layout_width="wrap_content"
@@ -44,19 +99,13 @@
                         android:enabled="false"
                         app:srcCompat="@drawable/ic_layer" />
 
+                <!-- Mutes the rain alerts for a day, or unmutes them, in one tap.
+                     Only while alerts are on (WebFragment.renderMute). Selected while muted. -->
                 <ImageButton
-                        android:id="@+id/locateMe"
-                        style="@style/MapControl"
-                        android:contentDescription="@string/location_button"
-                        app:srcCompat="@drawable/ic_location_off" />
-
-                <!-- A link to what is on screen; the page's player no longer has a share button in apps. -->
-                <ImageButton
-                        android:id="@+id/share"
-                        style="@style/MapControl"
-                        android:contentDescription="@string/map_share"
-                        android:enabled="false"
-                        app:srcCompat="@drawable/ic_share" />
+                        android:id="@+id/muteAlerts"
+                        style="@style/MapControl.Mute"
+                        android:contentDescription="@string/mute_alerts"
+                        app:srcCompat="@drawable/ic_feature_bell" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -83,79 +132,34 @@
                 android:visibility="gone" />
     </FrameLayout>
 
-    <LinearLayout
-            android:id="@+id/homeControls"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|start"
-            android:layout_marginStart="@dimen/map_control_margin"
-            android:layout_marginTop="@dimen/map_control_margin"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            android:orientation="vertical">
-
-        <!-- The way home: a tap brings back the radar map. The same surface as
-             the groups, one button round. -->
-        <com.google.android.material.card.MaterialCardView
-                android:id="@+id/logo"
-                style="@style/MapControlGroup"
-                android:layout_height="@dimen/map_control_size"
-                android:layout_marginBottom="@dimen/map_control_spacing"
-                android:clickable="true"
-                android:focusable="true"
-                android:contentDescription="@string/show_radar">
-
-            <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/rain" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView style="@style/MapControlGroup">
-
-            <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                <ImageButton
-                        android:id="@+id/settings"
-                        style="@style/MapControl"
-                        android:contentDescription="@string/title_settings"
-                        app:srcCompat="@drawable/ic_settings" />
-
-                <!-- Mutes the rain alerts for a day, or unmutes them, in one tap.
-                     Only while alerts are on (WebFragment.renderMute). -->
-                <ImageButton
-                        android:id="@+id/muteAlerts"
-                        style="@style/MapControl"
-                        android:contentDescription="@string/mute_alerts"
-                        app:srcCompat="@drawable/ic_feature_bell" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-    </LinearLayout>
-
-    <!-- Data Licenses as small print in the bottom corner, as iOS has it
-         across from Apple's Legal link. WebFragment.applyInsets puts it in
-         the strip under the page, beside the gesture handle, or just above
-         a navigation bar with buttons. -->
-    <TextView
-            android:id="@+id/dataLicences"
+    <!-- Both ride on the sheet's top edge: WebFragment.moveWithSheet. -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/locateMe"
+            style="@style/MapFab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center_vertical"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:shadowColor="?android:attr/colorBackground"
-            android:shadowRadius="2"
-            android:text="@string/data_licences"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="11sp"
-            android:textStyle="bold" />
+            android:layout_margin="@dimen/map_control_margin"
+            android:contentDescription="@string/location_button"
+            app:srcCompat="@drawable/ic_location_off" />
+
+    <!-- Data licences, behind an info button: a 32dp disc on a 48dp touch target. -->
+    <ImageButton
+            android:id="@+id/info"
+            android:layout_width="@dimen/map_control_size"
+            android:layout_height="@dimen/map_control_size"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="8dp"
+            android:layout_marginBottom="@dimen/map_control_margin"
+            android:background="@drawable/map_info_background"
+            android:contentDescription="@string/data_licences"
+            android:scaleType="center"
+            app:srcCompat="@drawable/ic_info"
+            app:tint="@color/map_on_surface_variant" />
+
+    <include
+            android:id="@+id/sheet"
+            layout="@layout/forecast_sheet" />
 
     <!-- "Trying again" while the map keeps failing to load. Not a button and
          takes no touches: MapRecovery retries on its own. -->
@@ -195,4 +199,4 @@
                     android:textAppearance="?attr/textAppearanceBody2" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-</FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
