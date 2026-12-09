@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.preference.Preference
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
 import com.meteocool.R
 import timber.log.Timber
@@ -64,7 +63,7 @@ class LicencesFragment : TabPreferenceFragment() {
     }
 
     private fun showLicence(title: String, text: String) {
-        val builder = MaterialAlertDialogBuilder(requireContext())
+        val builder = dialogBuilder()
         val view = LayoutInflater.from(builder.context).inflate(R.layout.dialog_licence, null)
         view.findViewById<TextView>(R.id.text).text = text
         builder.setTitle(title).setView(view).setPositiveButton(android.R.string.ok, null).show()

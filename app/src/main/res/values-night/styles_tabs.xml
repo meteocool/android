@@ -34,4 +34,16 @@
         <item name="colorControlActivated">#a9c7ff</item>
         <item name="android:colorControlActivated">#a9c7ff</item>
     </style>
+    <!--
+      The settings dialogs, built with this as MaterialAlertDialogBuilder's theme: Material's alert dialog
+      overlay with the same accent, so the buttons, radio buttons and switches match the list behind them.
+    -->
+    <style name="ThemeOverlay.Meteocool.SettingsDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">#a9c7ff</item>
+        <item name="colorSecondary">#a9c7ff</item>
+        <item name="colorAccent">#a9c7ff</item>
+        <item name="android:colorAccent">#a9c7ff</item>
+        <item name="colorControlActivated">#a9c7ff</item>
+        <item name="android:colorControlActivated">#a9c7ff</item>
+    </style>
 </resources>
