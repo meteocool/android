@@ -678,6 +678,8 @@ class WebFragment : Fragment() {
         val mode = flight ?: return
         if (mode.active == flying) return
         if (flying) mode.enter() else mode.leave()
+        // The flight has the whole screen, and with the bar gone no other tab can be opened under it.
+        (activity as? MeteocoolActivity)?.setTabsVisible(!flying)
         applyOrientation()
         _binding?.let { ViewCompat.requestApplyInsets(it.mapRoot) }
     }
@@ -830,6 +832,7 @@ class WebFragment : Fragment() {
         covers.clear()
         flight?.leave()
         flight = null
+        (activity as? MeteocoolActivity)?.setTabsVisible(true)
         showing3D = false
         applyOrientation()
         requireContext().getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)

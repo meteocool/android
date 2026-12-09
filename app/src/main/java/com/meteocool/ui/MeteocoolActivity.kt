@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commitNow
 import androidx.lifecycle.Lifecycle
@@ -146,6 +147,8 @@ class MeteocoolActivity : AppCompatActivity() {
     private fun withholdBottomInset() {
         val navigationBars = WindowInsetsCompat.Type.navigationBars()
         ViewCompat.setOnApplyWindowInsetsListener(binding.tabs) { _, insets ->
+            // With the bar gone (a flight) the tab is the whole screen and keeps the navigation bar's inset.
+            if (!binding.bottomNav.isVisible) return@setOnApplyWindowInsetsListener insets
             val bars = insets.getInsets(navigationBars)
             val permanent = insets.getInsetsIgnoringVisibility(navigationBars)
             WindowInsetsCompat.Builder(insets)
@@ -208,6 +211,17 @@ class MeteocoolActivity : AppCompatActivity() {
     /** Selects [tab] through the bar, which moves its indicator; the tab already selected stays as it is. */
     private fun selectTab(tab: Int) {
         if (selectedTab != tab) binding.bottomNav.selectedItemId = tab
+    }
+
+    /**
+     * Shows or hides the bottom bar; the map hides it for the flight game, which takes the whole screen.
+     * Without the bar no tab can be switched to, so a flight cannot end up over another tab. The tabs
+     * are handed their insets again, as they differ by the bar's inset.
+     */
+    fun setTabsVisible(visible: Boolean) {
+        if (binding.bottomNav.isVisible == visible) return
+        binding.bottomNav.isVisible = visible
+        ViewCompat.requestApplyInsets(binding.root)
     }
 
     /** For the Alerts tab: a tapped alert opens the map. */
