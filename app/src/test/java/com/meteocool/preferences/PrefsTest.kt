@@ -84,8 +84,15 @@ class PrefsTest {
     @Test
     fun `alerts seen until survives a restart`() {
         val sp = FakeSharedPreferences()
-        assertEquals(0L, Prefs(sp).alertsSeenUntil)
         Prefs(sp).alertsSeenUntil = 1_800_000_000_000L
         assertEquals(1_800_000_000_000L, Prefs(sp).alertsSeenUntil)
+    }
+
+    @Test
+    fun `alerts seen until starts at the first read, so earlier alerts are not unseen`() {
+        val sp = FakeSharedPreferences()
+        assertEquals(1_700_000_000_000L, Prefs(sp) { 1_700_000_000_000L }.alertsSeenUntil)
+        // Kept: a later read, even on another start, does not move it on.
+        assertEquals(1_700_000_000_000L, Prefs(sp) { 1_800_000_000_000L }.alertsSeenUntil)
     }
 }

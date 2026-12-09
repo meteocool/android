@@ -11,7 +11,7 @@ import com.meteocool.location.MeteocoolLocation
  * screen writes to. Settings from before 4.0 are not carried over
  * ([resetOldSettings]).
  */
-class Prefs(val sp: SharedPreferences) {
+class Prefs(val sp: SharedPreferences, private val clock: () -> Long = System::currentTimeMillis) {
 
     constructor(context: Context) : this(PreferenceManager.getDefaultSharedPreferences(context))
 
@@ -141,9 +141,12 @@ class Prefs(val sp: SharedPreferences) {
     /**
      * When, in epoch milliseconds, the newest alert the Alerts tab has shown
      * was received. Alerts after it are unseen and counted on the tab's badge.
+     *
+     * Not set yet, as on the first start after an update that brought the tab, it is now, and stays so:
+     * the history of earlier alerts was never unseen, and only alerts from here on count.
      */
     var alertsSeenUntil: Long
-        get() = sp.getLong(ALERTS_SEEN_UNTIL, 0L)
+        get() = if (sp.contains(ALERTS_SEEN_UNTIL)) sp.getLong(ALERTS_SEEN_UNTIL, 0L) else clock().also { alertsSeenUntil = it }
         set(value) = sp.edit { putLong(ALERTS_SEEN_UNTIL, value) }
 
     fun saveLastLocation(fix: MeteocoolLocation) = sp.edit {
