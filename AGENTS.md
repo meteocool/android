@@ -6,6 +6,16 @@ Commit messages and pull request titles follow
 [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
 Pull requests are squash-merged, so the PR title becomes the commit on `main`.
 
+## Pull requests must be green to merge
+
+`main` requires two status checks: `build` (`.github/workflows/ci.yml`) and
+`semver bump` (see below). A PR merges only when both are green, and only
+when it is up to date with `main`. Run the build before pushing:
+
+```sh
+./gradlew testFdroidDebugUnitTest assembleFdroidDebug lintFdroidDebug
+```
+
 ## Every code change bumps the version
 
 The app version is `versionName` in `app/build.gradle`, and it follows

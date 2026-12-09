@@ -1,0 +1,55 @@
+# Builds, tests and lints every pull request to main. Its `build` job is a
+# required status check on main: a PR can only merge once it is green.
+#
+# Keep it that way:
+# - No `paths:` filter. A required check that never starts never reports, and
+#   the PR waits for it forever. Skip steps with `if:` instead.
+# - Don't rename the `build` job without updating the branch protection, which
+#   refers to it by name.
+# - Plain pull_request only, never pull_request_target.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'  # gradle/gradle-daemon-jvm.properties
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # The F-Droid flavour needs no secrets, so it runs for every PR, forks too.
+      - name: Test, build and lint the F-Droid flavour
+        run: ./gradlew testFdroidDebugUnitTest assembleFdroidDebug lintFdroidDebug
+
+      # The gms flavour needs the Firebase config. GitHub only hands secrets to
+      # PRs from branches of this repo, not from forks; those skip this step.
+      # A separate Gradle invocation, as the README asks.
+      - name: Test and build the Play flavour
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::notice::GOOGLE_SERVICES_JSON is not available (fork PR?); skipping the gms build"
+            exit 0
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          ./gradlew testGmsDebugUnitTest assembleGmsDebug
