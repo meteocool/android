@@ -41,4 +41,9 @@
     <string name="radar_age_minutes">%1$d min ago</string>
     <string name="radar_age_hours">%1$d h ago</string>
     <string name="radar_age_in">in %1$d min</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Map layers…</string>
+    <string name="map_overlay_storms">Storm cells</string>
+    <string name="map_overlay_lightning">Live lightning</string>
+    <string name="map_overlay_stations">Weather stations</string>
 </resources>

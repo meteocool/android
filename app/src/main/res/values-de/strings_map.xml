@@ -38,4 +38,9 @@
     <string name="radar_age_minutes">vor %1$d Min.</string>
     <string name="radar_age_hours">vor %1$d Std.</string>
     <string name="radar_age_in">in %1$d Min.</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Kartenebenen…</string>
+    <string name="map_overlay_storms">Gewitterzellen</string>
+    <string name="map_overlay_lightning">Live-Blitze</string>
+    <string name="map_overlay_stations">Wetterstationen</string>
 </resources>
