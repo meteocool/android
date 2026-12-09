@@ -19,10 +19,12 @@ import android.os.Looper
 import android.os.Message
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
+import android.view.Menu
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import androidx.appcompat.widget.PopupMenu
 import android.webkit.ConsoleMessage
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
@@ -100,6 +102,9 @@ class WebFragment : Fragment() {
   if (lm && lm.currentCap !== "radar" && lm.getCapability && lm.getCapability("radar")) lm.setTarget("radar", "map");
 })();"""
         private val gson = Gson()
+
+        /** The layers menu's overlay switches, apart from the layer switcher above them. */
+        private const val OVERLAY_GROUP = 1
 
         /** The page's newest observation changes every five minutes; half a minute keeps the chip honest cheaply. */
         private const val RADAR_POLL_MILLIS = 30_000L
@@ -246,7 +251,7 @@ class WebFragment : Fragment() {
         if (viewModel.mapUrlStale) viewModel.reloadMap()
         applyInsets()
 
-        binding.layers.setOnClickListener { openLayerSwitcher() }
+        binding.layers.setOnClickListener { openLayersMenu() }
         binding.locateMe.setOnClickListener { onLocationButtonTapped() }
         binding.muteAlerts.setOnClickListener { toggleMute() }
         binding.detailsMode.setOnClickListener { toggleDetailsMode() }
@@ -812,6 +817,53 @@ class WebFragment : Fragment() {
     private fun injectSettings() {
         if (!viewModel.pageReady) return
         evaluate("window.settings && window.settings.injectSettings(${gson.toJson(viewModel.webSettings())});")
+    }
+
+    /**
+     * The layers button's menu: the page's layer switcher, and the switches for
+     * the overlays (storms, lightning, stations), which with `toolbar=no` the
+     * page offers nowhere else. The page is asked what is on as the menu opens,
+     * so the switches show what the map shows; a page that does not answer gets
+     * the layer switcher alone.
+     */
+    private fun openLayersMenu() {
+        if (!viewModel.pageReady) return
+        evaluate(MapOverlay.READ_SCRIPT) { result ->
+            val anchor = _binding?.layers ?: return@evaluate
+            if (!isResumed) return@evaluate
+            showLayersMenu(anchor, MapOverlay.fromScriptResult(result))
+        }
+    }
+
+    private fun showLayersMenu(anchor: View, states: Map<MapOverlay, Boolean>) {
+        val popup = PopupMenu(requireContext(), anchor)
+        val menu = popup.menu
+        menu.add(Menu.NONE, Menu.NONE, 0, R.string.map_layers_switcher).setOnMenuItemClickListener {
+            openLayerSwitcher()
+            true
+        }
+        states.forEach { (overlay, on) ->
+            menu.add(OVERLAY_GROUP, overlay.ordinal, overlay.ordinal + 1, overlayLabel(overlay))
+                .setCheckable(true)
+                .setChecked(on)
+                .setOnMenuItemClickListener {
+                    switchOverlay(overlay, !on)
+                    true
+                }
+        }
+        popup.show()
+    }
+
+    private fun overlayLabel(overlay: MapOverlay): Int = when (overlay) {
+        MapOverlay.STORMS -> R.string.map_overlay_storms
+        MapOverlay.LIGHTNING -> R.string.map_overlay_lightning
+        MapOverlay.STATIONS -> R.string.map_overlay_stations
+    }
+
+    /** Switches [overlay] on the page at once; the page stores it as its own switch would (see [MapOverlay]). */
+    private fun switchOverlay(overlay: MapOverlay, on: Boolean) {
+        if (!viewModel.pageReady) return
+        evaluate("window.settings && window.settings.injectSettings(${gson.toJson(overlay.settingsFor(on))});")
     }
 
     /**
