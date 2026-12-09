@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Skjul nedbørvarselet</string>
     <string name="forecast_scrub">Radartid</string>
     <string name="forecast_chart">Nedbørvarsel</string>
-    <string name="map_details_mode">Detaljmodus</string>
-    <string name="map_details_mode_summary">Viser kartets fulle avspiller med radarens tidslinje, fargeforklaring, arkiv og mer i stedet for varselpanelet.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Varsle meg her</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Tordenceller</string>
     <string name="map_overlay_lightning">Lyn direkte</string>
     <string name="map_overlay_stations">Værstasjoner</string>
+    <string name="map_back_from_3d">Tilbake til hovedkartet</string>
+    <string name="map_overlay_mesocyclones">Mesosykloner</string>
+    <string name="map_overlay_motion">Nedbørens bevegelse</string>
+    <string name="map_station_parameter_title">Parameter</string>
+    <string name="map_station_parameter_current">Parameter: %1$s</string>
+    <string name="map_station_wind">Vind</string>
+    <string name="map_station_gusts">Vindkast</string>
+    <string name="map_station_temperature">Temperatur</string>
+    <string name="map_station_precipitation">Nedbør</string>
+    <string name="map_station_humidity">Luftfuktighet</string>
+    <string name="map_station_pressure">Trykk</string>
+    <string name="map_legend_drizzle">Yr</string>
+    <string name="map_legend_rain">Regn</string>
+    <string name="map_legend_heavy_rain">Kraftig regn</string>
+    <string name="map_legend_hail">Hagl</string>
+    <string name="map_legend_show_pictograms">Vis piktogrammer</string>
+    <string name="map_legend_show_dbz">Vis dBZ-verdier</string>
     <string name="map_product_title">Radarprodukt</string>
     <string name="map_product_title_current">Radarprodukt: %1$s</string>
     <string name="map_product_hx">Laveste skann: nasjonale kompositter</string>

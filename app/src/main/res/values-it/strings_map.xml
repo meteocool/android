@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Nascondi la previsione</string>
     <string name="forecast_scrub">Ora del radar</string>
     <string name="forecast_chart">Previsione pioggia</string>
-    <string name="map_details_mode">Modalità dettagli</string>
-    <string name="map_details_mode_summary">Mostra il player completo della mappa, con la timeline del radar, la legenda dei colori, l’archivio e altro, al posto del pannello della previsione.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Avvisami qui</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Celle temporalesche</string>
     <string name="map_overlay_lightning">Fulmini in diretta</string>
     <string name="map_overlay_stations">Stazioni meteo</string>
+    <string name="map_back_from_3d">Torna alla mappa principale</string>
+    <string name="map_overlay_mesocyclones">Mesocicloni</string>
+    <string name="map_overlay_motion">Movimento delle precipitazioni</string>
+    <string name="map_station_parameter_title">Parametro</string>
+    <string name="map_station_parameter_current">Parametro: %1$s</string>
+    <string name="map_station_wind">Vento</string>
+    <string name="map_station_gusts">Raffiche</string>
+    <string name="map_station_temperature">Temperatura</string>
+    <string name="map_station_precipitation">Precipitazioni</string>
+    <string name="map_station_humidity">Umidità</string>
+    <string name="map_station_pressure">Pressione</string>
+    <string name="map_legend_drizzle">Pioviggine</string>
+    <string name="map_legend_rain">Pioggia</string>
+    <string name="map_legend_heavy_rain">Pioggia forte</string>
+    <string name="map_legend_hail">Grandine</string>
+    <string name="map_legend_show_pictograms">Mostra i pittogrammi</string>
+    <string name="map_legend_show_dbz">Mostra i valori dBZ</string>
     <string name="map_product_title">Prodotto radar</string>
     <string name="map_product_title_current">Prodotto radar: %1$s</string>
     <string name="map_product_hx">Scansione più bassa: compositi nazionali</string>

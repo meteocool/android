@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Skjul prognosen</string>
     <string name="forecast_scrub">Radartid</string>
     <string name="forecast_chart">Regnprognose</string>
-    <string name="map_details_mode">Detaljetilstand</string>
-    <string name="map_details_mode_summary">Viser kortets fulde afspiller med radarens tidslinje, farveforklaring, arkiv og mere i stedet for prognosepanelet.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Varsl mig her</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Uvejrsceller</string>
     <string name="map_overlay_lightning">Lyn live</string>
     <string name="map_overlay_stations">Vejrstationer</string>
+    <string name="map_back_from_3d">Tilbage til hovedkortet</string>
+    <string name="map_overlay_mesocyclones">Mesocykloner</string>
+    <string name="map_overlay_motion">Nedbørens bevægelse</string>
+    <string name="map_station_parameter_title">Parameter</string>
+    <string name="map_station_parameter_current">Parameter: %1$s</string>
+    <string name="map_station_wind">Vind</string>
+    <string name="map_station_gusts">Vindstød</string>
+    <string name="map_station_temperature">Temperatur</string>
+    <string name="map_station_precipitation">Nedbør</string>
+    <string name="map_station_humidity">Luftfugtighed</string>
+    <string name="map_station_pressure">Tryk</string>
+    <string name="map_legend_drizzle">Støvregn</string>
+    <string name="map_legend_rain">Regn</string>
+    <string name="map_legend_heavy_rain">Kraftig regn</string>
+    <string name="map_legend_hail">Hagl</string>
+    <string name="map_legend_show_pictograms">Vis piktogrammer</string>
+    <string name="map_legend_show_dbz">Vis dBZ-værdier</string>
     <string name="map_product_title">Radarprodukt</string>
     <string name="map_product_title_current">Radarprodukt: %1$s</string>
     <string name="map_product_hx">Laveste scan: nationale kompositter</string>

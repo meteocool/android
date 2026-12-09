@@ -66,27 +66,11 @@ class MapPageTest {
     }
 
     @Test
-    fun `the map is loaded without its toolbar, unless details mode wants it`() {
-        val url = "https://app.meteocool.com/android.html?version=4.2.1"
-        assertEquals("$url&toolbar=no", MapPage.forMode(url, detailsMode = false))
-        assertEquals(url, MapPage.forMode(url, detailsMode = true))
-    }
-
-    @Test
-    fun `the toolbar is only restored when details mode is off`() {
+    fun `an address that lost the setting gets it back, once`() {
         val lost = "https://app.meteocool.com/android.html?layer=radar"
-        assertEquals("$lost&toolbar=no", MapPage.restoringToolbarOff(lost, detailsMode = false))
-        assertNull(MapPage.restoringToolbarOff(lost, detailsMode = true))
-        assertNull(MapPage.restoringToolbarOff("$lost&toolbar=no", detailsMode = false))
-        assertNull(MapPage.restoringToolbarOff("$lost&toolbar=no", detailsMode = true))
-    }
-
-    @Test
-    fun `an address that follows the mode is not loaded again, so the reload ends`() {
-        val base = "https://app.meteocool.com/android.html?version=4.2.1"
-        for (details in listOf(false, true)) {
-            assertNull(MapPage.restoringToolbarOff(MapPage.forMode(base, details), details))
-        }
+        val restored = MapPage.restoringToolbarOff(lost)
+        assertEquals("$lost&toolbar=no", restored)
+        assertNull(MapPage.restoringToolbarOff(restored!!))
     }
 
     @Test

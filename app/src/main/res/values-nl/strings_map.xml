@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Verwachting verbergen</string>
     <string name="forecast_scrub">Radartijd</string>
     <string name="forecast_chart">Regenverwachting</string>
-    <string name="map_details_mode">Detailmodus</string>
-    <string name="map_details_mode_summary">Toont de volledige speler van de kaart, met de tijdlijn van de radar, de kleurenlegenda, het archief en meer, in plaats van het verwachtingspaneel.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Waarschuw me hier</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Onweerscellen</string>
     <string name="map_overlay_lightning">Live bliksem</string>
     <string name="map_overlay_stations">Weerstations</string>
+    <string name="map_back_from_3d">Terug naar de hoofdkaart</string>
+    <string name="map_overlay_mesocyclones">Mesocyclonen</string>
+    <string name="map_overlay_motion">Beweging van de neerslag</string>
+    <string name="map_station_parameter_title">Parameter</string>
+    <string name="map_station_parameter_current">Parameter: %1$s</string>
+    <string name="map_station_wind">Wind</string>
+    <string name="map_station_gusts">Windstoten</string>
+    <string name="map_station_temperature">Temperatuur</string>
+    <string name="map_station_precipitation">Neerslag</string>
+    <string name="map_station_humidity">Luchtvochtigheid</string>
+    <string name="map_station_pressure">Druk</string>
+    <string name="map_legend_drizzle">Motregen</string>
+    <string name="map_legend_rain">Regen</string>
+    <string name="map_legend_heavy_rain">Zware regen</string>
+    <string name="map_legend_hail">Hagel</string>
+    <string name="map_legend_show_pictograms">Pictogrammen tonen</string>
+    <string name="map_legend_show_dbz">dBZ-waarden tonen</string>
     <string name="map_product_title">Radarproduct</string>
     <string name="map_product_title_current">Radarproduct: %1$s</string>
     <string name="map_product_hx">Laagste scan: nationale composieten</string>

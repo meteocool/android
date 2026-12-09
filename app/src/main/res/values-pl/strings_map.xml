@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Ukryj prognozę</string>
     <string name="forecast_scrub">Czas radaru</string>
     <string name="forecast_chart">Prognoza opadów</string>
-    <string name="map_details_mode">Tryb szczegółowy</string>
-    <string name="map_details_mode_summary">Zamiast panelu prognozy pokazuje pełny odtwarzacz mapy z osią czasu radaru, legendą kolorów, archiwum i innymi funkcjami.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Ostrzegaj mnie tutaj</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Komórki burzowe</string>
     <string name="map_overlay_lightning">Wyładowania na żywo</string>
     <string name="map_overlay_stations">Stacje meteorologiczne</string>
+    <string name="map_back_from_3d">Powrót do mapy głównej</string>
+    <string name="map_overlay_mesocyclones">Mezocyklony</string>
+    <string name="map_overlay_motion">Ruch opadów</string>
+    <string name="map_station_parameter_title">Parametr</string>
+    <string name="map_station_parameter_current">Parametr: %1$s</string>
+    <string name="map_station_wind">Wiatr</string>
+    <string name="map_station_gusts">Porywy</string>
+    <string name="map_station_temperature">Temperatura</string>
+    <string name="map_station_precipitation">Opad</string>
+    <string name="map_station_humidity">Wilgotność</string>
+    <string name="map_station_pressure">Ciśnienie</string>
+    <string name="map_legend_drizzle">Mżawka</string>
+    <string name="map_legend_rain">Deszcz</string>
+    <string name="map_legend_heavy_rain">Silny deszcz</string>
+    <string name="map_legend_hail">Grad</string>
+    <string name="map_legend_show_pictograms">Pokaż piktogramy</string>
+    <string name="map_legend_show_dbz">Pokaż wartości dBZ</string>
     <string name="map_product_title">Produkt radarowy</string>
     <string name="map_product_title_current">Produkt radarowy: %1$s</string>
     <string name="map_product_hx">Najniższy skan: kompozyty krajowe</string>

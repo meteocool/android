@@ -8,9 +8,17 @@ class MapOverlayTest {
 
     @Test
     fun `the page's answer gives each overlay's state`() {
-        val states = MapOverlay.fromScriptResult("""{"layerCells":true,"layerLightning":false,"layerStations":true}""")
+        val states = MapOverlay.fromScriptResult(
+            """{"layerCells":true,"layerMesocyclones":false,"layerLightning":false,"layerStations":true,"layerMotion":true}""",
+        )
         assertEquals(
-            mapOf(MapOverlay.STORMS to true, MapOverlay.LIGHTNING to false, MapOverlay.STATIONS to true),
+            mapOf(
+                MapOverlay.STORMS to true,
+                MapOverlay.MESOCYCLONES to false,
+                MapOverlay.LIGHTNING to false,
+                MapOverlay.STATIONS to true,
+                MapOverlay.MOTION to true,
+            ),
             states,
         )
     }
@@ -40,5 +48,7 @@ class MapOverlayTest {
         assertEquals(mapOf("layerStations" to true, "stationsAuto" to false), MapOverlay.STATIONS.settingsFor(true))
         assertEquals(mapOf("layerCells" to false), MapOverlay.STORMS.settingsFor(false))
         assertEquals(mapOf("layerLightning" to true), MapOverlay.LIGHTNING.settingsFor(true))
+        assertEquals(mapOf("layerMesocyclones" to false), MapOverlay.MESOCYCLONES.settingsFor(false))
+        assertEquals(mapOf("layerMotion" to true), MapOverlay.MOTION.settingsFor(true))
     }
 }

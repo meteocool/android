@@ -14,6 +14,7 @@ import com.meteocool.databinding.ForecastSheetBinding
 import com.meteocool.preferences.ColorBarDrawable
 import com.meteocool.preferences.Prefs
 import com.meteocool.preferences.RadarPalette
+import java.text.NumberFormat
 import kotlin.math.roundToInt
 
 /**
@@ -52,6 +53,9 @@ class ForecastSheet(
 
         /** The sheet's top edge moved: while dragging, and when its content changed height. */
         fun edgeMoved()
+
+        /** The reader tapped the reflectivity legend: switch it between pictograms and dBZ, on the page too. */
+        fun toggleLegendUnit()
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -71,7 +75,11 @@ class ForecastSheet(
     private var liveIndex: Int? = null
     private var mapReady = false
     private var peekPending = false
-    private var legendPalette: String? = null
+    private var legendProduct: RadarProduct? = null
+    private var legendUnit = LegendUnit.PICTOGRAM
+
+    /** What the legend was last drawn for (palette, product and unit), so a render with the same skips the redraw. */
+    private var legendDrawn: Triple<String, RadarProduct?, LegendUnit>? = null
 
     private val tick = object : Runnable {
         override fun run() {
@@ -112,6 +120,7 @@ class ForecastSheet(
         views.share.setOnClickListener { host.share() }
         views.alertMe.setOnClickListener { host.alertMe() }
         views.archive.setOnClickListener { if (archive == null) host.openArchive() else host.leaveArchive() }
+        views.legendBox.setOnClickListener { host.toggleLegendUnit() }
         labelHeaderAction()
         render()
     }
@@ -166,6 +175,16 @@ class ForecastSheet(
 
     /** The reader chose another radar colour map: the chart and the legend follow. */
     fun refreshPalette() = render()
+
+    /**
+     * What the legend explains: the page's radar product (null when unknown, read as reflectivity)
+     * and, for reflectivity, whether it names the colours in pictograms or dBZ.
+     */
+    fun setLegend(product: RadarProduct?, unit: LegendUnit) {
+        legendProduct = product
+        legendUnit = unit
+        render()
+    }
 
     /**
      * The map opened [window] in the archive, or went back to live for null. The player steps through the
@@ -324,20 +343,51 @@ class ForecastSheet(
         }
     }
 
-    /** The legend as a strip of the page's colours over the range its own legend covers, with its end values. */
+    /**
+     * The legend as the page draws it: for reflectivity a strip of the page's colours over the range its
+     * own legend covers, named by pictograms under it or by its end values in dBZ; for a column product
+     * (echo tops, VIL) that product's own scale with its range and unit, which a tap doesn't change.
+     */
     private fun renderLegend(palette: String) {
-        if (palette == legendPalette) return
-        legendPalette = palette
+        val drawn = Triple(palette, legendProduct, legendUnit)
+        if (drawn == legendDrawn) return
+        legendDrawn = drawn
         val context = views.root.context
         val density = context.resources.displayMetrics.density
+        val height = (8 * density).toInt()
+        val outline = ContextCompat.getColor(context, R.color.map_outline)
+        val column = ColumnScale.of(legendProduct)
+        if (column != null) {
+            views.legend.background = ColorBarDrawable(
+                palette, -1, height, 4 * density, outline, column.min, column.max,
+                colourAlong = column::colourAlong,
+            )
+            views.legendFrom.text = context.getString(R.string.map_legend_value, number(column.min), column.unit)
+            views.legendTo.text = context.getString(R.string.map_legend_value, number(column.max), column.unit)
+            views.legendFrom.isVisible = true
+            views.legendTo.isVisible = true
+            views.legendPictograms.isVisible = false
+            views.legendBox.isClickable = false
+            views.legendBox.contentDescription = null
+            return
+        }
         val to = RadarPalette.legendToDbz(palette)
-        views.legend.background = ColorBarDrawable(
-            palette, -1, (8 * density).toInt(), 4 * density, ContextCompat.getColor(context, R.color.map_outline),
-            RadarPalette.LEGEND_FROM_DBZ, to,
-        )
+        views.legend.background = ColorBarDrawable(palette, -1, height, 4 * density, outline, RadarPalette.LEGEND_FROM_DBZ, to)
         views.legendFrom.text = context.getString(R.string.forecast_legend_dbz, RadarPalette.LEGEND_FROM_DBZ.roundToInt())
         views.legendTo.text = context.getString(R.string.forecast_legend_dbz, to.roundToInt())
+        val pictograms = legendUnit == LegendUnit.PICTOGRAM
+        views.legendFrom.isVisible = !pictograms
+        views.legendTo.isVisible = !pictograms
+        views.legendPictograms.isVisible = pictograms
+        views.legendBox.isClickable = true
+        views.legendBox.contentDescription = context.getString(
+            if (pictograms) R.string.map_legend_show_dbz else R.string.map_legend_show_pictograms,
+        )
     }
+
+    /** A scale's end value in the reader's number format, without a decimal when it has none. */
+    private fun number(value: Double): String =
+        NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(value)
 
     private companion object {
         /** About a frame every half second: the whole hour and a half in under a minute. */

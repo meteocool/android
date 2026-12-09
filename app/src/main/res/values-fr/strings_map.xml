@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Masquer la prévision</string>
     <string name="forecast_scrub">Heure du radar</string>
     <string name="forecast_chart">Prévision de pluie</string>
-    <string name="map_details_mode">Mode détaillé</string>
-    <string name="map_details_mode_summary">Affiche le lecteur complet de la carte, avec la frise temporelle du radar, la légende des couleurs, l’archive et plus encore, à la place du panneau de prévision.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">M’alerter ici</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Cellules orageuses</string>
     <string name="map_overlay_lightning">Foudre en direct</string>
     <string name="map_overlay_stations">Stations météo</string>
+    <string name="map_back_from_3d">Retour à la carte principale</string>
+    <string name="map_overlay_mesocyclones">Mésocyclones</string>
+    <string name="map_overlay_motion">Déplacement des précipitations</string>
+    <string name="map_station_parameter_title">Paramètre</string>
+    <string name="map_station_parameter_current">Paramètre: %1$s</string>
+    <string name="map_station_wind">Vent</string>
+    <string name="map_station_gusts">Rafales</string>
+    <string name="map_station_temperature">Température</string>
+    <string name="map_station_precipitation">Pluie</string>
+    <string name="map_station_humidity">Humidité</string>
+    <string name="map_station_pressure">Pression</string>
+    <string name="map_legend_drizzle">Bruine</string>
+    <string name="map_legend_rain">Pluie</string>
+    <string name="map_legend_heavy_rain">Pluie forte</string>
+    <string name="map_legend_hail">Grêle</string>
+    <string name="map_legend_show_pictograms">Afficher les pictogrammes</string>
+    <string name="map_legend_show_dbz">Afficher les valeurs dBZ</string>
     <string name="map_product_title">Produit radar</string>
     <string name="map_product_title_current">Produit radar : %1$s</string>
     <string name="map_product_hx">Balayage le plus bas : composites nationaux</string>

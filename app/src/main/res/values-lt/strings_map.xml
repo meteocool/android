@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Slėpti prognozę</string>
     <string name="forecast_scrub">Radaro laikas</string>
     <string name="forecast_chart">Lietaus prognozė</string>
-    <string name="map_details_mode">Išsamus režimas</string>
-    <string name="map_details_mode_summary">Vietoje prognozės skydelio rodo visą žemėlapio grotuvą su radaro laiko juosta, spalvų legenda, archyvu ir kitkuo.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Įspėti mane čia</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Audrų celės</string>
     <string name="map_overlay_lightning">Žaibai tiesiogiai</string>
     <string name="map_overlay_stations">Meteorologijos stotys</string>
+    <string name="map_back_from_3d">Atgal į pagrindinį žemėlapį</string>
+    <string name="map_overlay_mesocyclones">Mezociklonai</string>
+    <string name="map_overlay_motion">Kritulių judėjimas</string>
+    <string name="map_station_parameter_title">Parametras</string>
+    <string name="map_station_parameter_current">Parametras: %1$s</string>
+    <string name="map_station_wind">Vėjas</string>
+    <string name="map_station_gusts">Gūsiai</string>
+    <string name="map_station_temperature">Temperatūra</string>
+    <string name="map_station_precipitation">Krituliai</string>
+    <string name="map_station_humidity">Drėgmė</string>
+    <string name="map_station_pressure">Slėgis</string>
+    <string name="map_legend_drizzle">Dulksna</string>
+    <string name="map_legend_rain">Lietus</string>
+    <string name="map_legend_heavy_rain">Smarkus lietus</string>
+    <string name="map_legend_hail">Kruša</string>
+    <string name="map_legend_show_pictograms">Rodyti piktogramas</string>
+    <string name="map_legend_show_dbz">Rodyti dBZ reikšmes</string>
     <string name="map_product_title">Radaro produktas</string>
     <string name="map_product_title_current">Radaro produktas: %1$s</string>
     <string name="map_product_hx">Žemiausias skenavimas: nacionaliniai kompozitai</string>

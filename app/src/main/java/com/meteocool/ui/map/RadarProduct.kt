@@ -20,8 +20,7 @@ import com.google.gson.JsonSyntaxException
  * the call its own picker makes through `settings.set`), which switches the
  * map at once, with no reload, and stores the choice in the page's own
  * storage. The app keeps no copy and pushes nothing on load, so a link's
- * product, and a pick made with the page's own picker in details mode, are
- * never overridden.
+ * product is never overridden.
  */
 enum class RadarProduct(val setting: String) {
     HX("hx"),

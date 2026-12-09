@@ -80,21 +80,6 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
      */
     var linkPlacedView = false
 
-    /** The mode the map page was last loaded in; see [mapUrlStale]. */
-    private var pageDetailsMode = prefs.mapDetailsMode
-
-    private val _detailsMode = MutableLiveData(pageDetailsMode)
-
-    /**
-     * Whether the page shows its own player and toolbar instead of the forecast sheet. The toolbar button and the
-     * Settings switch both write [Prefs.mapDetailsMode]; this follows it. The view reloads the page on a change, as
-     * only it can say where the map looks.
-     */
-    val detailsMode: LiveData<Boolean> = _detailsMode
-
-    /** The mode changed while no view was there to load the page again. */
-    val mapUrlStale: Boolean get() = pageDetailsMode != prefs.mapDetailsMode
-
     private val _mapUrl = MutableLiveData(currentPage())
     val mapUrl: LiveData<String> = _mapUrl
 
@@ -106,7 +91,6 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     // A field, not a lambda at the call site: SharedPreferences holds listeners weakly.
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key in Prefs.WEB_SETTINGS) _webSettingsVersion.value = (_webSettingsVersion.value ?: 0) + 1
-        if (key == Prefs.MAP_DETAILS_MODE) _detailsMode.value = prefs.mapDetailsMode
     }
 
     init {
@@ -224,11 +208,8 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         _mapUrl.value = currentPage()
     }
 
-    /** Every address the map loads, the first and a retry included, without the page's own player unless details mode wants it. */
-    private fun currentPage(): String {
-        pageDetailsMode = prefs.mapDetailsMode
-        return MapPage.forMode(MeteocoolEnvironment.currentMapUrl, pageDetailsMode)
-    }
+    /** Every address the map loads, the first and a retry included, without the page's own player. */
+    private fun currentPage(): String = MapPage.withoutToolbar(MeteocoolEnvironment.currentMapUrl)
 
     /** `window.settings.injectSettings()` takes these keys. */
     fun webSettings(): Map<String, Any> = mapOf(

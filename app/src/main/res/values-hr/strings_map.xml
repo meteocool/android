@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Sakrij prognozu</string>
     <string name="forecast_scrub">Vrijeme radara</string>
     <string name="forecast_chart">Prognoza kiše</string>
-    <string name="map_details_mode">Detaljni način</string>
-    <string name="map_details_mode_summary">Umjesto ploče s prognozom prikazuje puni reproduktor karte s vremenskom crtom radara, legendom boja, arhivom i još mnogo toga.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Upozori me ovdje</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Olujne ćelije</string>
     <string name="map_overlay_lightning">Munje uživo</string>
     <string name="map_overlay_stations">Meteorološke postaje</string>
+    <string name="map_back_from_3d">Natrag na glavnu kartu</string>
+    <string name="map_overlay_mesocyclones">Mezociklone</string>
+    <string name="map_overlay_motion">Kretanje oborine</string>
+    <string name="map_station_parameter_title">Parametar</string>
+    <string name="map_station_parameter_current">Parametar: %1$s</string>
+    <string name="map_station_wind">Vjetar</string>
+    <string name="map_station_gusts">Udari</string>
+    <string name="map_station_temperature">Temperatura</string>
+    <string name="map_station_precipitation">Oborina</string>
+    <string name="map_station_humidity">Vlaga</string>
+    <string name="map_station_pressure">Tlak</string>
+    <string name="map_legend_drizzle">Rosulja</string>
+    <string name="map_legend_rain">Kiša</string>
+    <string name="map_legend_heavy_rain">Jaka kiša</string>
+    <string name="map_legend_hail">Tuča</string>
+    <string name="map_legend_show_pictograms">Prikaži piktograme</string>
+    <string name="map_legend_show_dbz">Prikaži vrijednosti dBZ</string>
     <string name="map_product_title">Radarski proizvod</string>
     <string name="map_product_title_current">Radarski proizvod: %1$s</string>
     <string name="map_product_hx">Najniži sken: nacionalni kompoziti</string>

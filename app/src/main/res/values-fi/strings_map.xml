@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Piilota ennuste</string>
     <string name="forecast_scrub">Tutkan aika</string>
     <string name="forecast_chart">Sade-ennuste</string>
-    <string name="map_details_mode">Lisätietotila</string>
-    <string name="map_details_mode_summary">Näyttää ennustepaneelin sijaan kartan täyden soittimen, jossa on tutkan aikajana, väriselite, arkisto ja muuta.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Hälytä minua täällä</string>
 
@@ -44,6 +42,23 @@
     <string name="map_overlay_storms">Ukkossolut</string>
     <string name="map_overlay_lightning">Salamat reaaliajassa</string>
     <string name="map_overlay_stations">Sääasemat</string>
+    <string name="map_back_from_3d">Takaisin pääkarttaan</string>
+    <string name="map_overlay_mesocyclones">Mesosyklonit</string>
+    <string name="map_overlay_motion">Sateen liike</string>
+    <string name="map_station_parameter_title">Suure</string>
+    <string name="map_station_parameter_current">Suure: %1$s</string>
+    <string name="map_station_wind">Tuuli</string>
+    <string name="map_station_gusts">Puuskat</string>
+    <string name="map_station_temperature">Lämpötila</string>
+    <string name="map_station_precipitation">Sade</string>
+    <string name="map_station_humidity">Kosteus</string>
+    <string name="map_station_pressure">Paine</string>
+    <string name="map_legend_drizzle">Tihku</string>
+    <string name="map_legend_rain">Sade</string>
+    <string name="map_legend_heavy_rain">Rankkasade</string>
+    <string name="map_legend_hail">Rakeet</string>
+    <string name="map_legend_show_pictograms">Näytä kuvakkeet</string>
+    <string name="map_legend_show_dbz">Näytä dBZ-arvot</string>
     <string name="map_product_title">Tutkatuote</string>
     <string name="map_product_title_current">Tutkatuote: %1$s</string>
     <string name="map_product_hx">Alin keilaus: kansalliset yhdistelmät</string>

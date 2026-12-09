@@ -8,26 +8,17 @@ package com.meteocool.ui.map
  * neither. The page reads it from its address once, when it loads, so it has
  * to be in the address that is loaded: set afterwards, the player would only
  * stay hidden until it was opened.
- *
- * In details mode ([com.meteocool.preferences.Prefs.mapDetailsMode]) the page
- * keeps its own player and toolbar, so the address has no `toolbar=no` and
- * nothing puts it back.
  */
 object MapPage {
 
     private const val SETTING = "toolbar"
 
-    /** The address the map page is loaded with: [url] as the mode wants it, with the page's toolbar off unless [detailsMode]. */
-    fun forMode(url: String, detailsMode: Boolean): String = if (detailsMode) url else withoutToolbar(url)
-
     /**
-     * [url] with `toolbar=no` put back, or null when it has it, or when the page is to have its toolbar
-     * ([detailsMode]). The page can lose it on its own: it rewrites its address as the view moves, and its
+     * [url] with `toolbar=no` put back, or null when it has it. The page can lose it on its own: it rewrites its address as the view moves, and its
      * service worker reloads that address when a new frontend is deployed, which would load the page with
      * its own player and toolbar over the app's.
      */
-    fun restoringToolbarOff(url: String, detailsMode: Boolean = false): String? {
-        if (detailsMode) return null
+    fun restoringToolbarOff(url: String): String? {
         val base = url.substringBefore('#')
         val query = if ('?' in base) base.substringAfter('?') else ""
         return if (query.split('&').contains("$SETTING=no")) null else withoutToolbar(url)
