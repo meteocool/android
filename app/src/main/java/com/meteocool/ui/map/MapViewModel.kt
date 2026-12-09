@@ -56,7 +56,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
      */
     var linkPlacedView = false
 
-    private val _mapUrl = MutableLiveData(MeteocoolEnvironment.currentMapUrl)
+    private val _mapUrl = MutableLiveData(currentPage())
     val mapUrl: LiveData<String> = _mapUrl
 
     private val _webSettingsVersion = MutableLiveData(0)
@@ -90,7 +90,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
      * reload after it (MapRecovery's, a change of deployment) is the map again.
      */
     fun openFlight(query: String) {
-        _mapUrl.value = MeteocoolEnvironment.current.flightUrl(query)
+        _mapUrl.value = MapPage.withoutToolbar(MeteocoolEnvironment.current.flightUrl(query))
     }
 
     fun linkOpened() {
@@ -99,8 +99,11 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Loads the map again: after a failure, and after the environment changed. */
     fun reloadMap() {
-        _mapUrl.value = MeteocoolEnvironment.currentMapUrl
+        _mapUrl.value = currentPage()
     }
+
+    /** Every address the map loads, the first and a retry included, without the page's own player. */
+    private fun currentPage(): String = MapPage.withoutToolbar(MeteocoolEnvironment.currentMapUrl)
 
     /** `window.settings.injectSettings()` takes these keys. */
     fun webSettings(): Map<String, Any> = mapOf(
