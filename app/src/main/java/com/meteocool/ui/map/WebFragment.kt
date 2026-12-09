@@ -148,6 +148,16 @@ class WebFragment : Fragment() {
 
     private var webView: WebView? = null
     private var timersPaused = false
+
+    /** Between [onStart] and [onStop], the fragment is started. */
+    private var started = false
+
+    /**
+     * Whether the map is on screen: started and not hidden behind another tab. The activity keeps the
+     * map STARTED rather than RESUMED while it is hidden, so this is what stops location, playback and
+     * the page, which a hidden tab has no business running.
+     */
+    private var foreground = false
     @Volatile private var navigation = 0
     private var locationActivationPending = false
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -231,7 +241,7 @@ class WebFragment : Fragment() {
             wentDown = { mapWentDown() },
             showStatus = { _binding?.loadStatus?.isVisible = it },
             isLoading = { (webView?.progress ?: 100) < 100 },
-            isForeground = { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
+            isForeground = { foreground },
             probe = { answer -> evaluate(MapRecovery.PROBE_SCRIPT) { answer(it == "true") } },
             currentView = { answer ->
                 evaluate(MapShare.SHARE_LINK_SCRIPT) { answer(MapShare.fromScriptResult(it, mapHost())?.viewSearch) }
@@ -257,9 +267,9 @@ class WebFragment : Fragment() {
                 }
             }
         }
-        // Three clocks while the map is on screen, each on its own pace.
+        // Three clocks while the map is on screen (resumed: not while another tab covers it), each on its own pace.
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 launch {
                     while (true) {
                         pollRadar()
@@ -730,6 +740,25 @@ class WebFragment : Fragment() {
 
     override fun onStart() {
         super.onStart()
+        started = true
+        if (isHidden) {
+            // Restored behind another tab: it loads, but its page does not run until the tab is shown.
+            webView?.let(::pauseWebView)
+        } else {
+            enterForeground()
+        }
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!started) return
+        if (hidden) leaveForeground() else enterForeground()
+    }
+
+    /** The map is on screen: its clocks, location and page run. */
+    private fun enterForeground() {
+        if (foreground) return
+        foreground = true
         viewModel.prefs.sp.registerOnSharedPreferenceChangeListener(muteListener)
         renderMute()
         resumeWebViewIfPaused()
@@ -750,6 +779,29 @@ class WebFragment : Fragment() {
         if (viewModel.buttonState.value != LocationButtonState.OFF) viewModel.locationService.start()
     }
 
+    /** The app left, or another tab came over the map: everything that ran for it stops. */
+    private fun leaveForeground() {
+        if (!foreground) return
+        foreground = false
+        // The page leaves the foreground next: put its radar back on the newest frame first.
+        sheet?.stop()
+        viewModel.prefs.sp.unregisterOnSharedPreferenceChangeListener(muteListener)
+        _binding?.muteAlerts?.removeCallbacks(muteExpired)
+        recovery?.becameInactive()
+        viewModel.linkPlacedView = false
+        viewModel.locationService.stop()
+        val web = webView
+        if (web != null) {
+            if (viewModel.pageReady) {
+                web.evaluateJavascript("window.leaveForeground && window.leaveForeground();") {
+                    if (!foreground && web === webView) pauseWebView(web)
+                }
+            } else {
+                pauseWebView(web)
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         flight?.reapply()
@@ -765,31 +817,15 @@ class WebFragment : Fragment() {
 
     override fun onStop() {
         super.onStop()
-        // The page leaves the foreground next: put its radar back on the newest frame first.
-        sheet?.stop()
-        viewModel.prefs.sp.unregisterOnSharedPreferenceChangeListener(muteListener)
-        _binding?.muteAlerts?.removeCallbacks(muteExpired)
-        recovery?.becameInactive()
-        viewModel.linkPlacedView = false
-        viewModel.locationService.stop()
-        val web = webView
-        if (web != null) {
-            if (viewModel.pageReady) {
-                web.evaluateJavascript("window.leaveForeground && window.leaveForeground();") {
-                    if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && web === webView) {
-                        pauseWebView(web)
-                    }
-                }
-            } else {
-                pauseWebView(web)
-            }
-        }
+        started = false
+        leaveForeground()
         trimWebCacheIfNeeded()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         navigation++
+        foreground = false
         // Nothing the page drew outlives its WebView, and the app never stays in landscape without it.
         covers.clear()
         flight?.leave()
@@ -883,7 +919,7 @@ class WebFragment : Fragment() {
     /** Turns the location button on once the page is up, if permission is already there. */
     private fun activateLocationIfAuthorized() {
         if (!viewModel.pageReady || !viewModel.prefs.onboardingDone ||
-            !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+            !foreground) return
         locationActivationPending = false
         if (viewModel.buttonState.value != LocationButtonState.OFF) {
             viewModel.locationService.start()

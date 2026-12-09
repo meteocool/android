@@ -44,7 +44,8 @@ class SettingsTabFragment : Fragment(), PreferenceFragmentCompat.OnPreferenceSta
     /** The container is part of the tab's view only from here on, which a child fragment needs. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (savedInstanceState == null) showRoot(null)
+        // Not again when the view is made anew after the tab was hidden: what was open stays open.
+        if (savedInstanceState == null && childFragmentManager.fragments.isEmpty()) showRoot(null)
     }
 
     override fun onDestroyView() {

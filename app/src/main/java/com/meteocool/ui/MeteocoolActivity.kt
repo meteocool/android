@@ -165,14 +165,36 @@ class MeteocoolActivity : AppCompatActivity() {
 
     private fun settingsTab(): SettingsTabFragment? = supportFragmentManager.findFragmentByTag(TAG_SETTINGS) as? SettingsTabFragment
 
-    /** Shows [tab], adding its fragment the first time; the others are hidden, which keeps their state. */
+    /**
+     * Shows [tab], adding its fragment the first time; the others are hidden, which keeps their state.
+     *
+     * Hidden is not paused: a hidden fragment stays RESUMED, so its lifecycle-bound work (the map's
+     * clocks, its location and playback, the screenshot watch) would go on under another tab. Only the
+     * shown tab is RESUMED. The others are held at the state their view can live in: the map's WebView
+     * and the alerts' list stay, as STARTED; Settings goes down to CREATED, which drops its view and
+     * with it the two-pane list's back callback, which a started view would keep registered and which
+     * would take Back on the other tabs. The maximum is part of the fragment's saved state, and this
+     * runs again on recreation.
+     */
     private fun showTab(tab: Int) {
         selectedTab = tab
         supportFragmentManager.commitNow {
             setReorderingAllowed(true)
-            TABS.filter { it != tab }.forEach { other -> supportFragmentManager.findFragmentByTag(tag(other))?.let { hide(it) } }
+            TABS.filter { it != tab }.forEach { other ->
+                supportFragmentManager.findFragmentByTag(tag(other))?.let {
+                    hide(it)
+                    setMaxLifecycle(it, if (other == R.id.tab_settings) Lifecycle.State.CREATED else Lifecycle.State.STARTED)
+                }
+            }
             val shown = supportFragmentManager.findFragmentByTag(tag(tab))
-            if (shown == null) add(R.id.tabs, newTab(tab), tag(tab)) else show(shown)
+            if (shown == null) {
+                val added = newTab(tab)
+                add(R.id.tabs, added, tag(tab))
+                setMaxLifecycle(added, Lifecycle.State.RESUMED)
+            } else {
+                show(shown)
+                setMaxLifecycle(shown, Lifecycle.State.RESUMED)
+            }
         }
         refreshBadge()
     }
