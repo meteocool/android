@@ -20,10 +20,13 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     // The release workflow passes -PplayVersionCode so that every merge to main
-    // reaches Play with a new, higher versionCode. Builds without it (local
-    // builds, F-Droid) keep the literal above, which F-Droid's update check reads.
+    // reaches Play with a new, higher versionCode, and a versionName such as
+    // "4.0.0 (1003)" that tells those builds apart. Builds without it (local
+    // builds, F-Droid) keep the literals above, which F-Droid's update check reads.
     if (project.hasProperty("playVersionCode")) {
-        defaultConfig.versionCode = project.property("playVersionCode") as int
+        def playVersionCode = project.property("playVersionCode") as int
+        defaultConfig.versionCode = playVersionCode
+        defaultConfig.versionName = "${defaultConfig.versionName} (${playVersionCode})"
     }
     buildTypes {
         release {
