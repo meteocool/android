@@ -46,4 +46,22 @@
     <string name="map_overlay_storms">Storm cells</string>
     <string name="map_overlay_lightning">Live lightning</string>
     <string name="map_overlay_stations">Weather stations</string>
+    <string name="map_product_title">Radar product</string>
+    <string name="map_product_title_current">Radar product: %1$s</string>
+    <string name="map_product_hx">Lowest scan: national composites</string>
+    <string name="map_product_merged">Lowest scan: EU composite</string>
+    <string name="map_product_dmax">Column maximum: DMAX (DWD only)</string>
+    <string name="map_product_colmax">Column maximum: EU composite</string>
+    <string name="map_product_hx_short">Lowest scan</string>
+    <string name="map_product_merged_short">EU composite</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">EU column max</string>
+    <string name="map_product_echotop18">18 dBZ echo top</string>
+    <string name="map_product_echotop45">45 dBZ echo top</string>
+    <string name="map_product_echotop50">50 dBZ echo top</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Reflectivity at 2 km</string>
+    <string name="map_product_cappi3km">Reflectivity at 3 km</string>
+    <string name="map_product_cappi5km">Reflectivity at 5 km</string>
+    <string name="map_product_cappi8km">Reflectivity at 8 km</string>
 </resources>

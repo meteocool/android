@@ -106,6 +106,9 @@ class WebFragment : Fragment() {
         /** The layers menu's overlay switches, apart from the layer switcher above them. */
         private const val OVERLAY_GROUP = 1
 
+        /** The radar product submenu's choices, one group per kind of picture, checked as radio buttons. */
+        private const val PRODUCT_GROUP_BASE = 10
+
         /** The page's newest observation changes every five minutes; half a minute keeps the chip honest cheaply. */
         private const val RADAR_POLL_MILLIS = 30_000L
         private const val CHIP_TICK_MILLIS = 60_000L
@@ -838,20 +841,24 @@ class WebFragment : Fragment() {
      */
     private fun openLayersMenu() {
         if (!viewModel.pageReady) return
-        evaluate(MapOverlay.READ_SCRIPT) { result ->
-            val anchor = _binding?.layers ?: return@evaluate
-            if (!isResumed) return@evaluate
-            showLayersMenu(anchor, MapOverlay.fromScriptResult(result))
+        evaluate(MapOverlay.READ_SCRIPT) { overlays ->
+            evaluate(RadarProduct.READ_SCRIPT) { product ->
+                val anchor = _binding?.layers ?: return@evaluate
+                if (!isResumed) return@evaluate
+                showLayersMenu(anchor, MapOverlay.fromScriptResult(overlays), RadarProduct.fromScriptResult(product))
+            }
         }
     }
 
-    private fun showLayersMenu(anchor: View, states: Map<MapOverlay, Boolean>) {
+    private fun showLayersMenu(anchor: View, states: Map<MapOverlay, Boolean>, product: RadarProduct?) {
         val popup = PopupMenu(requireContext(), anchor)
         val menu = popup.menu
         menu.add(Menu.NONE, Menu.NONE, 0, R.string.map_layers_switcher).setOnMenuItemClickListener {
             openLayerSwitcher()
             true
         }
+        // Only when the page says what it draws: a picker that cannot show the choice would mislead.
+        if (product != null) addProductMenu(menu, product)
         states.forEach { (overlay, on) ->
             menu.add(OVERLAY_GROUP, overlay.ordinal, overlay.ordinal + 1, overlayLabel(overlay))
                 .setCheckable(true)
@@ -862,6 +869,58 @@ class WebFragment : Fragment() {
                 }
         }
         popup.show()
+    }
+
+    /**
+     * The radar product as a submenu of radio choices, under the product it
+     * draws now, with a divider between core's kinds of picture.
+     */
+    private fun addProductMenu(menu: Menu, chosen: RadarProduct) {
+        val title = getString(R.string.map_product_title_current, getString(productShortLabel(chosen)))
+        val products = menu.addSubMenu(Menu.NONE, Menu.NONE, MapOverlay.entries.size + 1, title)
+        products.setHeaderTitle(R.string.map_product_title)
+        products.setGroupDividerEnabled(true)
+        RadarProduct.entries.forEach { product ->
+            products.add(PRODUCT_GROUP_BASE + product.group, product.ordinal, product.ordinal, productLabel(product))
+                .setChecked(product == chosen)
+                .setOnMenuItemClickListener {
+                    switchRadarProduct(product)
+                    true
+                }
+        }
+        RadarProduct.entries.map { it.group }.distinct().forEach { group ->
+            products.setGroupCheckable(PRODUCT_GROUP_BASE + group, true, true)
+        }
+    }
+
+    private fun productLabel(product: RadarProduct): Int = when (product) {
+        RadarProduct.HX -> R.string.map_product_hx
+        RadarProduct.MERGED -> R.string.map_product_merged
+        RadarProduct.DMAX -> R.string.map_product_dmax
+        RadarProduct.COLMAX -> R.string.map_product_colmax
+        RadarProduct.ECHOTOP18 -> R.string.map_product_echotop18
+        RadarProduct.ECHOTOP45 -> R.string.map_product_echotop45
+        RadarProduct.ECHOTOP50 -> R.string.map_product_echotop50
+        RadarProduct.VIL -> R.string.map_product_vil
+        RadarProduct.CAPPI2KM -> R.string.map_product_cappi2km
+        RadarProduct.CAPPI3KM -> R.string.map_product_cappi3km
+        RadarProduct.CAPPI5KM -> R.string.map_product_cappi5km
+        RadarProduct.CAPPI8KM -> R.string.map_product_cappi8km
+    }
+
+    /** The product's name as the page's own picker puts it in its button: the lowest scans and maxima without their kind. */
+    private fun productShortLabel(product: RadarProduct): Int = when (product) {
+        RadarProduct.HX -> R.string.map_product_hx_short
+        RadarProduct.MERGED -> R.string.map_product_merged_short
+        RadarProduct.DMAX -> R.string.map_product_dmax_short
+        RadarProduct.COLMAX -> R.string.map_product_colmax_short
+        else -> productLabel(product)
+    }
+
+    /** Draws [product] at once, with no reload; the page stores it as the reader's choice (see [RadarProduct]). */
+    private fun switchRadarProduct(product: RadarProduct) {
+        if (!viewModel.pageReady) return
+        evaluate("window.settings && window.settings.injectSettings(${gson.toJson(product.settings())});")
     }
 
     private fun overlayLabel(overlay: MapOverlay): Int = when (overlay) {

@@ -43,4 +43,22 @@
     <string name="map_overlay_storms">Gewitterzellen</string>
     <string name="map_overlay_lightning">Live-Blitze</string>
     <string name="map_overlay_stations">Wetterstationen</string>
+    <string name="map_product_title">Radarprodukt</string>
+    <string name="map_product_title_current">Radarprodukt: %1$s</string>
+    <string name="map_product_hx">Unterster Scan: nationale Komposite</string>
+    <string name="map_product_merged">Unterster Scan: EU-Komposit</string>
+    <string name="map_product_dmax">Säulenmaximum: DMAX (nur DWD)</string>
+    <string name="map_product_colmax">Säulenmaximum: EU-Komposit</string>
+    <string name="map_product_hx_short">Unterster Scan</string>
+    <string name="map_product_merged_short">EU-Komposit</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">EU-Säulenmaximum</string>
+    <string name="map_product_echotop18">Echotop 18 dBZ</string>
+    <string name="map_product_echotop45">Echotop 45 dBZ</string>
+    <string name="map_product_echotop50">Echotop 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Reflektivität in 2 km</string>
+    <string name="map_product_cappi3km">Reflektivität in 3 km</string>
+    <string name="map_product_cappi5km">Reflektivität in 5 km</string>
+    <string name="map_product_cappi8km">Reflektivität in 8 km</string>
 </resources>
