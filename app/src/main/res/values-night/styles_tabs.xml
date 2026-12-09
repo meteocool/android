@@ -25,4 +25,13 @@
         <item name="colorErrorContainer">#93000a</item>
         <item name="colorOnErrorContainer">#ffdad6</item>
     </style>
+    <!-- Only the tabs' accent, for the preference pages: a parentless overlay so the preference theme stays intact. -->
+    <style name="ThemeOverlay.Meteocool.SettingsAccent" parent="">
+        <item name="colorPrimary">#a9c7ff</item>
+        <item name="colorSecondary">#a9c7ff</item>
+        <item name="colorAccent">#a9c7ff</item>
+        <item name="android:colorAccent">#a9c7ff</item>
+        <item name="colorControlActivated">#a9c7ff</item>
+        <item name="android:colorControlActivated">#a9c7ff</item>
+    </style>
 </resources>
