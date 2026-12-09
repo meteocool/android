@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Muted (selected): a tonal fill inside the control's 48dp target. Otherwise the plain control ripple. -->
+<!-- Muted (selected): a tonal fill inside the control's 48dp target. Otherwise a plain ripple (a theme attribute cannot be a selector item's drawable). -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <ripple android:color="?android:attr/colorControlHighlight">
@@ -13,5 +13,7 @@
             </item>
         </ripple>
     </item>
-    <item android:drawable="?attr/selectableItemBackgroundBorderless" />
+    <item>
+        <ripple android:color="?android:attr/colorControlHighlight" />
+    </item>
 </selector>
