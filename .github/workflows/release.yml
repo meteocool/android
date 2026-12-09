@@ -27,10 +27,12 @@ jobs:
       contents: read
       id-token: write      # sign the provenance attestation
       attestations: write  # store it
-    env:
-      # Above every versionCode Play has seen so far (36), and always rising.
-      PLAY_VERSION_CODE: ${{ 1000 + github.run_number }}
     steps:
+      # Above every versionCode Play has seen so far (36), and always rising.
+      # Computed in the shell: workflow expressions have no arithmetic.
+      - name: Compute the Play versionCode
+        run: echo "PLAY_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
