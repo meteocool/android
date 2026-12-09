@@ -121,7 +121,13 @@ class AlertsFragment : Fragment() {
             alerts = loaded
             render()
             val prefs = context.app.prefs
-            prefs.alertsSeenUntil = AlertFeed.seenUntil(loaded, prefs.alertsSeenUntil)
+            val previous = prefs.alertsSeenUntil
+            val seen = AlertFeed.seenUntil(loaded, previous)
+            if (seen != previous) {
+                prefs.alertsSeenUntil = seen
+                // The activity counts the badge against the mark, so it has to hear that it moved.
+                AlertHistory.seenMoved()
+            }
         }
     }
 

@@ -35,6 +35,15 @@ object AlertHistory {
     /** Counts every change to the history, so an open screen can load it again when an alert arrives or is updated. */
     val changes: StateFlow<Int> = version
 
+    private val seenVersion = MutableStateFlow(0)
+
+    /** Counts every time the Alerts tab moves the seen mark on, so the badge is drawn against the mark it wrote. */
+    val seenChanges: StateFlow<Int> = seenVersion
+
+    fun seenMoved() {
+        seenVersion.value++
+    }
+
     fun merged(existing: List<ReceivedAlert>, new: List<ReceivedAlert>, now: Long): List<ReceivedAlert> {
         val result = existing.toMutableList()
         new.forEach { alert ->

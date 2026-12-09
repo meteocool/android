@@ -31,6 +31,7 @@ import com.meteocool.ui.map.WebFragment
 import com.meteocool.ui.onboarding.OnboardingActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -82,7 +83,10 @@ class MeteocoolActivity : AppCompatActivity() {
         binding.bottomNav.setOnItemReselectedListener { if (it.itemId == R.id.tab_map) mapFragment()?.reselected() }
         lifecycleScope.launch {
             // Collected again on every start, so the badge is current on resume too.
-            repeatOnLifecycle(Lifecycle.State.STARTED) { AlertHistory.changes.collect { refreshBadge() } }
+            // And when the Alerts tab has moved the seen mark on, which it does after the tab switch that shows it.
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                combine(AlertHistory.changes, AlertHistory.seenChanges) { _, _ -> }.collect { refreshBadge() }
+            }
         }
 
         val back = object : OnBackPressedCallback(true) {
