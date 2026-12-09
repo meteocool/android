@@ -44,6 +44,12 @@ class ForecastSheet(
 
         fun alertMe()
 
+        /** The reader wants to see the radar further back than the sheet's frames go: pick a moment in the archive. */
+        fun openArchive()
+
+        /** Back from the archive to the live map. */
+        fun leaveArchive()
+
         /** The sheet's top edge moved: while dragging, and when its content changed height. */
         fun edgeMoved()
     }
@@ -58,6 +64,9 @@ class ForecastSheet(
     private var summary: ForecastSummary? = null
     private var newestObservation: Long? = null
 
+    /** The past window the map is open in, or null while it is live; its frames replace the forecast's. */
+    private var archive: RadarArchive.Window? = null
+
     /** Where the newest observation is among the steps, which is what the map shows while it is live. */
     private var liveIndex: Int? = null
     private var mapReady = false
@@ -66,7 +75,7 @@ class ForecastSheet(
 
     private val tick = object : Runnable {
         override fun run() {
-            host.run(playback.tick())
+            send(playback.tick())
             syncPlayback()
             if (playback.playing) handler.postDelayed(this, STEP_MILLIS)
         }
@@ -102,6 +111,7 @@ class ForecastSheet(
         views.chart.onSeek = ::seek
         views.share.setOnClickListener { host.share() }
         views.alertMe.setOnClickListener { host.alertMe() }
+        views.archive.setOnClickListener { if (archive == null) host.openArchive() else host.leaveArchive() }
         labelHeaderAction()
         render()
     }
@@ -150,11 +160,26 @@ class ForecastSheet(
         views.scrub.isEnabled = ready
         views.chart.isEnabled = ready
         views.share.isEnabled = ready
+        views.archive.isEnabled = ready
         if (!ready) stop(resetMap = false)
     }
 
     /** The reader chose another radar colour map: the chart and the legend follow. */
     fun refreshPalette() = render()
+
+    /**
+     * The map opened [window] in the archive, or went back to live for null. The player steps through the
+     * window's frames and rests on the picked moment; the forecast, which is about now, gives way until live.
+     */
+    fun showArchive(window: RadarArchive.Window?) {
+        if (window == archive) return
+        // The loop was over the other frames; the page has moved the map itself.
+        handler.removeCallbacks(tick)
+        playback.stop()
+        archive = window
+        updateFrames()
+        render()
+    }
 
     /** "Alert me here" is for someone who has no alerts yet. */
     fun setAlertAction(visible: Boolean) {
@@ -172,22 +197,47 @@ class ForecastSheet(
     fun stop(resetMap: Boolean = true) {
         handler.removeCallbacks(tick)
         val commands = playback.stop()
-        if (resetMap) host.run(commands)
+        if (resetMap) send(commands)
         syncPlayback()
     }
 
     private fun updateFrames() {
+        archive?.let { window ->
+            liveIndex = window.anchorIndex
+            send(playback.update(window.steps, liveIndex))
+            syncPlayback()
+            return
+        }
         val forecast = summary
         val around = newestObservation?.let(RadarFrames::around)
         val steps = forecast?.steps ?: around?.steps.orEmpty()
         liveIndex = if (forecast != null) RadarFrames.liveIndex(steps, forecast.liveIndex, newestObservation) else around?.liveIndex
-        host.run(playback.update(steps, liveIndex))
+        send(playback.update(steps, liveIndex))
         syncPlayback()
     }
 
+    /** The player's commands to the page; in the archive, "back to live" is back to the picked moment. */
+    private fun send(commands: List<ForecastPlayback.Command>) = host.run(RadarArchive.commands(commands, archive))
+
     private fun render() {
-        val forecast = summary
+        val past = archive
+        // The archive is about then, not about the rain here now: no chart, and the window in the header.
+        val forecast = summary.takeIf { past == null }
         val located = state != ForecastState.NoLocation
+        views.archive.text = views.root.context.getString(if (past == null) R.string.archive_open else R.string.archive_leave)
+        views.archive.setIconResource(if (past == null) R.drawable.ic_history else R.drawable.ic_update)
+        views.archive.contentDescription = views.root.context.getString(
+            if (past == null) R.string.archive_open_description else R.string.archive_leave_description,
+        )
+        views.legend.parent.let { (it as View).isVisible = forecast != null }
+        if (past != null) {
+            views.headline.text = texts.archiveHeadline(past.anchor)
+            views.subLine.text = texts.archiveSpan(past.start, past.end)
+            views.subLine.isVisible = true
+            views.chart.isVisible = false
+            syncPlayback()
+            return
+        }
         views.headline.text = when (val current = state) {
             ForecastState.NoLocation -> texts.noLocation()
             ForecastState.Loading -> texts.checking()
@@ -197,7 +247,6 @@ class ForecastSheet(
         views.subLine.text = if (located) texts.subLine(forecast, place) else ""
         views.subLine.isVisible = located
         views.chart.isVisible = forecast != null
-        views.legend.parent.let { (it as View).isVisible = forecast != null }
         val palette = prefs.radarColorMapping
         renderLegend(palette)
         forecast?.let {
@@ -217,7 +266,7 @@ class ForecastSheet(
         if (playback.playing) {
             playback.pause()
         } else {
-            host.run(playback.play())
+            send(playback.play())
             if (playback.playing) handler.postDelayed(tick, STEP_MILLIS)
         }
         syncPlayback()
@@ -227,7 +276,7 @@ class ForecastSheet(
         // Dragging takes over from the loop.
         handler.removeCallbacks(tick)
         playback.pause()
-        host.run(playback.seek(position))
+        send(playback.seek(position))
         syncPlayback()
     }
 
@@ -239,7 +288,7 @@ class ForecastSheet(
         views.play.setImageResource(if (playback.playing) R.drawable.ic_pause else R.drawable.ic_play_arrow)
         views.play.contentDescription = views.root.context.getString(if (playback.playing) R.string.forecast_pause else R.string.forecast_play)
         // The chart scrubs while there is one; without a forecast the slider steps through the radar's frames.
-        views.scrub.isVisible = steps.size >= 2 && summary == null
+        views.scrub.isVisible = steps.size >= 2 && (summary == null || archive != null)
         if (steps.size >= 2) {
             val last = (steps.size - 1).toFloat()
             val shown = (selected ?: 0).toFloat().coerceIn(0f, last)
@@ -248,18 +297,20 @@ class ForecastSheet(
             views.scrub.value = shown
         }
         val step = selected?.let(steps::getOrNull)
-        val forecast = summary
+        val forecast = summary.takeIf { archive == null }
         if (forecast == null || step == null) {
             views.chart.setNeedle(null, null, null, null)
         } else {
             // While live the needle only marks where a drag starts; the chip names the newest observation.
             views.chart.setNeedle(selected, forecast.position(step), index?.let { texts.clock(step) }, describe(step))
         }
-        host.shownFrame(index?.let { steps[it] })
+        // In the archive the map rests on the picked moment, which is no live frame the chip could name by itself.
+        host.shownFrame(index?.let { steps[it] } ?: archive?.anchor)
     }
 
     /** A frame as the chip names it, which is what a screen reader hears on the scrubber. */
-    private fun describe(step: Long): String = texts.frame(step, newestObservation, System.currentTimeMillis() / 1000)
+    private fun describe(step: Long): String =
+        if (archive != null) texts.archiveFrame(step) else texts.frame(step, newestObservation, System.currentTimeMillis() / 1000)
 
     private fun fitPeek() {
         // The peek is what is above the content: the handle and the header, and the room under the sheet.

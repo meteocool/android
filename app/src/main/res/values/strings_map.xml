@@ -64,4 +64,17 @@
     <string name="map_product_cappi3km">Reflectivity at 3 km</string>
     <string name="map_product_cappi5km">Reflectivity at 5 km</string>
     <string name="map_product_cappi8km">Reflectivity at 8 km</string>
+||||||| parent of 1555986 (feat(map): browse the radar archive from the native sheet)
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Earlier</string>
+    <string name="archive_leave">Live</string>
+    <string name="archive_open_description">Show the radar of an earlier day</string>
+    <string name="archive_leave_description">Back to the live radar</string>
+    <string name="archive_pick_date">Radar archive: day</string>
+    <string name="archive_unavailable">The radar archive can\'t be reached right now</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radar on %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Archive · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radar %1$s</string>
 </resources>

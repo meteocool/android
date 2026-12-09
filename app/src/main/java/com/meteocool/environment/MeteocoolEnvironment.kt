@@ -14,12 +14,22 @@ import kotlinx.coroutines.flow.StateFlow
  * domain of one of core's Workers, which forwards the app's API calls to its
  * own backend, so moving production is a change in core, not an app release.
  */
-enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBase: String) {
+enum class MeteocoolEnvironment(
+    val key: String,
+    val webHost: String,
+    val apiBase: String,
+    /**
+     * The API the map page itself reads (core's `urls.ts`). app.meteocool.com forwards only what the apps
+     * call (core's worker/api.ts), so a read that only the page made so far, such as `/v3/archive`, goes
+     * here, to the backend the page of this environment talks to.
+     */
+    val pageApiBase: String,
+) {
     /** "Production" under Mode in Settings, the default. */
-    APP("app", "https://app.meteocool.com", "https://app.meteocool.com/"),
+    APP("app", "https://app.meteocool.com", "https://app.meteocool.com/", "https://api.meteocool.com/"),
 
     /** "Experimental Features": ng's v4 in the staging namespace, and core's staging build. */
-    STAGING("staging", "https://next.meteocool.com", "https://api-next.meteocool.com/");
+    STAGING("staging", "https://next.meteocool.com", "https://api-next.meteocool.com/", "https://api-next.meteocool.com/");
 
     /** The page the map view loads. The frontend reads `version` to decide which native calls it may make. */
     val mapUrl: String
@@ -76,6 +86,10 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
         /** The API native requests go to. */
         val currentApiBase: String
             get() = testApiOverride ?: current.apiBase
+
+        /** The API the map page reads, for what app.meteocool.com does not forward. */
+        val currentPageApiBase: String
+            get() = testApiOverride ?: current.pageApiBase
 
         fun init(prefs: Prefs) {
             retireDemo(prefs)

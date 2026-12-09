@@ -17,6 +17,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
+import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.Menu
@@ -51,10 +52,18 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import com.google.android.material.datepicker.CalendarConstraints
+import com.google.android.material.datepicker.CompositeDateValidator
+import com.google.android.material.datepicker.DateValidatorPointBackward
+import com.google.android.material.datepicker.DateValidatorPointForward
+import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.timepicker.MaterialTimePicker
+import com.google.android.material.timepicker.TimeFormat
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.meteocool.BuildConfig
+import com.meteocool.network.ApiClient
 import com.meteocool.network.UserAgent
 import com.meteocool.R
 import com.meteocool.databinding.FragmentMapBinding
@@ -74,6 +83,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlin.math.abs
 
 /**
@@ -114,11 +128,23 @@ class WebFragment : Fragment() {
         private const val CHIP_TICK_MILLIS = 60_000L
         private const val FORECAST_TICK_MILLIS = 60_000L
         private const val TRAY_POLL_MILLIS = 500L
+        private const val ARCHIVE_POLL_MILLIS = 1_000L
+
+        /** How long the page may take to follow the sheet into or out of a window before its own window counts. */
+        private const val ARCHIVE_SETTLE_MILLIS = 3_000L
+
+        /** How long the app keeps trying to put the page on its newest frame after leaving a window. */
+        private const val ARCHIVE_RESET_MILLIS = 30_000L
+
+        /** How long after leaving a window core may still move the map back onto it. */
+        private const val ARCHIVE_RESET_SETTLE_MILLIS = 5_000L
 
         /** The page's 3D map, the one map a phone lets turn. */
         private const val MAP_3D = "cells3d"
 
         private const val MAP_SHOWN = "mapShown:"
+        private const val ARCHIVE_DAY_PICKER = "archiveDay"
+        private const val ARCHIVE_TIME_PICKER = "archiveTime"
 
         /**
          * Tells the app which map the page shows (`mapShown:` and its name),
@@ -205,6 +231,19 @@ class WebFragment : Fragment() {
      */
     private var linkFrame: Long? = null
 
+    /** The past window the page is open in from the sheet's archive button, or null while the map is live. */
+    private var archive: RadarArchive.Window? = null
+
+    /** When the sheet last moved the page's window: the page follows a moment later, and is not followed back meanwhile. */
+    private var archiveMovedAt = 0L
+
+    /**
+     * The end of the window the page still has to be brought out of onto its newest frame, and since when: core's
+     * Back out of a window can leave the map on the window's last frame (see [RadarArchive.resetScript]).
+     */
+    private var archiveResetAfter: Long? = null
+    private var archiveResetSince = 0L
+
     /** Whether the page shows its 3D map, which turns with a phone where the rest stays upright. */
     private var showing3D = false
 
@@ -251,6 +290,7 @@ class WebFragment : Fragment() {
         newestObservation = null
         shownFrame = null
         linkFrame = null
+        archive = null
         detailsMode = viewModel.prefs.mapDetailsMode
         pageTrayHeight = 0
         // The mode changed while there was no page to load again.
@@ -330,6 +370,13 @@ class WebFragment : Fragment() {
                     }
                 }
                 launch {
+                    // The page opens and leaves windows on its own too (its archive pill's ×, Back, a link).
+                    while (true) {
+                        followPageArchive()
+                        delay(ARCHIVE_POLL_MILLIS)
+                    }
+                }
+                launch {
                     // A new frame comes every five minutes; the fix may not move to ask for it.
                     while (true) {
                         delay(FORECAST_TICK_MILLIS)
@@ -373,7 +420,8 @@ class WebFragment : Fragment() {
         }
         web.evaluateJavascript(MapShare.SHARE_LINK_SCRIPT) { result ->
             if (_binding == null) return@evaluateJavascript
-            val view = MapShare.fromScriptResult(result, mapHost())?.viewSearch
+            // Not the past window: the page loaded anew is live, in either mode, as the sheet is.
+            val view = RadarArchive.withoutWindow(MapShare.fromScriptResult(result, mapHost())?.viewSearch)
             viewModel.reloadMap()
             if (view != null) viewModel.openLink(view)
         }
@@ -403,7 +451,8 @@ class WebFragment : Fragment() {
 
     private fun renderChip() {
         val chip = _binding?.radarChip ?: return
-        radarChip?.render(newestObservation, shownFrame, System.currentTimeMillis() / 1000)
+        val past = shownFrame.takeIf { archive != null }
+        if (past != null) radarChip?.renderArchive(past) else radarChip?.render(newestObservation, shownFrame, System.currentTimeMillis() / 1000)
         chip.isVisible = newestObservation != null && covers.isEmpty() && !detailsMode
     }
 
@@ -442,6 +491,126 @@ class WebFragment : Fragment() {
         }
 
         override fun edgeMoved() = moveWithSheet()
+
+        override fun openArchive() = pickArchiveDay()
+
+        override fun leaveArchive() = openArchive(null)
+    }
+
+    /* ---- the radar archive ---------------------------------------------- */
+
+    /** Asks the API what the archive keeps, then for a day in it. */
+    private fun pickArchiveDay() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val response = ApiClient().request(MeteocoolEnvironment.currentPageApiBase, RadarArchive.COVERAGE_PATH)
+            val coverage = response?.takeIf { it.status in 200..299 }?.let { RadarArchive.parseCoverage(it.body) }
+            val b = _binding ?: return@launch
+            if (coverage == null) {
+                Snackbar.make(b.mapRoot, R.string.archive_unavailable, Snackbar.LENGTH_LONG).show()
+                return@launch
+            }
+            if (childFragmentManager.isStateSaved) return@launch
+            // The date picker speaks in UTC midnights; the reader's days are local.
+            val zone = ZoneId.systemDefault()
+            val first = Instant.ofEpochSecond(coverage.since).atZone(zone).toLocalDate()
+            val last = Instant.ofEpochSecond(coverage.until).atZone(zone).toLocalDate()
+            val utcMidnight = { day: LocalDate -> day.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() }
+            val constraints = CalendarConstraints.Builder()
+                .setStart(utcMidnight(first))
+                .setEnd(utcMidnight(last))
+                .setOpenAt(utcMidnight(last))
+                .setValidator(
+                    CompositeDateValidator.allOf(
+                        listOf(
+                            DateValidatorPointForward.from(utcMidnight(first)),
+                            DateValidatorPointBackward.before(utcMidnight(last)),
+                        ),
+                    ),
+                )
+                .build()
+            val picker = MaterialDatePicker.Builder.datePicker()
+                .setTitleText(R.string.archive_pick_date)
+                .setCalendarConstraints(constraints)
+                .setSelection(utcMidnight(last))
+                .build()
+            picker.addOnPositiveButtonClickListener { selection ->
+                val day = Instant.ofEpochMilli(selection).atZone(ZoneOffset.UTC).toLocalDate()
+                pickArchiveTime(day, coverage)
+            }
+            picker.show(childFragmentManager, ARCHIVE_DAY_PICKER)
+        }
+    }
+
+    /** Then for a time on [day], which opens the window around it. */
+    private fun pickArchiveTime(day: LocalDate, coverage: RadarArchive.Coverage) {
+        if (_binding == null || childFragmentManager.isStateSaved) return
+        val now = LocalTime.now()
+        val picker = MaterialTimePicker.Builder()
+            .setTimeFormat(if (android.text.format.DateFormat.is24HourFormat(requireContext())) TimeFormat.CLOCK_24H else TimeFormat.CLOCK_12H)
+            .setHour(now.hour)
+            .setMinute(0)
+            .build()
+        picker.addOnPositiveButtonClickListener {
+            val picked = day.atTime(picker.hour, picker.minute).atZone(ZoneId.systemDefault()).toEpochSecond()
+            val window = RadarArchive.window(picked, coverage)
+            if (window == null) {
+                _binding?.let { Snackbar.make(it.mapRoot, R.string.archive_unavailable, Snackbar.LENGTH_LONG).show() }
+                return@addOnPositiveButtonClickListener
+            }
+            openArchive(window)
+        }
+        picker.show(childFragmentManager, ARCHIVE_TIME_PICKER)
+    }
+
+    /** Opens [window] in the page, or returns it to live for null; the sheet and the chip follow. */
+    private fun openArchive(window: RadarArchive.Window?) {
+        if (!viewModel.pageReady || detailsMode) return
+        linkFrame = null
+        archiveMovedAt = SystemClock.elapsedRealtime()
+        archiveResetAfter = if (window == null) archive?.end else null
+        archiveResetSince = archiveMovedAt
+        evaluate(if (window != null) RadarArchive.openScript(window) else RadarArchive.LEAVE_SCRIPT)
+        showArchive(window)
+    }
+
+    /**
+     * The sheet follows the window the page's radar is in: the page's own
+     * archive pill can close it, Back can return to it, and a link can open one.
+     */
+    private fun followPageArchive() {
+        if (!viewModel.pageReady || detailsMode) return
+        evaluate(RadarArchive.PAGE_WINDOW_SCRIPT) { result ->
+            if (_binding == null || !viewModel.pageReady || detailsMode) return@evaluate
+            val page = RadarArchive.pageWindow(result)
+            val resetAfter = archiveResetAfter
+            if (resetAfter != null && archive == null && page == null) {
+                evaluate(RadarArchive.resetScript(resetAfter)) { done ->
+                    val waited = SystemClock.elapsedRealtime() - archiveResetSince
+                    // Core can still move the map back after the first reset that took, so it is repeated for a while.
+                    if ((done == "true" && waited > ARCHIVE_RESET_SETTLE_MILLIS) || waited > ARCHIVE_RESET_MILLIS) {
+                        archiveResetAfter = null
+                    }
+                }
+            }
+            val follow = RadarArchive.follow(archive, page)
+            if (follow == RadarArchive.Follow.Keep) return@evaluate
+            // The sheet's own move has not reached the page yet.
+            if (SystemClock.elapsedRealtime() - archiveMovedAt < ARCHIVE_SETTLE_MILLIS) return@evaluate
+            linkFrame = null
+            when (follow) {
+                // The page closed the window itself: the entry the sheet pushed for it goes too, without a new one.
+                RadarArchive.Follow.Leave -> openArchive(null)
+                is RadarArchive.Follow.Enter -> showArchive(follow.window)
+                RadarArchive.Follow.Keep -> Unit
+            }
+        }
+    }
+
+    /** What the app shows of the archive, with the page already where [window] says. */
+    private fun showArchive(window: RadarArchive.Window?) {
+        archive = window
+        sheet?.showArchive(window)
+        renderChip()
     }
 
     /**
@@ -572,6 +741,8 @@ class WebFragment : Fragment() {
         navigation++
         viewModel.pageReady = false
         linkFrame = null
+        // A page loaded anew is live.
+        showArchive(null)
         setPageControlsEnabled(false)
         web.stopLoading()
         clearCovers()
@@ -620,6 +791,8 @@ class WebFragment : Fragment() {
         viewModel.linkOpened()
         // A loop would carry on over the link's frame; the link moves the map itself, so it is not reset first.
         sheet?.stop(resetMap = false)
+        // The link says what time the map shows; an archive window opened here is left behind with the rest.
+        showArchive(null)
         linkFrame = SharedLink.frame(search)
         shownFrame = linkFrame
         renderChip()
@@ -1079,6 +1252,11 @@ class WebFragment : Fragment() {
      */
     fun goBack(): Boolean {
         if (sheet?.collapseIfExpanded() == true) return true
+        // The archive was a step forward in the page's history; Back takes the app back to live with it.
+        if (archive != null && viewModel.pageReady && !detailsMode) {
+            openArchive(null)
+            return true
+        }
         val web = webView ?: return false
         if (!web.canGoBack()) return false
         web.goBack()
