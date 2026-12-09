@@ -58,7 +58,7 @@ class SettingsTabFragment : Fragment(), PreferenceFragmentCompat.OnPreferenceSta
      * them, so that back leads to the list. Whatever was open before is dropped.
      */
     fun showRoot(page: String?) {
-        childFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        childFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         if (resources.getBoolean(R.bool.settings_two_pane)) {
             // Tablets: sections beside the open one; sub pages stay in the detail pane.
             childFragmentManager.beginTransaction()
