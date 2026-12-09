@@ -262,7 +262,10 @@ class WebFragment : Fragment() {
         viewModel.mapUrl.observe(viewLifecycleOwner) { loadMap(it) }
         viewModel.buttonState.observe(viewLifecycleOwner) { renderLocationButton(it) }
         viewModel.fixes.observe(viewLifecycleOwner) { onFix(it) }
-        viewModel.webSettingsVersion.observe(viewLifecycleOwner) { injectSettings() }
+        viewModel.webSettingsVersion.observe(viewLifecycleOwner) {
+            injectSettings()
+            sheet?.refreshPalette()
+        }
         viewModel.link.observe(viewLifecycleOwner) { openPendingLink() }
         viewModel.forecast.observe(viewLifecycleOwner) { showForecast() }
         viewModel.place.observe(viewLifecycleOwner) { showForecast() }

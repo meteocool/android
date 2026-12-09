@@ -15,19 +15,11 @@ class RainIntensityTest {
     }
 
     @Test
-    fun `missing and non finite values have no level and no colour`() {
+    fun `missing and non finite values have no level`() {
         assertNull(RainIntensity.level(null))
         assertNull(RainIntensity.level(Double.NaN))
-        assertNull(RainIntensity.colour(Double.POSITIVE_INFINITY))
-        assertNull(RainIntensity.colour(0.0))
-    }
-
-    @Test
-    fun `colours run from light green to red`() {
-        assertEquals(
-            listOf(0xffb7e4a6.toInt(), 0xff4bb36b.toInt(), 0xff2a6fc4.toInt(), 0xff7b3fc4.toInt(), 0xffd43c3c.toInt()),
-            listOf(10.0, 25.0, 35.0, 45.0, 55.0).map { RainIntensity.colour(it) },
-        )
+        assertNull(RainIntensity.level(Double.POSITIVE_INFINITY))
+        assertNull(RainIntensity.level(0.0))
     }
 
     @Test

@@ -3,7 +3,7 @@ package com.meteocool.ui.map
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.LinearLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.isVisible
@@ -11,7 +11,10 @@ import androidx.core.view.updatePadding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.meteocool.R
 import com.meteocool.databinding.ForecastSheetBinding
+import com.meteocool.preferences.ColorBarDrawable
 import com.meteocool.preferences.Prefs
+import com.meteocool.preferences.RadarPalette
+import kotlin.math.roundToInt
 
 /**
  * The forecast sheet over the map: what the rain is about to do, a chart of
@@ -58,6 +61,7 @@ class ForecastSheet(
     private var liveIndex: Int? = null
     private var mapReady = false
     private var peekPending = false
+    private var legendPalette: String? = null
 
     private val tick = object : Runnable {
         override fun run() {
@@ -89,9 +93,6 @@ class ForecastSheet(
         views.root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             fitPeek()
             host.edgeMoved()
-        }
-        RainIntensity.COLOURS.forEach { colour ->
-            views.legend.addView(View(views.root.context).apply { setBackgroundColor(colour) }, LinearLayout.LayoutParams(0, MATCH, 1f))
         }
         views.play.setOnClickListener { togglePlay() }
         views.sheetHeader.setOnClickListener { toggleExpanded() }
@@ -150,6 +151,9 @@ class ForecastSheet(
         if (!ready) stop(resetMap = false)
     }
 
+    /** The reader chose another radar colour map: the chart and the legend follow. */
+    fun refreshPalette() = render()
+
     /** "Alert me here" is for someone who has no alerts yet. */
     fun setAlertAction(visible: Boolean) {
         views.alertMe.isVisible = visible
@@ -192,7 +196,17 @@ class ForecastSheet(
         views.subLine.isVisible = located
         views.chart.isVisible = forecast != null
         views.legend.parent.let { (it as View).isVisible = forecast != null }
-        forecast?.let { views.chart.show(it.bars, it.nowPosition, it.labels.map { label -> label.position to texts.label(label.minutes) }) }
+        val palette = prefs.radarColorMapping
+        renderLegend(palette)
+        forecast?.let {
+            views.chart.show(
+                it.bars,
+                it.nowPosition,
+                it.labels.map { label -> label.position to texts.label(label.minutes) },
+                palette,
+                it.liveIndex?.plus(1),
+            )
+        }
         syncPlayback()
     }
 
@@ -245,9 +259,23 @@ class ForecastSheet(
         }
     }
 
+    /** The legend as a strip of the page's colours over the range its own legend covers, with its end values. */
+    private fun renderLegend(palette: String) {
+        if (palette == legendPalette) return
+        legendPalette = palette
+        val context = views.root.context
+        val density = context.resources.displayMetrics.density
+        val to = RadarPalette.legendToDbz(palette)
+        views.legend.background = ColorBarDrawable(
+            palette, -1, (8 * density).toInt(), 4 * density, ContextCompat.getColor(context, R.color.map_outline),
+            RadarPalette.LEGEND_FROM_DBZ, to,
+        )
+        views.legendFrom.text = context.getString(R.string.forecast_legend_dbz, RadarPalette.LEGEND_FROM_DBZ.roundToInt())
+        views.legendTo.text = context.getString(R.string.forecast_legend_dbz, to.roundToInt())
+    }
+
     private companion object {
         /** About a frame every half second: the whole hour and a half in under a minute. */
         const val STEP_MILLIS = 500L
-        const val MATCH = LinearLayout.LayoutParams.MATCH_PARENT
     }
 }

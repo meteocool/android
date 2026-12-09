@@ -16,6 +16,19 @@ object RadarPalette {
     const val BAR_FROM_DBZ = 5.0
     const val BAR_TO_DBZ = 65.0
 
+    /**
+     * Where the page's legend strip starts: its own `LEGEND_FROM_DBZ`, in
+     * `components/scales/RadarScaleLine.svelte`. Below it every palette only
+     * fades in. It ends on the palette's last entry ([legendToDbz]).
+     */
+    const val LEGEND_FROM_DBZ = 5.0
+
+    /** The dBZ of [palette]'s last entry, where the page's legend strip ends. Unknown palettes are Classic. */
+    fun legendToDbz(palette: String): Double {
+        val (leftPad, rgb) = ColormapTables.tables[palette] ?: ColormapTables.tables.getValue("classic")
+        return (leftPad + rgb.size - 1) / 2.0 - 32.5
+    }
+
     /** 0xRRGGBB of a reflectivity, or null below the palette's first entry. Unknown palettes are Classic. */
     fun colour(dbz: Double, palette: String): Int? {
         val (leftPad, rgb) = ColormapTables.tables[palette] ?: ColormapTables.tables.getValue("classic")
@@ -29,7 +42,8 @@ object RadarPalette {
 /**
  * A palette as a bar, drizzle to hail, for the colour map picker. Steps below
  * the palette's first entry stay transparent, as on the map; [outline] keeps
- * the pale low end visible on a light background.
+ * the pale low end visible on a light background. It runs over [fromDbz] to
+ * [toDbz], the picker's range by default.
  */
 class ColorBarDrawable(
     private val palette: String,
@@ -37,6 +51,8 @@ class ColorBarDrawable(
     private val heightPx: Int,
     private val cornerPx: Float,
     outline: Int,
+    private val fromDbz: Double = RadarPalette.BAR_FROM_DBZ,
+    private val toDbz: Double = RadarPalette.BAR_TO_DBZ,
 ) : Drawable() {
     private val fill = Paint()
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -59,7 +75,7 @@ class ColorBarDrawable(
             val steps = bounds.width().coerceAtLeast(1)
             for (step in 0 until steps) {
                 val fraction = (step + 0.5) / steps
-                val dbz = RadarPalette.BAR_FROM_DBZ + fraction * (RadarPalette.BAR_TO_DBZ - RadarPalette.BAR_FROM_DBZ)
+                val dbz = fromDbz + fraction * (toDbz - fromDbz)
                 val rgb = RadarPalette.colour(dbz, palette) ?: continue
                 fill.color = 0xFF000000.toInt() or rgb
                 drawRect(box.left + step, box.top, box.left + step + 1, box.bottom, fill)

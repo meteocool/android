@@ -26,8 +26,7 @@
     <string name="forecast_collapse">Vorhersage ausblenden</string>
     <string name="forecast_scrub">Radarzeit</string>
     <string name="forecast_chart">Regenvorhersage</string>
-    <string name="forecast_legend_light">Leicht</string>
-    <string name="forecast_legend_heavy">Stark</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Hier benachrichtigen</string>
 
     <string name="radar_chip">Radar %1$s · %2$s</string>

@@ -9,6 +9,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import com.meteocool.R
 
 /**
@@ -29,9 +30,19 @@ class ForecastChartView @JvmOverloads constructor(
     private var nowPosition = 0f
     private var labels: List<Pair<Float, String>> = emptyList()
     private var needle: Float? = null
+    private var palette = "classic"
+    private var firstForecastBar = Int.MAX_VALUE
 
     private val density = resources.displayMetrics.density
     private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    // The page's colours are fixed, whatever the sheet's surface is: a hairline in the text colour keeps the palette's pale
+    // ends visible on the light sheet and its dark blues on the dark one.
+    private val edgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 1 * density
+        color = ColorUtils.setAlphaComponent(ContextCompat.getColor(context, R.color.map_on_surface), EDGE_ALPHA)
+    }
     private val nowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.map_primary)
         strokeWidth = 1.5f * density
@@ -49,8 +60,20 @@ class ForecastChartView @JvmOverloads constructor(
     }
     private val bar = RectF()
 
-    fun show(bars: List<ForecastSummary.Bar>, nowPosition: Float, labels: List<Pair<Float, String>>) {
+    /**
+     * [palette] is the radar colour map the bars are coloured with; the bars from [firstForecastBar] on are the
+     * forecast, which the page draws fainter than the observations.
+     */
+    fun show(
+        bars: List<ForecastSummary.Bar>,
+        nowPosition: Float,
+        labels: List<Pair<Float, String>>,
+        palette: String,
+        firstForecastBar: Int?,
+    ) {
         this.bars = bars
+        this.palette = palette
+        this.firstForecastBar = firstForecastBar ?: Int.MAX_VALUE
         this.nowPosition = nowPosition
         this.labels = labels
         invalidate()
@@ -71,7 +94,7 @@ class ForecastChartView @JvmOverloads constructor(
         val gap = (slot * 0.2f).coerceAtMost(2 * density)
         val minimum = 2 * density
         bars.forEachIndexed { index, item ->
-            val colour = RainIntensity.colour(item.dbz)
+            val colour = ForecastColours.bar(item.dbz, palette, forecast = index >= firstForecastBar)
             val left = index * slot + gap / 2
             val right = (index + 1) * slot - gap / 2
             if (colour == null) {
@@ -82,6 +105,7 @@ class ForecastChartView @JvmOverloads constructor(
                 val top = (chartBottom - RainIntensity.height(item.dbz) * chartBottom).coerceAtMost(chartBottom - minimum)
                 bar.set(left, top, right, chartBottom)
                 canvas.drawRoundRect(bar, 2 * density, 2 * density, barPaint)
+                canvas.drawRoundRect(bar, 2 * density, 2 * density, edgePaint)
             }
         }
         val nowX = nowPosition * width
@@ -113,6 +137,11 @@ class ForecastChartView @JvmOverloads constructor(
     }
 
     override fun performClick(): Boolean = super.performClick()
+
+    private companion object {
+        /** About a third: an edge, not an outline. */
+        const val EDGE_ALPHA = 90
+    }
 
     private fun scrubTo(x: Float) {
         if (width > 0) onScrub?.invoke((x / width).coerceIn(0f, 1f))
