@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The map's forecast sheet, radar chip and floating controls. Explicit
+     colours rather than theme attributes: the app theme's primary is black,
+     and these surfaces follow the mockup's blue. values-night has the dark
+     counterparts. The intensity scale is not here: it is the same in both
+     modes and lives in RainIntensity. -->
+<resources>
+    <color name="map_primary">#2a6fc4</color>
+    <color name="map_on_primary">#ffffff</color>
+    <color name="map_primary_container">#d6e3ff</color>
+    <color name="map_on_primary_container">#0b2a55</color>
+    <color name="map_surface">#fdfbff</color>
+    <color name="map_on_surface">#1a1c20</color>
+    <color name="map_on_surface_variant">#5d626c</color>
+    <color name="map_outline">#e1e3ea</color>
+
+    <!-- The mute button while alerts are muted: a tonal fill, warm so it reads as "off". -->
+    <color name="map_muted_container">#ffe1d6</color>
+    <color name="map_on_muted_container">#8a2a00</color>
+
+    <!-- The radar chip's dot and text: live, outdated. -->
+    <color name="map_live">#2e9e55</color>
+    <color name="map_outdated">#a85f00</color>
+
+    <!-- The light veil under the status bar, so its icons stay legible over the map. -->
+    <color name="map_scrim_top">#d9fdfbff</color>
+    <color name="map_scrim_clear">#00fdfbff</color>
+
+    <color name="map_info_background">#ccfdfbff</color>
+
+    <dimen name="map_sheet_corner">28dp</dimen>
+    <dimen name="map_sheet_padding">20dp</dimen>
+    <dimen name="map_play_size">40dp</dimen>
+    <dimen name="map_fab_size">48dp</dimen>
+    <dimen name="map_fab_corner">16dp</dimen>
+    <dimen name="map_scrim_extra">32dp</dimen>
+
+    <style name="MapFab" parent="Widget.MaterialComponents.FloatingActionButton">
+        <item name="fabCustomSize">@dimen/map_fab_size</item>
+        <item name="backgroundTint">@color/map_primary_container</item>
+        <item name="tint">@color/map_on_primary_container</item>
+        <item name="rippleColor">@color/map_primary</item>
+        <item name="elevation">@dimen/map_control_elevation</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Meteocool.MapFab</item>
+    </style>
+
+    <!-- A tonal pill over the map, like the locate button: the way back from the 3D map. -->
+    <style name="MapPillButton" parent="Widget.MaterialComponents.Button.UnelevatedButton.Icon">
+        <item name="backgroundTint">@color/map_primary_container</item>
+        <item name="android:textColor">@color/map_on_primary_container</item>
+        <item name="iconTint">@color/map_on_primary_container</item>
+        <item name="rippleColor">@color/map_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:elevation">@dimen/map_control_elevation</item>
+        <item name="cornerRadius">20dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Meteocool.MapFab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/map_fab_corner</item>
+    </style>
+
+    <!-- The mute button: the standard control, with a tonal fill while it is selected (muted). -->
+    <style name="MapControl.Mute">
+        <item name="android:background">@drawable/map_mute_background</item>
+        <item name="tint">@color/map_mute_icon</item>
+    </style>
+
+    <!-- The sheet's own buttons: outlined, in the mockup's blue. -->
+    <style name="MapSheetButton" parent="Widget.MaterialComponents.Button.OutlinedButton.Icon">
+        <item name="android:textColor">@color/map_primary</item>
+        <item name="iconTint">@color/map_primary</item>
+        <item name="strokeColor">@color/map_outline</item>
+        <item name="rippleColor">@color/map_primary_container</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- The scrub track in the mockup's blue; the theme's primary is black. -->
+    <style name="ThemeOverlay.Meteocool.MapSlider" parent="">
+        <item name="colorPrimary">@color/map_primary</item>
+        <item name="colorOnSurface">@color/map_on_surface_variant</item>
+    </style>
+</resources>

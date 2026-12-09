@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A veil from the top edge, in the surface colour: status bar icons cannot change colour here, so the map is lightened (darkened at night) behind them. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+            android:angle="270"
+            android:startColor="@color/map_scrim_top"
+            android:endColor="@color/map_scrim_clear" />
+</shape>

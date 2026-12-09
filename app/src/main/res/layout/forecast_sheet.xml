@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The forecast sheet (ForecastSheet): a standard bottom sheet that is never hidden.
+     Collapsed it shows the handle and the header; expanded, the rest. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/forecastSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/map_sheet_background"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/map_sheet_padding"
+        android:paddingEnd="@dimen/map_sheet_padding"
+        app:behavior_hideable="false"
+        app:behavior_peekHeight="104dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+    <LinearLayout
+            android:id="@+id/sheetHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+        <View
+                android:layout_width="32dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/map_handle"
+                android:importantForAccessibility="no" />
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+            <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                <TextView
+                        android:id="@+id/headline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:textColor="@color/map_on_surface"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="Light rain in 25 min" />
+
+                <TextView
+                        android:id="@+id/subLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/map_on_surface_variant"
+                        android:textSize="14sp"
+                        tools:text="Munich · lasts 40 min · peak 2.4 mm/h" />
+            </LinearLayout>
+
+            <ImageButton
+                    android:id="@+id/play"
+                    android:layout_width="@dimen/map_play_size"
+                    android:layout_height="@dimen/map_play_size"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/map_play_background"
+                    android:contentDescription="@string/forecast_play"
+                    android:src="@drawable/ic_play_arrow"
+                    app:tint="@color/map_on_primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.meteocool.ui.map.ForecastChartView
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:contentDescription="@string/forecast_chart" />
+
+    <com.google.android.material.slider.Slider
+            android:id="@+id/scrub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/forecast_scrub"
+            android:stepSize="1"
+            android:theme="@style/ThemeOverlay.Meteocool.MapSlider"
+            android:valueFrom="0"
+            android:valueTo="1"
+            app:labelBehavior="gone" />
+
+    <!-- The legend (MapLegend): a tap switches the reflectivity's between pictograms and dBZ, as on the page. -->
+    <LinearLayout
+            android:id="@+id/legendBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/legendFrom"
+                android:text="@string/forecast_legend_dbz"
+                android:textColor="@color/map_on_surface_variant"
+                android:textSize="12sp" />
+
+        <!-- The page's colours, drawn by ForecastSheet.renderLegend. -->
+        <View
+                android:id="@+id/legend"
+                android:layout_width="0dp"
+                android:layout_height="8dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:importantForAccessibility="no" />
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/legendTo"
+                android:text="@string/forecast_legend_dbz"
+                android:textColor="@color/map_on_surface_variant"
+                android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Spread evenly along the bar, a spacer first, as core's RadarScaleLine places them. -->
+    <LinearLayout
+            android:id="@+id/legendPictograms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+        <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+        <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="2dp"
+                android:gravity="center"
+                android:text="@string/map_legend_drizzle"
+                android:textColor="@color/map_on_surface_variant"
+                android:textSize="11sp"
+                app:drawableTopCompat="@drawable/ic_legend_clouds" />
+
+        <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="2dp"
+                android:gravity="center"
+                android:text="@string/map_legend_rain"
+                android:textColor="@color/map_on_surface_variant"
+                android:textSize="11sp"
+                app:drawableTopCompat="@drawable/ic_legend_rain" />
+
+        <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="2dp"
+                android:gravity="center"
+                android:text="@string/map_legend_heavy_rain"
+                android:textColor="@color/map_on_surface_variant"
+                android:textSize="11sp"
+                app:drawableTopCompat="@drawable/ic_legend_thunderstorm" />
+
+        <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="2dp"
+                android:gravity="center"
+                android:text="@string/map_legend_hail"
+                android:textColor="@color/map_on_surface_variant"
+                android:textSize="11sp"
+                app:drawableTopCompat="@drawable/ic_legend_hail" />
+    </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+            android:id="@+id/actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/share"
+                style="@style/MapSheetButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="@string/map_share"
+                app:icon="@drawable/ic_share" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/archive"
+                style="@style/MapSheetButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="@string/archive_open"
+                app:icon="@drawable/ic_history" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/alertMe"
+                style="@style/MapSheetButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/forecast_alert_me"
+                app:icon="@drawable/ic_notifications_active" />
+    </LinearLayout>
+</LinearLayout>

@@ -36,6 +36,18 @@ class SharedLinkTest {
     }
 
     @Test
+    fun `a link names the radar frame it opens on`() {
+        assertEquals(1_791_315_000L, SharedLink.frame("?layer=radar&latLonZ=48.1,11.5,9&t=20261006T1930Z"))
+        assertEquals(1_791_315_000L, SharedLink.frame("?t=20261006T1930Z"))
+    }
+
+    @Test
+    fun `a link without a usable frame names none`() {
+        listOf("?layer=radar", "?t=", "?t=soon", "?t=20261306T1930Z", "?xt=20261006T1930Z", "")
+            .forEach { assertNull(it, SharedLink.frame(it)) }
+    }
+
+    @Test
     fun `anything else is not`() {
         listOf(
             null,
@@ -73,7 +85,7 @@ class SharedLinkTest {
         val search = "?a=\"</script>"
         val script = SharedLink.openScript(search)
         val literal = script.substringAfterLast("})(").substringBeforeLast(");")
-        assertEquals(search, Gson().fromJson(literal, String::class.java))
+        assertEquals("$search&toolbar=no", Gson().fromJson(literal, String::class.java))
         assertFalse(script, script.contains("</script>"))
     }
 }

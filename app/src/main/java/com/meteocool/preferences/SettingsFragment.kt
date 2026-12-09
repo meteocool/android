@@ -25,10 +25,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
-import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.color.MaterialColors
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.meteocool.BuildConfig
 import com.meteocool.R
@@ -49,11 +47,11 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 /**
- * The settings, in [SettingsActivity]: rain alerts, the map's
+ * The settings, in [SettingsTabFragment]: rain alerts, the map's
  * appearance and about, which leads to the data sources the map credits
  * ([DataSourcesFragment]) and the software licences ([LicencesFragment]).
  */
-class SettingsFragment : PreferenceFragmentCompat() {
+class SettingsFragment : TabPreferenceFragment() {
 
     companion object {
         /**
@@ -197,7 +195,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
             updateNotificationsFooter()
             return
         }
-        MaterialAlertDialogBuilder(requireContext())
+        dialogBuilder()
             .setTitle(R.string.background_location_title)
             .setMessage(R.string.background_location_rationale)
             .setPositiveButton(R.string.action_continue) { _, _ ->
@@ -259,7 +257,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
     private fun showMuteChoices() {
         val choices = intArrayOf(R.string.mute_day, R.string.mute_week, R.string.mute_rain, R.string.mute_unmute)
-        MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.mute_alerts)
+        dialogBuilder().setTitle(R.string.mute_alerts)
             .setItems(choices.map { getString(it) }.toTypedArray()) { _, index ->
                 viewLifecycleOwner.lifecycleScope.launch {
                     val row = findPreference<Preference>(Prefs.ALERT_MUTE)
@@ -273,11 +271,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
                                 val fix = LocationProviders.currentLocation(requireContext()) ?: prefs.lastLocation(300_000)
                                 val forecast = fix?.let { WeatherData.forecast(requireContext(), it.latitude, it.longitude) }
                                 if (forecast == null || forecast.phase() == RainForecast.Phase.Unavailable || origin != MeteocoolEnvironment.currentApiBase) {
-                                    MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.mute_no_forecast).setPositiveButton(R.string.dismiss, null).show()
+                                    dialogBuilder().setMessage(R.string.mute_no_forecast).setPositiveButton(R.string.dismiss, null).show()
                                     return@launch
                                 }
                                 AlertMute.rain(forecast, System.currentTimeMillis() / 1000) ?: run {
-                                    MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.mute_no_rain).setPositiveButton(R.string.dismiss, null).show()
+                                    dialogBuilder().setMessage(R.string.mute_no_rain).setPositiveButton(R.string.dismiss, null).show()
                                     return@launch
                                 }
                             }
@@ -295,7 +293,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private fun showPermissionHelp() {
         findPreference<SwitchPreferenceCompat>(Prefs.NOTIFICATION)?.isChecked = prefs.notification
         updateNotificationsFooter()
-        MaterialAlertDialogBuilder(requireContext())
+        dialogBuilder()
             .setTitle(R.string.notification_permissions_title)
             .setMessage(R.string.notification_permissions_help)
             .setPositiveButton(R.string.change_in_settings) { _, _ -> startActivity(PermUtils.appSettingsIntent(requireContext())) }
@@ -304,7 +302,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     }
 
     private fun showLocationHelp() {
-        MaterialAlertDialogBuilder(requireContext())
+        dialogBuilder()
             .setTitle(R.string.location_permission_required)
             .setMessage(R.string.location_permission_general)
             .setPositiveButton(R.string.change_in_settings) { _, _ -> startActivity(PermUtils.appSettingsIntent(requireContext())) }
@@ -373,7 +371,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
      * last, or to the one the system shows now.
      */
     private fun showBaseMapPicker() {
-        val builder = MaterialAlertDialogBuilder(requireContext())
+        val builder = dialogBuilder()
         val context = builder.context
         val inflater = LayoutInflater.from(context)
         val view = inflater.inflate(R.layout.dialog_base_map, null)
@@ -413,7 +411,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
     /** Radar Color Map: each palette with its colour bar, drizzle to hail, and what it is for. */
     private fun showColorMapPicker() {
-        val builder = MaterialAlertDialogBuilder(requireContext())
+        val builder = dialogBuilder()
         val context = builder.context
         val inflater = LayoutInflater.from(context)
         val view = inflater.inflate(R.layout.dialog_choices, null)
@@ -485,7 +483,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
      * registration moves to the new deployment.
      */
     private fun showModePicker() {
-        val builder = MaterialAlertDialogBuilder(requireContext())
+        val builder = dialogBuilder()
         // The dialog's theme, for the padding and colours of the view below.
         val context = builder.context
         var selection = MeteocoolEnvironment.current

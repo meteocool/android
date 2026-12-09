@@ -92,6 +92,12 @@ class MeteocoolEnvironmentTest {
     }
 
     @Test
+    fun `page reads go to the api the page of the same deployment reads`() {
+        assertEquals("https://api.meteocool.com/", MeteocoolEnvironment.APP.pageApiBase)
+        assertEquals("https://api-next.meteocool.com/", MeteocoolEnvironment.STAGING.pageApiBase)
+    }
+
+    @Test
     fun `map url names the app version`() {
         assertEquals(
             "https://app.meteocool.com/android.html?version=${com.meteocool.BuildConfig.VERSION_NAME}",

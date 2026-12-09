@@ -11,7 +11,7 @@ import com.meteocool.location.MeteocoolLocation
  * screen writes to. Settings from before 4.0 are not carried over
  * ([resetOldSettings]).
  */
-class Prefs(val sp: SharedPreferences) {
+class Prefs(val sp: SharedPreferences, private val clock: () -> Long = System::currentTimeMillis) {
 
     constructor(context: Context) : this(PreferenceManager.getDefaultSharedPreferences(context))
 
@@ -46,6 +46,8 @@ class Prefs(val sp: SharedPreferences) {
         const val STORM_LOG = "storm_log_enabled"
         const val SETTINGS_VERSION = "settings_version"
         private const val ALWAYS_LOCATION_SEEN = "always_location_seen"
+        private const val FORECAST_SHEET_COLLAPSED = "forecast_sheet_collapsed"
+        private const val ALERTS_SEEN_UNTIL = "alerts_seen_until"
 
         /** Settings written by an older version than this are dropped, not migrated. */
         const val CURRENT_SETTINGS_VERSION = 4
@@ -95,6 +97,7 @@ class Prefs(val sp: SharedPreferences) {
         get() = sp.getBoolean(MAP_ZOOM, false)
         set(value) = sp.edit { putBoolean(MAP_ZOOM, value) }
 
+
     var baseLayer: String
         get() = sp.getString(BASE_LAYER, null)?.takeIf { it in BASE_LAYERS } ?: "system"
         set(value) = sp.edit { putString(BASE_LAYER, value) }
@@ -130,6 +133,22 @@ class Prefs(val sp: SharedPreferences) {
     var onboardingDone: Boolean
         get() = sp.getBoolean(ONBOARDING_DONE, false)
         set(value) = sp.edit { putBoolean(ONBOARDING_DONE, value) }
+
+    /** The map's forecast sheet was left at its peek; it opens that way on the next start. */
+    var forecastSheetCollapsed: Boolean
+        get() = sp.getBoolean(FORECAST_SHEET_COLLAPSED, false)
+        set(value) = sp.edit { putBoolean(FORECAST_SHEET_COLLAPSED, value) }
+
+    /**
+     * When, in epoch milliseconds, the newest alert the Alerts tab has shown
+     * was received. Alerts after it are unseen and counted on the tab's badge.
+     *
+     * Not set yet, as on the first start after an update that brought the tab, it is now, and stays so:
+     * the history of earlier alerts was never unseen, and only alerts from here on count.
+     */
+    var alertsSeenUntil: Long
+        get() = if (sp.contains(ALERTS_SEEN_UNTIL)) sp.getLong(ALERTS_SEEN_UNTIL, 0L) else clock().also { alertsSeenUntil = it }
+        set(value) = sp.edit { putLong(ALERTS_SEEN_UNTIL, value) }
 
     fun saveLastLocation(fix: MeteocoolLocation) = sp.edit {
         putFloat(LAST_LAT, fix.latitude.toFloat())

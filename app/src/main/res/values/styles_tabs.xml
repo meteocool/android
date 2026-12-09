@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The bottom navigation and the tabs' Material 3 look. The app theme stays Material Components, so the
+  tabs are inflated under this overlay: Material 3's widget styles and text appearances, with the
+  palette written out here rather than derived (values-night has the dark one).
+-->
+<resources>
+    <style name="ThemeOverlay.Meteocool.Tabs" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2a6fc4</item>
+        <item name="colorAccent">#2a6fc4</item>
+        <item name="colorControlActivated">#2a6fc4</item>
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorPrimaryContainer">#d6e3ff</item>
+        <item name="colorOnPrimaryContainer">#0b2a55</item>
+        <item name="colorSecondaryContainer">#d6e3ff</item>
+        <item name="colorOnSecondaryContainer">#0b2a55</item>
+        <item name="android:colorBackground">#fdfbff</item>
+        <item name="colorSurface">#fdfbff</item>
+        <item name="colorSurfaceContainer">#f1f3f9</item>
+        <item name="colorSurfaceContainerHigh">#ebeef5</item>
+        <item name="colorOnSurface">#1a1c20</item>
+        <item name="colorOnBackground">#1a1c20</item>
+        <item name="colorSurfaceVariant">#e1e3ea</item>
+        <item name="colorOnSurfaceVariant">#5d626c</item>
+        <item name="colorOutline">#e1e3ea</item>
+        <item name="colorOutlineVariant">#e1e3ea</item>
+        <item name="colorError">#ba1a1a</item>
+        <item name="colorOnError">#ffffff</item>
+        <item name="colorErrorContainer">#ffdad6</item>
+        <item name="colorOnErrorContainer">#8c1d18</item>
+    </style>
+    <!-- Only the tabs' accent, for the preference pages: a parentless overlay so the preference theme stays intact. -->
+    <style name="ThemeOverlay.Meteocool.SettingsAccent" parent="">
+        <item name="colorPrimary">#2a6fc4</item>
+        <item name="colorSecondary">#2a6fc4</item>
+        <item name="colorAccent">#2a6fc4</item>
+        <item name="android:colorAccent">#2a6fc4</item>
+        <item name="colorControlActivated">#2a6fc4</item>
+        <item name="android:colorControlActivated">#2a6fc4</item>
+    </style>
+    <!--
+      The settings dialogs, built with this as MaterialAlertDialogBuilder's theme: Material's alert dialog
+      overlay with the same accent, so the buttons, radio buttons and switches match the list behind them.
+    -->
+    <style name="ThemeOverlay.Meteocool.SettingsDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">#2a6fc4</item>
+        <item name="colorSecondary">#2a6fc4</item>
+        <item name="colorAccent">#2a6fc4</item>
+        <item name="android:colorAccent">#2a6fc4</item>
+        <item name="colorControlActivated">#2a6fc4</item>
+        <item name="android:colorControlActivated">#2a6fc4</item>
+    </style>
+</resources>

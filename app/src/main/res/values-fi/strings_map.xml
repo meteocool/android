@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Heikko sade</string>
+    <string name="forecast_level_rain">Sade</string>
+    <string name="forecast_level_heavy">Rankkasade</string>
+    <string name="forecast_level_very_heavy">Erittäin rankka sade</string>
+    <string name="forecast_level_extreme">Äärimmäinen sade</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s %2$s kuluttua</string>
+    <string name="forecast_raining_now">%1$s nyt</string>
+    <string name="forecast_no_location">Ota sijainti käyttöön nähdäksesi sateen omalla paikallasi</string>
+    <string name="forecast_your_location">Sijaintisi</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d h</string>
+    <string name="forecast_hours_minutes">%1$d h %2$d min</string>
+    <string name="forecast_lasts">kestää %1$s</string>
+    <string name="forecast_ends_in">päättyy %1$s kuluttua</string>
+    <string name="forecast_beyond">jatkuu ennustejakson jälkeenkin</string>
+    <string name="forecast_peak">huippu %1$.1f mm/h</string>
+    <string name="forecast_now">Nyt</string>
+
+    <string name="forecast_play">Toista tutka</string>
+    <string name="forecast_pause">Tauko</string>
+    <string name="forecast_expand">Näytä ennuste</string>
+    <string name="forecast_collapse">Piilota ennuste</string>
+    <string name="forecast_scrub">Tutkan aika</string>
+    <string name="forecast_chart">Sade-ennuste</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Hälytä minua täällä</string>
+
+    <string name="radar_chip">Tutka %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Tutka %1$s · %2$s · vanhentunut</string>
+    <string name="radar_chip_forecast">Ennuste %1$s · %2$s</string>
+    <string name="radar_age_now">juuri nyt</string>
+    <string name="radar_age_minutes">%1$d min sitten</string>
+    <string name="radar_age_hours">%1$d h sitten</string>
+    <string name="radar_age_in">%1$d min kuluttua</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Karttatasot…</string>
+    <string name="map_overlay_storms">Ukkossolut</string>
+    <string name="map_overlay_lightning">Salamat reaaliajassa</string>
+    <string name="map_overlay_stations">Sääasemat</string>
+    <string name="map_back_from_3d">Takaisin pääkarttaan</string>
+    <string name="map_overlay_mesocyclones">Mesosyklonit</string>
+    <string name="map_overlay_motion">Sateen liike</string>
+    <string name="map_station_parameter_title">Suure</string>
+    <string name="map_station_parameter_current">Suure: %1$s</string>
+    <string name="map_station_wind">Tuuli</string>
+    <string name="map_station_gusts">Puuskat</string>
+    <string name="map_station_temperature">Lämpötila</string>
+    <string name="map_station_precipitation">Sade</string>
+    <string name="map_station_humidity">Kosteus</string>
+    <string name="map_station_pressure">Paine</string>
+    <string name="map_legend_drizzle">Tihku</string>
+    <string name="map_legend_rain">Sade</string>
+    <string name="map_legend_heavy_rain">Rankkasade</string>
+    <string name="map_legend_hail">Rakeet</string>
+    <string name="map_legend_show_pictograms">Näytä kuvakkeet</string>
+    <string name="map_legend_show_dbz">Näytä dBZ-arvot</string>
+    <string name="map_product_title">Tutkatuote</string>
+    <string name="map_product_title_current">Tutkatuote: %1$s</string>
+    <string name="map_product_hx">Alin keilaus: kansalliset yhdistelmät</string>
+    <string name="map_product_merged">Alin keilaus: EU-yhdistelmä</string>
+    <string name="map_product_dmax">Pylväsmaksimi: DMAX (vain DWD)</string>
+    <string name="map_product_colmax">Pylväsmaksimi: EU-yhdistelmä</string>
+    <string name="map_product_hx_short">Alin keilaus</string>
+    <string name="map_product_merged_short">EU-yhdistelmä</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">EU-pylväsmaksimi</string>
+    <string name="map_product_echotop18">Kaikukorkeus 18 dBZ</string>
+    <string name="map_product_echotop45">Kaikukorkeus 45 dBZ</string>
+    <string name="map_product_echotop50">Kaikukorkeus 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Heijastavuus 2 km:n korkeudella</string>
+    <string name="map_product_cappi3km">Heijastavuus 3 km:n korkeudella</string>
+    <string name="map_product_cappi5km">Heijastavuus 5 km:n korkeudella</string>
+    <string name="map_product_cappi8km">Heijastavuus 8 km:n korkeudella</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Aiemmin</string>
+    <string name="archive_leave">Reaaliaikainen</string>
+    <string name="archive_open_description">Näytä aiemman päivän tutka</string>
+    <string name="archive_leave_description">Takaisin reaaliaikaiseen tutkaan</string>
+    <string name="archive_pick_date">Tutka-arkisto: päivä</string>
+    <string name="archive_unavailable">Tutka-arkistoon ei saada juuri nyt yhteyttä</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Tutka: %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Arkisto · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Tutka %1$s</string>
+</resources>

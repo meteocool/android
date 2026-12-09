@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_alerts">Upozornenia</string>
+    <string name="tab_settings">Nastavenia</string>
+
+    <string name="alerts_title">Upozornenia</string>
+    <string name="alerts_filter_all">14 dní</string>
+    <string name="alerts_filter_heavy">Len silný dážď</string>
+    <string name="alerts_clear_history">Vymazať históriu</string>
+    <string name="alerts_day_today">Dnes</string>
+    <string name="alerts_day_yesterday">Včera</string>
+    <string name="alerts_unseen">Nové</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d upozornenie zadržané počas stíšenia (%2$s)</item>
+        <item quantity="few">%1$d upozornenia zadržané počas stíšenia (%2$s)</item>
+        <item quantity="many">%1$d upozornenia zadržaného počas stíšenia (%2$s)</item>
+        <item quantity="other">%1$d upozornení zadržaných počas stíšenia (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Za posledných 14 dní žiadne upozornenia</string>
+    <string name="alerts_empty_heavy">Za posledných 14 dní žiadne upozornenia na silný dážď</string>
+    <string name="alerts_unavailable">Upozornenia na dážď má len verzia meteocool z Google Play. Táto verzia nemá žiadne upozornenia na zobrazenie.</string>
+</resources>

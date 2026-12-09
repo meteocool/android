@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_alerts">Upozornění</string>
+    <string name="tab_settings">Nastavení</string>
+
+    <string name="alerts_title">Upozornění</string>
+    <string name="alerts_filter_all">14 dní</string>
+    <string name="alerts_filter_heavy">Jen silný déšť</string>
+    <string name="alerts_clear_history">Smazat historii</string>
+    <string name="alerts_day_today">Dnes</string>
+    <string name="alerts_day_yesterday">Včera</string>
+    <string name="alerts_unseen">Nové</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d upozornění zadrženo během ztlumení (%2$s)</item>
+        <item quantity="few">%1$d upozornění zadržena během ztlumení (%2$s)</item>
+        <item quantity="many">%1$d upozornění zadrženo během ztlumení (%2$s)</item>
+        <item quantity="other">%1$d upozornění zadrženo během ztlumení (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Za posledních 14 dní žádná upozornění</string>
+    <string name="alerts_empty_heavy">Za posledních 14 dní žádná upozornění na silný déšť</string>
+    <string name="alerts_unavailable">Upozornění na déšť má jen verze meteocool z Google Play. Tato verze nemá žádná upozornění k zobrazení.</string>
+</resources>

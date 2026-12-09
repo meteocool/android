@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Pioggia debole</string>
+    <string name="forecast_level_rain">Pioggia</string>
+    <string name="forecast_level_heavy">Pioggia forte</string>
+    <string name="forecast_level_very_heavy">Pioggia molto forte</string>
+    <string name="forecast_level_extreme">Pioggia estrema</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s tra %2$s</string>
+    <string name="forecast_raining_now">%1$s adesso</string>
+    <string name="forecast_no_location">Attiva la posizione per vedere la pioggia dove sei</string>
+    <string name="forecast_your_location">La tua posizione</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d h</string>
+    <string name="forecast_hours_minutes">%1$d h %2$d min</string>
+    <string name="forecast_lasts">dura %1$s</string>
+    <string name="forecast_ends_in">finisce tra %1$s</string>
+    <string name="forecast_beyond">continua oltre la previsione</string>
+    <string name="forecast_peak">picco %1$.1f mm/h</string>
+    <string name="forecast_now">Adesso</string>
+
+    <string name="forecast_play">Riproduci il radar</string>
+    <string name="forecast_pause">Pausa</string>
+    <string name="forecast_expand">Mostra la previsione</string>
+    <string name="forecast_collapse">Nascondi la previsione</string>
+    <string name="forecast_scrub">Ora del radar</string>
+    <string name="forecast_chart">Previsione pioggia</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Avvisami qui</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · obsoleto</string>
+    <string name="radar_chip_forecast">Previsione %1$s · %2$s</string>
+    <string name="radar_age_now">proprio ora</string>
+    <string name="radar_age_minutes">%1$d min fa</string>
+    <string name="radar_age_hours">%1$d h fa</string>
+    <string name="radar_age_in">tra %1$d min</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Livelli della mappa…</string>
+    <string name="map_overlay_storms">Celle temporalesche</string>
+    <string name="map_overlay_lightning">Fulmini in diretta</string>
+    <string name="map_overlay_stations">Stazioni meteo</string>
+    <string name="map_back_from_3d">Torna alla mappa principale</string>
+    <string name="map_overlay_mesocyclones">Mesocicloni</string>
+    <string name="map_overlay_motion">Movimento delle precipitazioni</string>
+    <string name="map_station_parameter_title">Parametro</string>
+    <string name="map_station_parameter_current">Parametro: %1$s</string>
+    <string name="map_station_wind">Vento</string>
+    <string name="map_station_gusts">Raffiche</string>
+    <string name="map_station_temperature">Temperatura</string>
+    <string name="map_station_precipitation">Precipitazioni</string>
+    <string name="map_station_humidity">Umidità</string>
+    <string name="map_station_pressure">Pressione</string>
+    <string name="map_legend_drizzle">Pioviggine</string>
+    <string name="map_legend_rain">Pioggia</string>
+    <string name="map_legend_heavy_rain">Pioggia forte</string>
+    <string name="map_legend_hail">Grandine</string>
+    <string name="map_legend_show_pictograms">Mostra i pittogrammi</string>
+    <string name="map_legend_show_dbz">Mostra i valori dBZ</string>
+    <string name="map_product_title">Prodotto radar</string>
+    <string name="map_product_title_current">Prodotto radar: %1$s</string>
+    <string name="map_product_hx">Scansione più bassa: compositi nazionali</string>
+    <string name="map_product_merged">Scansione più bassa: composito UE</string>
+    <string name="map_product_dmax">Massimo in colonna: DMAX (solo DWD)</string>
+    <string name="map_product_colmax">Massimo in colonna: composito UE</string>
+    <string name="map_product_hx_short">Scansione più bassa</string>
+    <string name="map_product_merged_short">Composito UE</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">Max in colonna UE</string>
+    <string name="map_product_echotop18">Echo top 18 dBZ</string>
+    <string name="map_product_echotop45">Echo top 45 dBZ</string>
+    <string name="map_product_echotop50">Echo top 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Riflettività a 2 km</string>
+    <string name="map_product_cappi3km">Riflettività a 3 km</string>
+    <string name="map_product_cappi5km">Riflettività a 5 km</string>
+    <string name="map_product_cappi8km">Riflettività a 8 km</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Prima</string>
+    <string name="archive_leave">Diretta</string>
+    <string name="archive_open_description">Mostra il radar di un giorno precedente</string>
+    <string name="archive_leave_description">Torna al radar in diretta</string>
+    <string name="archive_pick_date">Archivio radar: giorno</string>
+    <string name="archive_unavailable">L’archivio radar non è raggiungibile in questo momento</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radar del %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Archivio · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radar %1$s</string>
+</resources>

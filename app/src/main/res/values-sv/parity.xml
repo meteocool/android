@@ -8,12 +8,9 @@
     <string name="mute_until">Pausade till %1$s</string>
     <string name="mute_no_rain">Prognosen visar inget regn här, så det finns inget att pausa.</string>
     <string name="mute_no_forecast">Prognosen för din plats kunde inte läsas in. Försök igen senare.</string>
-    <string name="past_alerts">Tidigare varningar</string>
-    <string name="past_alerts_empty">Inga varningar än</string>
     <string name="past_alerts_clear">Rensa tidigare varningar</string>
     <string name="past_alerts_clear_confirm">Rensa tidigare varningar</string>
     <string name="notifications_outside">meteocool-aviseringar fungerar inte där du är, eftersom platsen ligger utanför området som våra radardata täcker. Aviseringarna förblir på och börjar fungera när du är i ett täckt område.</string>
-    <string name="notifications_outside_title">Inga aviseringar här</string>
     <string name="rain_unavailable">Regnprognosen är inte tillgänglig</string>
     <string name="rain_checking">Kollar regnet…</string>
     <string name="rain_refresh">Uppdatera</string>
@@ -37,5 +34,4 @@
     <string name="weather_tools">Väderverktyg</string>
     <string name="rain_monitor">Regnstatus</string>
     <string name="rain_monitor_help">Kontrollerar regnet på din nuvarande plats varje minut under spårning. Slutar när regnet är över eller efter två timmar. Du kan stoppa när som helst.</string>
-    <string name="rain_continues_until">Regn väntas till %1$s</string>
 </resources>

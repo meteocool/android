@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Mappa</string>
+    <string name="tab_alerts">Avvisi</string>
+    <string name="tab_settings">Impostazioni</string>
+
+    <string name="alerts_title">Avvisi</string>
+    <string name="alerts_filter_all">14 giorni</string>
+    <string name="alerts_filter_heavy">Solo pioggia forte</string>
+    <string name="alerts_clear_history">Cancella cronologia</string>
+    <string name="alerts_day_today">Oggi</string>
+    <string name="alerts_day_yesterday">Ieri</string>
+    <string name="alerts_unseen">Nuovo</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d avviso trattenuto mentre erano silenziati (%2$s)</item>
+        <item quantity="many">%1$d avvisi trattenuti mentre erano silenziati (%2$s)</item>
+        <item quantity="other">%1$d avvisi trattenuti mentre erano silenziati (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Nessun avviso negli ultimi 14 giorni</string>
+    <string name="alerts_empty_heavy">Nessun avviso di pioggia forte negli ultimi 14 giorni</string>
+    <string name="alerts_unavailable">Gli avvisi pioggia ci sono solo nella versione di meteocool su Google Play. Questa versione non ha avvisi da mostrare.</string>
+</resources>

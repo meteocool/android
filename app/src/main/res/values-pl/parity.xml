@@ -8,12 +8,9 @@
     <string name="mute_until">Wyciszone do %1$s</string>
     <string name="mute_no_rain">Prognoza nie przewiduje tu deszczu, więc nie ma czego wyciszać.</string>
     <string name="mute_no_forecast">Nie udało się wczytać prognozy dla twojej lokalizacji. Spróbuj ponownie później.</string>
-    <string name="past_alerts">Wcześniejsze ostrzeżenia</string>
-    <string name="past_alerts_empty">Brak ostrzeżeń</string>
     <string name="past_alerts_clear">Wyczyść wcześniejsze ostrzeżenia</string>
     <string name="past_alerts_clear_confirm">Wyczyść wcześniejsze ostrzeżenia</string>
     <string name="notifications_outside">Powiadomienia meteocool nie działają w twojej lokalizacji, ponieważ leży ona poza obszarem objętym naszymi danymi radarowymi. Powiadomienia pozostają włączone i zaczną działać, gdy znajdziesz się na objętym obszarze.</string>
-    <string name="notifications_outside_title">Powiadomienia tu niedostępne</string>
     <string name="rain_unavailable">Prognoza opadów niedostępna</string>
     <string name="rain_checking">Sprawdzanie opadów…</string>
     <string name="rain_refresh">Odśwież</string>
@@ -37,5 +34,4 @@
     <string name="weather_tools">Narzędzia pogodowe</string>
     <string name="rain_monitor">Stan opadów</string>
     <string name="rain_monitor_help">Podczas śledzenia sprawdza deszcz w obecnej lokalizacji co minutę. Kończy po deszczu lub po dwóch godzinach. Możesz zakończyć w dowolnym momencie.</string>
-    <string name="rain_continues_until">Deszcz spodziewany do %1$s</string>
 </resources>

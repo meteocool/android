@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Karta</string>
+    <string name="tab_alerts">Upozorenja</string>
+    <string name="tab_settings">Postavke</string>
+
+    <string name="alerts_title">Upozorenja</string>
+    <string name="alerts_filter_all">14 dana</string>
+    <string name="alerts_filter_heavy">Samo jaka kiša</string>
+    <string name="alerts_clear_history">Izbriši povijest</string>
+    <string name="alerts_day_today">Danas</string>
+    <string name="alerts_day_yesterday">Jučer</string>
+    <string name="alerts_unseen">Novo</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d upozorenje zadržano tijekom pauze (%2$s)</item>
+        <item quantity="few">%1$d upozorenja zadržana tijekom pauze (%2$s)</item>
+        <item quantity="other">%1$d upozorenja zadržano tijekom pauze (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Nema upozorenja u posljednjih 14 dana</string>
+    <string name="alerts_empty_heavy">Nema upozorenja na jaku kišu u posljednjih 14 dana</string>
+    <string name="alerts_unavailable">Upozorenja na kišu ima samo verzija meteocool s Google Playa. Ova verzija nema upozorenja za prikaz.</string>
+</resources>

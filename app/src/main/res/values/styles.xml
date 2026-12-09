@@ -1,11 +1,5 @@
 <resources>
 
-    <style name="Divider">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">1dp</item>
-        <item name="android:background">?android:attr/listDivider</item>
-    </style>
-
     <!-- A floating group of map controls: one surface, one shadow, a hairline
          edge like the page's own cards, ends rounded around the end buttons' icons. -->
     <style name="MapControlGroup" parent="Widget.MaterialComponents.CardView">
@@ -25,11 +19,6 @@
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="android:scaleType">center</item>
         <item name="tint">@color/map_control_icon</item>
-    </style>
-
-    <!-- The settings sliders in the switches' turquoise rather than the black primary. -->
-    <style name="ThemeOverlay.Meteocool.Slider" parent="">
-        <item name="colorPrimary">@color/turquoise_cloud_0</item>
     </style>
 
 </resources>

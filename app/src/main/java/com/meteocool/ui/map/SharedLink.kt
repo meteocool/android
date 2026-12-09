@@ -4,6 +4,11 @@ import com.google.gson.Gson
 import com.meteocool.environment.MeteocoolEnvironment
 import java.net.URI
 import java.net.URISyntaxException
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
+import java.util.Locale
 
 /**
  * Shared map links, made by core's lib/shareLink.ts: the site's root on one of
@@ -13,6 +18,8 @@ import java.net.URISyntaxException
 object SharedLink {
 
     private val gson = Gson()
+    private val frameTime = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmm'Z'", Locale.ROOT)
+    private val frameParameter = Regex("""[?&]t=([^&#]*)""")
 
     /**
      * The search a link opens in the map, as `?…`, or null for a URL that is
@@ -39,6 +46,19 @@ object SharedLink {
     }
 
     /**
+     * The radar frame a map link's `t=` names (core's lib/deepLink.ts: UTC, `20261006T1234Z`), in unix
+     * seconds, or null for a link without one or with one that is not a time.
+     */
+    fun frame(search: String): Long? {
+        val value = frameParameter.find(search)?.groupValues?.get(1) ?: return null
+        return try {
+            LocalDateTime.parse(value, frameTime).toEpochSecond(ZoneOffset.UTC)
+        } catch (e: DateTimeParseException) {
+            null
+        }
+    }
+
+    /**
      * The query of a flight's link (core's lib/studio/flightLink.ts), or null
      * for a URL that is not one: meteoair.html on one of the map's hosts, with
      * the flight's start in the query, or "" for the flight's page alone. The
@@ -61,13 +81,14 @@ object SharedLink {
      * JavaScript that opens [search] in the map without reloading it, as the
      * iOS app's MapLink.openScript: through `window.openLink` where core has
      * it, and otherwise the way the back button does, which core's urlState
-     * already follows.
+     * already follows. The address it leaves keeps `toolbar=no` as the page
+     * was loaded with it ([MapPage]).
      */
     fun openScript(search: String): String = """
         (function (search) {
           if (typeof window.openLink === "function") { window.openLink(search); return; }
           window.history.pushState(window.history.state, "", search);
           window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
-        })(${gson.toJson(search)});
+        })(${gson.toJson(MapPage.withoutToolbar(search))});
     """.trimIndent()
 }
