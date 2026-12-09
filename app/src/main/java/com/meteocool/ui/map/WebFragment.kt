@@ -177,6 +177,12 @@ class WebFragment : Fragment() {
     /** The frame the player or the scrubber shows, or null while the map follows the newest observation. */
     private var shownFrame: Long? = null
 
+    /**
+     * The frame a link opened the map on, which the chip shows as the past while the player has none of
+     * its own: until the player takes over the map, or a new page loads.
+     */
+    private var linkFrame: Long? = null
+
     /** Whether the page shows its 3D map, which turns with a phone where the rest stays upright. */
     private var showing3D = false
 
@@ -222,6 +228,7 @@ class WebFragment : Fragment() {
         sheet = ForecastSheet(binding.sheet, viewModel.prefs, texts, sheetHost)
         newestObservation = null
         shownFrame = null
+        linkFrame = null
         applyInsets()
 
         binding.layers.setOnClickListener { openLayerSwitcher() }
@@ -319,6 +326,8 @@ class WebFragment : Fragment() {
     private val sheetHost = object : ForecastSheet.Host {
         override fun run(commands: List<ForecastPlayback.Command>) {
             if (!viewModel.pageReady) return
+            // The player has the map now, wherever the link had put it.
+            if (commands.isNotEmpty()) linkFrame = null
             commands.forEach { command ->
                 evaluate(
                     when (command) {
@@ -330,8 +339,9 @@ class WebFragment : Fragment() {
         }
 
         override fun shownFrame(step: Long?) {
-            if (shownFrame == step) return
-            shownFrame = step
+            val frame = step ?: linkFrame
+            if (shownFrame == frame) return
+            shownFrame = frame
             renderChip()
         }
 
@@ -462,6 +472,7 @@ class WebFragment : Fragment() {
         val web = webView ?: return
         navigation++
         viewModel.pageReady = false
+        linkFrame = null
         setPageControlsEnabled(false)
         web.stopLoading()
         clearCovers()
@@ -507,6 +518,11 @@ class WebFragment : Fragment() {
         val search = viewModel.link.value ?: return
         if (!viewModel.pageReady) return
         viewModel.linkOpened()
+        // A loop would carry on over the link's frame; the link moves the map itself, so it is not reset first.
+        sheet?.stop(resetMap = false)
+        linkFrame = SharedLink.frame(search)
+        shownFrame = linkFrame
+        renderChip()
         evaluate(SharedLink.openScript(search))
         viewModel.autoFocusOnce = false
         viewModel.zoomOnce = false
@@ -1165,6 +1181,7 @@ class WebFragment : Fragment() {
             if (view != webView) return
             navigation++
             viewModel.pageReady = false
+            linkFrame = null
             setPageControlsEnabled(false)
             clearCovers()
             // The new page says again whether it has something new.

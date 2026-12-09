@@ -4,6 +4,11 @@ import com.google.gson.Gson
 import com.meteocool.environment.MeteocoolEnvironment
 import java.net.URI
 import java.net.URISyntaxException
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
+import java.util.Locale
 
 /**
  * Shared map links, made by core's lib/shareLink.ts: the site's root on one of
@@ -13,6 +18,8 @@ import java.net.URISyntaxException
 object SharedLink {
 
     private val gson = Gson()
+    private val frameTime = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmm'Z'", Locale.ROOT)
+    private val frameParameter = Regex("""[?&]t=([^&#]*)""")
 
     /**
      * The search a link opens in the map, as `?…`, or null for a URL that is
@@ -36,6 +43,19 @@ object SharedLink {
         if (!uri.rawPath.isNullOrEmpty() && uri.rawPath != "/") return null
         val query = uri.rawQuery?.takeIf { it.isNotEmpty() } ?: return null
         return "?$query"
+    }
+
+    /**
+     * The radar frame a map link's `t=` names (core's lib/deepLink.ts: UTC, `20261006T1234Z`), in unix
+     * seconds, or null for a link without one or with one that is not a time.
+     */
+    fun frame(search: String): Long? {
+        val value = frameParameter.find(search)?.groupValues?.get(1) ?: return null
+        return try {
+            LocalDateTime.parse(value, frameTime).toEpochSecond(ZoneOffset.UTC)
+        } catch (e: DateTimeParseException) {
+            null
+        }
     }
 
     /**
