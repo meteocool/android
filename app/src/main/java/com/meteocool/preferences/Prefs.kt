@@ -46,6 +46,8 @@ class Prefs(val sp: SharedPreferences) {
         const val STORM_LOG = "storm_log_enabled"
         const val SETTINGS_VERSION = "settings_version"
         private const val ALWAYS_LOCATION_SEEN = "always_location_seen"
+        private const val FORECAST_SHEET_COLLAPSED = "forecast_sheet_collapsed"
+        private const val ALERTS_SEEN_UNTIL = "alerts_seen_until"
 
         /** Settings written by an older version than this are dropped, not migrated. */
         const val CURRENT_SETTINGS_VERSION = 4
@@ -130,6 +132,19 @@ class Prefs(val sp: SharedPreferences) {
     var onboardingDone: Boolean
         get() = sp.getBoolean(ONBOARDING_DONE, false)
         set(value) = sp.edit { putBoolean(ONBOARDING_DONE, value) }
+
+    /** The map's forecast sheet was left at its peek; it opens that way on the next start. */
+    var forecastSheetCollapsed: Boolean
+        get() = sp.getBoolean(FORECAST_SHEET_COLLAPSED, false)
+        set(value) = sp.edit { putBoolean(FORECAST_SHEET_COLLAPSED, value) }
+
+    /**
+     * When, in epoch milliseconds, the newest alert the Alerts tab has shown
+     * was received. Alerts after it are unseen and counted on the tab's badge.
+     */
+    var alertsSeenUntil: Long
+        get() = sp.getLong(ALERTS_SEEN_UNTIL, 0L)
+        set(value) = sp.edit { putLong(ALERTS_SEEN_UNTIL, value) }
 
     fun saveLastLocation(fix: MeteocoolLocation) = sp.edit {
         putFloat(LAST_LAT, fix.latitude.toFloat())

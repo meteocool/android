@@ -14,6 +14,10 @@ data class ReceivedAlert(
     @SerializedName("title") val title: String,
     @SerializedName("body") val body: String,
     @SerializedName("received") val received: Long,
+    /** Held back while alerts were muted: recorded, never notified. */
+    @SerializedName("muted") val muted: Boolean = false,
+    /** The peak reflectivity the alert was sent for, when its message carries one. */
+    @SerializedName("dbz") val dbz: Double? = null,
 )
 
 object AlertHistory {

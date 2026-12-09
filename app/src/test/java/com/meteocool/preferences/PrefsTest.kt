@@ -69,4 +69,23 @@ class PrefsTest {
     fun `alert mute is not in listener-triggered registration settings`() {
         assertFalse(Prefs.ALERT_MUTE in Prefs.REGISTRATION_SETTINGS)
     }
+
+    @Test
+    fun `the forecast sheet remembers being collapsed`() {
+        val sp = FakeSharedPreferences()
+        assertFalse(Prefs(sp).forecastSheetCollapsed)
+        Prefs(sp).forecastSheetCollapsed = true
+        // A new Prefs over the same file: the next app start.
+        assertTrue(Prefs(sp).forecastSheetCollapsed)
+        Prefs(sp).forecastSheetCollapsed = false
+        assertFalse(Prefs(sp).forecastSheetCollapsed)
+    }
+
+    @Test
+    fun `alerts seen until survives a restart`() {
+        val sp = FakeSharedPreferences()
+        assertEquals(0L, Prefs(sp).alertsSeenUntil)
+        Prefs(sp).alertsSeenUntil = 1_800_000_000_000L
+        assertEquals(1_800_000_000_000L, Prefs(sp).alertsSeenUntil)
+    }
 }
