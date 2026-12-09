@@ -25,6 +25,8 @@
 
     <string name="forecast_play">Play the radar</string>
     <string name="forecast_pause">Pause</string>
+    <string name="forecast_expand">Show the forecast</string>
+    <string name="forecast_collapse">Hide the forecast</string>
     <string name="forecast_scrub">Radar time</string>
     <string name="forecast_chart">Rain forecast</string>
     <string name="forecast_legend_light">Light</string>

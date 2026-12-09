@@ -4,6 +4,8 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.LinearLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -78,6 +80,7 @@ class ForecastSheet(
                 // Dragging and settling are on their way to one of these two.
                 if (newState == BottomSheetBehavior.STATE_COLLAPSED) prefs.forecastSheetCollapsed = true
                 if (newState == BottomSheetBehavior.STATE_EXPANDED) prefs.forecastSheetCollapsed = false
+                labelHeaderAction()
                 host.edgeMoved()
             }
 
@@ -91,11 +94,28 @@ class ForecastSheet(
             views.legend.addView(View(views.root.context).apply { setBackgroundColor(colour) }, LinearLayout.LayoutParams(0, MATCH, 1f))
         }
         views.play.setOnClickListener { togglePlay() }
+        views.sheetHeader.setOnClickListener { toggleExpanded() }
         views.scrub.addOnChangeListener { _, value, fromUser -> if (fromUser) seek(value.toInt()) }
         views.chart.onScrub = { position -> seek((position * (summary?.bars?.size ?: 0)).toInt()) }
         views.share.setOnClickListener { host.share() }
         views.alertMe.setOnClickListener { host.alertMe() }
+        labelHeaderAction()
         render()
+    }
+
+    /**
+     * A tap on the handle or the header (the play button takes its own) opens a collapsed sheet and
+     * closes an open one, as a swipe does.
+     */
+    private fun toggleExpanded() {
+        behavior.state = if (expanded) BottomSheetBehavior.STATE_COLLAPSED else BottomSheetBehavior.STATE_EXPANDED
+    }
+
+    /** What the header's click does, for screen readers: it says so rather than just "double tap to activate". */
+    private fun labelHeaderAction() {
+        val context = views.root.context
+        val label = context.getString(if (expanded) R.string.forecast_collapse else R.string.forecast_expand)
+        ViewCompat.replaceAccessibilityAction(views.sheetHeader, AccessibilityActionCompat.ACTION_CLICK, label, null)
     }
 
     /** The system bars' room beside and under the sheet; the sheet's surface runs behind them. */

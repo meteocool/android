@@ -22,6 +22,8 @@
 
     <string name="forecast_play">Radar abspielen</string>
     <string name="forecast_pause">Pause</string>
+    <string name="forecast_expand">Vorhersage anzeigen</string>
+    <string name="forecast_collapse">Vorhersage ausblenden</string>
     <string name="forecast_scrub">Radarzeit</string>
     <string name="forecast_chart">Regenvorhersage</string>
     <string name="forecast_legend_light">Leicht</string>
