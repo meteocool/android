@@ -15,8 +15,6 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
@@ -78,7 +76,6 @@
         <activity android:name=".weather.RainStatusActivity" android:exported="false" />
         <activity android:name=".experimental.FlashToBangActivity" android:exported="false" />
         <activity android:name=".experimental.ARStormActivity" android:exported="false" />
-        <service android:name="com.meteocool.weather.RainMonitorService" android:exported="false" android:foregroundServiceType="location|dataSync" />
         <activity android:name=".widgets.WidgetConfigActivity" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
         </activity>

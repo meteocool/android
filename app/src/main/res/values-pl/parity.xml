@@ -36,9 +36,6 @@
     <string name="source_met_norway">Radar Norwegia · Na podstawie danych MET Norway. NLOD 2.0 / CC BY 4.0, zmodyfikowane</string>
     <string name="weather_tools">Narzędzia pogodowe</string>
     <string name="rain_monitor">Stan opadów</string>
-    <string name="rain_track">Śledź ten deszcz</string>
-    <string name="rain_stop">Zakończ śledzenie</string>
-    <string name="rain_tracking">Śledzenie deszczu przez maksymalnie dwie godziny.</string>
     <string name="rain_monitor_help">Podczas śledzenia sprawdza deszcz w obecnej lokalizacji co minutę. Kończy po deszczu lub po dwóch godzinach. Możesz zakończyć w dowolnym momencie.</string>
     <string name="rain_continues_until">Deszcz spodziewany do %1$s</string>
 </resources>

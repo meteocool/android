@@ -36,9 +36,6 @@
     <string name="source_met_norway">Tutka Norja · Perustuu MET Norwayn tietoihin. NLOD 2.0 / CC BY 4.0, muokattu</string>
     <string name="weather_tools">Säätyökalut</string>
     <string name="rain_monitor">Sateen tila</string>
-    <string name="rain_track">Seuraa tätä sadetta</string>
-    <string name="rain_stop">Lopeta seuranta</string>
-    <string name="rain_tracking">Sadetta seurataan enintään kaksi tuntia.</string>
     <string name="rain_monitor_help">Tarkistaa seurannan aikana sateen nykyisessä sijainnissasi minuutin välein. Loppuu sateen päätyttyä tai kahden tunnin kuluttua. Voit lopettaa milloin tahansa.</string>
     <string name="rain_continues_until">Sadetta odotetaan klo %1$s asti</string>
 </resources>

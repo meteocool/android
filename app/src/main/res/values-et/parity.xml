@@ -36,9 +36,6 @@
     <string name="source_met_norway">Radar Norra · Põhineb MET Norway andmetel. NLOD 2.0 / CC BY 4.0, muudetud</string>
     <string name="weather_tools">Ilmatööriistad</string>
     <string name="rain_monitor">Vihma olek</string>
-    <string name="rain_track">Jälgi seda vihma</string>
-    <string name="rain_stop">Lõpeta jälgimine</string>
-    <string name="rain_tracking">Vihma jälgimine kuni kaks tundi.</string>
     <string name="rain_monitor_help">Jälgimise ajal kontrollib iga minuti järel vihma sinu praeguses asukohas. Lõpeb pärast vihma või kahe tunni möödumisel. Võid igal ajal lõpetada.</string>
     <string name="rain_continues_until">Vihma on oodata kuni %1$s</string>
 </resources>

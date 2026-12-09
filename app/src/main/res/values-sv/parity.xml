@@ -36,9 +36,6 @@
     <string name="source_met_norway">Radar Norge · Baserat på data från MET Norway. NLOD 2.0 / CC BY 4.0, bearbetad</string>
     <string name="weather_tools">Väderverktyg</string>
     <string name="rain_monitor">Regnstatus</string>
-    <string name="rain_track">Följ detta regn</string>
-    <string name="rain_stop">Sluta följa</string>
-    <string name="rain_tracking">Följer regnet i upp till två timmar.</string>
     <string name="rain_monitor_help">Kontrollerar regnet på din nuvarande plats varje minut under spårning. Slutar när regnet är över eller efter två timmar. Du kan stoppa när som helst.</string>
     <string name="rain_continues_until">Regn väntas till %1$s</string>
 </resources>

@@ -85,7 +85,6 @@ class MeteocoolApp : Application() {
         })
         RainWidgetProvider.schedule(this)
         scope.launch { MeteocoolEnvironment.changes.drop(1).collect {
-            stopService(android.content.Intent(this@MeteocoolApp, com.meteocool.weather.RainMonitorService::class.java))
             registration.moveRegistration()
             RainWidgetProvider.refresh(this@MeteocoolApp)
         } }

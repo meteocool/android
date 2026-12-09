@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MuteAlertsPreference: until when the alerts are muted, styled as the sliders' value. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/muteState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:gravity="end"
+        android:textAppearance="?attr/textAppearanceBody2"
+        android:textColor="?android:attr/textColorSecondary" />

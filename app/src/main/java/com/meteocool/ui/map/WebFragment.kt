@@ -457,9 +457,7 @@ class WebFragment : Fragment() {
         renderMute()
         binding.muteAlerts.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         if (mute != null) {
-            val until = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT)
-                .format(java.util.Date(mute.until * 1000))
-            Snackbar.make(binding.mapRoot, getString(R.string.mute_until, until), Snackbar.LENGTH_LONG)
+            Snackbar.make(binding.mapRoot, mute.untilText(requireContext()), Snackbar.LENGTH_LONG)
                 .setAnchorView(binding.dataLicences)
                 .setActionTextColor(requireContext().getColor(R.color.turquoise_cloud_0))
                 .setAction(R.string.mute_unmute) { if (AlertMute.active(prefs) != null) toggleMute() }

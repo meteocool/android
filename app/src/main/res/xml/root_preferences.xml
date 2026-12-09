@@ -47,8 +47,11 @@
                 app:key="notification_time"
                 app:title="@string/notification_timeframe" />
 
-        <Preference app:key="alert_mute" app:iconSpaceReserved="false" app:dependency="notification" app:title="@string/mute_alerts" />
-        <Preference app:key="past_alerts" app:iconSpaceReserved="false" app:title="@string/past_alerts" />
+        <com.meteocool.preferences.MuteAlertsPreference
+                app:dependency="notification"
+                app:icon="@drawable/ic_notifications_off"
+                app:key="alert_mute"
+                app:title="@string/mute_alerts" />
 
         <Preference
                 app:iconSpaceReserved="false"

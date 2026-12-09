@@ -36,9 +36,6 @@
     <string name="source_met_norway">Radar Norveška · Na temelju podataka MET Norwaya. NLOD 2.0 / CC BY 4.0, izmijenjeno</string>
     <string name="weather_tools">Vremenski alati</string>
     <string name="rain_monitor">Stanje kiše</string>
-    <string name="rain_track">Prati ovu kišu</string>
-    <string name="rain_stop">Zaustavi praćenje</string>
-    <string name="rain_tracking">Praćenje kiše do dva sata.</string>
     <string name="rain_monitor_help">Tijekom praćenja svake minute provjerava kišu na tvojoj trenutačnoj lokaciji. Završava kad kiša prestane ili nakon dva sata. Možeš ga zaustaviti bilo kada.</string>
     <string name="rain_continues_until">Kiša se očekuje do %1$s</string>
 </resources>

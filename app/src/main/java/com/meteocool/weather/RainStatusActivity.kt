@@ -1,14 +1,11 @@
 package com.meteocool.weather
 
-import android.Manifest
-import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.ScrollView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -16,7 +13,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.R
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.permissions.PermUtils
@@ -28,7 +24,6 @@ class RainStatusActivity : AppCompatActivity() {
     private lateinit var status: TextView
     private var loading: Job? = null
     private val location = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { refresh() }
-    private val notification = registerForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) track() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,8 +47,6 @@ class RainStatusActivity : AppCompatActivity() {
         button(R.string.rain_refresh) {
             if (PermUtils.isLocationPermissionGranted(this)) refresh() else location.launch(PermUtils.LOCATION_PERMISSIONS)
         }
-        button(R.string.rain_track) { track() }
-        button(R.string.rain_stop) { stopService(Intent(this, RainMonitorService::class.java)); refresh() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) { refresh(); delay(60_000) }
@@ -75,20 +68,5 @@ class RainStatusActivity : AppCompatActivity() {
                 ?.let { WeatherData.forecast(this@RainStatusActivity, it.latitude, it.longitude) }
             status.text = forecast?.let { RainText.summary(this@RainStatusActivity, it) } ?: getString(R.string.rain_unavailable)
         }
-    }
-
-    private fun track() {
-        if (!PermUtils.isLocationPermissionGranted(this)) { location.launch(PermUtils.LOCATION_PERMISSIONS); return }
-        if (PermUtils.needsNotificationPermission(this)) {
-            notification.launch(Manifest.permission.POST_NOTIFICATIONS); return
-        }
-        if (!PermUtils.areNotificationsEnabled(this)) {
-            MaterialAlertDialogBuilder(this).setMessage(R.string.notification_permissions_help)
-                .setPositiveButton(R.string.change_in_settings) { _, _ -> startActivity(PermUtils.appSettingsIntent(this)) }
-                .setNegativeButton(R.string.dismiss, null).show()
-            return
-        }
-        ContextCompat.startForegroundService(this, Intent(this, RainMonitorService::class.java))
-        refresh()
     }
 }

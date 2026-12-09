@@ -36,9 +36,6 @@
     <string name="source_met_norway">Norvegijos radaras · Pagal MET Norway duomenis. NLOD 2.0 / CC BY 4.0, su pakeitimais</string>
     <string name="weather_tools">Orų įrankiai</string>
     <string name="rain_monitor">Lietaus būsena</string>
-    <string name="rain_track">Stebėti šį lietų</string>
-    <string name="rain_stop">Baigti stebėjimą</string>
-    <string name="rain_tracking">Lietus stebimas iki dviejų valandų.</string>
     <string name="rain_monitor_help">Stebėjimo metu kas minutę tikrina lietų tavo dabartinėje vietoje. Baigia lietui pasibaigus arba po dviejų valandų. Gali bet kada sustabdyti.</string>
     <string name="rain_continues_until">Lietus numatomas iki %1$s</string>
 </resources>

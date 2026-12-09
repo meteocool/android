@@ -37,7 +37,6 @@ import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.permissions.PermUtils
 import com.meteocool.push.PushSupport
 import com.meteocool.notifications.AlertMute
-import com.meteocool.notifications.PastAlertsActivity
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.weather.WeatherData
 import com.meteocool.weather.RainForecast
@@ -102,7 +101,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         setUpNotifications()
         setUpMap()
         setUpAbout()
-        findPreference<Preference>("past_alerts")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), PastAlertsActivity::class.java)); true }
         findPreference<Preference>("rain_status")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), RainStatusActivity::class.java)); true }
         findPreference<Preference>("storm_log")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), StormLogActivity::class.java)); true }
         findPreference<Preference>("flash_bang")?.setOnPreferenceClickListener { startActivity(Intent(requireContext(), FlashToBangActivity::class.java)); true }
@@ -230,11 +228,33 @@ class SettingsFragment : PreferenceFragmentCompat() {
         )
     }
 
+    /** Until when the alerts are muted, at the end of the row; the map's bell shows the same mute. */
     private fun updateMuteSummary() {
-        findPreference<Preference>(Prefs.ALERT_MUTE)?.summary = AlertMute.active(prefs)?.let {
-            getString(R.string.mute_until, java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT)
-                .format(java.util.Date(it.until * 1000)))
-        }
+        val row = findPreference<MuteAlertsPreference>(Prefs.ALERT_MUTE) ?: return
+        val mute = AlertMute.active(prefs)
+        row.state = mute?.untilText(requireContext())
+        // The row clears itself when the mute runs out.
+        val view = view ?: return
+        view.removeCallbacks(muteExpired)
+        if (mute != null) view.postDelayed(muteExpired, (mute.until * 1000 - System.currentTimeMillis()).coerceAtLeast(0) + 1000)
+    }
+
+    private val muteExpired = Runnable { if (isAdded) updateMuteSummary() }
+
+    /** A mute from the map's bell or anywhere else shows here at once. */
+    private val muteListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == Prefs.ALERT_MUTE && isAdded) updateMuteSummary()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        prefs.sp.registerOnSharedPreferenceChangeListener(muteListener)
+    }
+
+    override fun onStop() {
+        prefs.sp.unregisterOnSharedPreferenceChangeListener(muteListener)
+        view?.removeCallbacks(muteExpired)
+        super.onStop()
     }
 
     private fun showMuteChoices() {
