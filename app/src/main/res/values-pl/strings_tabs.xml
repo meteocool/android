@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_alerts">Ostrzeżenia</string>
+    <string name="tab_settings">Ustawienia</string>
+
+    <string name="alerts_title">Ostrzeżenia</string>
+    <string name="alerts_filter_all">14 dni</string>
+    <string name="alerts_filter_heavy">Tylko silny deszcz</string>
+    <string name="alerts_clear_history">Wyczyść historię</string>
+    <string name="alerts_day_today">Dzisiaj</string>
+    <string name="alerts_day_yesterday">Wczoraj</string>
+    <string name="alerts_unseen">Nowe</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d ostrzeżenie wstrzymane podczas wyciszenia (%2$s)</item>
+        <item quantity="few">%1$d ostrzeżenia wstrzymane podczas wyciszenia (%2$s)</item>
+        <item quantity="many">%1$d ostrzeżeń wstrzymanych podczas wyciszenia (%2$s)</item>
+        <item quantity="other">%1$d ostrzeżenia wstrzymanego podczas wyciszenia (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Brak ostrzeżeń z ostatnich 14 dni</string>
+    <string name="alerts_empty_heavy">Brak ostrzeżeń przed silnym deszczem z ostatnich 14 dni</string>
+    <string name="alerts_unavailable">Ostrzeżenia przed deszczem są tylko w wersji meteocool z Google Play. Ta wersja nie ma ostrzeżeń do wyświetlenia.</string>
+</resources>

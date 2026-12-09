@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Slaba kiša</string>
+    <string name="forecast_level_rain">Kiša</string>
+    <string name="forecast_level_heavy">Jaka kiša</string>
+    <string name="forecast_level_very_heavy">Vrlo jaka kiša</string>
+    <string name="forecast_level_extreme">Ekstremna kiša</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s za %2$s</string>
+    <string name="forecast_raining_now">%1$s sada</string>
+    <string name="forecast_no_location">Uključi lokaciju da vidiš kišu kod sebe</string>
+    <string name="forecast_your_location">Tvoja lokacija</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d h</string>
+    <string name="forecast_hours_minutes">%1$d h %2$d min</string>
+    <string name="forecast_lasts">traje %1$s</string>
+    <string name="forecast_ends_in">završava za %1$s</string>
+    <string name="forecast_beyond">nastavlja se i nakon kraja prognoze</string>
+    <string name="forecast_peak">vrhunac %1$.1f mm/h</string>
+    <string name="forecast_now">Sada</string>
+
+    <string name="forecast_play">Pokreni radar</string>
+    <string name="forecast_pause">Pauza</string>
+    <string name="forecast_expand">Prikaži prognozu</string>
+    <string name="forecast_collapse">Sakrij prognozu</string>
+    <string name="forecast_scrub">Vrijeme radara</string>
+    <string name="forecast_chart">Prognoza kiše</string>
+    <string name="map_details_mode">Detaljni način</string>
+    <string name="map_details_mode_summary">Umjesto ploče s prognozom prikazuje puni reproduktor karte s vremenskom crtom radara, legendom boja, arhivom i još mnogo toga.</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Upozori me ovdje</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · zastarjelo</string>
+    <string name="radar_chip_forecast">Prognoza %1$s · %2$s</string>
+    <string name="radar_age_now">upravo sada</string>
+    <string name="radar_age_minutes">prije %1$d min</string>
+    <string name="radar_age_hours">prije %1$d h</string>
+    <string name="radar_age_in">za %1$d min</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Slojevi karte…</string>
+    <string name="map_overlay_storms">Olujne ćelije</string>
+    <string name="map_overlay_lightning">Munje uživo</string>
+    <string name="map_overlay_stations">Meteorološke postaje</string>
+    <string name="map_product_title">Radarski proizvod</string>
+    <string name="map_product_title_current">Radarski proizvod: %1$s</string>
+    <string name="map_product_hx">Najniži sken: nacionalni kompoziti</string>
+    <string name="map_product_merged">Najniži sken: EU kompozit</string>
+    <string name="map_product_dmax">Maksimum stupca: DMAX (samo DWD)</string>
+    <string name="map_product_colmax">Maksimum stupca: EU kompozit</string>
+    <string name="map_product_hx_short">Najniži sken</string>
+    <string name="map_product_merged_short">EU kompozit</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">EU maks. stupca</string>
+    <string name="map_product_echotop18">Vrh odraza 18 dBZ</string>
+    <string name="map_product_echotop45">Vrh odraza 45 dBZ</string>
+    <string name="map_product_echotop50">Vrh odraza 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Reflektivnost na 2 km</string>
+    <string name="map_product_cappi3km">Reflektivnost na 3 km</string>
+    <string name="map_product_cappi5km">Reflektivnost na 5 km</string>
+    <string name="map_product_cappi8km">Reflektivnost na 8 km</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Ranije</string>
+    <string name="archive_leave">Uživo</string>
+    <string name="archive_open_description">Prikaži radar s ranijeg dana</string>
+    <string name="archive_leave_description">Natrag na radar uživo</string>
+    <string name="archive_pick_date">Arhiva radara: dan</string>
+    <string name="archive_unavailable">Arhiva radara trenutačno nije dostupna</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radar za %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Arhiva · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radar %1$s</string>
+</resources>

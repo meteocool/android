@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The map's forecast sheet and radar chip. Kept apart from strings.xml, which the other map screens edit.
-     English and German only for now: the other languages fall back to English, hence the ignore. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+<!-- The map's forecast sheet and radar chip. Kept apart from strings.xml, which the other map screens edit. -->
+<resources>
     <string name="forecast_level_light">Light rain</string>
     <string name="forecast_level_rain">Rain</string>
     <string name="forecast_level_heavy">Heavy rain</string>
@@ -64,7 +63,6 @@
     <string name="map_product_cappi3km">Reflectivity at 3 km</string>
     <string name="map_product_cappi5km">Reflectivity at 5 km</string>
     <string name="map_product_cappi8km">Reflectivity at 8 km</string>
-||||||| parent of 1555986 (feat(map): browse the radar archive from the native sheet)
     <!-- The radar archive, from the forecast sheet's button. -->
     <string name="archive_open">Earlier</string>
     <string name="archive_leave">Live</string>

@@ -61,7 +61,6 @@
     <string name="map_product_cappi3km">Reflektivität in 3 km</string>
     <string name="map_product_cappi5km">Reflektivität in 5 km</string>
     <string name="map_product_cappi8km">Reflektivität in 8 km</string>
-||||||| parent of 1555986 (feat(map): browse the radar archive from the native sheet)
     <string name="archive_open">Früher</string>
     <string name="archive_leave">Live</string>
     <string name="archive_open_description">Das Radar eines früheren Tages zeigen</string>

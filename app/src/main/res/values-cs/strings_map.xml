@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="forecast_level_light">Slabý déšť</string>
+    <string name="forecast_level_rain">Déšť</string>
+    <string name="forecast_level_heavy">Silný déšť</string>
+    <string name="forecast_level_very_heavy">Velmi silný déšť</string>
+    <string name="forecast_level_extreme">Extrémní déšť</string>
+
+    <!-- %1$s a level above ("Light rain"), %2$s a duration below. -->
+    <string name="forecast_starts_in">%1$s za %2$s</string>
+    <string name="forecast_raining_now">%1$s právě teď</string>
+    <string name="forecast_no_location">Zapni polohu a uvidíš déšť u sebe</string>
+    <string name="forecast_your_location">Tvoje poloha</string>
+
+    <string name="forecast_minutes">%1$d min</string>
+    <string name="forecast_hours">%1$d h</string>
+    <string name="forecast_hours_minutes">%1$d h %2$d min</string>
+    <string name="forecast_lasts">potrvá %1$s</string>
+    <string name="forecast_ends_in">skončí za %1$s</string>
+    <string name="forecast_beyond">potrvá i po konci předpovědi</string>
+    <string name="forecast_peak">špička %1$.1f mm/h</string>
+    <string name="forecast_now">Teď</string>
+
+    <string name="forecast_play">Přehrát radar</string>
+    <string name="forecast_pause">Pozastavit</string>
+    <string name="forecast_expand">Zobrazit předpověď</string>
+    <string name="forecast_collapse">Skrýt předpověď</string>
+    <string name="forecast_scrub">Čas radaru</string>
+    <string name="forecast_chart">Předpověď srážek</string>
+    <string name="map_details_mode">Režim podrobností</string>
+    <string name="map_details_mode_summary">Místo panelu s předpovědí ukáže plný přehrávač mapy s časovou osou radaru, barevnou legendou, archivem a dalšími funkcemi.</string>
+    <string name="forecast_legend_dbz">%1$d dBZ</string>
+    <string name="forecast_alert_me">Upozorňovat zde</string>
+
+    <string name="radar_chip">Radar %1$s · %2$s</string>
+    <string name="radar_chip_outdated">Radar %1$s · %2$s · zastaralé</string>
+    <string name="radar_chip_forecast">Předpověď %1$s · %2$s</string>
+    <string name="radar_age_now">právě teď</string>
+    <string name="radar_age_minutes">před %1$d min</string>
+    <string name="radar_age_hours">před %1$d h</string>
+    <string name="radar_age_in">za %1$d min</string>
+    <!-- The layers button's menu: the page's layer switcher, then the radar map's overlays. -->
+    <string name="map_layers_switcher">Vrstvy mapy…</string>
+    <string name="map_overlay_storms">Bouřkové buňky</string>
+    <string name="map_overlay_lightning">Blesky naživo</string>
+    <string name="map_overlay_stations">Meteostanice</string>
+    <string name="map_product_title">Radarový produkt</string>
+    <string name="map_product_title_current">Radarový produkt: %1$s</string>
+    <string name="map_product_hx">Nejnižší sken: národní kompozity</string>
+    <string name="map_product_merged">Nejnižší sken: kompozit EU</string>
+    <string name="map_product_dmax">Maximum ve sloupci: DMAX (jen DWD)</string>
+    <string name="map_product_colmax">Maximum ve sloupci: kompozit EU</string>
+    <string name="map_product_hx_short">Nejnižší sken</string>
+    <string name="map_product_merged_short">Kompozit EU</string>
+    <string name="map_product_dmax_short">DMAX</string>
+    <string name="map_product_colmax_short">Max. ve sloupci EU</string>
+    <string name="map_product_echotop18">Vrchol echa 18 dBZ</string>
+    <string name="map_product_echotop45">Vrchol echa 45 dBZ</string>
+    <string name="map_product_echotop50">Vrchol echa 50 dBZ</string>
+    <string name="map_product_vil">VIL</string>
+    <string name="map_product_cappi2km">Odrazivost ve 2 km</string>
+    <string name="map_product_cappi3km">Odrazivost ve 3 km</string>
+    <string name="map_product_cappi5km">Odrazivost v 5 km</string>
+    <string name="map_product_cappi8km">Odrazivost v 8 km</string>
+    <!-- The radar archive, from the forecast sheet's button. -->
+    <string name="archive_open">Dříve</string>
+    <string name="archive_leave">Živě</string>
+    <string name="archive_open_description">Zobrazit radar z dřívějšího dne</string>
+    <string name="archive_leave_description">Zpět na živý radar</string>
+    <string name="archive_pick_date">Archiv radaru: den</string>
+    <string name="archive_unavailable">Archiv radaru je teď nedostupný</string>
+    <!-- %1$s a day and a time, "Tue, 2 Dec, 14:05". -->
+    <string name="archive_headline">Radar ze dne %1$s</string>
+    <!-- %1$s and %2$s clock times. -->
+    <string name="archive_span">Archiv · %1$s – %2$s</string>
+    <string name="radar_chip_archive">Radar %1$s</string>
+</resources>

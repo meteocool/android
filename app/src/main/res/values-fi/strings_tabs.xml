@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_map">Kartta</string>
+    <string name="tab_alerts">Hälytykset</string>
+    <string name="tab_settings">Asetukset</string>
+
+    <string name="alerts_title">Hälytykset</string>
+    <string name="alerts_filter_all">14 päivää</string>
+    <string name="alerts_filter_heavy">Vain rankkasade</string>
+    <string name="alerts_clear_history">Tyhjennä historia</string>
+    <string name="alerts_day_today">Tänään</string>
+    <string name="alerts_day_yesterday">Eilen</string>
+    <string name="alerts_unseen">Uusi</string>
+    <plurals name="alerts_held_back">
+        <item quantity="one">%1$d hälytys pidätetty keskeytyksen aikana (%2$s)</item>
+        <item quantity="other">%1$d hälytystä pidätetty keskeytyksen aikana (%2$s)</item>
+    </plurals>
+    <string name="alerts_empty">Ei hälytyksiä viimeisten 14 päivän aikana</string>
+    <string name="alerts_empty_heavy">Ei rankkasadehälytyksiä viimeisten 14 päivän aikana</string>
+    <string name="alerts_unavailable">Sadehälytykset ovat vain meteocoolin Google Play -versiossa. Tässä versiossa ei ole näytettäviä hälytyksiä.</string>
+</resources>
