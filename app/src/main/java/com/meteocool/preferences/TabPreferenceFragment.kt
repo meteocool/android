@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.preference.PreferenceFragmentCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.R
 
 /**
@@ -17,8 +18,12 @@ import com.meteocool.R
  * `onCreateRecyclerView` is the one hook that still receives that inflater. The list is inflated through a
  * clone under [R.style.ThemeOverlay_Meteocool_SettingsAccent], and since the adapter inflates every row
  * with the list's context, section headers, switches and sliders pick up the blue accent. The overlay has
- * no parent and sets only accent attributes, so the preference theme (row layouts and text styles) and the
- * dialogs, which use the preference context, stay untouched.
+ * no parent and sets only accent attributes, so the preference theme (row layouts and text styles) stays
+ * untouched.
+ *
+ * Dialogs are built on the activity's context and would show the turquoise accent, so the pages build them
+ * with [dialogBuilder], under [R.style.ThemeOverlay_Meteocool_SettingsDialog]. Overriding `getContext` to
+ * carry the accent instead breaks the switch rows.
  */
 abstract class TabPreferenceFragment : PreferenceFragmentCompat() {
 
@@ -26,4 +31,8 @@ abstract class TabPreferenceFragment : PreferenceFragmentCompat() {
         val accentContext = ContextThemeWrapper(inflater.context, R.style.ThemeOverlay_Meteocool_SettingsAccent)
         return super.onCreateRecyclerView(inflater.cloneInContext(accentContext), parent, savedInstanceState)
     }
+
+    /** A dialog in the settings' blue accent: buttons, radio buttons and switches. */
+    protected fun dialogBuilder(): MaterialAlertDialogBuilder =
+        MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Meteocool_SettingsDialog)
 }
