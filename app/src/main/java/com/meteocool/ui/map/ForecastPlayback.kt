@@ -74,17 +74,25 @@ class ForecastPlayback {
         return listOf(Command.Show(steps[next]))
     }
 
-    /** Puts the map on frame [position]; the newest observation's own frame is live, not a still. */
+    /**
+     * Puts the map on frame [position]; the newest observation's own frame is live, not a still. A drag
+     * reports every move, so the frame already shown asks nothing more of the page.
+     */
     fun seek(position: Int): List<Command> {
         val target = position.coerceIn(0, (steps.size - 1).coerceAtLeast(0))
         val step = steps.getOrNull(target) ?: return emptyList()
         if (step == liveStep) {
+            if (index == null) return emptyList()
             index = null
             return listOf(Command.ResetToLatest)
         }
+        if (index == target) return emptyList()
         index = target
         return listOf(Command.Show(step))
     }
+
+    /** The frame the map shows: the held or played one, else the newest observation's. Null without frames. */
+    val selected: Int? get() = index ?: liveStep?.let { steps.indexOf(it) }?.takeIf { it >= 0 }
 
     /** Ends the loop and returns the map to live, if it left it. */
     fun stop(): List<Command> {
