@@ -124,4 +124,21 @@ class MapTextsTest {
     private companion object {
         const val NOW = 1_800_001_920L
     }
+
+    @Test
+    fun `the scrubber names its frame as the chip would`() {
+        val newest = 1_800_000_000L
+        val now = newest + 120
+
+        assertEquals("t${newest + 900}", texts.clock(newest + 900))
+        assertEquals(
+            s(R.string.radar_chip_forecast, "t${newest + 900}", s(R.string.radar_age_in, 13)),
+            texts.frame(newest + 900, newest, now),
+        )
+        assertEquals(s(R.string.radar_chip, "t$newest", s(R.string.radar_age_minutes, 2)), texts.frame(newest, newest, now))
+        assertEquals(
+            s(R.string.radar_chip, "t${newest - 600}", s(R.string.radar_age_minutes, 12)),
+            texts.frame(newest - 600, null, now),
+        )
+    }
 }

@@ -19,7 +19,8 @@ import kotlin.math.roundToInt
 /**
  * The forecast sheet over the map: what the rain is about to do, a chart of
  * it, and the play button and scrubber that move the page's radar through
- * the same frames.
+ * the same frames. The chart is the scrubber; the slider stands in for it
+ * while there is no forecast to chart.
  *
  * The sheet draws what it is given ([show]) and tells its [Host] what to do
  * with the map; it owns the play timer, the collapsed or expanded state
@@ -97,7 +98,8 @@ class ForecastSheet(
         views.play.setOnClickListener { togglePlay() }
         views.sheetHeader.setOnClickListener { toggleExpanded() }
         views.scrub.addOnChangeListener { _, value, fromUser -> if (fromUser) seek(value.toInt()) }
-        views.chart.onScrub = { position -> seek((position * (summary?.bars?.size ?: 0)).toInt()) }
+        views.scrub.setLabelFormatter { value -> playback.steps.getOrNull(value.toInt())?.let(::describe).orEmpty() }
+        views.chart.onSeek = ::seek
         views.share.setOnClickListener { host.share() }
         views.alertMe.setOnClickListener { host.alertMe() }
         labelHeaderAction()
@@ -233,19 +235,31 @@ class ForecastSheet(
     private fun syncPlayback() {
         val steps = playback.steps
         val index = playback.index
+        val selected = playback.selected
         views.play.setImageResource(if (playback.playing) R.drawable.ic_pause else R.drawable.ic_play_arrow)
         views.play.contentDescription = views.root.context.getString(if (playback.playing) R.string.forecast_pause else R.string.forecast_play)
-        views.scrub.isVisible = steps.size >= 2
+        // The chart scrubs while there is one; without a forecast the slider steps through the radar's frames.
+        views.scrub.isVisible = steps.size >= 2 && summary == null
         if (steps.size >= 2) {
             val last = (steps.size - 1).toFloat()
-            val shown = (index ?: liveIndex ?: 0).toFloat().coerceIn(0f, last)
+            val shown = (selected ?: 0).toFloat().coerceIn(0f, last)
             if (views.scrub.value > last) views.scrub.value = last
             views.scrub.valueTo = last
             views.scrub.value = shown
         }
-        views.chart.setNeedle(index?.let { summary?.position(steps[it]) })
+        val step = selected?.let(steps::getOrNull)
+        val forecast = summary
+        if (forecast == null || step == null) {
+            views.chart.setNeedle(null, null, null, null)
+        } else {
+            // While live the needle only marks where a drag starts; the chip names the newest observation.
+            views.chart.setNeedle(selected, forecast.position(step), index?.let { texts.clock(step) }, describe(step))
+        }
         host.shownFrame(index?.let { steps[it] })
     }
+
+    /** A frame as the chip names it, which is what a screen reader hears on the scrubber. */
+    private fun describe(step: Long): String = texts.frame(step, newestObservation, System.currentTimeMillis() / 1000)
 
     private fun fitPeek() {
         // The peek is what is above the content: the handle and the header, and the room under the sheet.

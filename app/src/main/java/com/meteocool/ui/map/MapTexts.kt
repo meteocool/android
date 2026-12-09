@@ -67,6 +67,15 @@ class MapTexts(
         }
     }
 
+    /** A frame's clock time, as the needle on the chart shows it. */
+    fun clock(seconds: Long): String = clockTime(seconds)
+
+    /**
+     * The frame at [step] as the chip names it, for screen readers on the scrubber: radar as it was, now or the
+     * nowcast, measured against the [newest] observation (the frame itself when that is not known yet).
+     */
+    fun frame(step: Long, newest: Long?, now: Long): String = chip(RadarClock.chip(newest ?: step, step, now))
+
     private fun level(level: Int): String = string(LEVELS[level], emptyList())
 
     private fun duration(minutes: Int): String = when {

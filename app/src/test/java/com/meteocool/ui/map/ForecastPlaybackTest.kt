@@ -89,4 +89,37 @@ class ForecastPlaybackTest {
         assertNull(playback.index)
         assertFalse(playback.playing)
     }
+
+    @Test
+    fun `dragging over the frame already shown asks nothing more of the page`() {
+        val playback = playback()
+
+        assertEquals(emptyList<Command>(), playback.seek(2))
+        assertEquals(listOf(Command.Show(100)), playback.seek(0))
+        assertEquals(emptyList<Command>(), playback.seek(0))
+        assertEquals(listOf(Command.ResetToLatest), playback.seek(2))
+        assertEquals(emptyList<Command>(), playback.seek(2))
+    }
+
+    @Test
+    fun `the selected frame is the shown one, else the live one`() {
+        val playback = playback()
+
+        assertEquals(2, playback.selected)
+        playback.seek(0)
+        assertEquals(0, playback.selected)
+        playback.stop()
+        assertEquals(2, playback.selected)
+        assertNull(playback(liveIndex = null).selected)
+        assertNull(ForecastPlayback().selected)
+    }
+
+    @Test
+    fun `play goes on from the scrubbed frame`() {
+        val playback = playback()
+        playback.seek(1)
+
+        assertEquals(listOf(Command.Show(200)), playback.play())
+        assertEquals(listOf(Command.Show(300)), playback.tick())
+    }
 }
