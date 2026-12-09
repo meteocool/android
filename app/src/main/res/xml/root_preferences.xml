@@ -131,7 +131,7 @@
                 app:persistent="false"
                 app:title="@string/mode" />
 
-        <!-- Pages of their own (DataSourcesFragment, LicencesFragment); SettingsActivity swaps them in. -->
+        <!-- Pages of their own (DataSourcesFragment, LicencesFragment); SettingsTabFragment swaps them in. -->
         <Preference
                 app:fragment="com.meteocool.preferences.DataSourcesFragment"
                 app:iconSpaceReserved="false"

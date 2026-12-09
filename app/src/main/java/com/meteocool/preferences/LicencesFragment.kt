@@ -12,7 +12,7 @@ import timber.log.Timber
 
 /**
  * The open-source licences, a page of their own under Settings:
- * [SettingsActivity] swaps it in for [SettingsFragment] (the preference's
+ * [SettingsTabFragment] swaps it in for [SettingsFragment] (the preference's
  * `app:fragment`), and up or back returns to Settings.
  */
 class LicencesFragment : PreferenceFragmentCompat() {
