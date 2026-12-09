@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThemeOverlay.Meteocool.Tabs" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#a9c7ff</item>
+        <item name="colorOnPrimary">#0b2a55</item>
+        <item name="colorPrimaryContainer">#1d4a8a</item>
+        <item name="colorOnPrimaryContainer">#d6e3ff</item>
+        <item name="colorSecondaryContainer">#1d4a8a</item>
+        <item name="colorOnSecondaryContainer">#d6e3ff</item>
+        <item name="android:colorBackground">#333333</item>
+        <item name="colorSurface">#333333</item>
+        <item name="colorSurfaceContainer">#3b3d42</item>
+        <item name="colorSurfaceContainerHigh">#45474d</item>
+        <item name="colorOnSurface">#ffffff</item>
+        <item name="colorOnBackground">#ffffff</item>
+        <item name="colorSurfaceVariant">#4a4d55</item>
+        <item name="colorOnSurfaceVariant">#c4c7d0</item>
+        <item name="colorOutline">#5a5d66</item>
+        <item name="colorOutlineVariant">#4a4d55</item>
+        <item name="colorError">#ffb4ab</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000a</item>
+        <item name="colorOnErrorContainer">#ffdad6</item>
+    </style>
+</resources>
