@@ -127,7 +127,6 @@ class WebFragment : Fragment() {
         private const val RADAR_POLL_MILLIS = 30_000L
         private const val CHIP_TICK_MILLIS = 60_000L
         private const val FORECAST_TICK_MILLIS = 60_000L
-        private const val TRAY_POLL_MILLIS = 500L
         private const val ARCHIVE_POLL_MILLIS = 1_000L
 
         /** How long the page may take to follow the sheet into or out of a window before its own window counts. */
@@ -206,18 +205,8 @@ class WebFragment : Fragment() {
     private var radarChip: RadarChip? = null
     private val repeatedTaps = TapRun()
 
-    /**
-     * Details mode as the page was loaded and the controls laid out for it: the page's own player replaces the
-     * forecast sheet, so the sheet, the radar chip (the page's live pill says the same, in the same corner) and the
-     * licences button (they are in Settings, and would sit over the player) are gone.
-     */
-    private var detailsMode = false
-
     /** The status bar and cutout at the page's top and sides, in pixels, as last laid out; null before the first. */
     private var pageInsets: Insets? = null
-
-    /** How much of the page's bottom its own toolbar and player take, in pixels; the locate button rides above it. */
-    private var pageTrayHeight = 0
 
     /** The newest radar observation the page has, unix seconds, or null until it has said. */
     private var newestObservation: Long? = null
@@ -291,17 +280,11 @@ class WebFragment : Fragment() {
         shownFrame = null
         linkFrame = null
         archive = null
-        detailsMode = viewModel.prefs.mapDetailsMode
-        pageTrayHeight = 0
-        // The mode changed while there was no page to load again.
-        if (viewModel.mapUrlStale) viewModel.reloadMap()
         applyInsets()
 
         binding.layers.setOnClickListener { openLayersMenu() }
         binding.locateMe.setOnClickListener { onLocationButtonTapped() }
         binding.muteAlerts.setOnClickListener { toggleMute() }
-        binding.detailsMode.setOnClickListener { toggleDetailsMode() }
-        renderDetailsMode()
         binding.info.setOnClickListener { (activity as? MeteocoolActivity)?.openDataLicences() }
         binding.mapRoot.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> moveWithSheet() }
 
@@ -328,7 +311,6 @@ class WebFragment : Fragment() {
         )
 
         viewModel.mapUrl.observe(viewLifecycleOwner) { loadMap(it) }
-        viewModel.detailsMode.observe(viewLifecycleOwner) { setDetailsMode(it) }
         viewModel.buttonState.observe(viewLifecycleOwner) { renderLocationButton(it) }
         viewModel.fixes.observe(viewLifecycleOwner) { onFix(it) }
         viewModel.webSettingsVersion.observe(viewLifecycleOwner) {
@@ -363,13 +345,6 @@ class WebFragment : Fragment() {
                     }
                 }
                 launch {
-                    // The page's player opens and closes on its own: the locate button follows it.
-                    while (true) {
-                        measurePageTray()
-                        delay(TRAY_POLL_MILLIS)
-                    }
-                }
-                launch {
                     // The page opens and leaves windows on its own too (its archive pill's ×, Back, a link).
                     while (true) {
                         followPageArchive()
@@ -388,57 +363,6 @@ class WebFragment : Fragment() {
         }
     }
 
-    private fun toggleDetailsMode() {
-        val prefs = viewModel.prefs
-        prefs.mapDetailsMode = !prefs.mapDetailsMode
-        binding.detailsMode.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-    }
-
-    /** The toolbar button shows whether details mode is on (selected, tonal). */
-    private fun renderDetailsMode() {
-        _binding?.detailsMode?.isSelected = detailsMode
-    }
-
-    /**
-     * Details mode was switched, in the toolbar or in Settings. The sheet gives way to the page's player, or comes
-     * back, and the page is loaded again in the mode, on the view it shows now: the page reads its toolbar setting
-     * from its address when it loads, and nothing else changes it.
-     */
-    private fun setDetailsMode(details: Boolean) {
-        if (details == detailsMode) return
-        detailsMode = details
-        pageTrayHeight = 0
-        // Not a loop that carries on over a page that is gone.
-        sheet?.stop(resetMap = false)
-        renderDetailsMode()
-        refreshControls()
-        moveWithSheet()
-        val web = webView
-        if (web == null || !viewModel.pageReady) {
-            viewModel.reloadMap()
-            return
-        }
-        web.evaluateJavascript(MapShare.SHARE_LINK_SCRIPT) { result ->
-            if (_binding == null) return@evaluateJavascript
-            // Not the past window: the page loaded anew is live, in either mode, as the sheet is.
-            val view = RadarArchive.withoutWindow(MapShare.fromScriptResult(result, mapHost())?.viewSearch)
-            viewModel.reloadMap()
-            if (view != null) viewModel.openLink(view)
-        }
-    }
-
-    /** Asks the page how much of its bottom its toolbar and player take, and lifts the locate button over it. */
-    private fun measurePageTray() {
-        if (!detailsMode || !viewModel.pageReady) return
-        evaluate(PageTray.MEASURE_SCRIPT) { result ->
-            val height = PageTray.heightPx(result, resources.displayMetrics.density)
-            if (detailsMode && height != pageTrayHeight) {
-                pageTrayHeight = height
-                moveWithSheet()
-            }
-        }
-    }
-
     /** Asks the page for its newest observation, which is what the chip and the player's frames start from. */
     private fun pollRadar() {
         if (!viewModel.pageReady) return
@@ -453,7 +377,7 @@ class WebFragment : Fragment() {
         val chip = _binding?.radarChip ?: return
         val past = shownFrame.takeIf { archive != null }
         if (past != null) radarChip?.renderArchive(past) else radarChip?.render(newestObservation, shownFrame, System.currentTimeMillis() / 1000)
-        chip.isVisible = newestObservation != null && covers.isEmpty() && !detailsMode
+        chip.isVisible = newestObservation != null && covers.isEmpty()
     }
 
     private fun showForecast() {
@@ -463,8 +387,7 @@ class WebFragment : Fragment() {
     /** What the sheet asks of the map and of the app. */
     private val sheetHost = object : ForecastSheet.Host {
         override fun run(commands: List<ForecastPlayback.Command>) {
-            // In details mode the page's own player has the map.
-            if (!viewModel.pageReady || detailsMode) return
+            if (!viewModel.pageReady) return
             // The player has the map now, wherever the link had put it.
             if (commands.isNotEmpty()) linkFrame = null
             commands.forEach { command ->
@@ -564,7 +487,7 @@ class WebFragment : Fragment() {
 
     /** Opens [window] in the page, or returns it to live for null; the sheet and the chip follow. */
     private fun openArchive(window: RadarArchive.Window?) {
-        if (!viewModel.pageReady || detailsMode) return
+        if (!viewModel.pageReady) return
         linkFrame = null
         archiveMovedAt = SystemClock.elapsedRealtime()
         archiveResetAfter = if (window == null) archive?.end else null
@@ -578,9 +501,9 @@ class WebFragment : Fragment() {
      * archive pill can close it, Back can return to it, and a link can open one.
      */
     private fun followPageArchive() {
-        if (!viewModel.pageReady || detailsMode) return
+        if (!viewModel.pageReady) return
         evaluate(RadarArchive.PAGE_WINDOW_SCRIPT) { result ->
-            if (_binding == null || !viewModel.pageReady || detailsMode) return@evaluate
+            if (_binding == null || !viewModel.pageReady) return@evaluate
             val page = RadarArchive.pageWindow(result)
             val resetAfter = archiveResetAfter
             if (resetAfter != null && archive == null && page == null) {
@@ -613,15 +536,12 @@ class WebFragment : Fragment() {
         renderChip()
     }
 
-    /**
-     * The locate and licences buttons ride on the sheet's top edge as it is dragged. In details mode there is no
-     * sheet and the page's toolbar and player are at the bottom: the locate button rides above them.
-     */
+    /** The locate and licences buttons ride on the sheet's top edge as it is dragged. */
     private fun moveWithSheet() {
         val b = _binding ?: return
         val sheetView = b.sheet.root
-        if (!detailsMode && sheetView.height <= 0) return
-        val lift = if (detailsMode) -pageTrayHeight.toFloat() else (sheetView.top - b.mapRoot.height).toFloat()
+        if (sheetView.height <= 0) return
+        val lift = (sheetView.top - b.mapRoot.height).toFloat()
         b.locateMe.translationY = lift
         b.info.translationY = lift
     }
@@ -630,12 +550,12 @@ class WebFragment : Fragment() {
      * The map runs edge to edge, behind a transparent status bar; the native
      * controls follow the insets instead. The WebView has no padding.
      *
-     * Who clears the status bar for the page's own top controls (its Live
-     * pill, layer switcher): the page, and only the page. The WebView is
+     * Who clears the status bar for the page's own top controls (its storm
+     * sheet, layer switcher, status sheet): the page, and only the page. The WebView is
      * dispatched the real insets, but with the bottom zeroed: the bottom bar
      * is the activity's navigation bar, which consumes that inset, and the
      * forecast sheet sits above it. Were the WebView also padded by these
-     * insets, the page would clear the bars a second time: the Live pill
+     * insets, the page would clear the bars a second time: its controls
      * would sit a status bar's height below the top. The WebView reports the
      * status bar to the page as env(safe-area-inset-top) = 0, though, so the
      * top and sides are also handed to the page's own variables
@@ -796,7 +716,7 @@ class WebFragment : Fragment() {
         linkFrame = SharedLink.frame(search)
         shownFrame = linkFrame
         renderChip()
-        evaluate(SharedLink.openScript(search, detailsMode))
+        evaluate(SharedLink.openScript(search))
         viewModel.autoFocusOnce = false
         viewModel.zoomOnce = false
         if (viewModel.buttonState.value == LocationButtonState.TRACKING) {
@@ -875,7 +795,7 @@ class WebFragment : Fragment() {
         binding.muteAlerts.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         if (mute != null) {
             Snackbar.make(binding.mapRoot, mute.untilText(requireContext()), Snackbar.LENGTH_LONG)
-                .setAnchorView(if (detailsMode) null else binding.sheet.root)
+                .setAnchorView(binding.sheet.root)
                 .setActionTextColor(requireContext().getColor(R.color.turquoise_cloud_0))
                 .setAction(R.string.mute_unmute) { if (AlertMute.active(prefs) != null) toggleMute() }
                 .show()
@@ -954,8 +874,8 @@ class WebFragment : Fragment() {
         val clear = covers.isEmpty()
         b.controls.isVisible = clear
         b.locateMe.isVisible = clear
-        b.info.isVisible = clear && !detailsMode
-        b.sheet.root.isVisible = clear && !detailsMode
+        b.info.isVisible = clear
+        b.sheet.root.isVisible = clear
         b.topScrim.isVisible = Cover.FLIGHT !in covers
         renderChip()
         showLayersNew(layersNew)
@@ -1245,7 +1165,7 @@ class WebFragment : Fragment() {
     }
 
     /**
-     * Back closes an open forecast sheet first (there is none in details mode), then steps back through the
+     * Back closes an open forecast sheet first, then steps back through the
      * page's own history. Returns whether it did either. It is a plain call
      * rather than a back callback of the fragment, so Back on the activity's
      * other tabs is not swallowed here.
@@ -1253,7 +1173,7 @@ class WebFragment : Fragment() {
     fun goBack(): Boolean {
         if (sheet?.collapseIfExpanded() == true) return true
         // The archive was a step forward in the page's history; Back takes the app back to live with it.
-        if (archive != null && viewModel.pageReady && !detailsMode) {
+        if (archive != null && viewModel.pageReady) {
             openArchive(null)
             return true
         }
@@ -1553,7 +1473,7 @@ class WebFragment : Fragment() {
                 return true
             }
             // A page-made navigation to the map without `toolbar=no` loads again with it.
-            val restored = if (request.isForMainFrame) MapPage.restoringToolbarOff(request.url.toString(), viewModel.prefs.mapDetailsMode) else null
+            val restored = if (request.isForMainFrame) MapPage.restoringToolbarOff(request.url.toString()) else null
             if (restored == null) return false
             view.post { if (view === webView) view.loadUrl(restored) }
             return true
@@ -1567,7 +1487,7 @@ class WebFragment : Fragment() {
         override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
             if (view != webView) return
             // A reload the page makes itself (its service worker's) does not ask shouldOverrideUrlLoading.
-            val restored = url?.takeIf { isMapOrigin(it.toUri()) }?.let { MapPage.restoringToolbarOff(it, viewModel.prefs.mapDetailsMode) }
+            val restored = url?.takeIf { isMapOrigin(it.toUri()) }?.let { MapPage.restoringToolbarOff(it) }
             if (restored != null) {
                 view.stopLoading()
                 view.post { if (view === webView) view.loadUrl(restored) }

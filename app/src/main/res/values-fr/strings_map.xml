@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Masquer la prévision</string>
     <string name="forecast_scrub">Heure du radar</string>
     <string name="forecast_chart">Prévision de pluie</string>
-    <string name="map_details_mode">Mode détaillé</string>
-    <string name="map_details_mode_summary">Affiche le lecteur complet de la carte, avec la frise temporelle du radar, la légende des couleurs, l’archive et plus encore, à la place du panneau de prévision.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">M’alerter ici</string>
 

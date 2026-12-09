@@ -23,7 +23,7 @@ import com.google.gson.JsonSyntaxException
  * the page stores it in its own storage, so the page is the one record: the menu
  * asks it what is on when it opens, and the app keeps no copy. A copy pushed on
  * every load would undo a link's overlays, which the page holds for that load
- * only, and the page's own switches in details mode.
+ * only.
  */
 enum class MapOverlay(val setting: String) {
     STORMS("layerCells"),

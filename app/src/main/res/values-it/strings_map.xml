@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Nascondi la previsione</string>
     <string name="forecast_scrub">Ora del radar</string>
     <string name="forecast_chart">Previsione pioggia</string>
-    <string name="map_details_mode">Modalità dettagli</string>
-    <string name="map_details_mode_summary">Mostra il player completo della mappa, con la timeline del radar, la legenda dei colori, l’archivio e altro, al posto del pannello della previsione.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Avvisami qui</string>
 

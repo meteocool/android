@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Skjul nedbørvarselet</string>
     <string name="forecast_scrub">Radartid</string>
     <string name="forecast_chart">Nedbørvarsel</string>
-    <string name="map_details_mode">Detaljmodus</string>
-    <string name="map_details_mode_summary">Viser kartets fulle avspiller med radarens tidslinje, fargeforklaring, arkiv og mer i stedet for varselpanelet.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Varsle meg her</string>
 

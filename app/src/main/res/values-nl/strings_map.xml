@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Verwachting verbergen</string>
     <string name="forecast_scrub">Radartijd</string>
     <string name="forecast_chart">Regenverwachting</string>
-    <string name="map_details_mode">Detailmodus</string>
-    <string name="map_details_mode_summary">Toont de volledige speler van de kaart, met de tijdlijn van de radar, de kleurenlegenda, het archief en meer, in plaats van het verwachtingspaneel.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Waarschuw me hier</string>
 

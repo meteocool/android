@@ -82,17 +82,6 @@ class PrefsTest {
     }
 
     @Test
-    fun `details mode is off until it is switched on, and survives a restart`() {
-        val sp = FakeSharedPreferences()
-        assertFalse(Prefs(sp).mapDetailsMode)
-        Prefs(sp).mapDetailsMode = true
-        assertTrue(Prefs(sp).mapDetailsMode)
-        assertTrue(sp.getBoolean(Prefs.MAP_DETAILS_MODE, false))
-        Prefs(sp).mapDetailsMode = false
-        assertFalse(Prefs(sp).mapDetailsMode)
-    }
-
-    @Test
     fun `alerts seen until survives a restart`() {
         val sp = FakeSharedPreferences()
         Prefs(sp).alertsSeenUntil = 1_800_000_000_000L

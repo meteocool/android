@@ -81,14 +81,14 @@ object SharedLink {
      * JavaScript that opens [search] in the map without reloading it, as the
      * iOS app's MapLink.openScript: through `window.openLink` where core has
      * it, and otherwise the way the back button does, which core's urlState
-     * already follows. The address it leaves keeps the page's toolbar setting ([MapPage]):
-     * `toolbar=no` as the page was loaded with it, unless [detailsMode] has the page's player.
+     * already follows. The address it leaves keeps `toolbar=no` as the page
+     * was loaded with it ([MapPage]).
      */
-    fun openScript(search: String, detailsMode: Boolean = false): String = """
+    fun openScript(search: String): String = """
         (function (search) {
           if (typeof window.openLink === "function") { window.openLink(search); return; }
           window.history.pushState(window.history.state, "", search);
           window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
-        })(${gson.toJson(MapPage.forMode(search, detailsMode))});
+        })(${gson.toJson(MapPage.withoutToolbar(search))});
     """.trimIndent()
 }

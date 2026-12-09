@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Slėpti prognozę</string>
     <string name="forecast_scrub">Radaro laikas</string>
     <string name="forecast_chart">Lietaus prognozė</string>
-    <string name="map_details_mode">Išsamus režimas</string>
-    <string name="map_details_mode_summary">Vietoje prognozės skydelio rodo visą žemėlapio grotuvą su radaro laiko juosta, spalvų legenda, archyvu ir kitkuo.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Įspėti mane čia</string>
 

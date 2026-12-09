@@ -28,8 +28,6 @@
     <string name="forecast_collapse">Hide the forecast</string>
     <string name="forecast_scrub">Radar time</string>
     <string name="forecast_chart">Rain forecast</string>
-    <string name="map_details_mode">Details mode</string>
-    <string name="map_details_mode_summary">Shows the map\'s full player, with the radar timeline, colour legend, archive and more, instead of the forecast sheet.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Alert me here</string>
 

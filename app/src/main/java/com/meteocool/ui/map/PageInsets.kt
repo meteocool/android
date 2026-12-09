@@ -4,14 +4,14 @@ import java.util.Locale
 
 /**
  * Tells the page how much of its top and sides the status bar and the display
- * cutout cover, so its own top controls (the live pill in details mode) clear
- * them.
+ * cutout cover, so the controls it still draws at the top (its storm sheet,
+ * layer switcher and status sheet) clear them.
  *
  * The page places them with `--mc-safe-top`, `--mc-safe-left` and
  * `--mc-safe-right` (core's `:root`), which default to
  * `env(safe-area-inset-*)`. The Android WebView reports those as 0 even with
  * `viewport-fit=cover` and the real insets dispatched to it (checked on WebView
- * 133), so the pill sat under the status bar and the app's scrim. The app sets
+ * 133), so those controls sat under the status bar and the app's scrim. The app sets
  * the variables in a style element of its own instead, as the larger of the
  * WebView's own value and the app's: a WebView that does report the status bar
  * gets no second clearance. Not on the root's inline style: the page rewrites

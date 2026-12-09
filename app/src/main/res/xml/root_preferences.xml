@@ -85,14 +85,6 @@
                 app:key="map_zoom"
                 app:title="@string/auto_zoom_after_start" />
 
-        <!-- The map's toolbar has the same switch: both are Prefs.mapDetailsMode. -->
-        <SwitchPreferenceCompat
-                app:defaultValue="false"
-                app:iconSpaceReserved="false"
-                app:key="map_details_mode"
-                app:summary="@string/map_details_mode_summary"
-                app:title="@string/map_details_mode" />
-
         <!-- Pickers of their own (SettingsFragment); the values are Prefs.baseLayer and Prefs.radarColorMapping. -->
         <Preference
                 app:iconSpaceReserved="false"

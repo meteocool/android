@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Sakrij prognozu</string>
     <string name="forecast_scrub">Vrijeme radara</string>
     <string name="forecast_chart">Prognoza kiše</string>
-    <string name="map_details_mode">Detaljni način</string>
-    <string name="map_details_mode_summary">Umjesto ploče s prognozom prikazuje puni reproduktor karte s vremenskom crtom radara, legendom boja, arhivom i još mnogo toga.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Upozori me ovdje</string>
 

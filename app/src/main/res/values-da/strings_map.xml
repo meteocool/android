@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Skjul prognosen</string>
     <string name="forecast_scrub">Radartid</string>
     <string name="forecast_chart">Regnprognose</string>
-    <string name="map_details_mode">Detaljetilstand</string>
-    <string name="map_details_mode_summary">Viser kortets fulde afspiller med radarens tidslinje, farveforklaring, arkiv og mere i stedet for prognosepanelet.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Varsl mig her</string>
 

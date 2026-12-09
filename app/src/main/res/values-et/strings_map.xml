@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Peida prognoos</string>
     <string name="forecast_scrub">Radari aeg</string>
     <string name="forecast_chart">Vihmaprognoos</string>
-    <string name="map_details_mode">Üksikasjade režiim</string>
-    <string name="map_details_mode_summary">Näitab prognoosipaneeli asemel kaardi täielikku mängijat koos radari ajatelje, värvilegendi, arhiivi ja muuga.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Hoiata mind siin</string>
 

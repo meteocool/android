@@ -73,7 +73,7 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- What the map shows: layers, the alerts' mute and details mode. Settings and share are
+    <!-- What the map shows: layers and the alerts' mute. Settings and share are
          elsewhere (the Settings tab, the sheet). One surface. -->
     <FrameLayout
             android:id="@+id/controls"
@@ -106,13 +106,6 @@
                         style="@style/MapControl.Mute"
                         android:contentDescription="@string/mute_alerts"
                         app:srcCompat="@drawable/ic_feature_bell" />
-
-                <!-- Details mode: the page's own player instead of the forecast sheet. Selected while on. -->
-                <ImageButton
-                        android:id="@+id/detailsMode"
-                        style="@style/MapControl.Details"
-                        android:contentDescription="@string/map_details_mode"
-                        app:srcCompat="@drawable/ic_tune" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Dölj prognosen</string>
     <string name="forecast_scrub">Radartid</string>
     <string name="forecast_chart">Regnprognos</string>
-    <string name="map_details_mode">Detaljläge</string>
-    <string name="map_details_mode_summary">Visar kartans fullständiga spelare med radarns tidslinje, färgförklaring, arkiv och mer i stället för prognospanelen.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Varna mig här</string>
 

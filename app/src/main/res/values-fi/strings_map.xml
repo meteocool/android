@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Piilota ennuste</string>
     <string name="forecast_scrub">Tutkan aika</string>
     <string name="forecast_chart">Sade-ennuste</string>
-    <string name="map_details_mode">Lisätietotila</string>
-    <string name="map_details_mode_summary">Näyttää ennustepaneelin sijaan kartan täyden soittimen, jossa on tutkan aikajana, väriselite, arkisto ja muuta.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Hälytä minua täällä</string>
 

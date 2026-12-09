@@ -27,8 +27,6 @@
     <string name="forecast_collapse">Skrýt předpověď</string>
     <string name="forecast_scrub">Čas radaru</string>
     <string name="forecast_chart">Předpověď srážek</string>
-    <string name="map_details_mode">Režim podrobností</string>
-    <string name="map_details_mode_summary">Místo panelu s předpovědí ukáže plný přehrávač mapy s časovou osou radaru, barevnou legendou, archivem a dalšími funkcemi.</string>
     <string name="forecast_legend_dbz">%1$d dBZ</string>
     <string name="forecast_alert_me">Upozorňovat zde</string>
 

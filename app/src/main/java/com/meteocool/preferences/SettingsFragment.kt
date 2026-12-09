@@ -147,8 +147,6 @@ class SettingsFragment : TabPreferenceFragment() {
         // Permissions may have changed in system settings meanwhile.
         findPreference<SwitchPreferenceCompat>(Prefs.NOTIFICATION)?.isChecked = prefs.notification
         findPreference<SwitchPreferenceCompat>(Prefs.MAP_ZOOM)?.isChecked = prefs.mapZoom
-        // The map's toolbar switches it too.
-        findPreference<SwitchPreferenceCompat>(Prefs.MAP_DETAILS_MODE)?.isChecked = prefs.mapDetailsMode
         updateNotificationsFooter()
         updateMuteSummary()
     }
