@@ -10,6 +10,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.meteocool.R
 import com.meteocool.app.app
+import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.notifications.AlertMute
 import com.meteocool.notifications.Notifications
 import com.meteocool.permissions.PermUtils
@@ -24,8 +25,8 @@ object AlertNotification {
     const val INSTANCE = "com.meteocool.alert_instance"
 
     @SuppressLint("MissingPermission") // areNotificationsEnabled() covers POST_NOTIFICATIONS
-    fun show(context: Context, title: String?, body: String?, instance: String) {
-        if (!PermUtils.areNotificationsEnabled(context)) return
+    fun show(context: Context, title: String?, body: String?, instance: String, deliveryId: String? = null, sentAt: Long = 0): Boolean {
+        if (!PermUtils.areNotificationsEnabled(context)) return false
         val intent = Intent(context, MeteocoolActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(Notifications.EXTRA_FROM_NOTIFICATION, true)
@@ -37,16 +38,24 @@ object AlertNotification {
             .setColor(ContextCompat.getColor(context, R.color.turquoise_cloud_0))
             .setContentTitle(title)
             .setContentText(body)
-            .addExtras(Bundle().apply { putString(INSTANCE, instance) })
+            .addExtras(Bundle().apply { putString(INSTANCE, instance); putString(Notifications.DELIVERY_ID, deliveryId) })
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(pending)
             .build()
+        var shown = false
         Notifications.withAlertLock {
             val prefs = context.app.prefs
             if (!prefs.notification || AlertMute.active(prefs) != null || !PermUtils.areNotificationsEnabled(context)) return@withAlertLock
+            val received = context.getSharedPreferences("received-alerts-${MeteocoolEnvironment.current.key}", Context.MODE_PRIVATE)
+            if (sentAt > 0 && sentAt < received.getLong("sent-at", 0)) return@withAlertLock
+            if (deliveryId != null && received.getString(Notifications.DELIVERY_ID, null) == deliveryId) return@withAlertLock
             NotificationManagerCompat.from(context).notify(ALERT_ID, notification)
+            received.edit().putString(Notifications.DELIVERY_ID, deliveryId)
+                .putLong("sent-at", sentAt).apply()
+            shown = true
         }
+        return shown
     }
 }
