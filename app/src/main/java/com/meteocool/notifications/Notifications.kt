@@ -18,6 +18,7 @@ object Notifications {
 
     /** FCM puts this on the launch intent of a notification it displayed. */
     const val EXTRA_FCM_MESSAGE_ID = "google.message_id"
+    const val DELIVERY_ID = "delivery_id"
 
     /** Keep preview checks and updates together with alert replacement and clearing. */
     @Synchronized
@@ -39,6 +40,16 @@ object Notifications {
         manager.activeNotifications.forEach { item ->
             if (item.notification.flags and android.app.Notification.FLAG_FOREGROUND_SERVICE == 0) manager.cancel(item.tag, item.id)
         }
+    }
+
+    @Synchronized
+    fun clearDelivery(context: Context, deliveryId: String?) {
+        AlertHistory.captureDelivered(context)
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        manager.activeNotifications.filter {
+            it.notification.flags and android.app.Notification.FLAG_FOREGROUND_SERVICE == 0 &&
+                it.notification.extras.getString(DELIVERY_ID) == deliveryId
+        }.forEach { manager.cancel(it.tag, it.id) }
     }
 
     /** Whether [intent] was opened by tapping an alert. */
