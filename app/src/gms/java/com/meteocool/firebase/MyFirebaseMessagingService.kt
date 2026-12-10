@@ -27,7 +27,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
         if (message.data["clear_all"] == "true") {
-            Notifications.clearAll(this)
+            Notifications.clearDelivery(this, message.data[Notifications.DELIVERY_ID])
             app.registration.acknowledge("push")
             return
         }
@@ -44,8 +44,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
         val instance = java.util.UUID.randomUUID().toString()
-        AlertNotification.show(this, title, body, instance)
-        AlertPreviewWorker.enqueue(this, message.data, instance)
+        if (AlertNotification.show(this, title, body, instance, message.data[Notifications.DELIVERY_ID], message.sentTime)) {
+            AlertPreviewWorker.enqueue(this, message.data, instance)
+        }
     }
 
     /** One of the app's screens is in front, not merely visible behind something. */
