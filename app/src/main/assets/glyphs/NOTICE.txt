@@ -1,0 +1,6 @@
+The glyph ranges in this folder are Noto Sans Regular and Noto Sans Medium,
+rendered as MapLibre signed-distance-field PBFs by Protomaps
+(https://github.com/protomaps/basemaps-assets).
+
+Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org/open-font-license-official-text/

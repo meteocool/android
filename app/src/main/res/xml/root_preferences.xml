@@ -98,6 +98,13 @@
                 app:persistent="false"
                 app:title="@string/radar_color_map" />
 
+        <SwitchPreferenceCompat
+                app:defaultValue="false"
+                app:iconSpaceReserved="false"
+                app:key="native_map"
+                app:summary="@string/native_map_summary"
+                app:title="@string/native_map_title" />
+
         <Preference
                 app:iconSpaceReserved="false"
                 app:layout="@layout/preference_footer"
