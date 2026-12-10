@@ -101,6 +101,10 @@ dependencies {
     // JSON
     implementation 'com.google.code.gson:gson:2.13.2'
 
+    // The experimental native map (Settings > Native map): MapLibre Native and its data layer.
+    implementation project(':shared')
+    implementation 'org.maplibre.gl:android-sdk:13.8.0'
+
     // Logging
     implementation 'com.jakewharton.timber:timber:5.0.1'
 

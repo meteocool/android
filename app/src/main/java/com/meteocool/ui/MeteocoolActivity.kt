@@ -2,6 +2,7 @@ package com.meteocool.ui
 
 import android.app.Dialog
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -23,9 +24,11 @@ import com.meteocool.location.LocationPermissionWarning
 import com.meteocool.notifications.AlertFeed
 import com.meteocool.notifications.AlertHistory
 import com.meteocool.notifications.Notifications
+import com.meteocool.preferences.Prefs
 import com.meteocool.preferences.SettingsTabFragment
 import com.meteocool.ui.alerts.AlertsFragment
 import com.meteocool.ui.map.MapViewModel
+import com.meteocool.ui.map.nativemap.NativeMapFragment
 import com.meteocool.ui.map.SharedLink
 import com.meteocool.ui.map.WebFragment
 import com.meteocool.ui.onboarding.OnboardingActivity
@@ -80,7 +83,14 @@ class MeteocoolActivity : AppCompatActivity() {
             showTab(it.itemId)
             true
         }
-        binding.bottomNav.setOnItemReselectedListener { if (it.itemId == R.id.tab_map) mapFragment()?.reselected() }
+        binding.bottomNav.setOnItemReselectedListener {
+            if (it.itemId != R.id.tab_map) return@setOnItemReselectedListener
+            when (val map = mapFragment()) {
+                is WebFragment -> map.reselected()
+                is NativeMapFragment -> map.reselected()
+            }
+        }
+        app.prefs.sp.registerOnSharedPreferenceChangeListener(mapSwitch)
         lifecycleScope.launch {
             // Collected again on every start, so the badge is current on resume too.
             // And when the Alerts tab has moved the seen mark on, which it does after the tab switch that shows it.
@@ -94,7 +104,7 @@ class MeteocoolActivity : AppCompatActivity() {
                 when {
                     selectedTab == R.id.tab_settings && settingsTab()?.goBack() == true -> Unit
                     selectedTab != R.id.tab_map -> selectTab(R.id.tab_map)
-                    mapFragment()?.goBack() == true -> Unit
+                    mapGoBack() -> Unit
                     else -> {
                         isEnabled = false
                         onBackPressedDispatcher.onBackPressed()
@@ -168,7 +178,32 @@ class MeteocoolActivity : AppCompatActivity() {
         else -> TAG_MAP
     }
 
-    private fun mapFragment(): WebFragment? = supportFragmentManager.findFragmentByTag(TAG_MAP) as? WebFragment
+    private fun mapFragment(): Fragment? = supportFragmentManager.findFragmentByTag(TAG_MAP)
+
+    private fun mapGoBack(): Boolean = when (val map = mapFragment()) {
+        is WebFragment -> map.goBack()
+        is NativeMapFragment -> map.goBack()
+        else -> false
+    }
+
+    /**
+     * Switching the experimental native map drops the map tab's fragment; the next time the map is
+     * shown it is added again as the kind the switch now asks for. Switched from Settings, so the
+     * map is hidden and nothing is lost but its place.
+     */
+    private val mapSwitch = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key != Prefs.NATIVE_MAP) return@OnSharedPreferenceChangeListener
+        val map = mapFragment() ?: return@OnSharedPreferenceChangeListener
+        val wanted = app.prefs.nativeMap
+        if ((map is NativeMapFragment) == wanted) return@OnSharedPreferenceChangeListener
+        supportFragmentManager.commitNow { remove(map) }
+        if (selectedTab == R.id.tab_map) showTab(R.id.tab_map)
+    }
+
+    override fun onDestroy() {
+        if (::binding.isInitialized) app.prefs.sp.unregisterOnSharedPreferenceChangeListener(mapSwitch)
+        super.onDestroy()
+    }
 
     private fun settingsTab(): SettingsTabFragment? = supportFragmentManager.findFragmentByTag(TAG_SETTINGS) as? SettingsTabFragment
 
@@ -209,7 +244,7 @@ class MeteocoolActivity : AppCompatActivity() {
     private fun newTab(tab: Int): Fragment = when (tab) {
         R.id.tab_alerts -> AlertsFragment()
         R.id.tab_settings -> SettingsTabFragment()
-        else -> WebFragment()
+        else -> if (app.prefs.nativeMap) NativeMapFragment() else WebFragment()
     }
 
     /** Selects [tab] through the bar, which moves its indicator; the tab already selected stays as it is. */

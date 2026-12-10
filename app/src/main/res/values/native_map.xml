@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The experimental native map. A prototype behind a switch, in English only:
+  these get translated once the map is more than an experiment.
+-->
+<resources>
+    <string name="native_map_title" translatable="false">Native map (experimental)</string>
+    <string name="native_map_summary" translatable="false">Draws the map on the phone with MapLibre instead of the web page. Radar, lightning, storms and rain motion only.</string>
+    <string name="native_map_attribution_title" translatable="false">Map data</string>
+    <string name="native_map_attribution" translatable="false">Base map © OpenStreetMap contributors (ODbL), tiles by meteocool.\nRadar: Deutscher Wetterdienst and the national weather services, merged by meteocool.\nLightning: Blitzortung.org (CC BY-SA 4.0).\nStorm tracking and rain motion: meteocool.</string>
+    <string name="native_map_data_sources" translatable="false">Data sources</string>
+    <string name="native_map_not_yet" translatable="false">Not on the native map yet</string>
+</resources>

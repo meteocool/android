@@ -24,6 +24,8 @@ class Prefs(val sp: SharedPreferences, private val clock: () -> Long = System::c
         const val MAP_ZOOM = "map_zoom"
         const val BASE_LAYER = "base_layer"
         const val RADAR_COLOR_MAPPING = "radar_color_mapping"
+        const val NATIVE_MAP = "native_map"
+        private const val NATIVE_OVERLAY_PREFIX = "native_overlay_"
         const val ENVIRONMENT = "environment"
         const val REGISTRATION_ORIGIN = "registration_origin"
         const val REGISTRATION_FINGERPRINT = "registration_fingerprint"
@@ -105,6 +107,20 @@ class Prefs(val sp: SharedPreferences, private val clock: () -> Long = System::c
     var radarColorMapping: String
         get() = sp.getString(RADAR_COLOR_MAPPING, null)?.takeIf { it in COLOR_MAPPINGS } ?: "classic"
         set(value) = sp.edit { putString(RADAR_COLOR_MAPPING, value) }
+
+    /** Whether the map tab draws the experimental native MapLibre map instead of the web page. */
+    var nativeMap: Boolean
+        get() = sp.getBoolean(NATIVE_MAP, false)
+        set(value) = sp.edit { putBoolean(NATIVE_MAP, value) }
+
+    /**
+     * Whether the native map draws an overlay, by the page's own setting name
+     * (`layerLightning`, ...). The page keeps its switches in its own storage,
+     * so the native map keeps its own here.
+     */
+    fun nativeOverlay(setting: String, default: Boolean): Boolean = sp.getBoolean(NATIVE_OVERLAY_PREFIX + setting, default)
+
+    fun setNativeOverlay(setting: String, on: Boolean) = sp.edit { putBoolean(NATIVE_OVERLAY_PREFIX + setting, on) }
 
     /** The deployment chosen under Mode; read it through MeteocoolEnvironment.current. */
     var environment: String?
