@@ -66,4 +66,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Per aggiornare la posizione attuale quando meteocool è chiuso, scegli Posizione → Consenti sempre nelle impostazioni Android dell’app. Non occorre attivare gli avvisi pioggia.</string>
+    <string name="widget_radar_description">Il radar della pioggia intorno a un luogo e la prossima pioggia.</string>
+    <string name="widget_forecast_description">Quanta pioggia è attesa in un luogo: un grafico sotto la mappa radar.</string>
+    <string name="widget_clock_description">La pioggia della prossima ora o delle prossime due in un luogo, su un quadrante.</string>
+    <string name="widget_places_description">La previsione della pioggia per un massimo di sei luoghi, uno sotto l’altro.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Pioggia dalle 14:20</string>
+    <string name="widget_preview_rain_until">Pioggia fino alle 14:50</string>
+    <string name="widget_preview_dry">Nessuna pioggia prevista fino alle 16:00</string>
 </resources>

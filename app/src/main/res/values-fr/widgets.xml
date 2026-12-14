@@ -66,4 +66,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Pour actualiser votre position quand meteocool est fermé, choisissez Position → Toujours autoriser dans les paramètres Android de l’application. Les alertes pluie ne sont pas nécessaires.</string>
+    <string name="widget_radar_description">Le radar de pluie autour d’un lieu et la prochaine pluie.</string>
+    <string name="widget_forecast_description">La pluie attendue en un lieu, en graphique sous une carte radar.</string>
+    <string name="widget_clock_description">La pluie de la prochaine heure ou des deux prochaines en un lieu, sur un cadran.</string>
+    <string name="widget_places_description">La prévision de pluie pour six lieux au plus, les uns sous les autres.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Pluie à partir de 14:20</string>
+    <string name="widget_preview_rain_until">Pluie jusqu’à 14:50</string>
+    <string name="widget_preview_dry">Pas de pluie prévue jusqu’à 16:00</string>
 </resources>

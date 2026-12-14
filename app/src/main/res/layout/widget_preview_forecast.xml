@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the widget chooser shows from Android 12 on: the widget with a sample forecast. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="10dp" android:background="#182330">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingTop="6dp" android:paddingBottom="8dp" android:text="@string/widget_forecast" android:textColor="#FFFFFF" android:textSize="14sp"
+        android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+    <ImageView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:scaleType="centerCrop" android:src="@drawable/widget_preview_map" android:importantForAccessibility="no" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp"
+        android:text="@string/widget_preview_jihlava" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"
+        android:maxLines="1" android:ellipsize="end" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/widget_preview_rain_from" android:textColor="#E0E5EC" android:textSize="12sp"
+        android:maxLines="1" android:ellipsize="end" />
+    <ImageView android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="4dp"
+        android:scaleType="fitXY" android:src="@drawable/widget_preview_chart" android:importantForAccessibility="no" />
+</LinearLayout>

@@ -66,4 +66,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Vælg Placering → Tillad hele tiden i Androids appindstillinger for at opdatere din aktuelle placering, mens meteocool er lukket. Regnvarsler behøver ikke være slået til.</string>
+    <string name="widget_radar_description">Regnradaren omkring ét sted og den næste regn der.</string>
+    <string name="widget_forecast_description">Hvor meget regn der ventes ét sted, som graf under et radarkort.</string>
+    <string name="widget_clock_description">Regnen ét sted den næste time eller to, på en urskive.</string>
+    <string name="widget_places_description">Regnprognosen for op til seks steder, det ene under det andet.</string>
+    <string name="widget_preview_now">14.00</string>
+    <string name="widget_preview_rain_from">Regn fra 14.20</string>
+    <string name="widget_preview_rain_until">Regn til 14.50</string>
+    <string name="widget_preview_dry">Ingen regn ventet frem til 16.00</string>
 </resources>

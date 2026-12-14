@@ -66,4 +66,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Für Standortaktualisierungen bei geschlossener App wähle in den Android-App-Einstellungen Standort → Immer zulassen. Regenwarnungen müssen dafür nicht aktiviert sein.</string>
+    <string name="widget_radar_description">Das Regenradar um einen Ort und der nächste Regen dort.</string>
+    <string name="widget_forecast_description">Wie viel Regen an einem Ort zu erwarten ist, als Diagramm unter einer Radarkarte.</string>
+    <string name="widget_clock_description">Der Regen der nächsten ein bis zwei Stunden an einem Ort, auf einem Zifferblatt.</string>
+    <string name="widget_places_description">Die Regenvorhersage für bis zu sechs Orte untereinander.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Regen ab 14:20</string>
+    <string name="widget_preview_rain_until">Regen bis 14:50</string>
+    <string name="widget_preview_dry">Kein Regen bis 16:00 erwartet</string>
 </resources>

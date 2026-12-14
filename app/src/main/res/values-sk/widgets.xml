@@ -66,4 +66,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Ak chceš aktuálnu polohu aktualizovať aj pri zatvorenom meteocool, zvoľ v nastaveniach aplikácie v Androide Poloha → Povoliť vždy. Upozornenia na dážď nemusia byť zapnuté.</string>
+    <string name="widget_radar_description">Zrážkový radar v okolí jedného miesta a najbližší dážď.</string>
+    <string name="widget_forecast_description">Koľko dažďa čakať na jednom mieste: graf pod radarovou mapou.</string>
+    <string name="widget_clock_description">Dážď na jednom mieste v najbližšej hodine alebo dvoch, na ciferníku.</string>
+    <string name="widget_places_description">Predpoveď dažďa až pre šesť miest pod sebou.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Dážď od 14:20</string>
+    <string name="widget_preview_rain_until">Dážď do 14:50</string>
+    <string name="widget_preview_dry">Do 16:00 sa dážď neočakáva</string>
 </resources>

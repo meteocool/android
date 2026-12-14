@@ -66,4 +66,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Päivitä sijainti myös meteocoolin ollessa suljettuna valitsemalla Androidin sovellusasetuksista Sijainti → Salli aina. Sadehälytysten ei tarvitse olla käytössä.</string>
+    <string name="widget_radar_description">Sadetutka yhden paikan ympärillä ja seuraava sade siellä.</string>
+    <string name="widget_forecast_description">Kuinka paljon sadetta on odotettavissa yhdessä paikassa: kaavio tutkakartan alla.</string>
+    <string name="widget_clock_description">Seuraavan tunnin tai kahden sade yhdessä paikassa kellotaululla.</string>
+    <string name="widget_places_description">Sade-ennuste enintään kuudelle paikalle allekkain.</string>
+    <string name="widget_preview_now">14.00</string>
+    <string name="widget_preview_rain_from">Sadetta alkaen klo 14.20</string>
+    <string name="widget_preview_rain_until">Sadetta klo 14.50 asti</string>
+    <string name="widget_preview_dry">Sadetta ei odoteta klo 16.00 asti</string>
 </resources>

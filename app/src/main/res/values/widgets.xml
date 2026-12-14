@@ -66,4 +66,17 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">For current-location updates while meteocool is closed, choose Location → Allow all the time in Android app settings. Rain alerts do not need to be enabled.</string>
+    <string name="widget_radar_description">The rain radar around one place, with the next rain there.</string>
+    <string name="widget_forecast_description">How much rain to expect at one place, as a chart under a radar map.</string>
+    <string name="widget_clock_description">The next hour or two of rain at one place, around a dial.</string>
+    <string name="widget_places_description">The rain forecast for up to six places, one below the other.</string>
+    <!-- Sample content for the widget chooser; the times are a made-up afternoon. -->
+    <string name="widget_preview_berlin" translatable="false">Berlin</string>
+    <string name="widget_preview_jihlava" translatable="false">Jihlava</string>
+    <string name="widget_preview_hamburg" translatable="false">Hamburg</string>
+    <string name="widget_preview_oslo" translatable="false">Oslo</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Rain from 14:20</string>
+    <string name="widget_preview_rain_until">Rain until 14:50</string>
+    <string name="widget_preview_dry">No rain expected through 16:00</string>
 </resources>
