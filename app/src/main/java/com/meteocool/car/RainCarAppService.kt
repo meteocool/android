@@ -39,6 +39,20 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+/**
+ * The Android Auto rain screen. It is switched off: the manifest does not
+ * declare it, so no car finds it. Its code stays. To bring it back, declare
+ * in the manifest
+ * - this service, exported, with foregroundServiceType "location" and an
+ *   intent filter for androidx.car.app.CarAppService in the category
+ *   androidx.car.app.category.WEATHER;
+ * - the meta-data com.google.android.gms.car.application
+ *   (@xml/automotive_app_desc) and androidx.car.app.minCarApiLevel (6);
+ * - the permissions FOREGROUND_SERVICE and FOREGROUND_SERVICE_LOCATION.
+ *
+ * Every refresh, once a minute, blanks the forecast to "Loading…" until the
+ * new one arrives. Fix that first.
+ */
 class RainCarAppService : CarAppService() {
     private var foreground = false
     @SuppressLint("PrivateResource") // Android's CarAppService guide specifies this maintained host allowlist.
