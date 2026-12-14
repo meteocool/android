@@ -49,13 +49,7 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
         views.setOnClickPendingIntent(R.id.widget_refresh, PendingIntent.getBroadcast(context, id,
             Intent(RainWidgetProvider.REFRESH).setComponent(info.provider)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id), immutable))
-        val title = context.getString(when (kind) {
-            WidgetKind.RADAR -> R.string.widget_radar
-            WidgetKind.FORECAST -> R.string.widget_forecast
-            WidgetKind.CLOCK -> R.string.widget_clock
-            WidgetKind.PLACES -> R.string.widget_places
-        })
-        views.setTextViewText(R.id.widget_title, title)
+        views.setTextViewText(R.id.widget_title, context.getString(kind.title))
         views.removeAllViews(R.id.widget_rows)
         if (config == null) {
             views.setTextViewText(R.id.widget_updated, context.getString(R.string.widget_configure))

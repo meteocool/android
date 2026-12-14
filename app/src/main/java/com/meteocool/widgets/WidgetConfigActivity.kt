@@ -6,24 +6,26 @@ import android.location.Geocoder
 import android.location.Address
 import android.os.Build
 import android.os.Bundle
-import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.CheckBox
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.Spinner
-import android.widget.TextView
+import android.view.inputmethod.EditorInfo
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.ArrayRes
 import androidx.annotation.RequiresApi
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.R
 import com.meteocool.app.app
+import com.meteocool.databinding.ActivityWidgetConfigBinding
+import com.meteocool.databinding.ItemWidgetOptionBinding
+import com.meteocool.databinding.ItemWidgetPlaceBinding
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.permissions.PermUtils
 import com.meteocool.preferences.Prefs
@@ -36,102 +38,183 @@ import kotlin.coroutines.resume
 import java.io.IOException
 import java.util.Locale
 
+/**
+ * A widget's setup, which the launcher opens when one is added and the gear on
+ * the widget opens later. It looks and works like Settings; nothing applies
+ * until Save, as closing it has to leave a new widget unadded.
+ */
 class WidgetConfigActivity : AppCompatActivity() {
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
     private lateinit var kind: WidgetKind
-    private lateinit var form: LinearLayout
-    private lateinit var placeList: LinearLayout
-    private lateinit var saveButton: Button
+    private lateinit var config: WidgetConfig
+    private lateinit var binding: ActivityWidgetConfigBinding
     private var saveAfterPermission = false
-    private val places = mutableListOf<WidgetPlace>()
     private val permission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (saveAfterPermission) { saveAfterPermission = false; saveWidget() } else refreshLocation()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setResult(RESULT_CANCELED)
         widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
         val provider = AppWidgetManager.getInstance(this).getAppWidgetInfo(widgetId)?.provider
         kind = RainWidgetProvider.kind(provider?.className) ?: run { finish(); return }
-        val config = WidgetConfig.decode(savedInstanceState?.getString("config")) ?: WidgetStore.load(this, widgetId)
+        config = WidgetConfig.decode(savedInstanceState?.getString("config")) ?: WidgetStore.load(this, widgetId)
             ?: WidgetConfig(range = if (kind == WidgetKind.PLACES) WidgetRange.HOUR else WidgetRange.TWO_HOURS)
-        places.addAll(config.places)
-        form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(24, 16, 24, 24) }
-        val scroll = ScrollView(this).apply { addView(form) }
-        ViewCompat.setOnApplyWindowInsetsListener(scroll) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+
+        binding = ActivityWidgetConfigBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or
+                WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
             view.updatePadding(left = bars.left, top = bars.top, right = bars.right, bottom = bars.bottom)
             insets
         }
-        setContentView(scroll)
-        label(getString(R.string.widget_configure), 24f)
-        label(getString(R.string.widget_location_help), 14f)
-        placeList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        form.addView(placeList)
-        showPlaces()
-        button(R.string.widget_current_location) {
-            addPlace(WidgetPlace("current"))
-            if (!PermUtils.isLocationPermissionGranted(this)) permission.launch(PermUtils.LOCATION_PERMISSIONS)
-            else refreshLocation()
-        }
-        if (!PermUtils.isBackgroundLocationPermissionGranted(this)) {
-            label(getString(R.string.widget_background_location_help), 14f)
-            button(R.string.location_access) { startActivity(PermUtils.appSettingsIntent(this)) }
-        }
-        val query = EditText(this).apply {
-            hint = getString(R.string.widget_search_hint)
-            inputType = android.text.InputType.TYPE_CLASS_TEXT
-            maxLines = 1
-            setSingleLine(true)
-        }
-        form.addView(query)
-        val search = button(R.string.widget_search) {}
-        search.setOnClickListener {
-            val text = query.text.toString().trim()
-            if (text.isEmpty()) { query.error = getString(R.string.widget_search_hint); return@setOnClickListener }
-            search.isEnabled = false
-            lifecycleScope.launch {
-                val results = searchPlaces(text)
-                search.isEnabled = true
-                if (results.isNullOrEmpty()) {
-                    MaterialAlertDialogBuilder(this@WidgetConfigActivity)
-                        .setMessage(if (results == null) R.string.widget_search_failed else R.string.widget_search_empty)
-                        .setPositiveButton(android.R.string.ok, null).show()
-                } else {
-                    MaterialAlertDialogBuilder(this@WidgetConfigActivity).setTitle(R.string.widget_choose_place)
-                        .setItems(results.map { it.name }.toTypedArray()) { _, index -> addPlace(results[index]) }.show()
-                }
-            }
-        }
-        val range = if (kind == WidgetKind.FORECAST || kind == WidgetKind.PLACES)
-            choices(R.string.widget_range, R.array.widget_ranges, config.range.ordinal) else null
-        val zoom = if (kind == WidgetKind.RADAR) choices(R.string.widget_area, R.array.widget_areas, WidgetConfig.zooms.indexOf(config.zoom)) else null
-        val overlay = if (kind == WidgetKind.RADAR) choices(R.string.widget_overlay, R.array.widget_overlays, config.overlay) else null
-        val span = if (kind == WidgetKind.CLOCK) choices(R.string.widget_dial, R.array.widget_dials, config.dialHours - 1) else null
-        val intensity = choices(R.string.widget_intensity, R.array.widget_intensities, Prefs.INTENSITIES.indexOf(config.threshold) + 1)
-        val map = CheckBox(this).apply { setText(R.string.widget_show_map); isChecked = config.showMap }
-        if (kind == WidgetKind.FORECAST) form.addView(map)
-        collectConfig = {
-            WidgetConfig(places.toList(), range?.selectedItemPosition?.let { WidgetRange.entries[it] } ?: config.range,
-                zoom?.selectedItemPosition?.let { WidgetConfig.zooms[it] } ?: config.zoom,
-                overlay?.selectedItemPosition ?: config.overlay, Prefs.INTENSITIES.getOrNull(intensity.selectedItemPosition - 1),
-                map.isChecked, (span?.selectedItemPosition ?: (config.dialHours - 1)) + 1)
-        }
-        saveButton = button(R.string.widget_save) {
-            if (places.isEmpty()) addPlace(WidgetPlace("current"))
-            if (places.any { it.current } && !PermUtils.isLocationPermissionGranted(this)) {
+        binding.toolbar.setTitle(kind.title)
+        binding.toolbar.setNavigationOnClickListener { finish() }
+        setUpPlaces()
+        setUpOptions()
+        binding.save.setOnClickListener {
+            if (config.places.isEmpty()) addPlace(WidgetPlace("current"))
+            if (config.places.any { it.current } && !PermUtils.isLocationPermissionGranted(this)) {
                 saveAfterPermission = true
                 permission.launch(PermUtils.LOCATION_PERMISSIONS)
             } else saveWidget()
         }
     }
 
-    private var collectConfig: () -> WidgetConfig = { WidgetConfig() }
+    override fun onResume() {
+        super.onResume()
+        // Location access may have changed in the system settings meanwhile.
+        if (::binding.isInitialized) showPlaces()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString("config", WidgetConfig.encode(collectConfig()))
+        if (::config.isInitialized) outState.putString("config", WidgetConfig.encode(config))
         super.onSaveInstanceState(outState)
     }
+
+    /* ---- places --------------------------------------------------------- */
+
+    private fun setUpPlaces() {
+        binding.currentLocation.setOnClickListener {
+            addPlace(WidgetPlace("current"))
+            if (!PermUtils.isLocationPermissionGranted(this)) permission.launch(PermUtils.LOCATION_PERMISSIONS)
+            else refreshLocation()
+        }
+        binding.locationAccess.setOnClickListener { startActivity(PermUtils.appSettingsIntent(this)) }
+        binding.query.setOnEditorActionListener { _, action, _ ->
+            if (action == EditorInfo.IME_ACTION_SEARCH) search()
+            action == EditorInfo.IME_ACTION_SEARCH
+        }
+        binding.query.doAfterTextChanged { binding.search.error = null }
+        binding.search.setStartIconOnClickListener { search() }
+        showPlaces()
+    }
+
+    private fun search() {
+        val text = binding.query.text.toString().trim()
+        if (text.isEmpty() || binding.progress.isVisible) return
+        WindowInsetsCompat.Type.ime().let { ViewCompat.getWindowInsetsController(binding.query)?.hide(it) }
+        binding.progress.isVisible = true
+        lifecycleScope.launch {
+            val results = searchPlaces(text)
+            binding.progress.isInvisible = true
+            if (results.isNullOrEmpty()) {
+                binding.search.error = getString(if (results == null) R.string.widget_search_failed else R.string.widget_search_empty)
+            } else {
+                MaterialAlertDialogBuilder(this@WidgetConfigActivity).setTitle(R.string.widget_choose_place)
+                    .setItems(results.map { it.name }.toTypedArray()) { _, index ->
+                        binding.query.text = null
+                        binding.query.clearFocus()
+                        addPlace(results[index])
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+    }
+
+    private fun addPlace(place: WidgetPlace) {
+        val places = config.places
+        config = config.copy(places = when {
+            kind != WidgetKind.PLACES -> listOf(place)
+            place in places || places.size >= WidgetConfig.MAX_PLACES -> places
+            else -> places + place
+        })
+        showPlaces()
+    }
+
+    private fun showPlaces() {
+        val places = config.places
+        binding.places.removeAllViews()
+        places.forEach { place ->
+            val row = ItemWidgetPlaceBinding.inflate(layoutInflater, binding.places, true)
+            val name = if (place.current) getString(R.string.widget_current_location) else place.name
+            row.icon.setImageResource(if (place.current) R.drawable.ic_location_active else R.drawable.ic_place)
+            row.name.text = name
+            // The other widgets always show one place: picking another replaces it.
+            row.remove.isVisible = kind == WidgetKind.PLACES
+            row.remove.contentDescription = getString(R.string.widget_remove) + ": " + name
+            row.remove.setOnClickListener {
+                config = config.copy(places = config.places - place)
+                showPlaces()
+            }
+        }
+        val room = kind != WidgetKind.PLACES || places.size < WidgetConfig.MAX_PLACES
+        binding.search.isEnabled = room
+        val current = places.any { it.current }
+        binding.currentLocation.isVisible = room && !current
+        binding.backgroundLocation.isVisible = current && !PermUtils.isBackgroundLocationPermissionGranted(this)
+    }
+
+    /* ---- options -------------------------------------------------------- */
+
+    private fun setUpOptions() {
+        if (kind == WidgetKind.FORECAST || kind == WidgetKind.PLACES) {
+            option(R.string.widget_range, R.array.widget_ranges, { range.ordinal }) { copy(range = WidgetRange.entries[it]) }
+        }
+        if (kind == WidgetKind.RADAR) {
+            option(R.string.widget_area, R.array.widget_areas, { WidgetConfig.zooms.indexOf(zoom) }) { copy(zoom = WidgetConfig.zooms[it]) }
+            option(R.string.widget_overlay, R.array.widget_overlays, { overlay }) { copy(overlay = it) }
+        }
+        if (kind == WidgetKind.CLOCK) {
+            option(R.string.widget_dial, R.array.widget_dials, { dialHours - 1 }) { copy(dialHours = it + 1) }
+        }
+        // The first entry, "as in the app", is no threshold of the widget's own.
+        option(R.string.widget_intensity, R.array.widget_intensities, { Prefs.INTENSITIES.indexOf(threshold) + 1 }) {
+            copy(threshold = Prefs.INTENSITIES.getOrNull(it - 1))
+        }
+        binding.showMap.isVisible = kind == WidgetKind.FORECAST
+        binding.showMap.isChecked = config.showMap
+        binding.showMap.setOnCheckedChangeListener { _, checked -> config = config.copy(showMap = checked) }
+    }
+
+    /** A row with what is picked under its [title]; a tap opens the [entries], and a pick there closes them. */
+    private fun option(
+        @StringRes title: Int,
+        @ArrayRes entries: Int,
+        selected: WidgetConfig.() -> Int,
+        pick: WidgetConfig.(Int) -> WidgetConfig,
+    ) {
+        val names = resources.getStringArray(entries)
+        val row = ItemWidgetOptionBinding.inflate(layoutInflater, binding.options, true)
+        row.title.setText(title)
+        row.value.text = names[config.selected().coerceAtLeast(0)]
+        row.root.setOnClickListener {
+            MaterialAlertDialogBuilder(this).setTitle(title)
+                .setSingleChoiceItems(names, config.selected()) { dialog, index ->
+                    config = config.pick(index)
+                    row.value.text = names[index]
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+    }
+
+    /* ---- saving --------------------------------------------------------- */
 
     private fun refreshLocation() {
         lifecycleScope.launch {
@@ -140,56 +223,20 @@ class WidgetConfigActivity : AppCompatActivity() {
     }
 
     private fun saveWidget() {
-        saveButton.isEnabled = false
+        binding.save.isEnabled = false
+        binding.progress.isVisible = true
         lifecycleScope.launch {
-            if (places.any { it.current } && PermUtils.isLocationPermissionGranted(this@WidgetConfigActivity) &&
+            if (config.places.any { it.current } && PermUtils.isLocationPermissionGranted(this@WidgetConfigActivity) &&
                 app.prefs.lastLocation(300_000) == null) {
                 withTimeoutOrNull(15_000) { LocationProviders.currentLocation(this@WidgetConfigActivity) }
                     ?.let { app.prefs.saveLastLocation(it) }
             }
-            WidgetStore.save(this@WidgetConfigActivity, widgetId, collectConfig())
+            WidgetStore.save(this@WidgetConfigActivity, widgetId, config)
             RainWidgetProvider.schedule(this@WidgetConfigActivity, delayFirst = true)
             RainWidgetProvider.refresh(this@WidgetConfigActivity, widgetId, requireNetwork = false)
             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
             finish()
         }
-    }
-
-    private fun addPlace(place: WidgetPlace) {
-        if (kind != WidgetKind.PLACES) places.clear()
-        if (place !in places && places.size < 6) places.add(place)
-        showPlaces()
-    }
-
-    private fun showPlaces() {
-        placeList.removeAllViews()
-        places.forEach { place ->
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            row.addView(TextView(this).apply { text = if (place.current) getString(R.string.widget_current_location) else place.name },
-                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            row.addView(Button(this).apply {
-                setText(R.string.widget_remove)
-                setOnClickListener { places.remove(place); showPlaces() }
-            })
-            placeList.addView(row)
-        }
-    }
-
-    private fun label(text: String, size: Float = 16f) {
-        form.addView(TextView(this).apply { this.text = text; textSize = size; setPadding(0, 16, 0, 8) })
-    }
-    private fun button(text: Int, clicked: () -> Unit): Button = Button(this).apply {
-        setText(text); setOnClickListener { clicked() }; form.addView(this)
-    }
-    private fun choices(label: Int, values: Int, selected: Int): Spinner {
-        label(getString(label))
-        val spinner = Spinner(this).apply {
-            adapter = ArrayAdapter.createFromResource(this@WidgetConfigActivity, values, android.R.layout.simple_spinner_dropdown_item)
-            setSelection(selected.coerceAtLeast(0))
-            contentDescription = getString(label)
-        }
-        form.addView(spinner)
-        return spinner
     }
 
     private suspend fun searchPlaces(query: String): List<WidgetPlace>? {
