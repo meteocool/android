@@ -10,7 +10,6 @@
     <string name="widget_overlay">Prognoselag</string>
     <string name="widget_dial">Urskive</string>
     <string name="widget_intensity">Intensitet</string>
-    <string name="widget_show_map">Vis radarkort</string>
     <string name="widget_refresh">Opdater</string>
     <string name="widget_configure">Indstil widget</string>
     <string name="widget_location_help">Vælg et sted, eller brug din aktuelle placering. Den kræver adgang til placering og en nylig positionsbestemmelse; åbn meteocool, hvis den ikke er tilgængelig. En høj Steder-widget har plads til op til seks steder; mindre størrelser viser færre.</string>
@@ -67,7 +66,7 @@
     </string-array>
     <string name="widget_background_location_help">Vælg Placering → Tillad hele tiden i Androids appindstillinger for at opdatere din aktuelle placering, mens meteocool er lukket. Regnvarsler behøver ikke være slået til.</string>
     <string name="widget_radar_description">Regnradaren omkring ét sted og den næste regn der.</string>
-    <string name="widget_forecast_description">Hvor meget regn der ventes ét sted, som graf under et radarkort.</string>
+    <string name="widget_forecast_description">Hvor meget regn der ventes ét sted, som søjlediagram.</string>
     <string name="widget_clock_description">Regnen ét sted den næste time eller to, på en urskive.</string>
     <string name="widget_places_description">Regnprognosen for op til seks steder, det ene under det andet.</string>
     <string name="widget_preview_now">14.00</string>

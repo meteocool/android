@@ -38,9 +38,15 @@ class WidgetConfigTest {
 
     @Test fun `all widget options round trip`() {
         val config = WidgetConfig(listOf(WidgetPlace("Munich", 48.1, 11.5), WidgetPlace("current")),
-            WidgetRange.ALL, 6.5, 2, 41, false, 2)
+            WidgetRange.ALL, 6.5, 2, 41, 2)
         assertEquals(config, WidgetConfig.decode(WidgetConfig.encode(config)))
         assertEquals(WidgetConfig(), WidgetConfig.decode(WidgetConfig.encode(WidgetConfig())))
+    }
+
+    @Test fun `a widget set up when its map could be hidden keeps its settings`() {
+        val config = WidgetConfig(listOf(WidgetPlace("Munich", 48.1, 11.5)), WidgetRange.AROUND_NOW)
+        val stored = WidgetConfig.encode(config).dropLast(1) + ",\"showMap\":false}"
+        assertEquals(config, WidgetConfig.decode(stored))
     }
 
     @Test fun `bad configuration cannot make a network location`() {

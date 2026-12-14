@@ -10,7 +10,6 @@
     <string name="widget_overlay">Ennuste kartan päällä</string>
     <string name="widget_dial">Kellotaulu</string>
     <string name="widget_intensity">Voimakkuus</string>
-    <string name="widget_show_map">Näytä tutkakartta</string>
     <string name="widget_refresh">Päivitä</string>
     <string name="widget_configure">Määritä widget</string>
     <string name="widget_location_help">Valitse paikka tai käytä nykyistä sijaintiasi. Nykyinen sijainti vaatii sijaintiluvan ja tuoreen paikannuksen; avaa meteocool, jos se puuttuu. Korkeaan Paikat-widgetiin mahtuu enintään kuusi paikkaa, pienempiin vähemmän.</string>
@@ -67,7 +66,7 @@
     </string-array>
     <string name="widget_background_location_help">Päivitä sijainti myös meteocoolin ollessa suljettuna valitsemalla Androidin sovellusasetuksista Sijainti → Salli aina. Sadehälytysten ei tarvitse olla käytössä.</string>
     <string name="widget_radar_description">Sadetutka yhden paikan ympärillä ja seuraava sade siellä.</string>
-    <string name="widget_forecast_description">Kuinka paljon sadetta on odotettavissa yhdessä paikassa: kaavio tutkakartan alla.</string>
+    <string name="widget_forecast_description">Kuinka paljon sadetta on odotettavissa yhdessä paikassa, pylväskaaviona.</string>
     <string name="widget_clock_description">Seuraavan tunnin tai kahden sade yhdessä paikassa kellotaululla.</string>
     <string name="widget_places_description">Sade-ennuste enintään kuudelle paikalle allekkain.</string>
     <string name="widget_preview_now">14.00</string>

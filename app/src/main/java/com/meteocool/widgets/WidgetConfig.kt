@@ -41,7 +41,6 @@ data class WidgetConfig(
     @SerializedName("zoom") val zoom: Double = 9.5,
     @SerializedName("overlay") val overlay: Int = 1,
     @SerializedName("threshold") val threshold: Int? = null,
-    @SerializedName("showMap") val showMap: Boolean = true,
     @SerializedName("dialHours") val dialHours: Int = 1,
 ) {
     companion object {
@@ -61,7 +60,7 @@ data class WidgetConfig(
             }
             WidgetConfig(places, WidgetRange.valueOf(json["range"].asString), json["zoom"].asDouble,
                 json["overlay"].asInt, json["threshold"]?.takeUnless { it.isJsonNull }?.asInt,
-                json["showMap"].asBoolean, json["dialHours"].asInt).takeIf {
+                json["dialHours"].asInt).takeIf {
                 it.places.size in 1..MAX_PLACES && it.places.all(WidgetPlace::valid) && it.zoom in zooms &&
                     it.overlay in 0..2 && (it.threshold == null || it.threshold in Prefs.INTENSITIES) &&
                     it.dialHours in 1..2

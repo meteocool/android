@@ -18,7 +18,6 @@
     <string name="widget_overlay">Predpoveď na mape</string>
     <string name="widget_dial">Ciferník</string>
     <string name="widget_intensity">Intenzita</string>
-    <string name="widget_show_map">Zobraziť radarovú mapu</string>
     <string name="widget_save">Uložiť widget</string>
     <string name="widget_refresh">Obnoviť</string>
     <string name="widget_rain_until">Dážď do %1$s</string>
@@ -67,7 +66,7 @@
     </string-array>
     <string name="widget_background_location_help">Ak chceš aktuálnu polohu aktualizovať aj pri zatvorenom meteocool, zvoľ v nastaveniach aplikácie v Androide Poloha → Povoliť vždy. Upozornenia na dážď nemusia byť zapnuté.</string>
     <string name="widget_radar_description">Zrážkový radar v okolí jedného miesta a najbližší dážď.</string>
-    <string name="widget_forecast_description">Koľko dažďa čakať na jednom mieste: graf pod radarovou mapou.</string>
+    <string name="widget_forecast_description">Koľko dažďa čakať na jednom mieste, ako stĺpcový graf.</string>
     <string name="widget_clock_description">Dážď na jednom mieste v najbližšej hodine alebo dvoch, na ciferníku.</string>
     <string name="widget_places_description">Predpoveď dažďa až pre šesť miest pod sebou.</string>
     <string name="widget_preview_now">14:00</string>

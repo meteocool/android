@@ -5,8 +5,10 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.view.View
 import android.util.SizeF
 import android.widget.RemoteViews
@@ -39,7 +41,7 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
         val info = manager.getAppWidgetInfo(id) ?: return
         val kind = RainWidgetProvider.kind(info.provider.className) ?: return
         val config = WidgetStore.load(context, id)
-        if (kind == WidgetKind.CLOCK) return renderClock(context, manager, id, info.provider, config)
+        if (kind == WidgetKind.CLOCK || kind == WidgetKind.FORECAST) return renderSmall(context, manager, id, info.provider, kind, config)
         val views = RemoteViews(context.packageName, R.layout.widget_rain)
         // Launchers reapply updates to existing views, so XML defaults do not clear an old map.
         views.setViewVisibility(R.id.widget_map, View.GONE)
@@ -88,10 +90,10 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
             if (latitude != null && longitude != null) {
                 val open = openMap(context, id * 8 + index, latitude, longitude, config.zoom)
                 row.setOnClickPendingIntent(R.id.widget_place_row, open)
-                if (index == 0 && (kind == WidgetKind.RADAR || (kind == WidgetKind.FORECAST && config.showMap))) {
+                if (index == 0 && kind == WidgetKind.RADAR) {
                     // A map without a fresh observation could show an old storm as the present weather.
                     val options = manager.getAppWidgetOptions(id)
-                    val wide = kind == WidgetKind.FORECAST || options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) >
+                    val wide = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) >
                         options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
                     val map = if (valid != null) WidgetData.map(context, latitude, longitude, config.zoom, wide) else null
                     if (map != null) {
@@ -99,7 +101,7 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
                         views.setOnClickPendingIntent(R.id.widget_map, open)
                         views.setViewVisibility(R.id.widget_map, View.VISIBLE)
                         views.setContentDescription(R.id.widget_map, context.getString(R.string.widget_map_description, name))
-                    } else if (kind == WidgetKind.RADAR) {
+                    } else {
                         row.setTextViewText(R.id.widget_place_summary, context.getString(R.string.widget_unavailable))
                         row.setViewVisibility(R.id.widget_place_summary, View.VISIBLE)
                     }
@@ -115,11 +117,12 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
         manager.updateAppWidget(id, views)
     }
 
-    /** The rain clock: one picture in a square (layout/widget_clock.xml), kept on screen until the next one is drawn. */
-    private suspend fun renderClock(context: Context, manager: AppWidgetManager, id: Int, provider: ComponentName, config: WidgetConfig?) {
+    /** The rain clock and the rain forecast: one place, what is on screen kept until the next forecast is drawn. */
+    private suspend fun renderSmall(context: Context, manager: AppWidgetManager, id: Int, provider: ComponentName, kind: WidgetKind, config: WidgetConfig?) {
         if (config == null) {
-            val views = RemoteViews(context.packageName, R.layout.widget_clock)
-            views.setTextViewText(R.id.widget_updated, context.getString(R.string.widget_configure))
+            val clock = kind == WidgetKind.CLOCK
+            val views = RemoteViews(context.packageName, if (clock) R.layout.widget_clock else R.layout.widget_forecast)
+            views.setTextViewText(if (clock) R.id.widget_updated else R.id.widget_place_summary, context.getString(R.string.widget_configure))
             views.setOnClickPendingIntent(R.id.widget_content, bindButtons(context, views, id, provider))
             manager.updateAppWidget(id, views)
             return
@@ -139,32 +142,49 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
             valid == null -> context.getString(R.string.widget_unavailable)
             else -> WidgetGraphics.summary(context, valid, now)
         }
-        val options = manager.getAppWidgetOptions(id)
+        val spoken = listOfNotNull(name, status, valid?.let { WidgetGraphics.timestamp(context, it.at(it.observed - 1)) }).joinToString(". ")
+        val open = if (latitude != null && longitude != null) openMap(context, id * 8, latitude, longitude, config.zoom) else null
+        fun views(layout: Int) = RemoteViews(context.packageName, layout).apply {
+            bindButtons(context, this, id, provider)
+            setContentDescription(R.id.widget_chart, spoken)
+            if (open != null) setOnClickPendingIntent(R.id.widget_content, open)
+        }
+        val views = if (kind == WidgetKind.CLOCK) clock(context, manager.getAppWidgetOptions(id),
+            { WidgetGraphics.clock(context, valid, config.dialHours, name, status, it) }, { views(R.layout.widget_clock) })
+        else views(R.layout.widget_forecast).apply {
+            setTextViewText(R.id.widget_place_name, name)
+            setTextViewText(R.id.widget_place_summary, status)
+            // Why there is no chart takes the chart's room.
+            setInt(R.id.widget_place_summary, "setMaxLines", if (valid == null) 3 else 1)
+            val shown = valid?.let { WidgetGraphics.shown(it, config.range) }
+            setImageViewBitmap(R.id.widget_chart, valid?.let { WidgetGraphics.bars(context, it, config.range) })
+            setTextViewText(R.id.widget_from, shown?.let { WidgetGraphics.time(context, valid.at(it.first)) }.orEmpty())
+            setTextViewText(R.id.widget_to, shown?.let { WidgetGraphics.time(context, valid.at(it.last)) }.orEmpty())
+        }
+        currentCoroutineContext().ensureActive()
+        if (drawnFor != Look(context) || config != WidgetStore.load(context, id) || manager.getAppWidgetInfo(id) == null) return
+        manager.updateAppWidget(id, views)
+    }
+
+    /** The rain clock's [layout] with the dial [draw]n for it, so many pixels a side, in a square whatever the cells' shape. */
+    private fun clock(context: Context, options: Bundle, draw: (Int) -> Bitmap, layout: () -> RemoteViews): RemoteViews {
         // A launcher's cells are at their narrowest and tallest in portrait, and the other way round in landscape.
         fun size(width: String, height: String) = SizeF(options.getInt(width).toFloat(), options.getInt(height).toFloat())
         val portrait = size(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
         val landscape = size(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
         val density = context.resources.displayMetrics.density
-        val picture = WidgetGraphics.clock(context, valid, config.dialHours, name, status,
-            dialPixels(maxOf(minOf(portrait.width, portrait.height), minOf(landscape.width, landscape.height)), density))
-        fun views(size: SizeF): RemoteViews = RemoteViews(context.packageName, R.layout.widget_clock).apply {
-            bindButtons(context, this, id, provider)
+        val picture = draw(dialPixels(maxOf(minOf(portrait.width, portrait.height), minOf(landscape.width, landscape.height)), density))
+        fun views(size: SizeF) = layout().apply {
             setImageViewBitmap(R.id.widget_chart, picture)
-            setContentDescription(R.id.widget_chart, listOfNotNull(name, status,
-                valid?.let { WidgetGraphics.timestamp(context, it.at(it.observed - 1)) }).joinToString(". "))
             setViewVisibility(R.id.widget_updated, View.GONE)
-            if (latitude != null && longitude != null)
-                setOnClickPendingIntent(R.id.widget_content, openMap(context, id * 8, latitude, longitude, config.zoom))
             val (sides, ends) = squareMargins(size.width, size.height)
             setViewPadding(R.id.widget_content, (sides * density).toInt(), (ends * density).toInt(), (sides * density).toInt(), (ends * density).toInt())
         }
-        currentCoroutineContext().ensureActive()
-        if (drawnFor != Look(context) || config != WidgetStore.load(context, id) || manager.getAppWidgetInfo(id) == null) return
         // One for each size the launcher may show it at, and so its own square in each.
         val sizes = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) emptyList() else
             BundleCompat.getParcelableArrayList(options, AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java).orEmpty().distinct()
-        manager.updateAppWidget(id, if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && sizes.isNotEmpty())
-            RemoteViews(sizes.associateWith(::views)) else RemoteViews(views(landscape), views(portrait)))
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && sizes.isNotEmpty())
+            RemoteViews(sizes.associateWith(::views)) else RemoteViews(views(landscape), views(portrait))
     }
 
     /** The gear and the refresh button; returns what the gear opens. */

@@ -7,6 +7,7 @@ import android.location.Address
 import android.os.Build
 import android.os.Bundle
 import android.view.inputmethod.EditorInfo
+import android.widget.RemoteViews
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ArrayRes
@@ -186,9 +187,6 @@ class WidgetConfigActivity : AppCompatActivity() {
         option(R.string.widget_intensity, R.array.widget_intensities, { Prefs.INTENSITIES.indexOf(threshold) + 1 }) {
             copy(threshold = Prefs.INTENSITIES.getOrNull(it - 1))
         }
-        binding.showMap.isVisible = kind == WidgetKind.FORECAST
-        binding.showMap.isChecked = config.showMap
-        binding.showMap.setOnCheckedChangeListener { _, checked -> config = config.copy(showMap = checked) }
     }
 
     /** A row with what is picked under its [title]; a tap opens the [entries], and a pick there closes them. */
@@ -230,6 +228,11 @@ class WidgetConfigActivity : AppCompatActivity() {
                 app.prefs.lastLocation(300_000) == null) {
                 withTimeoutOrNull(15_000) { LocationProviders.currentLocation(this@WidgetConfigActivity) }
                     ?.let { app.prefs.saveLastLocation(it) }
+            }
+            // A new widget so far asks to be set up, and its first forecast can take a moment.
+            val manager = AppWidgetManager.getInstance(this@WidgetConfigActivity)
+            if (WidgetStore.load(this@WidgetConfigActivity, widgetId) == null) manager.getAppWidgetInfo(widgetId)?.let {
+                manager.updateAppWidget(widgetId, RemoteViews(packageName, it.initialLayout))
             }
             WidgetStore.save(this@WidgetConfigActivity, widgetId, config)
             RainWidgetProvider.schedule(this@WidgetConfigActivity, delayFirst = true)

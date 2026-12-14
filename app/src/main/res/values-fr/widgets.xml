@@ -10,7 +10,6 @@
     <string name="widget_overlay">Prévision sur la carte</string>
     <string name="widget_dial">Cadran</string>
     <string name="widget_intensity">Intensité</string>
-    <string name="widget_show_map">Afficher la carte radar</string>
     <string name="widget_refresh">Actualiser</string>
     <string name="widget_configure">Configurer le widget</string>
     <string name="widget_location_help">Choisissez un lieu ou votre position actuelle. Votre position actuelle nécessite l’autorisation et une localisation récente ; ouvrez meteocool si elle manque. Un widget Lieux haut affiche jusqu’à six lieux, les formats plus petits en affichent moins.</string>
@@ -67,7 +66,7 @@
     </string-array>
     <string name="widget_background_location_help">Pour actualiser votre position quand meteocool est fermé, choisissez Position → Toujours autoriser dans les paramètres Android de l’application. Les alertes pluie ne sont pas nécessaires.</string>
     <string name="widget_radar_description">Le radar de pluie autour d’un lieu et la prochaine pluie.</string>
-    <string name="widget_forecast_description">La pluie attendue en un lieu, en graphique sous une carte radar.</string>
+    <string name="widget_forecast_description">La pluie attendue en un lieu, en diagramme à barres.</string>
     <string name="widget_clock_description">La pluie de la prochaine heure ou des deux prochaines en un lieu, sur un cadran.</string>
     <string name="widget_places_description">La prévision de pluie pour six lieux au plus, les uns sous les autres.</string>
     <string name="widget_preview_now">14:00</string>
