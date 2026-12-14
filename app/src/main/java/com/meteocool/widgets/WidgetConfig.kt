@@ -28,6 +28,9 @@ data class WidgetPlace(
     @SerializedName("longitude") val longitude: Double? = null,
 ) {
     val current: Boolean get() = latitude == null && longitude == null
+
+    /** "Dresden" of "Dresden, Saxony, Germany": for where there is room for no more. */
+    val shortName: String get() = name.substringBefore(',').trim().ifEmpty { name }
     fun valid(): Boolean = name.isNotBlank() && name.length <= 200 &&
         (current || (latitude != null && longitude != null && validCoordinate(latitude, longitude)))
 }

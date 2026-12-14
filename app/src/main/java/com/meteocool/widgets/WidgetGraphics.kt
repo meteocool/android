@@ -6,7 +6,17 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.text.LineBreaker
+import android.text.Layout
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.text.format.DateFormat
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
 import com.meteocool.R
 import com.meteocool.app.app
 import com.meteocool.preferences.RadarPalette
@@ -67,28 +77,74 @@ object WidgetGraphics {
         return bitmap
     }
 
-    fun clock(context: Context, forecast: RainForecast, hours: Int): Bitmap {
-        val bitmap = Bitmap.createBitmap(260, 260, Bitmap.Config.ARGB_8888)
+    /**
+     * The rain clock: a square picture of [size] pixels, the dial all round it and, inside the dial, the [place],
+     * its [status], and when the dial starts and how far it reaches. Without a [forecast] the dial is empty.
+     */
+    fun clock(context: Context, forecast: RainForecast?, hours: Int, place: String, status: String, size: Int): Bitmap {
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
         val count = hours * 12
         val sweep = 360f / count
-        val bounds = RectF(20f, 20f, 240f, 240f)
+        val margin = size * 0.075f
+        val bounds = RectF(margin, margin, size - margin, size - margin)
         for (offset in 0 until count) {
-            val dbz = forecast.dbz.getOrNull(forecast.observed + offset)
+            val dbz = forecast?.let { it.dbz.getOrNull(it.observed + offset) }
             paint.color = dbz?.let { RadarPalette.colour(it, context.app.prefs.radarColorMapping) }?.let { it or Color.BLACK }
                 ?: 0xFF6D7582.toInt()
-            paint.strokeWidth = if (dbz != null && dbz >= forecast.threshold) 18f else 8f
+            paint.strokeWidth = size * if (forecast != null && dbz != null && dbz >= forecast.threshold) 0.07f else 0.03f
             canvas.drawArc(bounds, -90 + offset * sweep + 1f, sweep - 2f, false, paint)
         }
-        paint.style = Paint.Style.FILL
-        paint.color = Color.WHITE
-        paint.textSize = 28f
-        val label = context.getString(R.string.widget_clock_hours, hours)
-        canvas.drawText(label, 130 - paint.measureText(label) / 2, 126f, paint)
-        paint.textSize = 22f
-        val start = time(context, forecast.at(forecast.observed))
-        canvas.drawText(start, 130 - paint.measureText(start) / 2, 155f, paint)
+        val text = SpannableStringBuilder()
+        text.append(place, StyleSpan(Typeface.BOLD), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.append('\n').append(status, RelativeSizeSpan(0.9f), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        if (forecast != null) {
+            val from = text.append('\n').length
+            text.append(time(context, forecast.at(forecast.observed))).append(" · ")
+                .append(context.getString(R.string.widget_clock_hours, hours))
+            text.setSpan(RelativeSizeSpan(0.8f), from, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            text.setSpan(ForegroundColorSpan(0xFFBEC8D4.toInt()), from, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        val layout = insideDial(text, size * 0.365f, size * 0.1f)
+        canvas.translate((size - layout.width) / 2f, (size - layout.height) / 2f)
+        layout.draw(canvas)
         return bitmap
     }
+
+    /** [text] centred in lines, as large as fits a circle of [radius]: [largest] pixels, or smaller for a longer one. */
+    private fun insideDial(text: CharSequence, radius: Float, largest: Float): StaticLayout {
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+        var layout: StaticLayout
+        var scale = 1f
+        while (true) {
+            paint.textSize = largest * scale
+            // The narrower the lines, the more of them: the widest block of them that is inside the circle.
+            for (width in WIDTHS) {
+                layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, (radius * width).toInt())
+                    .setAlignment(Layout.Alignment.ALIGN_CENTER).setIncludePad(false)
+                    .setBreakStrategy(LineBreaker.BREAK_STRATEGY_BALANCED).build()
+                val widest = (0 until layout.lineCount).maxOf(layout::getLineWidth)
+                // A word wider than the lines is broken anywhere: smaller text keeps it whole.
+                val whole = (1 until layout.lineCount).all { !text[layout.getLineStart(it) - 1].isLetterOrDigit() }
+                if (scale <= SMALLEST || (whole && insideCircle(widest, layout.height.toFloat(), radius))) return layout
+            }
+            scale -= 0.05f
+        }
+    }
+
+    private val WIDTHS = listOf(1.85f, 1.7f, 1.55f, 1.4f)
+    private const val SMALLEST = 0.5f
 }
+
+/** Whether a block [width] by [height] with its middle on a circle's fits in it. */
+fun insideCircle(width: Float, height: Float, radius: Float): Boolean = width * width + height * height <= 4 * radius * radius
+
+/** What to leave free at the sides and at the ends of [width] by [height] for a square in its middle. */
+fun squareMargins(width: Float, height: Float): Pair<Float, Float> {
+    val side = minOf(width, height)
+    return Pair((width - side) / 2, (height - side) / 2)
+}
+
+/** The pixels a side of the rain clock's picture, for a square [sideDp] wide: sharp, but never more than a launcher takes. */
+fun dialPixels(sideDp: Float, density: Float): Int = (sideDp * density).toInt().coerceIn(200, 640)

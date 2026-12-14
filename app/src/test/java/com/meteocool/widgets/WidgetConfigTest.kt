@@ -12,6 +12,30 @@ class WidgetConfigTest {
         assertEquals(1, visiblePlaceCount(200, 2f))
     }
 
+    @Test fun `the rain clock names a place without its region and country`() {
+        assertEquals("Dresden", WidgetPlace("Dresden, Saxony, Germany", 51.05, 13.74).shortName)
+        assertEquals("Garmisch-Partenkirchen", WidgetPlace("Garmisch-Partenkirchen", 47.5, 11.1).shortName)
+        assertEquals(", Saxony", WidgetPlace(", Saxony", 51.0, 13.0).shortName)
+    }
+
+    @Test fun `text fits the dial only with its corners inside the circle`() {
+        assertTrue(insideCircle(60f, 80f, 50f))
+        assertFalse(insideCircle(61f, 80f, 50f))
+        assertFalse(insideCircle(100f, 1f, 50f))
+    }
+
+    @Test fun `the rain clock is a square in the middle of whatever cells it gets`() {
+        assertEquals(Pair(0f, 25f), squareMargins(150f, 200f))
+        assertEquals(Pair(60f, 0f), squareMargins(270f, 150f))
+        assertEquals(Pair(0f, 0f), squareMargins(150f, 150f))
+    }
+
+    @Test fun `the dial is drawn sharp but never too large for a launcher`() {
+        assertEquals(420, dialPixels(160f, 2.625f))
+        assertEquals(640, dialPixels(400f, 3f))
+        assertEquals(200, dialPixels(0f, 2f))
+    }
+
     @Test fun `all widget options round trip`() {
         val config = WidgetConfig(listOf(WidgetPlace("Munich", 48.1, 11.5), WidgetPlace("current")),
             WidgetRange.ALL, 6.5, 2, 41, false, 2)

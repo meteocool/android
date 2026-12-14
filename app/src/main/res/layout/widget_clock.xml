@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The rain clock: a dial in a square, whatever shape the launcher's cells are. WidgetUpdateWorker
+     pads the outer layout so that the inner one is square. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_content" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@drawable/widget_clock_background">
+        <ImageView android:id="@+id/widget_chart" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="fitCenter" android:contentDescription="@string/widget_clock" />
+        <TextView android:id="@+id/widget_updated" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:paddingStart="24dp" android:paddingEnd="24dp" android:gravity="center"
+            android:text="@string/car_loading" android:textColor="#FFFFFF" android:textSize="14sp" />
+        <!-- In the corners the dial leaves free. -->
+        <ImageButton android:id="@+id/widget_edit" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="top|end" android:paddingStart="18dp" android:paddingTop="12dp" android:paddingEnd="12dp" android:paddingBottom="18dp"
+            android:src="@drawable/widget_ic_edit" android:scaleType="fitCenter"
+            android:contentDescription="@string/widget_configure" android:background="@android:color/transparent" />
+        <ImageButton android:id="@+id/widget_refresh" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="bottom|end" android:paddingStart="18dp" android:paddingTop="18dp" android:paddingEnd="12dp" android:paddingBottom="12dp"
+            android:src="@drawable/widget_ic_refresh" android:scaleType="fitCenter"
+            android:contentDescription="@string/widget_refresh" android:background="@android:color/transparent" />
+    </FrameLayout>
+</FrameLayout>

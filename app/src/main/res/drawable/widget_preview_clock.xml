@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sample dial for the widget chooser, drawn as WidgetGraphics.clock draws a real one. -->
+<!-- Sample dial for the widget chooser, on the widget's square, drawn as WidgetGraphics.clock draws a real one. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="130dp" android:height="130dp"
     android:viewportWidth="260" android:viewportHeight="260">
+    <path android:fillColor="#182330"
+        android:pathData="M36,0H224A36,36 0 0,1 260,36V224A36,36 0 0,1 224,260H36A36,36 0 0,1 0,224V36A36,36 0 0,1 36,0Z" />
     <path android:strokeColor="#6D7582" android:strokeWidth="8"
         android:pathData="M131.9,20A110,110 0 0,1 183.3,33.8" />
     <path android:strokeColor="#6D7582" android:strokeWidth="8"
