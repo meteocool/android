@@ -70,6 +70,7 @@
     <string name="basemap_light">Vaalea</string>
     <string name="basemap_dark">Tumma</string>
     <string name="basemap_cyclosm">CyclOSM (pyöräily)</string>
+    <string name="basemap_satellite">Satelliitti</string>
     <string name="system_detail">Nyt: %1$s</string>
     <string name="radar_color_map">Tutkan väriasteikko</string>
     <string name="colormap_classic">Klassinen</string>
@@ -94,7 +95,7 @@
     <string name="licences">Lisenssit</string>
     <string name="data_sources_header">Tietolähteet ja lisenssit</string>
     <string name="data_sources_footer">Tietojen tarjoajat eivät tue tai suosittele meteocoolia eivätkä anna mitään takuuta. Napauta lähdettä nähdäksesi sen lisenssin.</string>
-    <string name="source_dwd">Tutka Saksa, ukkossolut, mesosyklonit, sääkartat, sääasemien havainnot · CC BY 4.0, muokattu</string>
+    <string name="source_dwd">Tutka Saksa, ukkossolut, mesosyklonit, 3D-tilavuudet, sääkartat, sääasemien havainnot · CC BY 4.0, muokattu</string>
     <string name="source_meteoswiss">Tutka Sveitsi · CC BY 4.0, muokattu</string>
     <string name="source_meteofrance">Tutka Ranska · Licence Ouverte 2.0 (Etalab), muokattu</string>
     <string name="source_chmi">Tutka Tšekki · CC BY 4.0, muokattu</string>
@@ -105,11 +106,15 @@
     <string name="source_openmeteo">Mallivertailu · CC BY 4.0</string>
     <string name="source_osm">Taustakartan tiedot · ODbL</string>
     <string name="source_protomaps">Taustakartan tiilet</string>
+    <string name="source_stations">Sääasemat Saksan ulkopuolella, EUMETNETiltä ja sen jäseninä olevilta ilmatieteen laitoksilta · CC BY 4.0, muokattu</string>
+    <string name="source_eumetsat">Satelliittipilvet · Sisältää muokattua EUMETSATin Meteosat-dataa, käsitellyt KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satelliittikartta · Sisältää muokattua Copernicus Sentinel -dataa (CC BY 4.0), NASA Blue Marblen (public domain) ja kansallisten kartoituslaitosten ilmakuvia. Napauta nähdäksesi kaikki lähteet ja niiden lisenssit.</string>
+    <string name="source_aircraft">Lentokone meteoairissa: ”Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, muokattu</string>
 
     <string name="level_intense_rain">Voimakas sade</string>
     <string name="map_view_explanation">Kartan kierto kahdella sormella:\nKäännä karttaa kahdella sormella. Kun asetus on pois päältä, pohjoinen pysyy aina ylhäällä.\n\nAutomaattinen zoomaus käynnistettäessä:\nZoomaa sijaintiisi aina, kun sovellus avataan tai palaa etualalle. Vaatii sijainnin käyttöoikeuden.</string>
     <string name="basemap_system_explanation">Käyttää vaaleaa tai tummaa karttaa puhelimesi ulkoasun mukaan. Laita pois päältä, jos haluat valita kartan itse.</string>
-    <string name="basemap_explanation">Kaikki kartat ovat hillittyjä, jotta tutkakuva pysyy luettavana.\n\nVaalea ja Tumma:\nMaa, vesi, moottoritiet ja rajat, vähän muuta.\n\nOpenStreetMap:\nKuten klassinen OpenStreetMap, jossa on maankäyttö, kaikki tiet, rakennukset ja alueelliset rajat.\n\nCyclOSM (pyöräily):\nUlkoiluun: metsät ja puistot värillisinä, polut ja ulkoilureitit piirrettyinä, moottoritiet taka-alalla.</string>
+    <string name="basemap_explanation">Kaikki kartat ovat hillittyjä, jotta tutkakuva pysyy luettavana.\n\nVaalea ja Tumma:\nMaa, vesi, moottoritiet ja rajat, vähän muuta.\n\nOpenStreetMap:\nKuten klassinen OpenStreetMap, jossa on maankäyttö, kaikki tiet, rakennukset ja alueelliset rajat.\n\nCyclOSM (pyöräily):\nUlkoiluun: metsät ja puistot värillisinä, polut ja ulkoilureitit piirrettyinä, moottoritiet taka-alalla.\n\nSatelliitti:\nSatelliitti- ja ilmakuvia luonnollisissa väreissä, päälle piirrettyinä rannikot, rajat ja moottoritiet.</string>
     <string name="source_eumetnet">Tutka Sveitsi, Ranska, Tšekki, Puola, Belgia, Slovakia, Liettua, Viro, Irlanti, Kroatia, Tanska, Alankomaat, Suomi, Ruotsi ja Norja, toimitettu sen kautta</string>
     <string name="source_mapterhorn">Maasto 3D-kartalla · avoimet korkeustiedot, enimmäkseen CC BY 4.0. Napauta nähdäksesi kaikki lähteet.</string>
     <string name="source_gorbachev">Selitteen kuvakkeet</string>

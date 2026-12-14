@@ -72,6 +72,7 @@
     <string name="basemap_light">Hell</string>
     <string name="basemap_dark">Dunkel</string>
     <string name="basemap_cyclosm">CyclOSM (Fahrrad)</string>
+    <string name="basemap_satellite">Satellit</string>
     <string name="system_detail">Derzeit %1$s</string>
     <string name="radar_color_map">Radar-Farbschema</string>
     <string name="colormap_classic">Klassisch</string>
@@ -96,7 +97,7 @@
     <string name="licences">Lizenzen</string>
     <string name="data_sources_header">Datenquellen &amp; Lizenzen</string>
     <string name="data_sources_footer">Die Anbieter unterstützen meteocool nicht ausdrücklich und übernehmen keine Gewähr. Tippe auf eine Quelle für ihre Lizenz.</string>
-    <string name="source_dwd">Radar Deutschland, Gewitterzellen, Mesozyklonen, Wetterkarten, Messwerte der Wetterstationen · CC BY 4.0, bearbeitet</string>
+    <string name="source_dwd">Radar Deutschland, Gewitterzellen, Mesozyklonen, 3D-Volumen, Wetterkarten, Messwerte der Wetterstationen · CC BY 4.0, bearbeitet</string>
     <string name="source_meteoswiss">Radar Schweiz · CC BY 4.0, bearbeitet</string>
     <string name="source_meteofrance">Radar Frankreich · Licence Ouverte 2.0 (Etalab), bearbeitet</string>
     <string name="source_chmi">Radar Tschechien · CC BY 4.0, bearbeitet</string>
@@ -107,11 +108,15 @@
     <string name="source_openmeteo">Modellvergleich · CC BY 4.0</string>
     <string name="source_osm">Kartendaten · ODbL</string>
     <string name="source_protomaps">Kartenkacheln</string>
+    <string name="source_stations">Wetterstationen außerhalb Deutschlands, von EUMETNET und seinen Mitgliedswetterdiensten · CC BY 4.0, bearbeitet</string>
+    <string name="source_eumetsat">Satellitenwolken · Enthält veränderte Meteosat-Daten von EUMETSAT, verarbeitet vom KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satellitenkarte · Enthält veränderte Copernicus-Sentinel-Daten (CC BY 4.0), NASA Blue Marble (gemeinfrei) und Luftbilder nationaler Vermessungsbehörden. Tippe für alle Quellen und ihre Lizenzen.</string>
+    <string name="source_aircraft">Flugzeug in meteoair: „Airbus A320 Lufthansa With cockpit interior“ · CC BY 4.0, bearbeitet</string>
 
     <string name="level_intense_rain">Stärkerer Regen</string>
     <string name="map_view_explanation">Drehen mit zwei Fingern:\nDreht die Karte mit zwei Fingern. Ausgeschaltet bleibt Norden immer oben.\n\nAuto-Zoom nach dem Start:\nZoomt auf deinen Standort, sobald die App startet oder wieder in den Vordergrund kommt. Benötigt Standortzugriff.</string>
     <string name="basemap_system_explanation">Nimmt Hell oder Dunkel passend zum Erscheinungsbild deines Geräts. Ausschalten, um selbst eine Karte zu wählen.</string>
-    <string name="basemap_explanation">Alle Karten sind zurückhaltend gestaltet, damit das Radar lesbar bleibt.\n\nHell und Dunkel:\nLand, Wasser, Autobahnen und Grenzen, kaum mehr.\n\nOpenStreetMap:\nWie die klassische OpenStreetMap, mit Landnutzung, allen Straßen, Gebäuden und regionalen Grenzen.\n\nCyclOSM (Fahrrad):\nFür draußen: Wälder und Parks in Farbe, Feldwege und Pfade eingezeichnet, Autobahnen zurückgenommen.</string>
+    <string name="basemap_explanation">Alle Karten sind zurückhaltend gestaltet, damit das Radar lesbar bleibt.\n\nHell und Dunkel:\nLand, Wasser, Autobahnen und Grenzen, kaum mehr.\n\nOpenStreetMap:\nWie die klassische OpenStreetMap, mit Landnutzung, allen Straßen, Gebäuden und regionalen Grenzen.\n\nCyclOSM (Fahrrad):\nFür draußen: Wälder und Parks in Farbe, Feldwege und Pfade eingezeichnet, Autobahnen zurückgenommen.\n\nSatellit:\nSatelliten- und Luftbilder in natürlichen Farben, darüber Küsten, Grenzen und Autobahnen.</string>
     <string name="source_eumetnet">Radar Schweiz, Frankreich, Tschechien, Polen, Belgien, Slowakei, Litauen, Estland, Irland, Kroatien, Dänemark, Niederlande, Finnland, Schweden und Norwegen, darüber bezogen</string>
     <string name="source_mapterhorn">Gelände in der 3D-Karte · offene Höhendaten, meist CC BY 4.0. Tippe für alle Quellen.</string>
     <string name="source_gorbachev">Legenden-Symbole</string>

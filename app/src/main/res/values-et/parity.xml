@@ -27,7 +27,7 @@
     <string name="source_shmu">Radar Slovakkia · CC BY 4.0, muudetud</string>
     <string name="source_lhmt">Radar Leedu · CC BY 4.0 / CC BY-SA 4.0, muudetud</string>
     <string name="source_kaur">Radar Eesti · CC BY 4.0, muudetud</string>
-    <string name="source_met_eireann">Radar Iirimaa · Copyright Met Éireann. Allikas: www.met.ie. Avaldatud litsentsi Creative Commons Autorile viitamine 4.0 Rahvusvaheline (CC BY 4.0) alusel. Andmeid on muudetud: meteocool on need kokku liitnud, ümber projitseerinud, maapinnakajadest ja mürast puhastanud ning värvinud.</string>
+    <string name="source_met_eireann">Radar Iirimaa · Copyright Met Éireann. Allikas: www.met.ie. Avaldatud litsentsi Creative Commons Autorile viitamine 4.0 Rahvusvaheline (CC BY 4.0) alusel. Andmeid on muudetud: meteocool on need kokku liitnud, ümber projitseerinud, maapinnakajadest ja mürast puhastanud ning värvinud. Met Éireann ei vastuta mingil moel andmete vigade ega puuduste, nende kättesaadavuse ega nende kasutamisest tuleneva kahju või kahjumi eest.</string>
     <string name="source_dhmz">Radar Horvaatia · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, muudetud, viimati kaardil näidatud skaneerimise ajal</string>
     <string name="source_dmi">Radar Taani · CC BY 4.0, muudetud</string>
     <string name="source_knmi">Radar Holland (Den Helder, Herwijnen) · CC BY 4.0, muudetud</string>

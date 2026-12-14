@@ -70,6 +70,7 @@
     <string name="basemap_light">Clair</string>
     <string name="basemap_dark">Sombre</string>
     <string name="basemap_cyclosm">CyclOSM (vélo)</string>
+    <string name="basemap_satellite">Satellite</string>
     <string name="system_detail">Actuellement %1$s</string>
     <string name="radar_color_map">Palette de couleurs radar</string>
     <string name="colormap_classic">Classique</string>
@@ -94,7 +95,7 @@
     <string name="licences">Licences</string>
     <string name="data_sources_header">Sources de données et licences</string>
     <string name="data_sources_footer">Les fournisseurs ne cautionnent pas meteocool et n\'offrent aucune garantie. Touchez une source pour voir sa licence.</string>
-    <string name="source_dwd">Radar Allemagne, cellules orageuses, mésocyclones, cartes météo, observations des stations météo · CC BY 4.0, modifié</string>
+    <string name="source_dwd">Radar Allemagne, cellules orageuses, mésocyclones, volumes 3D, cartes météo, observations des stations météo · CC BY 4.0, modifié</string>
     <string name="source_meteoswiss">Radar Suisse · CC BY 4.0, modifié</string>
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modifié</string>
     <string name="source_chmi">Radar Tchéquie · CC BY 4.0, modifié</string>
@@ -105,11 +106,15 @@
     <string name="source_openmeteo">Comparaison des modèles · CC BY 4.0</string>
     <string name="source_osm">Données cartographiques · ODbL</string>
     <string name="source_protomaps">Tuiles de la carte</string>
+    <string name="source_stations">Stations météo hors d\'Allemagne, d\'EUMETNET et de ses services météorologiques membres · CC BY 4.0, modifié</string>
+    <string name="source_eumetsat">Nuages vus par satellite · Contient des données Meteosat d\'EUMETSAT modifiées, traitées par le KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Carte satellite · Contient des données Copernicus Sentinel modifiées (CC BY 4.0), NASA Blue Marble (domaine public) et des photos aériennes des agences cartographiques nationales. Touchez pour voir toutes les sources et leurs licences.</string>
+    <string name="source_aircraft">Avion dans meteoair : « Airbus A320 Lufthansa With cockpit interior » · CC BY 4.0, modifié</string>
 
     <string name="level_intense_rain">Pluie assez forte</string>
     <string name="map_view_explanation">Rotation de la carte à deux doigts :\nTournez la carte avec deux doigts. Désactivée, le nord reste toujours en haut.\n\nZoom automatique au démarrage :\nZoome sur votre position chaque fois que l\'application s\'ouvre ou revient au premier plan. Nécessite l\'accès à la position.</string>
     <string name="basemap_system_explanation">Utilise Clair ou Sombre selon l\'apparence de votre appareil. Désactivez-le pour choisir une carte vous-même.</string>
-    <string name="basemap_explanation">Toutes les cartes restent discrètes pour que le radar reste lisible.\n\nClair et Sombre :\nTerres, eau, autoroutes et frontières, guère plus.\n\nOpenStreetMap :\nComme l\'OpenStreetMap classique, avec l\'occupation du sol, toutes les routes, les bâtiments et les limites régionales.\n\nCyclOSM (vélo) :\nPour le plein air : forêts et parcs en couleur, chemins et sentiers dessinés, autoroutes en retrait.</string>
+    <string name="basemap_explanation">Toutes les cartes restent discrètes pour que le radar reste lisible.\n\nClair et Sombre :\nTerres, eau, autoroutes et frontières, guère plus.\n\nOpenStreetMap :\nComme l\'OpenStreetMap classique, avec l\'occupation du sol, toutes les routes, les bâtiments et les limites régionales.\n\nCyclOSM (vélo) :\nPour le plein air : forêts et parcs en couleur, chemins et sentiers dessinés, autoroutes en retrait.\n\nSatellite :\nImages satellite et aériennes en couleurs naturelles, avec les côtes, les frontières et les autoroutes tracées par-dessus.</string>
     <string name="source_eumetnet">Radar Suisse, France, Tchéquie, Pologne, Belgique, Slovaquie, Lituanie, Estonie, Irlande, Croatie, Danemark, Pays-Bas, Finlande, Suède et Norvège, fournis par ce biais</string>
     <string name="source_mapterhorn">Relief de la carte 3D · données d\'altitude ouvertes, surtout CC BY 4.0. Touchez pour voir toutes les sources.</string>
     <string name="source_gorbachev">Icônes de la légende</string>

@@ -94,6 +94,7 @@ internal fun baseLayerName(layer: String): Int = when (layer) {
     "dark" -> R.string.basemap_dark
     "osm" -> R.string.basemap_osm
     "cyclosm" -> R.string.basemap_cyclosm
+    "satellite" -> R.string.basemap_satellite
     else -> R.string.basemap_system
 }
 
@@ -107,7 +108,7 @@ internal fun systemLayerDetail(): String =
     stringResource(R.string.system_detail, stringResource(baseLayerName(systemLayer())).toLowerCase(Locale.current))
 
 /**
- * Base Map Layer: Match System is a switch above the four maps, and greys
+ * Base Map Layer: Match System is a switch above the maps, and greys
  * them out while on, as on iOS. Turning it off goes back to the map picked
  * last, or to the one the system shows now.
  */

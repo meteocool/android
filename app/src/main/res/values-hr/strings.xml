@@ -70,6 +70,7 @@
     <string name="basemap_light">Svijetla</string>
     <string name="basemap_dark">Tamna</string>
     <string name="basemap_cyclosm">CyclOSM (biciklizam)</string>
+    <string name="basemap_satellite">Satelitska</string>
     <string name="system_detail">Trenutačno %1$s</string>
     <string name="radar_color_map">Paleta boja radara</string>
     <string name="colormap_classic">Klasična</string>
@@ -94,7 +95,7 @@
     <string name="licences">Licence</string>
     <string name="data_sources_header">Izvori podataka i licence</string>
     <string name="data_sources_footer">Pružatelji podataka ne podržavaju službeno meteocool i ne daju nikakva jamstva. Dodirni izvor za njegovu licencu.</string>
-    <string name="source_dwd">Radar Njemačka, olujne ćelije, mezociklone, vremenske karte, mjerenja meteoroloških postaja · CC BY 4.0, izmijenjeno</string>
+    <string name="source_dwd">Radar Njemačka, olujne ćelije, mezociklone, 3D volumeni, vremenske karte, mjerenja meteoroloških postaja · CC BY 4.0, izmijenjeno</string>
     <string name="source_meteoswiss">Radar Švicarska · CC BY 4.0, izmijenjeno</string>
     <string name="source_meteofrance">Radar Francuska · Licence Ouverte 2.0 (Etalab), izmijenjeno</string>
     <string name="source_chmi">Radar Češka · CC BY 4.0, izmijenjeno</string>
@@ -105,11 +106,15 @@
     <string name="source_openmeteo">Usporedba modela · CC BY 4.0</string>
     <string name="source_osm">Podaci podloge karte · ODbL</string>
     <string name="source_protomaps">Pločice podloge karte</string>
+    <string name="source_stations">Meteorološke postaje izvan Njemačke, od EUMETNET-a i meteoroloških službi njegovih članica · CC BY 4.0, izmijenjeno</string>
+    <string name="source_eumetsat">Satelitski oblaci · Sadrži izmijenjene podatke Meteosat EUMETSAT-a, obradio KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satelitska karta · Sadrži izmijenjene podatke Copernicus Sentinel (CC BY 4.0), NASA Blue Marble (javno dobro) i zračne snimke nacionalnih kartografskih agencija. Dodirni za sve izvore i njihove licence.</string>
+    <string name="source_aircraft">Zrakoplov u meteoairu: „Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, izmijenjeno</string>
 
     <string name="level_intense_rain">Jača kiša</string>
     <string name="map_view_explanation">Okretanje karte s dva prsta:\nOkreći kartu s dva prsta. Kad je isključeno, sjever je uvijek gore.\n\nAutomatsko zumiranje pri pokretanju:\nZumira na tvoju lokaciju svaki put kad se aplikacija otvori ili vrati u prvi plan. Potreban je pristup lokaciji.</string>
     <string name="basemap_system_explanation">Koristi Svijetlu ili Tamnu kartu, ovisno o izgledu tvog mobitela. Isključi ovo ako kartu želiš odabrati ručno.</string>
-    <string name="basemap_explanation">Sve su karte prigušene kako bi radar ostao čitljiv.\n\nSvijetla i Tamna:\nKopno, voda, autoceste i granice, i gotovo ništa drugo.\n\nOpenStreetMap:\nKao klasični OpenStreetMap, s namjenom zemljišta, svim cestama, zgradama i regionalnim granicama.\n\nCyclOSM (biciklizam):\nZa boravak u prirodi: šume i parkovi u boji, ucrtani putovi i staze, autoceste u pozadini.</string>
+    <string name="basemap_explanation">Sve su karte prigušene kako bi radar ostao čitljiv.\n\nSvijetla i Tamna:\nKopno, voda, autoceste i granice, i gotovo ništa drugo.\n\nOpenStreetMap:\nKao klasični OpenStreetMap, s namjenom zemljišta, svim cestama, zgradama i regionalnim granicama.\n\nCyclOSM (biciklizam):\nZa boravak u prirodi: šume i parkovi u boji, ucrtani putovi i staze, autoceste u pozadini.\n\nSatelitska:\nSatelitske i zračne snimke u prirodnim bojama, s ucrtanim obalama, granicama i autocestama.</string>
     <string name="source_eumetnet">Radar Švicarska, Francuska, Češka, Poljska, Belgija, Slovačka, Litva, Estonija, Irska, Hrvatska, Danska, Nizozemska, Finska, Švedska i Norveška, dostavljeno putem ove usluge</string>
     <string name="source_mapterhorn">Teren na 3D karti · otvoreni visinski podaci, uglavnom CC BY 4.0. Dodirni za sve izvore.</string>
     <string name="source_gorbachev">Ikone legende</string>

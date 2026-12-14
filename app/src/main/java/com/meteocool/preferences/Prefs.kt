@@ -58,7 +58,7 @@ class Prefs(val sp: SharedPreferences) {
 
         /** How far ahead an alert may come, in minutes. */
         val AHEAD = (5..45 step 5).toList()
-        val BASE_LAYERS = listOf("system", "light", "dark", "osm", "cyclosm")
+        val BASE_LAYERS = listOf("system", "light", "dark", "osm", "cyclosm", "satellite")
         val COLOR_MAPPINGS = listOf("classic", "nws", "pyart_stepseq", "homeyer", "lang")
 
         /** Keys the web map reads through injectSettings(). A change of Mode reloads the map instead. */
