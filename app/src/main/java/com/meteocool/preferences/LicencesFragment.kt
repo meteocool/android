@@ -7,18 +7,23 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
+import com.google.gson.annotations.SerializedName
 import com.meteocool.R
 import timber.log.Timber
 
 /**
  * The open-source licences, a page of their own under Settings:
- * [SettingsActivity] swaps it in for [SettingsFragment] (the preference's
- * `app:fragment`), and up or back returns to Settings.
+ * [SettingsActivity] swaps it in for [SettingsFragment], and up or back
+ * returns to Settings.
  */
 class LicencesFragment : PreferenceFragmentCompat() {
 
     /** One entry of assets/licences.json: the notice a piece of software's licence asks to reproduce. */
-    private class Licence(val name: String, val licence: String, val text: String)
+    internal class Licence(
+        @SerializedName("name") val name: String,
+        @SerializedName("licence") val licence: String,
+        @SerializedName("text") val text: String,
+    )
 
     private companion object {
         /** The names in assets/licences.json (scripts/licences.py) that are translated. */

@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.meteocool.R
@@ -61,7 +63,14 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                 page?.let { settings.findPreference<Preference>(it) }?.let { onPreferenceStartFragment(settings, it) }
             }
         }
-        supportFragmentManager.addOnBackStackChangedListener { updateTitle() }
+        supportFragmentManager.addOnBackStackChangedListener(object : FragmentManager.OnBackStackChangedListener {
+            override fun onBackStackChanged() = updateTitle()
+
+            // The system's back, unlike the arrow's, still counts the page it leaves until this returns.
+            override fun onBackStackChangeCommitted(fragment: Fragment, pop: Boolean) {
+                binding.toolbar.post { updateTitle() }
+            }
+        })
         updateTitle()
     }
 

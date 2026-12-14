@@ -62,6 +62,17 @@ class SettingsFragment : PreferenceFragmentCompat() {
          */
         const val ARG_SECTION = "section"
 
+        /**
+         * The pages of their own under Settings, by the key of the preference
+         * that opens them. Set here and not as `app:fragment` in
+         * root_preferences.xml: the release build renames classes, and a name
+         * written in XML then finds nothing.
+         */
+        val SUB_PAGES: Map<String, String> = mapOf(
+            "data_sources" to DataSourcesFragment::class.java.name,
+            "licences" to LicencesFragment::class.java.name,
+        )
+
         private const val GITHUB_URL = "https://github.com/meteocool/android"
         private const val PRIVACY_URL = "https://meteocool.com/privacy.html"
         private const val SUPPORT_EMAIL = "support@meteocool.com"
@@ -451,6 +462,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     /* ---- about ---------------------------------------------------------- */
 
     private fun setUpAbout() {
+        SUB_PAGES.forEach { (key, page) -> findPreference<Preference>(key)?.fragment = page }
         findPreference<Preference>("github")?.setOnPreferenceClickListener { open(GITHUB_URL) }
         findPreference<Preference>("privacy")?.setOnPreferenceClickListener { open(PRIVACY_URL) }
         findPreference<Preference>("feedback")?.setOnPreferenceClickListener {

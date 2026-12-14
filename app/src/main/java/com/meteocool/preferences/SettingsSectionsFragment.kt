@@ -23,12 +23,6 @@ class SettingsListDetailFragment : PreferenceHeaderFragmentCompat() {
     companion object {
         private const val ARG_OPEN = "open"
 
-        /** The sub pages root_preferences.xml opens through `app:fragment`, by preference key. */
-        private val SUB_PAGES = mapOf(
-            "data_sources" to DataSourcesFragment::class.java.name,
-            "licences" to LicencesFragment::class.java.name,
-        )
-
         /** [open] is a preference key: its page, or the section holding it, opens first. */
         fun newInstance(open: String? = null) = SettingsListDetailFragment().apply {
             arguments = bundleOf(ARG_OPEN to open)
@@ -40,7 +34,7 @@ class SettingsListDetailFragment : PreferenceHeaderFragmentCompat() {
     /** The page [ARG_OPEN] names, if it is one (data_sources, licences); else the section holding that key. */
     override fun onCreateInitialDetailFragment(): Fragment? {
         val wanted = arguments?.getString(ARG_OPEN) ?: return super.onCreateInitialDetailFragment()
-        val page = SUB_PAGES[wanted]
+        val page = SettingsFragment.SUB_PAGES[wanted]
         if (page != null) {
             return childFragmentManager.fragmentFactory.instantiate(requireContext().classLoader, page)
         }

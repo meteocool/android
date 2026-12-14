@@ -131,15 +131,13 @@
                 app:persistent="false"
                 app:title="@string/mode" />
 
-        <!-- Pages of their own (DataSourcesFragment, LicencesFragment); SettingsActivity swaps them in. -->
+        <!-- Pages of their own: SettingsFragment.SUB_PAGES names their classes, SettingsActivity swaps them in. -->
         <Preference
-                app:fragment="com.meteocool.preferences.DataSourcesFragment"
                 app:iconSpaceReserved="false"
                 app:key="data_sources"
                 app:title="@string/data_sources_header" />
 
         <Preference
-                app:fragment="com.meteocool.preferences.LicencesFragment"
                 app:iconSpaceReserved="false"
                 app:key="licences"
                 app:title="@string/open_source_header" />
