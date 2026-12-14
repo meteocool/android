@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.os.Build
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
@@ -30,7 +31,7 @@ object LogoConfetti {
         container.getLocationInWindow(origin)
         val x = position[0] - origin[0] + source.width / 2f
         val y = position[1] - origin[1] + source.height / 2f
-        val calm = !ValueAnimator.areAnimatorsEnabled()
+        val calm = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !ValueAnimator.areAnimatorsEnabled()
         val colors = intArrayOf(0xff007aff.toInt(), 0xff60b3d4.toInt(), 0xff34d65b.toInt(),
             0xffffe200.toInt(), 0xffff9300.toInt(), 0xffe90000.toInt(), 0xff9300ef.toInt())
         var progress = 0f

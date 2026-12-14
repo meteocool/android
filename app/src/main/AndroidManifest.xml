@@ -110,7 +110,11 @@
              does next, which shows the deployment a link was made on.
              Verified against /.well-known/assetlinks.json from core's Worker.
 
-             Both the root path and query belong inside the relative group.
+             Two aliases, because only Android 15 can ask for a query: it
+             matches a filter's own paths OR its uri-relative-filter-groups,
+             so the root has to go inside the group, and older versions ignore
+             the group, so there it would match every path. @bool/match_queries
+             switches between them.
 
              And a flight's link (core's lib/studio/flightLink.ts), the
              flight's page with its start in the query, or the page alone:
@@ -118,8 +122,9 @@
         <activity-alias
                 android:name=".ui.SharedLink"
                 android:targetActivity=".ui.MeteocoolActivity"
+                android:enabled="@bool/match_queries"
                 android:exported="true">
-            <intent-filter android:autoVerify="true">
+            <intent-filter android:autoVerify="true" tools:targetApi="35">
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
@@ -137,6 +142,25 @@
                 <uri-relative-filter-group>
                     <data android:path="/meteoair" />
                 </uri-relative-filter-group>
+            </intent-filter>
+        </activity-alias>
+        <!-- Before Android 15 the root opens the app with or without a query. -->
+        <activity-alias
+                android:name=".ui.SharedLinkByPath"
+                android:targetActivity=".ui.MeteocoolActivity"
+                android:enabled="@bool/match_paths_only"
+                android:exported="true">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" />
+                <data android:host="app.meteocool.com" />
+                <data android:path="/" />
+                <data android:path="/meteoair.html" />
+                <data android:path="/meteoair" />
             </intent-filter>
         </activity-alias>
         <activity

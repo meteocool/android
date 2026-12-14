@@ -1,6 +1,8 @@
 # iOS features on Android
 
-The Android app requires API 36 for both installation and its target behavior.
+The Android app runs on API 23 and later and targets API 36. What needs a newer
+system is left out below it, such as the link offered after a screenshot (API 34)
+and the radar picture in an alert (API 24).
 The map uses Meteocool's shared frontend; native Android screens provide the
 platform integrations below.
 

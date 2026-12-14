@@ -4,8 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Location
 import android.location.LocationManager
+import android.os.Build
 import android.os.CancellationSignal
 import android.os.SystemClock
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.util.Consumer
 import androidx.core.location.LocationListenerCompat
@@ -72,7 +74,7 @@ class PlatformLocationService(context: Context) : ForegroundLocationService(cont
         fun bestProvider(context: Context, locationManager: LocationManager): String? {
             val enabled = locationManager.getProviders(true)
             return when {
-                LocationManager.FUSED_PROVIDER in enabled ->
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && LocationManager.FUSED_PROVIDER in enabled ->
                     LocationManager.FUSED_PROVIDER
                 PermUtils.isFineLocationPermissionGranted(context) && LocationManager.GPS_PROVIDER in enabled ->
                     LocationManager.GPS_PROVIDER
@@ -96,29 +98,45 @@ class PlatformLocationService(context: Context) : ForegroundLocationService(cont
             } catch (_: SecurityException) {
                 return null
             }
-            val request = android.location.LocationRequest.Builder(0)
-                .setQuality(android.location.LocationRequest.QUALITY_BALANCED_POWER_ACCURACY)
-                .setDurationMillis(30_000)
-                .build()
             return withTimeoutOrNull(30_000) {
                 suspendCancellableCoroutine { continuation ->
                     val signal = CancellationSignal()
                     continuation.invokeOnCancellation { signal.cancel() }
                     try {
-                        locationManager.getCurrentLocation(
-                            provider,
-                            request,
-                            signal,
-                            ContextCompat.getMainExecutor(context),
-                            java.util.function.Consumer<Location?> { location ->
-                                if (continuation.isActive) continuation.resume(location?.let { MeteocoolLocation.from(it) })
-                            },
-                        )
+                        val deliver = Consumer<Location?> { location ->
+                            if (continuation.isActive) continuation.resume(location?.let { MeteocoolLocation.from(it) })
+                        }
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            requestBalanced(context, locationManager, provider, signal, deliver)
+                        } else {
+                            LocationManagerCompat.getCurrentLocation(
+                                locationManager, provider, signal, ContextCompat.getMainExecutor(context), deliver,
+                            )
+                        }
                     } catch (e: SecurityException) {
                         if (continuation.isActive) continuation.resume(null)
                     }
                 }
             }
+        }
+
+        /** Android 12 and later let a single fix ask for less than the most accurate one. */
+        @RequiresApi(Build.VERSION_CODES.S)
+        @SuppressLint("MissingPermission") // Checked by currentLocation().
+        private fun requestBalanced(
+            context: Context,
+            locationManager: LocationManager,
+            provider: String,
+            signal: CancellationSignal,
+            deliver: Consumer<Location?>,
+        ) {
+            val request = android.location.LocationRequest.Builder(0)
+                .setQuality(android.location.LocationRequest.QUALITY_BALANCED_POWER_ACCURACY)
+                .setDurationMillis(30_000)
+                .build()
+            locationManager.getCurrentLocation(
+                provider, request, signal, ContextCompat.getMainExecutor(context), deliver::accept,
+            )
         }
     }
 }

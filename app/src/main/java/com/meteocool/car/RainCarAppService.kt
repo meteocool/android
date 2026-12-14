@@ -3,8 +3,6 @@ package com.meteocool.car
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.SharedPreferences
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.pm.ServiceInfo
 import androidx.car.app.CarAppService
@@ -18,7 +16,10 @@ import androidx.car.app.model.Row
 import androidx.car.app.model.Template
 import androidx.car.app.model.ParkedOnlyOnClickListener
 import androidx.car.app.validation.HostValidator
+import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.ServiceCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -51,21 +52,22 @@ class RainCarAppService : CarAppService() {
     @SuppressLint("ForegroundServiceType") // AGP 8.13 checks the GMS flavor manifest; location is declared in main.
     private fun active(enabled: Boolean): Boolean {
         if (!enabled) {
-            stopForeground(STOP_FOREGROUND_REMOVE)
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             foreground = false
             return false
         }
         if (foreground) return true
         if (!PermUtils.isLocationPermissionGranted(this)) return false
-        getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.car_rain_status), NotificationManager.IMPORTANCE_LOW))
+        NotificationManagerCompat.from(this).createNotificationChannel(
+            NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
+                .setName(getString(R.string.car_rain_status)).build())
         val open = PendingIntent.getActivity(this, ID, Intent(this, MeteocoolActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val notification = NotificationCompat.Builder(this, CHANNEL).setSmallIcon(R.drawable.png_firebase_push)
             .setContentTitle(getString(R.string.app_name)).setContentText(getString(R.string.car_rain_status))
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true).build()
         return try {
-            startForeground(ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+            ServiceCompat.startForeground(this, ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
             foreground = true
             true
         } catch (_: SecurityException) { false } catch (_: IllegalStateException) { false }

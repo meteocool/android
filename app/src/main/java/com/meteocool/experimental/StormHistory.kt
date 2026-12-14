@@ -1,8 +1,5 @@
 package com.meteocool.experimental
 
-import java.time.LocalDateTime
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import kotlin.math.*
 
 object StormHistory {
@@ -18,10 +15,7 @@ object StormHistory {
         }
         val valid get() = network.matches(Regex("[a-z]{2}")) && z in 9..11 && x in 0 until (1 shl z) && y in 0 until (1 shl z)
     }
-    private val stamp = DateTimeFormatter.ofPattern("uuuuMMdd'T'HHmmss", java.util.Locale.ROOT).withResolverStyle(java.time.format.ResolverStyle.STRICT)
-    fun scan(path: String): Long? = try {
-        if (!StormData.validPath(path)) null else LocalDateTime.parse(path.split('/')[2], stamp).toEpochSecond(ZoneOffset.UTC)
-    } catch (_: RuntimeException) { null }
+    fun scan(path: String): Long? = if (!StormData.validPath(path)) null else UtcTime.parseStamp(path.split('/')[2])
     fun earlier(newest: Long) = (1..24).map { newest - it * 300L }
     fun onClock(known: Long, picked: Long): Long {
         val delta = (picked - known) / 300.0
@@ -33,7 +27,7 @@ object StormHistory {
         val match = Regex("(?:([a-z]{2})-)?T(\\d{2})(\\d{5})(\\d{5})\\.mcvx").matchEntire(path.substringAfterLast('/')) ?: return null
         return Tile(match.groupValues[1].ifEmpty { "de" }, match.groupValues[2].toInt(), match.groupValues[3].toInt(), match.groupValues[4].toInt()).takeIf { it.valid }
     }
-    fun path(tile: Tile, scan: Long): String? = if (!tile.valid) null else "meteoradar/volumes/" + stamp.format(java.time.Instant.ofEpochSecond(scan).atOffset(ZoneOffset.UTC)) + "/" + tile.network + "-" + tile.code + ".mcvx"
+    fun path(tile: Tile, scan: Long): String? = if (!tile.valid) null else "meteoradar/volumes/" + UtcTime.stamp(scan) + "/" + tile.network + "-" + tile.code + ".mcvx"
     fun places(storms: List<StormData.Storm>): List<Tile> {
         val seeds = storms.mapNotNull { tile(it.path) }.map { it.copy(z = 9, x = it.x shr (it.z - 9), y = it.y shr (it.z - 9)) }.distinct()
         return seeds.flatMap { seed -> (-1..1).flatMap { dy -> (-1..1).map { dx -> seed.copy(x = seed.x + dx, y = seed.y + dy) } } }

@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.view.View
 import android.util.TypedValue
 import android.widget.RemoteViews
@@ -94,7 +95,8 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
                         else WidgetGraphics.chart(context, valid, if (kind == WidgetKind.RADAR) WidgetRange.HOUR else config.range, kind == WidgetKind.PLACES)
                     row.setImageViewBitmap(R.id.widget_chart, picture)
                     row.setViewVisibility(R.id.widget_chart, View.VISIBLE)
-                    if (kind == WidgetKind.CLOCK) {
+                    // Before Android 12 a widget cannot resize its views: the clock keeps the layout's height.
+                    if (kind == WidgetKind.CLOCK && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         val options = manager.getAppWidgetOptions(id)
                         val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) - 24
                         val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 240) -

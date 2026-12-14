@@ -13,6 +13,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -34,6 +35,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 import androidx.core.graphics.Insets
 import androidx.core.net.toUri
@@ -512,7 +514,7 @@ class WebFragment : Fragment() {
         layersNew = shown
         val b = _binding ?: return
         b.layersNew.isVisible = shown
-        b.layers.stateDescription = if (shown) getString(R.string.layers_new) else null
+        ViewCompat.setStateDescription(b.layers, if (shown) getString(R.string.layers_new) else null)
     }
 
     private fun setCovered(cover: Cover, covered: Boolean) {
@@ -629,11 +631,11 @@ class WebFragment : Fragment() {
         flight?.reapply()
         if (locationActivationPending) activateLocationIfAuthorized()
         recovery?.becameActive()
-        watchScreenshots(true)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) watchScreenshots(true)
     }
 
     override fun onPause() {
-        watchScreenshots(false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) watchScreenshots(false)
         super.onPause()
     }
 
@@ -854,7 +856,11 @@ class WebFragment : Fragment() {
         }
     }
 
-    /** The platform screenshot callback needs no access to the reader's images. */
+    /**
+     * Android 14 and later only: its screenshot callback needs no access to the
+     * reader's images. Older versions would need a MediaStore observer, which does.
+     */
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private fun watchScreenshots(watch: Boolean) {
         val activity = requireActivity()
         (screenCaptureCallback as? Activity.ScreenCaptureCallback)?.let { activity.unregisterScreenCaptureCallback(it) }
@@ -994,6 +1000,8 @@ class WebFragment : Fragment() {
             recovery?.failed(MapRecovery.Failure.NAVIGATION)
         }
 
+        // Only Android 8 and later call this.
+        @RequiresApi(Build.VERSION_CODES.O)
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             Timber.w("WebView renderer gone, crashed: ${detail.didCrash()}")
             val b = _binding

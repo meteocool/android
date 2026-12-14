@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.location.Geocoder
 import android.location.Address
+import android.os.Build
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -14,6 +15,7 @@ import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -25,10 +27,13 @@ import com.meteocool.app.app
 import com.meteocool.location.service.LocationProviders
 import com.meteocool.permissions.PermUtils
 import com.meteocool.preferences.Prefs
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
+import java.io.IOException
 import java.util.Locale
 
 class WidgetConfigActivity : AppCompatActivity() {
@@ -191,17 +196,8 @@ class WidgetConfigActivity : AppCompatActivity() {
         if (!Geocoder.isPresent()) return null
         return try {
             val addresses = withTimeoutOrNull(15_000) {
-                suspendCancellableCoroutine<List<Address>?> { continuation ->
-                    Geocoder(this@WidgetConfigActivity, Locale.getDefault()).getFromLocationName(query, 5,
-                        object : Geocoder.GeocodeListener {
-                            override fun onGeocode(addresses: MutableList<Address>) {
-                                if (continuation.isActive) continuation.resume(addresses)
-                            }
-                            override fun onError(errorMessage: String?) {
-                                if (continuation.isActive) continuation.resume(null)
-                            }
-                        })
-                }
+                val geocoder = Geocoder(this@WidgetConfigActivity, Locale.getDefault())
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) geocoder.search(query) else geocoder.searchBlocking(query)
             } ?: return null
             addresses.mapNotNull { address ->
                 if (!address.hasLatitude() || !address.hasLongitude()) return@mapNotNull null
@@ -210,5 +206,23 @@ class WidgetConfigActivity : AppCompatActivity() {
                 WidgetPlace(name, address.latitude, address.longitude).takeIf { it.valid() }
             }.distinct()
         } catch (_: IllegalArgumentException) { null } catch (_: SecurityException) { null }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private suspend fun Geocoder.search(query: String): List<Address>? = suspendCancellableCoroutine { continuation ->
+        getFromLocationName(query, 5, object : Geocoder.GeocodeListener {
+            override fun onGeocode(addresses: MutableList<Address>) {
+                if (continuation.isActive) continuation.resume(addresses)
+            }
+            override fun onError(errorMessage: String?) {
+                if (continuation.isActive) continuation.resume(null)
+            }
+        })
+    }
+
+    /** Before Android 13 the geocoder only answers on the calling thread. */
+    @Suppress("DEPRECATION")
+    private suspend fun Geocoder.searchBlocking(query: String): List<Address>? = runInterruptible(Dispatchers.IO) {
+        try { getFromLocationName(query, 5) } catch (_: IOException) { null }
     }
 }

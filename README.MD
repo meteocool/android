@@ -1,7 +1,7 @@
 # Meteocool - Android
 The official android application of the [meteocool project](https://github.com/v4lli/meteocool)
 
-Requires Android 16 (API 36) or newer. The shared weather map is accompanied by
+Requires Android 6 (API 23) or newer. The shared weather map is accompanied by
 native rain status, alert history and muting, home-screen widgets, and an Android
 Auto weather screen. Experimental mode adds storm logging, flash-to-bang, and
 camera-based storm visualization. See [platform parity](docs/platform-parity.md).
