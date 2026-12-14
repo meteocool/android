@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Doorgaan</string>
     <string name="action_not_now">Niet nu</string>
+    <string name="action_back">Terug</string>
     <string name="dismiss">Begrepen</string>
     <string name="change_in_settings">Wijzigen in Instellingen</string>
     <string name="title_settings">Instellingen</string>

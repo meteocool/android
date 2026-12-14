@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Pokračovat</string>
     <string name="action_not_now">Teď ne</string>
+    <string name="action_back">Zpět</string>
     <string name="dismiss">Rozumím</string>
     <string name="change_in_settings">Změnit v nastavení</string>
     <string name="title_settings">Nastavení</string>

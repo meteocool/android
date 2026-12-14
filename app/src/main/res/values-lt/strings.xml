@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Tęsti</string>
     <string name="action_not_now">Ne dabar</string>
+    <string name="action_back">Atgal</string>
     <string name="dismiss">Gerai</string>
     <string name="change_in_settings">Keisti nustatymuose</string>
     <string name="title_settings">Nustatymai</string>

@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'kotlin-android'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 android {
@@ -44,7 +45,7 @@ android {
     }
 
     buildFeatures {
-        viewBinding true
+        compose true
         buildConfig true
     }
 
@@ -79,19 +80,20 @@ android {
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation 'androidx.core:core-ktx:1.17.0'
-    implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'androidx.activity:activity-ktx:1.11.0'
-    implementation 'androidx.fragment:fragment-ktx:1.8.9'
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
-    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
-    implementation 'androidx.preference:preference-ktx:1.2.1'
     implementation 'androidx.webkit:webkit:1.14.0'
-    implementation 'com.google.android.material:material:1.13.0'
 
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.9.4'
-    implementation 'androidx.lifecycle:lifecycle-process:2.9.4'
+    // The screens: Jetpack Compose with Material 3. 2026.06.01 (Compose 1.11) is
+    // the newest that builds against Android 16 (compileSdk 36); Compose 1.12
+    // needs Android 17's SDK, and from 1.13 and Material 3 1.5 on, Android 7
+    // is the oldest phone they run on, where the app goes back to Android 6.
+    implementation platform('androidx.compose:compose-bom:2026.06.01')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.13.0'
+
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.10.0'
 
     implementation 'androidx.work:work-runtime-ktx:2.10.5'
     implementation 'androidx.car.app:app:1.7.0'
@@ -109,6 +111,11 @@ dependencies {
     gmsImplementation platform('com.google.firebase:firebase-bom:34.4.0')
     gmsImplementation 'com.google.firebase:firebase-messaging'
     gmsImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2'
+    constraints {
+        // The app has no fragments, but Play services brings the library, in a
+        // version from before ActivityResult, which lint refuses beside it.
+        gmsImplementation 'androidx.fragment:fragment:1.8.9'
+    }
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2'

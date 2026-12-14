@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Continuer</string>
     <string name="action_not_now">Plus tard</string>
+    <string name="action_back">Retour</string>
     <string name="dismiss">OK</string>
     <string name="change_in_settings">Modifier dans les paramètres</string>
     <string name="title_settings">Paramètres</string>

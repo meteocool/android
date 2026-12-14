@@ -6,15 +6,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
-import android.view.View
-import android.widget.LinearLayout
-import android.widget.TextView
+import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.button.MaterialButton
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.location.MeteocoolLocation
 import com.meteocool.location.service.LocationProviders
@@ -22,9 +19,9 @@ import com.meteocool.permissions.PermUtils
 import com.meteocool.ui.MeteocoolActivity
 import kotlinx.coroutines.launch
 
-abstract class ExperimentalActivity : AppCompatActivity() {
+abstract class ExperimentalActivity : ComponentActivity() {
     protected val enabled get() = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING
-    protected var fix: MeteocoolLocation? = null
+    protected var fix by mutableStateOf<MeteocoolLocation?>(null)
     protected val place: GeoPoint? get() = fix?.takeIf {
         (SystemClock.elapsedRealtimeNanos() - it.elapsedRealtimeNanos) / 1e9 in 0.0..120.0 && it.accuracy.isFinite() && it.accuracy >= 0
     }?.let { GeoPoint(it.latitude, it.longitude, it.accuracy.toDouble()) }?.takeIf { it.valid }
@@ -50,23 +47,4 @@ abstract class ExperimentalActivity : AppCompatActivity() {
         })
         finish()
     }
-    protected fun column() = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(20), dp(12), dp(20), dp(12))
-    }
-    protected fun label(text: CharSequence = "", size: Float = 16f) = TextView(this).apply {
-        this.text = text; textSize = size; setPadding(0, dp(6), 0, dp(6))
-    }
-    protected fun button(text: CharSequence, action: () -> Unit) = MaterialButton(this).apply {
-        this.text = text; setOnClickListener { action() }
-        minHeight = dp(48)
-    }
-    protected fun fitInsets(view: View) {
-        ViewCompat.setOnApplyWindowInsetsListener(view) { target, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            target.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
-        }
-    }
-    protected fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 }

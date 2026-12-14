@@ -13,7 +13,7 @@ import androidx.core.view.WindowInsetsControllerCompat
  * the flight itself: turned to landscape, the system bars hidden until
  * swiped in, laid out into the display cutout, and the screen kept on, as a
  * flight steered by tilting the phone has no touches to keep it awake. The
- * fragment hides its own buttons and hands the cutout to the page.
+ * map hides its own buttons and hands the cutout to the page ([WebMap]).
  *
  * What the window had before is kept and put back on [leave], so a page that
  * goes away mid-flight never leaves the app in landscape. The activity

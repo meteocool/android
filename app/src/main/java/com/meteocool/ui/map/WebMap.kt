@@ -2,11 +2,9 @@ package com.meteocool.ui.map
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.Network
@@ -14,12 +12,10 @@ import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Build
-import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.view.HapticFeedbackConstants
-import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -33,43 +29,42 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.activity.ComponentActivity
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarResult
 import androidx.core.content.getSystemService
 import androidx.core.graphics.Insets
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
-import androidx.core.view.updateLayoutParams
-import androidx.core.view.updatePadding
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.meteocool.BuildConfig
 import com.meteocool.network.UserAgent
 import com.meteocool.R
-import com.meteocool.databinding.FragmentMapBinding
 import com.meteocool.app.app
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.notifications.AlertMute
 import com.meteocool.preferences.Prefs
+import com.meteocool.preferences.SettingsActivity
+import com.meteocool.preferences.SettingsPage
 import com.meteocool.push.PushSupport
 import com.meteocool.location.MeteocoolLocation
 import com.meteocool.permissions.PermUtils
-import com.meteocool.ui.MeteocoolActivity
 import com.meteocool.ui.ScreenOrientation
 import com.meteocool.ui.map.MapViewModel.LocationButtonState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -77,16 +72,17 @@ import java.io.File
 import kotlin.math.abs
 
 /**
- * The map: a WebView showing meteocool/core's android.html, with native
- * layer, settings, location and share buttons floating on top, and the logo
- * that leads back to the radar.
+ * The map: a WebView showing meteocool/core's android.html, and what the
+ * buttons over it do. [MapScreen] draws it all from [ui]; this holds the
+ * page, and goes through its [activity]'s life with it, which calls [create],
+ * [start], [resume], [pause], [stop] and [destroy].
  *
  * The page talks back through the `Android` JavaScript interface:
  * requestSettings() when it is ready, and postMessage() with the same
  * messages iOS receives on its scriptHandler, including `share:` from its
  * share buttons.
  */
-class WebFragment : Fragment() {
+class WebMap(private val activity: ComponentActivity, private val viewModel: MapViewModel) : MapActions {
 
     companion object {
         private const val WEB_CACHE_LIMIT_BYTES = 100L * 1024 * 1024
@@ -134,10 +130,10 @@ class WebFragment : Fragment() {
 })();"""
     }
 
-    private var _binding: FragmentMapBinding? = null
-    private val binding get() = _binding!!
+    val ui = MapUiState()
 
-    private val viewModel: MapViewModel by activityViewModels()
+    /** The page, under [MapScreen]'s buttons. The WebView in it can be replaced when its renderer crashes. */
+    val container = FrameLayout(activity).apply { id = R.id.webContainer }
 
     private var webView: WebView? = null
     private var timersPaused = false
@@ -148,8 +144,7 @@ class WebFragment : Fragment() {
     private var lastFix: MeteocoolLocation? = null
     private var pendingGeolocation: Pair<String, GeolocationPermissions.Callback>? = null
     private var pageScripts: ScriptHandler? = null
-    private var locationAlert: Dialog? = null
-    private var flight: FlightMode? = null
+    private val flight = FlightMode(activity)
 
     /** Whether the page shows its 3D map, which turns with a phone where the rest stays upright. */
     private var showing3D = false
@@ -158,24 +153,24 @@ class WebFragment : Fragment() {
     private var screenCaptureCallback: Any? = null
 
     private val locationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        activity.registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
             if (grants.values.any { it }) {
                 pressLocationButton()
             } else {
                 viewModel.prefs.mapZoom = false
-                showLocationPermissionAlert()
+                ui.dialog = MapDialog.LOCATION_NEEDED
             }
         }
 
     private val geolocationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        activity.registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
             val (origin, callback) = pendingGeolocation ?: return@registerForActivityResult
             pendingGeolocation = null
             callback.invoke(origin, grants.values.any { it }, false)
         }
 
     private val locationSettingsLauncher =
-        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+        activity.registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
             // Location may have just been turned on; start over so updates flow.
             if (viewModel.buttonState.value != LocationButtonState.OFF) {
                 viewModel.locationService.stop()
@@ -183,58 +178,39 @@ class WebFragment : Fragment() {
             }
         }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        _binding = FragmentMapBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        flight = FlightMode(requireActivity())
-        applyInsets()
-
-        binding.layers.setOnClickListener { openLayerSwitcher() }
-        binding.settings.setOnClickListener { (activity as? MeteocoolActivity)?.openSettings() }
-        binding.locateMe.setOnClickListener { onLocationButtonTapped() }
-        binding.share.setOnClickListener { shareMap() }
-        val logoTaps = TapRun()
-        binding.logo.setOnClickListener {
-            showRadarMap()
-            if (logoTaps.tap(android.os.SystemClock.elapsedRealtime())) LogoConfetti.burst(binding.mapRoot, binding.logo)
-        }
-        binding.muteAlerts.setOnClickListener { toggleMute() }
-        binding.dataLicences.setOnClickListener { (activity as? MeteocoolActivity)?.openDataLicences() }
-
+    /** In the activity's onCreate, once the map is to be shown. */
+    fun create() {
+        passInsets()
         createWebView()
         recovery = MapRecovery(
-            scope = viewLifecycleOwner.lifecycleScope,
+            scope = activity.lifecycleScope,
             reload = { view ->
                 viewModel.reloadMap()
                 // The view the page died with, unless a shared link waits to be opened.
                 if (view != null && viewModel.link.value == null) viewModel.openLink(view)
             },
             wentDown = { mapWentDown() },
-            showStatus = { _binding?.loadStatus?.isVisible = it },
+            showStatus = { ui.loadFailing = it },
             isLoading = { (webView?.progress ?: 100) < 100 },
-            isForeground = { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
+            isForeground = { activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
             probe = { answer -> evaluate(MapRecovery.PROBE_SCRIPT) { answer(it == "true") } },
             currentView = { answer ->
                 evaluate(MapShare.SHARE_LINK_SCRIPT) { answer(MapShare.fromScriptResult(it, mapHost())?.viewSearch) }
             },
         )
-        requireContext().getSystemService<ConnectivityManager>()?.registerNetworkCallback(
+        activity.getSystemService<ConnectivityManager>()?.registerNetworkCallback(
             NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(),
             networkCallback,
         )
 
-        viewModel.mapUrl.observe(viewLifecycleOwner) { loadMap(it) }
-        viewModel.buttonState.observe(viewLifecycleOwner) { renderLocationButton(it) }
-        viewModel.fixes.observe(viewLifecycleOwner) { onFix(it) }
-        viewModel.webSettingsVersion.observe(viewLifecycleOwner) { injectSettings() }
-        viewModel.link.observe(viewLifecycleOwner) { openPendingLink() }
+        viewModel.mapUrl.observe(activity) { loadMap(it) }
+        viewModel.buttonState.observe(activity) { ui.location = it }
+        viewModel.fixes.observe(activity) { onFix(it) }
+        viewModel.webSettingsVersion.observe(activity) { injectSettings() }
+        viewModel.link.observe(activity) { openPendingLink() }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+        activity.lifecycleScope.launch {
+            activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.locationService.resolutions.collect { sender ->
                     locationSettingsLauncher.launch(IntentSenderRequest.Builder(sender).build())
                 }
@@ -243,47 +219,24 @@ class WebFragment : Fragment() {
     }
 
     /**
-     * The map fills the screen between the system bars; the buttons clear the
-     * status bar and cutout.
-     *
-     * The insets stop here. A WebView that receives them reports them to the
-     * page as env(safe-area-inset-*) even though it already sits inside this
-     * padding, and the page would clear the bars a second time: the Live pill
-     * would sit a status bar's height below the top, and the toolbar as far
-     * above the bottom.
+     * The map fills the screen between the system bars, and the insets stop
+     * here. A WebView that receives them reports them to the page as
+     * env(safe-area-inset-*) even though it already sits inside this padding,
+     * and the page would clear the bars a second time: the Live pill would sit
+     * a status bar's height below the top, and the toolbar as far above the
+     * bottom.
      *
      * In flight the map fills the whole screen, cutout included, and the
      * WebView gets the insets so the game can clear the cutout itself. They
      * are handed to it directly, and consumed ones outside flight: stopped
      * here, the WebView would keep the cutout of the last flight.
      */
-    private fun applyInsets() {
-        val margin = resources.getDimensionPixelSize(R.dimen.map_control_margin)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.mapRoot) { _, insets ->
-            val flying = flight?.active == true
+    private fun passInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(container) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            val padding = if (flying) Insets.NONE else bars
-            binding.webContainer.updatePadding(
-                left = padding.left, top = padding.top, right = padding.right, bottom = padding.bottom,
-            )
-            webView?.let { ViewCompat.dispatchApplyWindowInsets(it, if (flying) insets else WindowInsetsCompat.CONSUMED) }
-            binding.controls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                topMargin = bars.top + margin
-                marginEnd = bars.right + margin
-            }
-            binding.homeControls.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                topMargin = bars.top + margin
-                marginStart = bars.left + margin
-            }
-            // Data Licenses: in the strip under the page, beside the gesture
-            // handle; over a navigation bar with buttons, just above it instead.
-            val buttons = insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom > 0
-            val line = resources.getDimensionPixelSize(R.dimen.map_licences_line)
-            binding.dataLicences.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                height = if (buttons || bars.bottom < line) line else bars.bottom
-                bottomMargin = if (buttons) bars.bottom else 0
-                marginEnd = bars.right + margin / 2
-            }
+            val padding = if (flight.active) Insets.NONE else bars
+            container.setPadding(padding.left, padding.top, padding.right, padding.bottom)
+            webView?.let { ViewCompat.dispatchApplyWindowInsets(it, if (flight.active) insets else WindowInsetsCompat.CONSUMED) }
             WindowInsetsCompat.CONSUMED
         }
     }
@@ -291,7 +244,7 @@ class WebFragment : Fragment() {
     @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
     private fun createWebView() {
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
-        val web = WebView(requireContext())
+        val web = WebView(activity)
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -306,7 +259,7 @@ class WebFragment : Fragment() {
         web.webChromeClient = MapChromeClient()
         web.addJavascriptInterface(Bridge(web), "Android")
         web.setOnTouchListener(MapGestureListener(web))
-        binding.webContainer.addView(web, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        container.addView(web, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         webView = web
         pageScripts = null
     }
@@ -337,7 +290,7 @@ class WebFragment : Fragment() {
         val web = webView ?: return
         navigation++
         viewModel.pageReady = false
-        setPageControlsEnabled(false)
+        ui.pageControlsEnabled = false
         web.stopLoading()
         clearCovers()
         installPageScripts(web, url)
@@ -348,17 +301,16 @@ class WebFragment : Fragment() {
     /** The page stopped working. The native buttons stay usable while MapRecovery brings it back. */
     private fun mapWentDown() {
         viewModel.pageReady = false
-        setPageControlsEnabled(false)
+        ui.pageControlsEnabled = false
         clearCovers()
     }
 
     /** The page called requestSettings(): its window functions exist now. */
     private fun onPageReady() {
-        val b = _binding ?: return
         recovery?.loadSucceeded()
         viewModel.pageReady = true
-        b.webContainer.visibility = View.VISIBLE
-        setPageControlsEnabled(true)
+        container.visibility = View.VISIBLE
+        ui.pageControlsEnabled = true
         injectSettings()
         locationActivationPending = true
         activateLocationIfAuthorized()
@@ -418,8 +370,8 @@ class WebFragment : Fragment() {
             "drawerClosed" -> setCovered(Cover.DRAWER, false)
             "flightEntered" -> setCovered(Cover.FLIGHT, true)
             "flightLeft" -> setCovered(Cover.FLIGHT, false)
-            "layerSwitcherNew" -> showLayersNew(true)
-            "layerSwitcherNotNew" -> showLayersNew(false)
+            "layerSwitcherNew" -> ui.layersNew = true
+            "layerSwitcherNotNew" -> ui.layersNew = false
             "mapGraphicsLost" -> recovery?.failed(MapRecovery.Failure.GRAPHICS)
             "impactLight" -> webView?.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             "impactMedium" -> webView?.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -431,8 +383,8 @@ class WebFragment : Fragment() {
     private fun openAR(target: String? = null) {
         if (!com.meteocool.weather.WeatherTools.ENABLED || MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
         fun show(value: String?, point: String? = null) {
-            if (!isResumed || MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
-            val intent = Intent(requireContext(), com.meteocool.experimental.ARStormActivity::class.java)
+            if (!resumed || MeteocoolEnvironment.current != MeteocoolEnvironment.STAGING) return
+            val intent = Intent(activity, com.meteocool.experimental.ARStormActivity::class.java)
                 .putExtra(com.meteocool.experimental.ARStormActivity.EXTRA_TARGET,
                     value?.takeIf { com.meteocool.experimental.StormData.validTarget(it) })
             val coordinates = point?.split(',')?.takeIf { it.size == 2 }?.mapNotNull(String::toDoubleOrNull)
@@ -440,7 +392,7 @@ class WebFragment : Fragment() {
                 intent.putExtra(com.meteocool.experimental.ARStormActivity.EXTRA_LATITUDE, coordinates[0])
                     .putExtra(com.meteocool.experimental.ARStormActivity.EXTRA_LONGITUDE, coordinates[1])
             }
-            startActivity(intent)
+            activity.startActivity(intent)
         }
         if (target != null || !viewModel.pageReady) { show(target); return }
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
@@ -451,36 +403,48 @@ class WebFragment : Fragment() {
     }
 
     /** Mutes the alerts for a day, or unmutes them; the snackbar takes a mute back. */
-    private fun toggleMute() {
+    override fun toggleMute() {
         val prefs = viewModel.prefs
         val mute = if (AlertMute.active(prefs) == null) AlertMute.timed(1) else null
         AlertMute.save(prefs, mute)
-        requireContext().app.registration.refreshRegistration()
+        activity.app.registration.refreshRegistration()
         renderMute()
-        binding.muteAlerts.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-        if (mute != null) {
-            Snackbar.make(binding.mapRoot, mute.untilText(requireContext()), Snackbar.LENGTH_LONG)
-                .setAnchorView(binding.dataLicences)
-                .setActionTextColor(requireContext().getColor(R.color.turquoise_cloud_0))
-                .setAction(R.string.mute_unmute) { if (AlertMute.active(prefs) != null) toggleMute() }
-                .show()
+        container.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        muteNote?.cancel()
+        if (mute == null) return
+        muteNote = activity.lifecycleScope.launch {
+            val answer = ui.snackbar.showSnackbar(
+                mute.untilText(activity), activity.getString(R.string.mute_unmute), duration = SnackbarDuration.Short,
+            )
+            if (answer == SnackbarResult.ActionPerformed && AlertMute.active(prefs) != null) {
+                // Not cancelled with the note it answers.
+                muteNote = null
+                toggleMute()
+            }
         }
     }
 
+    private var muteNote: Job? = null
+
     /** The mute button: only while alerts are on, a crossed-out bell while they are muted. */
     private fun renderMute() {
-        val button = _binding?.muteAlerts ?: return
         val prefs = viewModel.prefs
         val mute = AlertMute.active(prefs)
-        button.isVisible = PushSupport.available && prefs.notification
-        button.setImageResource(if (mute != null) R.drawable.ic_notifications_off else R.drawable.ic_feature_bell)
-        button.contentDescription = getString(if (mute != null) R.string.mute_unmute else R.string.mute_alerts)
+        ui.mute = when {
+            !PushSupport.available || !prefs.notification -> null
+            else -> mute != null
+        }
         // The bell comes back by itself when the mute runs out.
-        button.removeCallbacks(muteExpired)
-        if (mute != null) button.postDelayed(muteExpired, (mute.until * 1000 - System.currentTimeMillis()).coerceAtLeast(0) + 1000)
+        muteExpiry?.cancel()
+        muteExpiry = mute?.let {
+            activity.lifecycleScope.launch {
+                delay((it.until * 1000 - System.currentTimeMillis()).coerceAtLeast(0) + 1000)
+                renderMute()
+            }
+        }
     }
 
-    private val muteExpired = Runnable { renderMute() }
+    private var muteExpiry: Job? = null
 
     private val muteListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == Prefs.ALERT_MUTE || key == Prefs.NOTIFICATION) renderMute()
@@ -502,21 +466,6 @@ class WebFragment : Fragment() {
 
     private val covers = mutableSetOf<Cover>()
 
-    /**
-     * Whether the layers button wears the "new" bubble: what the page
-     * announces in its layer switcher, meteoair for now. The page says so on
-     * every load (`layerSwitcherNew`, `layerSwitcherNotNew`); a page that
-     * says nothing, one from before, has nothing new.
-     */
-    private var layersNew = false
-
-    private fun showLayersNew(shown: Boolean) {
-        layersNew = shown
-        val b = _binding ?: return
-        b.layersNew.isVisible = shown
-        ViewCompat.setStateDescription(b.layers, if (shown) getString(R.string.layers_new) else null)
-    }
-
     private fun setCovered(cover: Cover, covered: Boolean) {
         if (covered) covers.add(cover) else covers.remove(cover)
         refreshControls()
@@ -532,43 +481,29 @@ class WebFragment : Fragment() {
 
     /** The controls in both top corners stay hidden while the page has something over them. */
     private fun refreshControls() {
-        _binding?.controls?.isVisible = covers.isEmpty()
-        _binding?.homeControls?.isVisible = covers.isEmpty()
-        _binding?.dataLicences?.isVisible = Cover.FLIGHT !in covers
-        showLayersNew(layersNew)
+        ui.controlsShown = covers.isEmpty()
         setFlying(Cover.FLIGHT in covers)
     }
 
     /** Turns the window for the flight game, or back, and lays the map out again for it. */
     private fun setFlying(flying: Boolean) {
-        val mode = flight ?: return
-        if (mode.active == flying) return
-        if (flying) mode.enter() else mode.leave()
+        ui.flying = flying
+        if (flight.active == flying) return
+        if (flying) flight.enter() else flight.leave()
         applyOrientation()
-        _binding?.let { ViewCompat.requestApplyInsets(it.mapRoot) }
+        ViewCompat.requestApplyInsets(container)
     }
 
     /**
      * Upright on a phone, unless the page shows its 3D map; any way round on
      * a tablet ([ScreenOrientation]). The flight game holds landscape while
-     * it is up, so this waits for it to end.
+     * it is up, so this waits for it to end. A foldable opened or closed
+     * does not restart the activity, which then calls this: phone or tablet
+     * is decided again.
      */
-    private fun applyOrientation() {
-        val activity = activity ?: return
-        if (flight?.active == true) return
+    fun applyOrientation() {
+        if (flight.active) return
         ScreenOrientation.apply(activity, turns = showing3D)
-    }
-
-    /** A foldable opened or closed: the activity handles that itself, so phone or tablet is decided again here. */
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        applyOrientation()
-    }
-
-    /** The buttons that call into the page work only while it runs. */
-    private fun setPageControlsEnabled(enabled: Boolean) {
-        _binding?.layers?.isEnabled = enabled
-        _binding?.share?.isEnabled = enabled
     }
 
     private fun evaluate(script: String, callback: ((String?) -> Unit)? = null) {
@@ -585,7 +520,7 @@ class WebFragment : Fragment() {
      * here: a frontend that never sends layerSwitcherClosed to Android would
      * otherwise leave them hidden for good.
      */
-    private fun openLayerSwitcher() {
+    override fun openLayers() {
         if (!viewModel.pageReady) return
         evaluate("window.openLayerswitcher && window.openLayerswitcher();")
     }
@@ -604,12 +539,11 @@ class WebFragment : Fragment() {
         timersPaused = false
     }
 
-    override fun onStart() {
-        super.onStart()
+    fun start() {
         viewModel.prefs.sp.registerOnSharedPreferenceChangeListener(muteListener)
         renderMute()
         resumeWebViewIfPaused()
-        if (!PermUtils.isLocationPermissionGranted(requireContext()) &&
+        if (!PermUtils.isLocationPermissionGranted(activity) &&
             viewModel.buttonState.value != LocationButtonState.OFF
         ) {
             // Permission was revoked while the app was away.
@@ -626,23 +560,20 @@ class WebFragment : Fragment() {
         if (viewModel.buttonState.value != LocationButtonState.OFF) viewModel.locationService.start()
     }
 
-    override fun onResume() {
-        super.onResume()
-        flight?.reapply()
+    fun resume() {
+        flight.reapply()
         if (locationActivationPending) activateLocationIfAuthorized()
         recovery?.becameActive()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) watchScreenshots(true)
     }
 
-    override fun onPause() {
+    fun pause() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) watchScreenshots(false)
-        super.onPause()
     }
 
-    override fun onStop() {
-        super.onStop()
+    fun stop() {
         viewModel.prefs.sp.unregisterOnSharedPreferenceChangeListener(muteListener)
-        _binding?.muteAlerts?.removeCallbacks(muteExpired)
+        muteExpiry?.cancel()
         recovery?.becameInactive()
         viewModel.linkPlacedView = false
         viewModel.locationService.stop()
@@ -650,7 +581,7 @@ class WebFragment : Fragment() {
         if (web != null) {
             if (viewModel.pageReady) {
                 web.evaluateJavascript("window.leaveForeground && window.leaveForeground();") {
-                    if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && web === webView) {
+                    if (!activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && web === webView) {
                         pauseWebView(web)
                     }
                 }
@@ -661,27 +592,24 @@ class WebFragment : Fragment() {
         trimWebCacheIfNeeded()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
+    fun destroy() {
         navigation++
         // Nothing the page drew outlives its WebView, and the app never stays in landscape without it.
         covers.clear()
-        flight?.leave()
-        flight = null
+        flight.leave()
         showing3D = false
         applyOrientation()
-        requireContext().getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)
+        activity.getSystemService<ConnectivityManager>()?.unregisterNetworkCallback(networkCallback)
         recovery = null
         webView?.let {
             if (timersPaused) {
                 it.resumeTimers()
                 timersPaused = false
             }
-            binding.webContainer.removeView(it)
+            container.removeView(it)
             it.destroy()
         }
         webView = null
-        _binding = null
     }
 
     /** Back steps back through the page's own history first. Returns whether it did. */
@@ -710,9 +638,9 @@ class WebFragment : Fragment() {
         viewModel.autoFocusOnce = false
     }
 
-    private fun onLocationButtonTapped() {
+    override fun locate() {
         if (viewModel.buttonState.value == LocationButtonState.OFF &&
-            !PermUtils.isLocationPermissionGranted(requireContext())
+            !PermUtils.isLocationPermissionGranted(activity)
         ) {
             locationPermissionLauncher.launch(PermUtils.LOCATION_PERMISSIONS)
             return
@@ -747,13 +675,13 @@ class WebFragment : Fragment() {
     /** Turns the location button on once the page is up, if permission is already there. */
     private fun activateLocationIfAuthorized() {
         if (!viewModel.pageReady || !viewModel.prefs.onboardingDone ||
-            !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+            !activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         locationActivationPending = false
         if (viewModel.buttonState.value != LocationButtonState.OFF) {
             viewModel.locationService.start()
             return
         }
-        if (!PermUtils.isLocationPermissionGranted(requireContext())) return
+        if (!PermUtils.isLocationPermissionGranted(activity)) return
         if (viewModel.prefs.mapZoom) viewModel.zoomOnce = true
         pressLocationButton()
         if (viewModel.linkPlacedView) {
@@ -775,36 +703,14 @@ class WebFragment : Fragment() {
         viewModel.setButtonState(state)
     }
 
-    private fun renderLocationButton(state: LocationButtonState) {
-        binding.locateMe.setImageResource(
-            when (state) {
-                LocationButtonState.OFF -> R.drawable.ic_location_off
-                LocationButtonState.ACTIVE -> R.drawable.ic_location_active
-                LocationButtonState.TRACKING -> R.drawable.ic_location_tracking
-            }
-        )
-        ViewCompat.setStateDescription(
-            binding.locateMe,
-            getString(
-                when (state) {
-                    LocationButtonState.OFF -> R.string.location_button_off
-                    LocationButtonState.ACTIVE -> R.string.location_button_active
-                    LocationButtonState.TRACKING -> R.string.location_button_tracking
-                }
-            )
-        )
-    }
+    /* ---- the app's other screens ---------------------------------------- */
 
-    private fun showLocationPermissionAlert() {
-        locationAlert = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.location_permission_required)
-            .setMessage(R.string.location_permission_general)
-            .setPositiveButton(R.string.change_in_settings) { _, _ ->
-                startActivity(PermUtils.appSettingsIntent(requireContext()))
-            }
-            .setNegativeButton(R.string.dismiss, null)
-            .show()
-    }
+    override fun openSettings() = activity.startActivity(SettingsActivity.intent(activity))
+
+    override fun openDataLicences() = activity.startActivity(SettingsActivity.intent(activity, SettingsPage.DATA_SOURCES))
+
+    /** The way out of either of the [MapDialog]s. */
+    override fun openAppSettings() = activity.startActivity(PermUtils.appSettingsIntent(activity))
 
     /* ---- the logo ------------------------------------------------------ */
 
@@ -816,7 +722,7 @@ class WebFragment : Fragment() {
      * page that is down is retried at once instead, and one that has
      * navigated away is replaced by the map.
      */
-    private fun showRadarMap() {
+    override fun showRadar() {
         if (webView?.url?.toUri()?.let(::isMapOrigin) == false) {
             viewModel.reloadMap()
             return
@@ -831,7 +737,7 @@ class WebFragment : Fragment() {
     /* ---- sharing ------------------------------------------------------- */
 
     /** The share button: a link to what is on screen, whichever map it is and whatever frame it is on. */
-    private fun shareMap() {
+    override fun share() {
         if (!viewModel.pageReady) return
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
             MapShare.fromScriptResult(result, mapHost())?.let { presentShare(it) }
@@ -843,14 +749,14 @@ class WebFragment : Fragment() {
      * share buttons, the share button or a screenshot (`screenshotTaken`).
      */
     private fun presentShare(share: MapShare) {
-        if (!isResumed) return
+        if (!resumed) return
         val send = Intent(Intent.ACTION_SEND)
             .setType("text/plain")
             .putExtra(Intent.EXTRA_TEXT, share.url)
             .putExtra(Intent.EXTRA_TITLE, share.title)
             .putExtra(Intent.EXTRA_SUBJECT, share.title)
         try {
-            startActivity(Intent.createChooser(send, null))
+            activity.startActivity(Intent.createChooser(send, null))
         } catch (e: ActivityNotFoundException) {
             Timber.w("No share sheet")
         }
@@ -862,7 +768,6 @@ class WebFragment : Fragment() {
      */
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private fun watchScreenshots(watch: Boolean) {
-        val activity = requireActivity()
         (screenCaptureCallback as? Activity.ScreenCaptureCallback)?.let { activity.unregisterScreenCaptureCallback(it) }
         screenCaptureCallback = null
         if (!watch) return
@@ -882,20 +787,18 @@ class WebFragment : Fragment() {
      * where the share sheet would land in the middle of the game.
      */
     private fun screenshotTaken() {
-        if (!viewModel.pageReady || !isResumed || mapCovered() || flight?.active == true) return
+        if (!viewModel.pageReady || !resumed || ui.dialog != null || flight.active) return
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
             MapShare.fromScriptResult(result, mapHost())?.let { presentShare(it) }
         }
     }
 
     /**
-     * Whether the app has something over the map: the location alert, or
-     * the activity's location warning. Other screens, Settings among them,
-     * pause the fragment, which stops the screenshot watch. Window focus
-     * cannot tell: the screenshot preview takes it as the screenshot is taken.
+     * The map's screen is in front. Other screens, Settings among them, pause
+     * it. Window focus cannot tell: the screenshot preview takes it as the
+     * screenshot is taken.
      */
-    private fun mapCovered(): Boolean =
-        locationAlert?.isShowing == true || (activity as? MeteocoolActivity)?.coversMap == true
+    private val resumed get() = activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
     /** The host links from the page must be on: the map's own. */
     private fun mapHost(): String? =
@@ -905,8 +808,8 @@ class WebFragment : Fragment() {
 
     /** WebView's HTTP cache has no size limit of its own; drop it past 100 MB. Local storage stays. */
     private fun trimWebCacheIfNeeded() {
-        val context = context?.applicationContext ?: return
-        lifecycleScope.launch {
+        val context = activity.applicationContext
+        activity.lifecycleScope.launch {
             val size = withContext(Dispatchers.IO) {
                 listOf("WebView", "org.chromium.android_webview")
                     .map { File(context.cacheDir, it) }
@@ -924,7 +827,7 @@ class WebFragment : Fragment() {
     /** A link away from the map, in whatever app takes it: the browser, mostly. */
     private fun openOutside(uri: Uri) {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, uri))
+            activity.startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (e: ActivityNotFoundException) {
             Timber.w("No app for ${uri.scheme}")
         }
@@ -983,10 +886,10 @@ class WebFragment : Fragment() {
             if (view != webView) return
             navigation++
             viewModel.pageReady = false
-            setPageControlsEnabled(false)
+            ui.pageControlsEnabled = false
             clearCovers()
             // The new page says again whether it has something new.
-            showLayersNew(false)
+            ui.layersNew = false
             // Every new page has to report in, including one it loads itself.
             recovery?.loadStarted()
         }
@@ -996,7 +899,7 @@ class WebFragment : Fragment() {
             if (view != webView || !request.isForMainFrame || viewModel.pageReady) return
             Timber.w("Map failed to load: ${error.errorCode}")
             // WebView's own error page would show until the retry works.
-            _binding?.webContainer?.visibility = View.INVISIBLE
+            container.visibility = View.INVISIBLE
             recovery?.failed(MapRecovery.Failure.NAVIGATION)
         }
 
@@ -1004,13 +907,12 @@ class WebFragment : Fragment() {
         @RequiresApi(Build.VERSION_CODES.O)
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             Timber.w("WebView renderer gone, crashed: ${detail.didCrash()}")
-            val b = _binding
-            if (view == webView && b != null) {
+            if (view == webView) {
                 if (timersPaused) {
                     view.resumeTimers()
                     timersPaused = false
                 }
-                b.webContainer.removeView(view)
+                container.removeView(view)
                 view.destroy()
                 webView = null
                 createWebView()
@@ -1073,7 +975,7 @@ class WebFragment : Fragment() {
                 callback.invoke(origin, false, false)
                 return
             }
-            if (PermUtils.isLocationPermissionGranted(requireContext())) {
+            if (PermUtils.isLocationPermissionGranted(activity)) {
                 callback.invoke(origin, true, false)
             } else {
                 pendingGeolocation = origin to callback
@@ -1086,9 +988,9 @@ class WebFragment : Fragment() {
     private inner class MapGestureListener(web: WebView) : View.OnTouchListener {
         private val quickScale = MapQuickScale(web) {
             web === webView && viewModel.pageReady && isMapOrigin(web.url?.toUri()) &&
-                covers.isEmpty() && !mapCovered()
+                covers.isEmpty() && ui.dialog == null
         }
-        private val slop = ViewConfiguration.get(requireContext()).scaledTouchSlop
+        private val slop = ViewConfiguration.get(activity).scaledTouchSlop
         private var downX = 0f
         private var downY = 0f
         private var reported = false

@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Dalej</string>
     <string name="action_not_now">Nie teraz</string>
+    <string name="action_back">Wstecz</string>
     <string name="dismiss">OK</string>
     <string name="change_in_settings">Zmień w ustawieniach</string>
     <string name="title_settings">Ustawienia</string>

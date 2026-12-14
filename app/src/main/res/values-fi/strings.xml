@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Jatka</string>
     <string name="action_not_now">Ei nyt</string>
+    <string name="action_back">Takaisin</string>
     <string name="dismiss">Selvä</string>
     <string name="change_in_settings">Muuta asetuksissa</string>
     <string name="title_settings">Asetukset</string>

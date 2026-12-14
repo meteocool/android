@@ -1,41 +1,41 @@
 package com.meteocool.ui
 
-import android.app.Dialog
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
+import android.widget.FrameLayout
+import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.ViewGroupCompat
 import com.meteocool.R
 import com.meteocool.app.app
-import com.meteocool.databinding.ActivityMeteocoolBinding
 import com.meteocool.location.LocationPermissionWarning
 import com.meteocool.notifications.Notifications
-import com.meteocool.preferences.SettingsActivity
+import com.meteocool.ui.map.MapDialog
+import com.meteocool.ui.map.MapScreen
 import com.meteocool.ui.map.MapViewModel
 import com.meteocool.ui.map.SharedLink
-import com.meteocool.ui.map.WebFragment
+import com.meteocool.ui.map.WebMap
 import com.meteocool.ui.onboarding.OnboardingActivity
+import com.meteocool.ui.theme.MeteocoolTheme
 
 /**
- * The map. Settings is a screen of its own, [SettingsActivity].
+ * The map. Settings is a screen of its own,
+ * [com.meteocool.preferences.SettingsActivity].
  */
-class MeteocoolActivity : AppCompatActivity() {
-
-    private lateinit var binding: ActivityMeteocoolBinding
+class MeteocoolActivity : ComponentActivity() {
 
     private val mapViewModel: MapViewModel by viewModels()
 
-    private var locationWarning: Dialog? = null
+    /** Null only where onboarding comes first and this activity ends at once. */
+    private var map: WebMap? = null
+
     private var acknowledgedNotificationTap = false
 
-    /** The location warning is over the map. */
-    val coversMap: Boolean
-        get() = locationWarning?.isShowing == true
-
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         // A shared link comes here directly, past SplashActivity's check;
         // onboarding hands it back when it is done.
@@ -44,19 +44,16 @@ class MeteocoolActivity : AppCompatActivity() {
             finish()
             return
         }
-        binding = ActivityMeteocoolBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        val map = WebMap(this, mapViewModel).also { map = it }
+        map.create()
+        show(map)
 
         val back = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                when {
-                    mapFragment()?.goBack() == true -> Unit
-                    else -> {
-                        isEnabled = false
-                        onBackPressedDispatcher.onBackPressed()
-                        isEnabled = true
-                    }
-                }
+                if (map.goBack()) return
+                isEnabled = false
+                onBackPressedDispatcher.onBackPressed()
+                isEnabled = true
             }
         }
         onBackPressedDispatcher.addCallback(this, back)
@@ -65,6 +62,23 @@ class MeteocoolActivity : AppCompatActivity() {
             handleNotificationTap(intent)
             handleSharedLink(intent)
         }
+    }
+
+    /**
+     * The app's buttons in Compose over the map's page, which is a view of its
+     * own below them: hosted inside Compose, its touches would go through
+     * Compose's, and a pinch did not arrive whole. What Compose does not take
+     * falls through to the page.
+     */
+    private fun show(map: WebMap) {
+        enableEdgeToEdge()
+        val root = FrameLayout(this)
+        root.setBackgroundResource(R.color.window_background)
+        root.addView(map.container)
+        root.addView(ComposeView(this).apply { setContent { MeteocoolTheme { MapScreen(map) } } })
+        // Before Android 11, the insets the page's container consumes would not reach the buttons either.
+        ViewGroupCompat.installCompatInsetsDispatch(root)
+        setContentView(root)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -90,23 +104,15 @@ class MeteocoolActivity : AppCompatActivity() {
         SharedLink.search(intent.dataString)?.let { mapViewModel.openLink(it) }
     }
 
-    private fun mapFragment(): WebFragment? = supportFragmentManager.findFragmentById(R.id.map) as? WebFragment
-
-    fun openSettings() {
-        startActivity(SettingsActivity.intent(this))
-    }
-
-    fun openDataLicences() {
-        startActivity(SettingsActivity.intent(this, page = "data_sources"))
-    }
-
     override fun onStart() {
         super.onStart()
+        map?.start()
         app.registration.refreshAuthorization()
     }
 
     override fun onResume() {
         super.onResume()
+        map?.resume()
         // Being in the app counts as having seen the alert.
         Notifications.clearAll(this)
         if (acknowledgedNotificationTap) {
@@ -114,8 +120,27 @@ class MeteocoolActivity : AppCompatActivity() {
         } else if (app.prefs.pushToken != null) {
             app.registration.acknowledge("foreground")
         }
-        if (locationWarning?.isShowing != true) {
-            locationWarning = LocationPermissionWarning.showIfNeeded(this)
-        }
+        map?.let { if (LocationPermissionWarning.isDue(this)) it.ui.dialog = MapDialog.LOCATION_DOWNGRADED }
+    }
+
+    override fun onPause() {
+        map?.pause()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        map?.stop()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        map?.destroy()
+    }
+
+    /** The activity turns and folds without restarting, so the page and a flight on it survive. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        map?.applyOrientation()
     }
 }

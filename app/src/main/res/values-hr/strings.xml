@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Nastavi</string>
     <string name="action_not_now">Ne sada</string>
+    <string name="action_back">Natrag</string>
     <string name="dismiss">U redu</string>
     <string name="change_in_settings">Promijeni u Postavkama</string>
     <string name="title_settings">Postavke</string>

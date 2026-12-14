@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Fortsæt</string>
     <string name="action_not_now">Ikke nu</string>
+    <string name="action_back">Tilbage</string>
     <string name="dismiss">Forstået</string>
     <string name="change_in_settings">Skift i Indstillinger</string>
     <string name="title_settings">Indstillinger</string>

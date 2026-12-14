@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Jätka</string>
     <string name="action_not_now">Mitte praegu</string>
+    <string name="action_back">Tagasi</string>
     <string name="dismiss">Selge</string>
     <string name="change_in_settings">Muuda seadetes</string>
     <string name="title_settings">Seaded</string>

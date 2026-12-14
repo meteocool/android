@@ -9,7 +9,7 @@ import com.google.gson.annotations.SerializedName
 import com.meteocool.R
 import com.meteocool.preferences.Prefs
 
-enum class WidgetKind(@StringRes val title: Int) {
+enum class WidgetKind(@param:StringRes val title: Int) {
     RADAR(R.string.widget_radar),
     FORECAST(R.string.widget_forecast),
     CLOCK(R.string.widget_clock),

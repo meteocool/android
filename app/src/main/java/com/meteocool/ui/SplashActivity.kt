@@ -2,7 +2,7 @@ package com.meteocool.ui
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import com.meteocool.app.DebugHooks
 import com.meteocool.app.app
 import com.meteocool.ui.onboarding.OnboardingActivity
@@ -10,7 +10,7 @@ import com.meteocool.ui.onboarding.OnboardingActivity
 /**
  * The launcher entry: onboarding on first start, the map afterwards.
  */
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DebugHooks.fromIntent(app, intent)

@@ -30,7 +30,7 @@ import kotlin.math.min
  * before [STABLE_AFTER_MS], the view may be what kills it, and the next reload
  * is the plain map.
  *
- * No WebView here, only what the fragment hands in, so the rules run as unit
+ * No WebView here, only what WebMap hands in, so the rules run as unit
  * tests on virtual time.
  */
 class MapRecovery(
