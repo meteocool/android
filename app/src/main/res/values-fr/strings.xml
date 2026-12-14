@@ -91,6 +91,7 @@
     <string name="mode_footer">Prend effet immédiatement : la carte se recharge, et les alertes pluie viennent du mode choisi.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licences</string>
     <string name="data_sources_header">Sources de données et licences</string>
     <string name="data_sources_footer">Les fournisseurs ne cautionnent pas meteocool et n\'offrent aucune garantie. Touchez une source pour voir sa licence.</string>
     <string name="source_dwd">Radar Allemagne, cellules orageuses, mésocyclones, cartes météo, observations des stations météo · CC BY 4.0, modifié</string>

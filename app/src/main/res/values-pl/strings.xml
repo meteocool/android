@@ -91,6 +91,7 @@
     <string name="mode_footer">Działa od razu: mapa wczyta się ponownie, a ostrzeżenia przed deszczem przyjdą z wybranego trybu.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licencje</string>
     <string name="data_sources_header">Źródła danych i licencje</string>
     <string name="data_sources_footer">Dostawcy nie popierają meteocool i nie udzielają żadnej gwarancji. Dotknij źródła, aby zobaczyć jego licencję.</string>
     <string name="source_dwd">Radar Niemcy, komórki burzowe, mezocyklony, mapy pogody, pomiary stacji meteorologicznych · CC BY 4.0, zmodyfikowane</string>

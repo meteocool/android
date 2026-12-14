@@ -91,6 +91,7 @@
     <string name="mode_footer">Træder i kraft med det samme: kortet genindlæses, og regnvarsler kommer fra den valgte tilstand.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licenser</string>
     <string name="data_sources_header">Datakilder og licenser</string>
     <string name="data_sources_footer">Udbyderne står ikke inde for meteocool og giver ingen garanti. Tryk på en kilde for at se dens licens.</string>
     <string name="source_dwd">Radar Tyskland, uvejrsceller, mesocykloner, vejrkort, målinger fra vejrstationer · CC BY 4.0, bearbejdet</string>

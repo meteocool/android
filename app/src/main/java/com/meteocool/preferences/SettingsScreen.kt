@@ -76,7 +76,7 @@ private val TwoPaneWidth = 600.dp
 private val SectionsWidth = 280.dp
 private val Margin = 16.dp
 
-/** The pages under Settings. [key] names one in the intent that opens it. */
+/** The pages under Settings, which Licenses offers. [key] names one in the intent that opens it. */
 enum class SettingsPage(val key: String, @param:StringRes val title: Int) {
     DATA_SOURCES("data_sources", R.string.data_sources_header),
     LICENCES("licences", R.string.open_source_header),
@@ -163,7 +163,7 @@ fun SettingsScreen(
             }
         }
     }
-    SettingsDialogs(viewModel, state, onBackgroundLocation, onAppSettings)
+    SettingsDialogs(viewModel, state, onBackgroundLocation, onAppSettings, actions.onPage)
 }
 
 /** The bars' insets and a margin for the groups. */
@@ -261,7 +261,7 @@ private fun Header(modifier: Modifier = Modifier) {
     Row(modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(painterResource(R.drawable.rain), contentDescription = null, Modifier.size(48.dp))
         Column(Modifier.padding(start = 16.dp)) {
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.site_name), style = MaterialTheme.typography.titleLarge)
             Text(
                 stringResource(R.string.tagline),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -370,12 +370,11 @@ private fun MapGroup(title: String?, state: SettingsState, viewModel: SettingsVi
 
 @Composable
 private fun AboutGroup(title: String?, state: SettingsState, viewModel: SettingsViewModel, actions: SettingsActions) {
-    Group(title = title) {
+    Group(title = title, footer = stringResource(R.string.version_label, BuildConfig.VERSION_NAME)) {
         row { ActionRow(stringResource(R.string.contribute_on_github)) { actions.onOpen(GITHUB_URL) } }
         row { ActionRow(stringResource(R.string.feedback_and_support), onClick = actions.onFeedback) }
         row { ActionRow(stringResource(R.string.imprint_privacy)) { actions.onOpen(PRIVACY_URL) } }
         row { ActionRow(stringResource(R.string.mode), stringResource(modeName(state.mode))) { viewModel.dialog = SettingsDialog.MODE } }
-        SettingsPage.entries.forEach { page -> row { ActionRow(stringResource(page.title)) { actions.onPage(page) } } }
-        row { ItemRow(stringResource(R.string.version_label, BuildConfig.VERSION_NAME)) }
+        row { ActionRow(stringResource(R.string.licences)) { viewModel.dialog = SettingsDialog.LICENCES } }
     }
 }

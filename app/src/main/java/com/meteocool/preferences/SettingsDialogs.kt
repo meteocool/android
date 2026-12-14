@@ -46,6 +46,7 @@ fun SettingsDialogs(
     state: SettingsState,
     onBackgroundLocation: () -> Unit,
     onAppSettings: () -> Unit,
+    onPage: (SettingsPage) -> Unit,
 ) {
     val close = { viewModel.dialog = null }
     when (viewModel.dialog) {
@@ -77,6 +78,11 @@ fun SettingsDialogs(
         SettingsDialog.BASE_MAP -> BaseMapPicker(state.baseLayer, close) { close(); viewModel.setBaseLayer(it) }
         SettingsDialog.PALETTE -> PalettePicker(state.palette, close) { close(); viewModel.setPalette(it) }
         SettingsDialog.MODE -> ModePicker(state.mode, close) { close(); viewModel.setMode(it) }
+        SettingsDialog.LICENCES -> ListDialog(
+            stringResource(R.string.licences),
+            SettingsPage.entries.map { stringResource(it.title) },
+            close,
+        ) { close(); onPage(SettingsPage.entries[it]) }
     }
 }
 

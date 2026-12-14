@@ -43,7 +43,7 @@ data class SettingsState(
 enum class SettingsDialog {
     BACKGROUND_LOCATION, ALERTS_BLOCKED, LOCATION_BLOCKED,
     MUTE, MUTE_NO_FORECAST, MUTE_NO_RAIN,
-    BASE_MAP, PALETTE, MODE,
+    BASE_MAP, PALETTE, MODE, LICENCES,
 }
 
 /**

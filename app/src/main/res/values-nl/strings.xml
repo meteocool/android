@@ -91,6 +91,7 @@
     <string name="mode_footer">Werkt meteen: de kaart laadt opnieuw en regenmeldingen komen voortaan uit de gekozen modus.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licenties</string>
     <string name="data_sources_header">Gegevensbronnen &amp; licenties</string>
     <string name="data_sources_footer">De aanbieders steunen meteocool niet uitdrukkelijk en geven geen garantie. Tik op een bron voor de licentie.</string>
     <string name="source_dwd">Radar Duitsland, onweerscellen, mesocyclonen, weerkaarten, waarnemingen van weerstations · CC BY 4.0, bewerkt</string>

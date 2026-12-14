@@ -92,6 +92,7 @@
     <string name="mode_footer">Platí okamžite: mapa sa znova načíta a upozornenia na dážď prichádzajú zo zvoleného režimu.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licencie</string>
     <string name="data_sources_header">Zdroje údajov a licencie</string>
     <string name="data_sources_footer">Poskytovatelia meteocool neodporúčajú a neposkytujú žiadnu záruku. Ťuknutím na zdroj zobrazíš jeho licenciu.</string>
     <string name="source_dwd">Radar Nemecko, búrkové bunky, mezocyklóny, poveternostné mapy, merania z meteostaníc · CC BY 4.0, upravené</string>

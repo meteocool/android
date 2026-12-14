@@ -91,6 +91,7 @@
     <string name="mode_footer">Projeví se hned: mapa se znovu načte a upozornění na déšť přicházejí z vybraného režimu.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licence</string>
     <string name="data_sources_header">Zdroje dat a licence</string>
     <string name="data_sources_footer">Poskytovatelé meteocool nepodporují a neposkytují žádnou záruku. Klepnutím na zdroj zobrazíš jeho licenci.</string>
     <string name="source_dwd">Radar Německo, bouřkové buňky, mezocyklóny, mapy počasí, měření meteostanic · CC BY 4.0, upraveno</string>

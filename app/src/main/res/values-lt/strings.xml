@@ -91,6 +91,7 @@
     <string name="mode_footer">Įsigalioja iškart: žemėlapis persikrauna, o įspėjimai apie lietų ateina iš pasirinkto režimo.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licencijos</string>
     <string name="data_sources_header">Duomenų šaltiniai ir licencijos</string>
     <string name="data_sources_footer">Duomenų teikėjai neremia meteocool ir neteikia jokių garantijų. Bakstelėk šaltinį, kad pamatytum jo licenciją.</string>
     <string name="source_dwd">Vokietijos radaras, audrų celės, mezociklonai, orų žemėlapiai, meteorologijos stočių stebėjimai · CC BY 4.0, su pakeitimais</string>

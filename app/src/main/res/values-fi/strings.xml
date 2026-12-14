@@ -91,6 +91,7 @@
     <string name="mode_footer">Tulee voimaan heti: kartta latautuu uudelleen, ja sadehälytykset tulevat valitusta tilasta.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Lisenssit</string>
     <string name="data_sources_header">Tietolähteet ja lisenssit</string>
     <string name="data_sources_footer">Tietojen tarjoajat eivät tue tai suosittele meteocoolia eivätkä anna mitään takuuta. Napauta lähdettä nähdäksesi sen lisenssin.</string>
     <string name="source_dwd">Tutka Saksa, ukkossolut, mesosyklonit, sääkartat, sääasemien havainnot · CC BY 4.0, muokattu</string>

@@ -91,6 +91,7 @@
     <string name="mode_footer">Gäller direkt: kartan laddas om och regnvarningarna kommer från det valda läget.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licenser</string>
     <string name="data_sources_header">Datakällor och licenser</string>
     <string name="data_sources_footer">Leverantörerna står inte bakom meteocool och lämnar inga garantier. Tryck på en källa för att se dess licens.</string>
     <string name="source_dwd">Radar Tyskland, åskceller, mesocykloner, väderkartor, mätningar från väderstationer · CC BY 4.0, bearbetad</string>

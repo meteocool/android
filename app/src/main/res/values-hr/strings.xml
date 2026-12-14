@@ -91,6 +91,7 @@
     <string name="mode_footer">Primjenjuje se odmah: karta se ponovno učitava, a upozorenja na kišu dolaze iz odabranog načina rada.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licence</string>
     <string name="data_sources_header">Izvori podataka i licence</string>
     <string name="data_sources_footer">Pružatelji podataka ne podržavaju službeno meteocool i ne daju nikakva jamstva. Dodirni izvor za njegovu licencu.</string>
     <string name="source_dwd">Radar Njemačka, olujne ćelije, mezociklone, vremenske karte, mjerenja meteoroloških postaja · CC BY 4.0, izmijenjeno</string>

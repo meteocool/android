@@ -91,6 +91,7 @@
     <string name="mode_footer">Rakendub kohe: kaart laaditakse uuesti ja vihmahoiatused tulevad valitud režiimist.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Litsentsid</string>
     <string name="data_sources_header">Andmeallikad ja litsentsid</string>
     <string name="data_sources_footer">Andmepakkujad ei toeta meteocooli ega anna mingit garantiid. Puuduta allikat, et näha selle litsentsi.</string>
     <string name="source_dwd">Radar Saksamaa, äikeserakud, mesotsüklonid, ilmakaardid, ilmajaamade mõõtmised · CC BY 4.0, muudetud</string>

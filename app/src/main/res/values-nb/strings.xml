@@ -91,6 +91,7 @@
     <string name="mode_footer">Gjelder med en gang: kartet lastes inn på nytt, og regnvarslingene kommer fra den valgte modusen.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Lisenser</string>
     <string name="data_sources_header">Datakilder og lisenser</string>
     <string name="data_sources_footer">Leverandørene står ikke bak meteocool og gir ingen garantier. Trykk på en kilde for å se lisensen.</string>
     <string name="source_dwd">Radar Tyskland, tordenceller, mesosykloner, værkart, målinger fra værstasjoner · CC BY 4.0, bearbeidet</string>

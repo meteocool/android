@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="app_name" translatable="false">meteocool.com</string>
+    <!-- The website, at the top of the settings: its German address in German, this one in every other language. -->
+    <string name="site_name" tools:ignore="MissingTranslation">meteocool.com</string>
 
     <!-- Notification channel -->
     <string name="notification_channel_id" translatable="false">rain_alerts</string>
@@ -98,8 +100,9 @@
     <string name="mode_footer">Takes effect right away: the map reloads, and rain alerts come from the selected mode.</string>
 
     <!-- Settings: data sources -->
-    <string name="data_sources_header">Data Sources &amp; Licences</string>
-    <string name="data_sources_footer">The providers do not endorse meteocool and give no warranty. Tap a source for its licence.</string>
+    <string name="licences">Licenses</string>
+    <string name="data_sources_header">Data Sources &amp; Licenses</string>
+    <string name="data_sources_footer">The providers do not endorse meteocool and give no warranty. Tap a source for its license.</string>
     <string name="source_dwd">Radar Germany, storm cells, mesocyclones, weather maps, weather station observations · CC BY 4.0, modified</string>
     <string name="source_meteoswiss">Radar Switzerland · CC BY 4.0, modified</string>
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modified</string>

@@ -91,6 +91,7 @@
     <string name="mode_footer">Ha effetto subito: la mappa si ricarica e gli avvisi pioggia arrivano dalla modalità scelta.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licenze</string>
     <string name="data_sources_header">Fonti dei dati e licenze</string>
     <string name="data_sources_footer">I fornitori non approvano meteocool e non offrono alcuna garanzia. Tocca una fonte per vederne la licenza.</string>
     <string name="source_dwd">Radar Germania, celle temporalesche, mesocicloni, mappe meteo, osservazioni delle stazioni meteo · CC BY 4.0, modificato</string>
