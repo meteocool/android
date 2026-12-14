@@ -39,9 +39,9 @@ object WidgetGraphics {
         RainForecast.Phase.Unavailable -> context.getString(R.string.widget_unavailable)
     }
 
-    fun chart(context: Context, forecast: RainForecast, range: WidgetRange, compact: Boolean = false): Bitmap {
-        val width = if (compact) 240 else 480
-        val height = if (compact) 60 else 140
+    fun chart(context: Context, forecast: RainForecast, range: WidgetRange): Bitmap {
+        val width = 480
+        val height = 140
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -49,32 +49,30 @@ object WidgetGraphics {
         val start = shown.first
         val end = shown.last + 1
         val count = (end - start).coerceAtLeast(1)
-        val base = height.toFloat() - if (compact) 2f else 28f
+        val base = height - 28f
         val step = width.toFloat() / count
         drawBars(context, canvas, forecast, shown, step, base)
         paint.color = Color.WHITE
         paint.strokeWidth = 2f
         val nowX = (forecast.observed - start) * step
         canvas.drawLine(nowX, 0f, nowX, base, paint)
-        if (!compact) {
-            paint.textSize = 20f
-            canvas.drawText(time(context, forecast.at(start)), 0f, height - 3f, paint)
-            val endText = time(context, forecast.at((end - 1).coerceAtLeast(start)))
-            canvas.drawText(endText, width - paint.measureText(endText), height - 3f, paint)
-        }
+        paint.textSize = 20f
+        canvas.drawText(time(context, forecast.at(start)), 0f, height - 3f, paint)
+        val endText = time(context, forecast.at((end - 1).coerceAtLeast(start)))
+        canvas.drawText(endText, width - paint.measureText(endText), height - 3f, paint)
         return bitmap
     }
 
-    /** The bars alone, for the rain forecast to stretch over its room: a line marks now where the [range] starts earlier. */
-    fun bars(context: Context, forecast: RainForecast, range: WidgetRange): Bitmap {
-        val bitmap = Bitmap.createBitmap(960, 240, Bitmap.Config.ARGB_8888)
+    /** The bars alone, for a layout to stretch over its room: a line marks now where the [range] starts earlier. */
+    fun bars(context: Context, forecast: RainForecast, range: WidgetRange, width: Int, height: Int): Bitmap {
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         val shown = shown(forecast, range)
-        val step = bitmap.width.toFloat() / shown.count().coerceAtLeast(1)
-        drawBars(context, canvas, forecast, shown, step, bitmap.height.toFloat())
+        val step = width.toFloat() / shown.count().coerceAtLeast(1)
+        drawBars(context, canvas, forecast, shown, step, height.toFloat())
         if (range.past > 0) {
             val nowX = (forecast.observed - shown.first) * step
-            canvas.drawLine(nowX, 0f, nowX, bitmap.height.toFloat(), Paint().apply { color = Color.WHITE; strokeWidth = 4f })
+            canvas.drawLine(nowX, 0f, nowX, height.toFloat(), Paint().apply { color = Color.WHITE; strokeWidth = 4f })
         }
         return bitmap
     }
@@ -82,6 +80,9 @@ object WidgetGraphics {
     /** The steps of [forecast] a chart of [range] shows. */
     fun shown(forecast: RainForecast, range: WidgetRange): IntRange =
         max(0, forecast.observed - range.past) until min(forecast.dbz.size, forecast.observed + range.ahead)
+
+    /** Whether a chart of [range] would show anything but a flat line. */
+    fun anyRain(forecast: RainForecast, range: WidgetRange): Boolean = shown(forecast, range).any { (forecast.dbz[it] ?: 0.0) > 0 }
 
     private fun drawBars(context: Context, canvas: Canvas, forecast: RainForecast, shown: IntRange, step: Float, base: Float) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)

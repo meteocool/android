@@ -5,11 +5,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WidgetConfigTest {
-    @Test fun `large text leaves space for the full forecast summary`() {
-        assertEquals(3, visiblePlaceCount(280, 1f))
-        assertEquals(6, visiblePlaceCount(464, 1f))
-        assertEquals(4, visiblePlaceCount(464, 1.5f))
-        assertEquals(1, visiblePlaceCount(200, 2f))
+    @Test fun `as many places are shown as fit the height at the text size`() {
+        assertEquals(4, visiblePlaceCount(218f, 1f))
+        assertEquals(6, visiblePlaceCount(464f, 1f))
+        assertEquals(3, visiblePlaceCount(218f, 1.3f))
+        assertEquals(1, visiblePlaceCount(60f, 2f))
+    }
+
+    @Test fun `a place forecast may wrap only where there is room`() {
+        assertEquals(2, placeLines(218f, 1f, 4))
+        assertEquals(1, placeLines(190f, 1f, 4))
+        assertEquals(1, placeLines(218f, 1.3f, 4))
+        assertEquals(2, placeLines(218f, 1.3f, 3))
     }
 
     @Test fun `the rain clock names a place without its region and country`() {

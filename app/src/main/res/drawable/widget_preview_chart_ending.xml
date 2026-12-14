@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sample one-hour chart for the widget chooser, drawn as WidgetGraphics.chart draws a compact one. -->
+<!-- Sample one-hour chart for the widget chooser, drawn as WidgetGraphics.bars draws a real one. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="80dp" android:height="20dp"
     android:viewportWidth="240" android:viewportHeight="60">

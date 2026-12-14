@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The places, one below the other and sharing the height; WidgetUpdateWorker adds as many as fit. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_content" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+        android:paddingStart="14dp" android:paddingTop="8dp" android:paddingEnd="14dp" android:paddingBottom="9dp">
+        <LinearLayout android:id="@+id/widget_rows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:orientation="vertical" />
+        <TextView android:id="@+id/widget_updated" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginEnd="66dp" android:includeFontPadding="false" android:paddingTop="4dp" android:text="@string/car_loading"
+            android:textColor="#BEC8D4" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end">
+        <ImageButton android:id="@+id/widget_refresh" android:layout_width="40dp" android:layout_height="40dp"
+            android:paddingStart="11dp" android:paddingTop="15dp" android:paddingEnd="11dp" android:paddingBottom="7dp"
+            android:src="@drawable/widget_ic_refresh" android:scaleType="fitCenter"
+            android:contentDescription="@string/widget_refresh" android:background="@android:color/transparent" />
+        <ImageButton android:id="@+id/widget_edit" android:layout_width="42dp" android:layout_height="40dp"
+            android:paddingStart="11dp" android:paddingTop="15dp" android:paddingEnd="13dp" android:paddingBottom="7dp"
+            android:src="@drawable/widget_ic_edit" android:scaleType="fitCenter"
+            android:contentDescription="@string/widget_configure" android:background="@android:color/transparent" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:initialLayout="@layout/widget_rain"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:initialLayout="@layout/widget_places"
     android:description="@string/widget_places_description"
     android:previewLayout="@layout/widget_preview_places"
     android:previewImage="@drawable/widget_preview_places_image"
     android:configure="com.meteocool.widgets.WidgetConfigActivity"
-    android:minWidth="250dp" android:minHeight="280dp"
-    android:minResizeWidth="180dp" android:minResizeHeight="260dp"
+    android:minWidth="180dp" android:minHeight="110dp"
+    android:targetCellWidth="3" android:targetCellHeight="2"
+    android:minResizeWidth="180dp" android:minResizeHeight="110dp"
     android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
-    android:widgetFeatures="reconfigurable" android:updatePeriodMillis="0" />
+    android:widgetFeatures="reconfigurable" android:updatePeriodMillis="0"
+    tools:targetApi="31" />

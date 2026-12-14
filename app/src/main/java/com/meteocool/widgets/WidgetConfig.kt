@@ -72,8 +72,15 @@ data class WidgetConfig(
 fun validCoordinate(latitude: Double, longitude: Double): Boolean =
     latitude.isFinite() && longitude.isFinite() && latitude in -90.0..90.0 && longitude in -180.0..180.0
 
-fun visiblePlaceCount(heightDp: Int, fontScale: Float): Int =
-    ((heightDp - 76 - 30 * fontScale) / maxOf(56f, 48 * fontScale + 8)).toInt().coerceIn(1, WidgetConfig.MAX_PLACES)
+/** How many places fit a widget of that height (layout/widget_places.xml) with a line under each name. */
+fun visiblePlaceCount(heightDp: Float, fontScale: Float): Int =
+    (placesHeight(heightDp, fontScale) / (31 * fontScale + 7)).toInt().coerceIn(1, WidgetConfig.MAX_PLACES)
+
+/** How many lines fit under each name when the widget shows so many [places]. */
+fun placeLines(heightDp: Float, fontScale: Float, places: Int): Int =
+    if (placesHeight(heightDp, fontScale) / places >= 43 * fontScale + 2) 2 else 1
+
+private fun placesHeight(heightDp: Float, fontScale: Float) = heightDp - 21 - 14 * fontScale
 
 object WidgetStore {
     const val PREFERENCES = "widgets"
