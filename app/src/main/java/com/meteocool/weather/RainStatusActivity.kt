@@ -42,7 +42,7 @@ class RainStatusActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setScreen {
-            Screen(stringResource(R.string.rain_monitor), onLeave = ::finish, large = true) { insets ->
+            Screen(stringResource(R.string.rain_monitor), onLeave = ::finish) { insets ->
                 CenteredColumn(Modifier.verticalScroll(rememberScrollState()).padding(insets).padding(16.dp)) {
                     val width = Modifier.widthIn(max = ContentWidth).fillMaxWidth()
                     Text(

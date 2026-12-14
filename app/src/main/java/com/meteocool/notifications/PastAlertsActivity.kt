@@ -49,7 +49,7 @@ class PastAlertsActivity : ComponentActivity() {
 @Composable
 private fun PastAlertsScreen(alerts: List<ReceivedAlert>, onLeave: () -> Unit, onClear: () -> Unit) {
     var clearing by rememberSaveable { mutableStateOf(false) }
-    Screen(stringResource(R.string.past_alerts), onLeave, large = true) { insets ->
+    Screen(stringResource(R.string.past_alerts), onLeave) { insets ->
         CenteredColumn(Modifier.verticalScroll(rememberScrollState()).padding(insets).padding(16.dp)) {
             if (alerts.isEmpty()) Text(stringResource(R.string.past_alerts_empty), style = MaterialTheme.typography.bodyLarge)
             else {

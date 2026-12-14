@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,8 +33,7 @@ enum class Leave(val icon: Int, val label: Int) {
 
 /**
  * A screen of its own over the map: the bar with its [title], and its content
- * on the darker background that lets the groups on it stand out. A [large]
- * title folds into the bar as the content scrolls.
+ * on the darker background that lets the groups on it stand out.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,25 +42,26 @@ fun Screen(
     onLeave: () -> Unit,
     modifier: Modifier = Modifier,
     leave: Leave = Leave.BACK,
-    large: Boolean = false,
     bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val state = rememberTopAppBarState()
-    val scroll = if (large) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(state) else TopAppBarDefaults.pinnedScrollBehavior(state)
+    val scroll = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     val background = MaterialTheme.colorScheme.surfaceContainer
     val colors = TopAppBarDefaults.topAppBarColors(
         containerColor = background,
         scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
     )
-    val navigation = @Composable {
-        IconButton(onClick = onLeave) { Icon(painterResource(leave.icon), stringResource(leave.label)) }
-    }
     Scaffold(
         modifier = modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            if (large) LargeTopAppBar({ Text(title) }, navigationIcon = navigation, colors = colors, scrollBehavior = scroll)
-            else TopAppBar({ Text(title) }, navigationIcon = navigation, colors = colors, scrollBehavior = scroll)
+            TopAppBar(
+                title = { Text(title) },
+                navigationIcon = {
+                    IconButton(onClick = onLeave) { Icon(painterResource(leave.icon), stringResource(leave.label)) }
+                },
+                colors = colors,
+                scrollBehavior = scroll,
+            )
         },
         bottomBar = bottomBar,
         containerColor = background,

@@ -151,14 +151,14 @@ fun SettingsScreen(
             ) { shown ->
                 // Back from a page, the settings are where they were left.
                 if (shown == null) kept.SaveableStateProvider("settings") {
-                    Screen(stringResource(R.string.title_settings), onLeave, large = true) { insets ->
+                    Screen(stringResource(R.string.title_settings), onLeave) { insets ->
                         CenteredColumn(Modifier.verticalScroll(rememberScrollState()).padding(insets.around())) {
                             Header(Modifier.widthIn(max = ContentWidth).fillMaxWidth())
                             Section.shown.forEach { SectionGroup(it, state, viewModel, actions, titled = true) }
                         }
                     }
                 } else {
-                    Screen(stringResource(shown.title), { page = null }, large = true) { Page(shown, it.around(), onOpen) }
+                    Screen(stringResource(shown.title), { page = null }) { Page(shown, it.around(), onOpen) }
                 }
             }
         }
