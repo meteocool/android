@@ -68,7 +68,7 @@ import com.meteocool.ui.components.SwitchRow
 import com.meteocool.weather.RainStatusActivity
 import com.meteocool.weather.WeatherTools
 
-private const val GITHUB_URL = "https://github.com/meteocool/android"
+private const val GITHUB_URL = "https://github.com/meteocool/android#meteocool---android"
 private const val PRIVACY_URL = "https://meteocool.com/privacy.html"
 
 /** From here on the sections stand beside the open one, as Android's settings pattern has it on large screens. */
@@ -371,10 +371,10 @@ private fun MapGroup(title: String?, state: SettingsState, viewModel: SettingsVi
 @Composable
 private fun AboutGroup(title: String?, state: SettingsState, viewModel: SettingsViewModel, actions: SettingsActions) {
     Group(title = title, footer = stringResource(R.string.version_label, BuildConfig.VERSION_NAME)) {
-        row { ActionRow(stringResource(R.string.contribute_on_github)) { actions.onOpen(GITHUB_URL) } }
         row { ActionRow(stringResource(R.string.feedback_and_support), onClick = actions.onFeedback) }
+        row { ActionRow(stringResource(R.string.contribute_on_github)) { actions.onOpen(GITHUB_URL) } }
         row { ActionRow(stringResource(R.string.imprint_privacy)) { actions.onOpen(PRIVACY_URL) } }
-        row { ActionRow(stringResource(R.string.mode), stringResource(modeName(state.mode))) { viewModel.dialog = SettingsDialog.MODE } }
         row { ActionRow(stringResource(R.string.licences)) { viewModel.dialog = SettingsDialog.LICENCES } }
+        row { ActionRow(stringResource(R.string.mode), stringResource(modeName(state.mode))) { viewModel.dialog = SettingsDialog.MODE } }
     }
 }
