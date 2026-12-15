@@ -2,7 +2,7 @@ Nie chcesz zmoknąć albo chcesz śledzić burzę? meteocool pokazuje deszcz i b
 
 <b>Funkcje</b>
 <ul>
-<li>Radar na żywo, aktualizowany co kilka minut: Niemcy, Szwajcaria, Francja, Czechy, Polska, Belgia, Słowacja, Litwa, Estonia, Irlandia, Chorwacja, Dania, Holandia, Finlandia, Szwecja, Norwegia i USA</li>
+<li>Radar na żywo, aktualizowany co kilka minut: Niemcy, Szwajcaria, Francja, Czechy, Polska, Belgia, Słowacja, Litwa, Estonia, Irlandia, Chorwacja, Dania, Holandia, Finlandia, Szwecja, Norwegia, USA i południowa Kanada</li>
 <li>Nowcasting: zobacz, dokąd przesunie się deszcz w ciągu najbliższych 2 godzin. Z naszego doświadczenia pierwsze 45 minut jest bardzo trafne</li>
 <li>Wyładowania na żywo, z Blitzortung.org</li>
 <li>Komórki burzowe, każda z widokiem radaru 3D</li>
@@ -18,4 +18,4 @@ Ostrzeżenia przed deszczem, czyli powiadomienie, zanim dotrze do ciebie deszcz,
 
 meteocool jest open core, tworzone i utrzymywane przez wolontariuszy w ich wolnym czasie. Ta aplikacja jest open source (AGPL-3.0), bezpłatna i bez reklam.
 
-Dane radarowe z DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway i NOAA; aplikacja wymienia w ustawieniach każde źródło wraz z licencją.
+Dane radarowe z DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA i Environment Canada; aplikacja wymienia w ustawieniach każde źródło wraz z licencją.

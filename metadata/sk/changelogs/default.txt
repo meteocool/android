@@ -1,0 +1,9 @@
+meteocool 4.1:
+• Radar teraz aj pre južnú Kanadu
+• Miniaplikácie na plochu: zrážkový radar, dažďové hodiny, graf predpovede a tvoje miesta
+• Satelitná podkladová mapa
+• Upozornenia na dážď stlmíš jedným ťuknutím
+• Zdieľanie mapy a otváranie zdieľaných odkazov v aplikácii
+• Nový vzhľad Material 3; funguje od Androidu 6
+• Teraz v 15 jazykoch, nové: holandčina, dánčina, švédčina, nórčina, fínčina, estónčina, litovčina, chorvátčina a slovenčina
+• Menej vybíja batériu

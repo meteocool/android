@@ -2,7 +2,7 @@ Wil je droog blijven, of juist een onweersbui volgen? meteocool toont regen en o
 
 <b>Functies</b>
 <ul>
-<li>Live radar, om de paar minuten bijgewerkt: Duitsland, Zwitserland, Frankrijk, Tsjechië, Polen, België, Slowakije, Litouwen, Estland, Ierland, Kroatië, Denemarken, Nederland, Finland, Zweden, Noorwegen en de Verenigde Staten</li>
+<li>Live radar, om de paar minuten bijgewerkt: Duitsland, Zwitserland, Frankrijk, Tsjechië, Polen, België, Slowakije, Litouwen, Estland, Ierland, Kroatië, Denemarken, Nederland, Finland, Zweden, Noorwegen, de Verenigde Staten en het zuiden van Canada</li>
 <li>Nowcast: zie waar de regen de komende 2 uur heen trekt. In onze ervaring kloppen de eerste 45 minuten opvallend goed</li>
 <li>Blikseminslagen live, van Blitzortung.org</li>
 <li>Onweerscellen, elk met een 3D-radaraanzicht</li>
@@ -18,4 +18,4 @@ Regenmeldingen, het seintje voordat de regen bij je is, hebben de pushdienst van
 
 meteocool is open core, gemaakt en draaiende gehouden door vrijwilligers in hun vrije tijd. Deze app is open source (AGPL-3.0), gratis en zonder reclame.
 
-Radargegevens van DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, KMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway en NOAA; de app noemt elke bron en de licentie ervan onder Instellingen.
+Radargegevens van DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, KMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA en Environment Canada; de app noemt elke bron en de licentie ervan onder Instellingen.

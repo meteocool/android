@@ -1,0 +1,9 @@
+meteocool 4.1:
+• Radar nå også for Sør-Canada
+• Moduler til startskjermen: nedbørradar, regnklokke, prognosediagram og stedene dine
+• Satellittkart som bakgrunnskart
+• Slå av regnvarsler med ett trykk
+• Del kartet, og åpne delte lenker i appen
+• Nytt Material 3-design; kjører på Android 6 og nyere
+• Nå på 15 språk, nytt på nederlandsk, dansk, svensk, norsk, finsk, estisk, litauisk, kroatisk og slovakisk
+• Bruker mindre batteri

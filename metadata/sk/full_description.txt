@@ -2,7 +2,7 @@ Nechceš zmoknúť alebo chceš sledovať búrku? meteocool ukazuje dážď a b�
 
 <b>Funkcie</b>
 <ul>
-<li>Radar naživo, aktualizovaný každých pár minút: Nemecko, Švajčiarsko, Francúzsko, Česko, Poľsko, Belgicko, Slovensko, Litva, Estónsko, Írsko, Chorvátsko, Dánsko, Holandsko, Fínsko, Švédsko, Nórsko a Spojené štáty</li>
+<li>Radar naživo, aktualizovaný každých pár minút: Nemecko, Švajčiarsko, Francúzsko, Česko, Poľsko, Belgicko, Slovensko, Litva, Estónsko, Írsko, Chorvátsko, Dánsko, Holandsko, Fínsko, Švédsko, Nórsko, Spojené štáty a južná Kanada</li>
 <li>Nowcast: sleduj, kam sa dážď presunie v najbližších 2 hodinách. Podľa našich skúseností je prvých 45 minút celkom presných</li>
 <li>Blesky naživo z Blitzortung.org</li>
 <li>Búrkové bunky, každá s 3D radarovým pohľadom</li>
@@ -18,4 +18,4 @@ Upozornenia na dážď, teda notifikácia skôr, než k tebe dážď dorazí, po
 
 meteocool je open core, vytvárajú a prevádzkujú ho dobrovoľníci vo voľnom čase. Táto aplikácia je open source (AGPL-3.0), bezplatná a bez reklám.
 
-Radarové údaje od DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway a NOAA; aplikácia uvádza každý zdroj a jeho licenciu v Nastaveniach.
+Radarové údaje od DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA a Environment Canada; aplikácia uvádza každý zdroj a jeho licenciu v Nastaveniach.
