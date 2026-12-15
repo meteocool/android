@@ -41,6 +41,10 @@ resources. The bump follows the Conventional Commit type of the change:
 - **Don't touch `versionCode`.** The release workflow sets the Play
   versionCode (`1000 + run number`). The literal in `build.gradle` is what
   F-Droid reads. Leave it to whoever cuts an F-Droid release.
+- **Release notes** for Play are `metadata/<locale>/changelogs/default.txt`,
+  since no file can be named after a versionCode CI picks. Rewrite them in
+  every locale with the minor or major bump, at most 500 characters each.
+  F-Droid reads `<versionCode>.txt`: add one when cutting an F-Droid release.
 
 ### CI enforces it
 

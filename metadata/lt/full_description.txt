@@ -2,7 +2,7 @@ Nenori sušlapti ar nori sekti perkūniją? meteocool rodo lietų ir audras real
 
 <b>Funkcijos</b>
 <ul>
-<li>Tiesioginis radaras, atnaujinamas kas kelias minutes: Vokietija, Šveicarija, Prancūzija, Čekija, Lenkija, Belgija, Slovakija, Lietuva, Estija, Airija, Kroatija, Danija, Nyderlandai, Suomija, Švedija, Norvegija ir Jungtinės Valstijos</li>
+<li>Tiesioginis radaras, atnaujinamas kas kelias minutes: Vokietija, Šveicarija, Prancūzija, Čekija, Lenkija, Belgija, Slovakija, Lietuva, Estija, Airija, Kroatija, Danija, Nyderlandai, Suomija, Švedija, Norvegija, Jungtinės Valstijos ir pietų Kanada</li>
 <li>Trumpalaikė prognozė: stebėk, kur lietus judės per artimiausias 2 valandas. Mūsų patirtimi, pirmosios 45 minutės būna gana tikslios</li>
 <li>Tiesioginiai žaibo išlydžiai iš Blitzortung.org</li>
 <li>Audrų celės su kiekvienos jų 3D radaro vaizdu</li>
@@ -18,4 +18,4 @@ Nenori sušlapti ar nori sekti perkūniją? meteocool rodo lietų ir audras real
 
 meteocool yra open core projektas, kurį savo laisvalaikiu kuria ir palaiko savanoriai. Ši programėlė yra atvirojo kodo (AGPL-3.0), nemokama ir be reklamų.
 
-Radarų duomenys iš DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway ir NOAA; programėlės nustatymuose išvardyti visi šaltiniai ir jų licencijos.
+Radarų duomenys iš DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA ir Environment Canada; programėlės nustatymuose išvardyti visi šaltiniai ir jų licencijos.

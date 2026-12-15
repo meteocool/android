@@ -16,8 +16,8 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraDevice
 import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CaptureRequest
-import android.hardware.camera2.params.OutputConfiguration
-import android.hardware.camera2.params.SessionConfiguration
+import android.os.Handler
+import android.os.Looper
 import android.util.Size
 import android.view.Surface
 import android.view.TextureView
@@ -30,6 +30,7 @@ internal class StormCamera(
     private val ready: (Boolean, Double) -> Unit,
 ) : TextureView.SurfaceTextureListener {
     private val manager = view.context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
+    private val main = Handler(Looper.getMainLooper())
     private var camera: CameraDevice? = null
     private var session: CameraCaptureSession? = null
     private var surface: Surface? = null
@@ -67,7 +68,7 @@ internal class StormCamera(
             view.surfaceTexture?.setDefaultBufferSize(chosen.width, chosen.height)
             opening = true
             val requested = generation
-            manager.openCamera(id, view.context.mainExecutor, object : CameraDevice.StateCallback() {
+            manager.openCamera(id, object : CameraDevice.StateCallback() {
                 override fun onOpened(device: CameraDevice) {
                     opening = false
                     if (!active || requested != generation || !view.isAvailable) { device.close(); return }
@@ -76,15 +77,16 @@ internal class StormCamera(
                 }
                 override fun onDisconnected(device: CameraDevice) { device.close(); if (requested == generation) { stop(); ready(false, 0.0) } }
                 override fun onError(device: CameraDevice, error: Int) { onDisconnected(device) }
-            })
+            }, main)
         } catch (_: Exception) { stop(); ready(false, 0.0) }
     }
+    @Suppress("DEPRECATION") // SessionConfiguration needs Android 9.
     private fun configure(device: CameraDevice, requested: Int) {
         try {
             val texture = view.surfaceTexture ?: return
             surface = Surface(texture)
             val target = surface ?: return
-            device.createCaptureSession(SessionConfiguration(SessionConfiguration.SESSION_REGULAR, listOf(OutputConfiguration(target)), view.context.mainExecutor, object : CameraCaptureSession.StateCallback() {
+            device.createCaptureSession(listOf(target), object : CameraCaptureSession.StateCallback() {
                 override fun onConfigured(capture: CameraCaptureSession) {
                     if (!active || requested != generation || camera !== device) { capture.close(); return }
                     session = capture
@@ -94,12 +96,12 @@ internal class StormCamera(
                             set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
                             set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_OFF)
                         }.build()
-                        capture.setSingleRepeatingRequest(request, view.context.mainExecutor, object : CameraCaptureSession.CaptureCallback() {})
+                        capture.setRepeatingRequest(request, null, main)
                         transform()
                     } catch (_: Exception) { stop(); ready(false, 0.0) }
                 }
                 override fun onConfigureFailed(capture: CameraCaptureSession) { capture.close(); if (requested == generation) { stop(); ready(false, 0.0) } }
-            }))
+            }, main)
         } catch (_: Exception) { stop(); ready(false, 0.0) }
     }
     private fun transform() {

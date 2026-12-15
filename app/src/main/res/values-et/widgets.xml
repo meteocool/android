@@ -10,7 +10,6 @@
     <string name="widget_overlay">Prognoos kaardil</string>
     <string name="widget_dial">Sihverplaat</string>
     <string name="widget_intensity">Tugevus</string>
-    <string name="widget_show_map">Näita radarikaarti</string>
     <string name="widget_refresh">Värskenda</string>
     <string name="widget_configure">Seadista vidin</string>
     <string name="widget_location_help">Vali koht või kasuta oma praegust asukohta. Praegune asukoht vajab asukohaluba ja hiljutist asukohamäärangut; kui see puudub, ava meteocool. Kõrgele vidinale „Kohad” mahub kuni kuus kohta, väiksemad näitavad vähem.</string>
@@ -66,4 +65,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Et praegune asukoht uueneks ka siis, kui meteocool on suletud, vali Androidi rakenduse seadetes Asukoht → Luba kogu aeg. Vihmahoiatused ei pea olema sisse lülitatud.</string>
+    <string name="widget_radar_description">Vihmaradar ühe koha ümbruses ja järgmine vihm seal.</string>
+    <string name="widget_forecast_description">Kui palju vihma on ühes kohas oodata, tulpdiagrammina.</string>
+    <string name="widget_clock_description">Järgmise ühe-kahe tunni vihm ühes kohas, kella numbrilaual.</string>
+    <string name="widget_places_description">Vihmaprognoos kuni kuue koha jaoks üksteise all.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Vihm alates 14:20</string>
+    <string name="widget_preview_rain_until">Vihm kuni 14:50</string>
+    <string name="widget_preview_dry">Vihma pole oodata kuni 16:00</string>
 </resources>

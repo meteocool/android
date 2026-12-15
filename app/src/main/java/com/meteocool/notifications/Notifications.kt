@@ -4,6 +4,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import com.meteocool.R
 
 /**
@@ -25,6 +26,7 @@ object Notifications {
     internal fun withAlertLock(action: () -> Unit) = action()
 
     fun createChannel(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             context.getString(R.string.notification_channel_id),
             context.getString(R.string.notification_channel_name),

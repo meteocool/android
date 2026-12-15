@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Pokračovať</string>
     <string name="action_not_now">Teraz nie</string>
+    <string name="action_back">Späť</string>
     <string name="dismiss">Zavrieť</string>
     <string name="change_in_settings">Zmeniť v Nastaveniach</string>
     <string name="title_settings">Nastavenia</string>
@@ -70,6 +71,7 @@
     <string name="basemap_light">Svetlá</string>
     <string name="basemap_dark">Tmavá</string>
     <string name="basemap_cyclosm">CyclOSM (cyklistika)</string>
+    <string name="basemap_satellite">Satelitná</string>
     <string name="system_detail">Teraz: %1$s</string>
     <string name="radar_color_map">Farby radaru</string>
     <string name="colormap_classic">Klasická</string>
@@ -91,9 +93,10 @@
     <string name="mode_footer">Platí okamžite: mapa sa znova načíta a upozornenia na dážď prichádzajú zo zvoleného režimu.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licencie</string>
     <string name="data_sources_header">Zdroje údajov a licencie</string>
     <string name="data_sources_footer">Poskytovatelia meteocool neodporúčajú a neposkytujú žiadnu záruku. Ťuknutím na zdroj zobrazíš jeho licenciu.</string>
-    <string name="source_dwd">Radar Nemecko, búrkové bunky, mezocyklóny, poveternostné mapy, merania z meteostaníc · CC BY 4.0, upravené</string>
+    <string name="source_dwd">Radar Nemecko, búrkové bunky, mezocyklóny, 3D objemy, poveternostné mapy, merania z meteostaníc · CC BY 4.0, upravené</string>
     <string name="source_meteoswiss">Radar Švajčiarsko · CC BY 4.0, upravené</string>
     <string name="source_meteofrance">Radar Francúzsko · Licence Ouverte 2.0 (Etalab), upravené</string>
     <string name="source_chmi">Radar Česko · CC BY 4.0, upravené</string>
@@ -104,11 +107,15 @@
     <string name="source_openmeteo">Porovnanie modelov · CC BY 4.0</string>
     <string name="source_osm">Údaje podkladovej mapy · ODbL</string>
     <string name="source_protomaps">Dlaždice podkladovej mapy</string>
+    <string name="source_stations">Meteostanice mimo Nemecka, od EUMETNET a meteorologických služieb jeho členov · CC BY 4.0, upravené</string>
+    <string name="source_eumetsat">Oblačnosť z družíc · Obsahuje upravené údaje Meteosat od EUMETSAT, spracoval KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satelitná mapa · Obsahuje upravené údaje Copernicus Sentinel (CC BY 4.0), NASA Blue Marble (voľné dielo) a letecké snímky národných mapovacích agentúr. Ťuknutím zobrazíš všetky zdroje a ich licencie.</string>
+    <string name="source_aircraft">Lietadlo v meteoair: „Airbus A320 Lufthansa With cockpit interior“ · CC BY 4.0, upravené</string>
 
     <string name="level_intense_rain">Silnejší dážď</string>
     <string name="map_view_explanation">Otáčanie mapy dvomi prstami:\nMapu otočíš dvomi prstami. Ak je vypnuté, sever zostáva vždy hore.\n\nPriblížiť po spustení:\nPriblíži mapu na tvoju polohu vždy, keď aplikáciu otvoríš alebo sa vráti do popredia. Vyžaduje prístup k polohe.</string>
     <string name="basemap_system_explanation">Použije svetlú alebo tmavú mapu podľa vzhľadu tvojho telefónu. Ak si chceš mapu vybrať, vypni to.</string>
-    <string name="basemap_explanation">Všetky mapy sú zámerne tlmené, aby radar zostal čitateľný.\n\nSvetlá a Tmavá:\nPevnina, voda, diaľnice a hranice, inak takmer nič.\n\nOpenStreetMap:\nAko klasická OpenStreetMap, s využitím územia, všetkými cestami, budovami a hranicami regiónov.\n\nCyclOSM (cyklistika):\nDo prírody: farebné lesy a parky, vyznačené chodníky a cesty, diaľnice v úzadí.</string>
+    <string name="basemap_explanation">Všetky mapy sú zámerne tlmené, aby radar zostal čitateľný.\n\nSvetlá a Tmavá:\nPevnina, voda, diaľnice a hranice, inak takmer nič.\n\nOpenStreetMap:\nAko klasická OpenStreetMap, s využitím územia, všetkými cestami, budovami a hranicami regiónov.\n\nCyclOSM (cyklistika):\nDo prírody: farebné lesy a parky, vyznačené chodníky a cesty, diaľnice v úzadí.\n\nSatelitná:\nSatelitné a letecké snímky v prirodzených farbách, cez ne pobrežia, hranice a diaľnice.</string>
     <string name="source_eumetnet">Doručuje radarové údaje pre Švajčiarsko, Francúzsko, Česko, Poľsko, Belgicko, Slovensko, Litvu, Estónsko, Írsko, Chorvátsko, Dánsko, Holandsko, Fínsko, Švédsko a Nórsko</string>
     <string name="source_mapterhorn">Terén v 3D mape · otvorené výškové údaje, väčšinou CC BY 4.0. Ťuknutím zobrazíš všetky zdroje.</string>
     <string name="source_gorbachev">Ikony legendy</string>

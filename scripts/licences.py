@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "app" / "src" / "main" / "assets" / "licences.json"
 
-# (name, which SettingsFragment translates; SPDX licence; files relative to the repository; what it is)
+# (name, which Settings translates (Licences.kt); SPDX licence; files relative to the repository; what it is)
 NATIVE = [
     ("meteocool", "AGPL-3.0", ["LICENSE"], "this app, https://github.com/meteocool/android"),
     ("Android Libraries", "Apache-2.0", ["licences/android-libraries.txt", "licences/Apache-2.0.txt"],

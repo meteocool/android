@@ -3,17 +3,18 @@ package com.meteocool.preferences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import com.meteocool.location.MeteocoolLocation
 
 /**
- * Every setting the app keeps, in the one preferences file the settings
- * screen writes to. Settings from before 4.0 are not carried over
+ * Every setting the app keeps, in the one preferences file Android calls the
+ * default one. Settings from before 4.0 are not carried over
  * ([resetOldSettings]).
  */
 class Prefs(val sp: SharedPreferences) {
 
-    constructor(context: Context) : this(PreferenceManager.getDefaultSharedPreferences(context))
+    constructor(context: Context) : this(
+        context.getSharedPreferences("${context.packageName}_preferences", Context.MODE_PRIVATE)
+    )
 
     companion object {
         const val NOTIFICATION = "notification"
@@ -54,7 +55,10 @@ class Prefs(val sp: SharedPreferences) {
         val INTENSITIES = listOf(14, 20, 26, 36, 41)
         const val DEFAULT_INTENSITY = 20
         const val DEFAULT_AHEAD = 15
-        val BASE_LAYERS = listOf("system", "light", "dark", "osm", "cyclosm")
+
+        /** How far ahead an alert may come, in minutes. */
+        val AHEAD = (5..45 step 5).toList()
+        val BASE_LAYERS = listOf("system", "light", "dark", "osm", "cyclosm", "satellite")
         val COLOR_MAPPINGS = listOf("classic", "nws", "pyart_stepseq", "homeyer", "lang")
 
         /** Keys the web map reads through injectSettings(). A change of Mode reloads the map instead. */
@@ -62,7 +66,7 @@ class Prefs(val sp: SharedPreferences) {
 
         /**
          * Keys the push registration carries whose preference listener triggers a
-         * refresh. [ALERT_MUTE] is omitted because [com.meteocool.preferences.SettingsFragment]
+         * refresh. [ALERT_MUTE] is omitted because [SettingsViewModel]
          * refreshes explicitly after saving and [com.meteocool.notifications.RegistrationManager]
          * updates it inside `postLocked()`.
          */
@@ -83,13 +87,22 @@ class Prefs(val sp: SharedPreferences) {
         get() = sp.getBoolean(NOTIFICATION, false)
         set(value) = sp.edit { putBoolean(NOTIFICATION, value) }
 
-    val withDbz: Boolean get() = sp.getBoolean(NOTIFICATION_DETAILS, false)
+    var withDbz: Boolean
+        get() = sp.getBoolean(NOTIFICATION_DETAILS, false)
+        set(value) = sp.edit { putBoolean(NOTIFICATION_DETAILS, value) }
 
-    val intensityDbz: Int get() = clampIntensity(sp.getString(NOTIFICATION_INTENSITY, null)?.toIntOrNull())
+    /** This and [aheadMinutes] are stored as text, as every version since 4.0 has. */
+    var intensityDbz: Int
+        get() = clampIntensity(sp.getString(NOTIFICATION_INTENSITY, null)?.toIntOrNull())
+        set(value) = sp.edit { putString(NOTIFICATION_INTENSITY, value.toString()) }
 
-    val aheadMinutes: Int get() = clampAhead(sp.getString(NOTIFICATION_TIME, null)?.toIntOrNull())
+    var aheadMinutes: Int
+        get() = clampAhead(sp.getString(NOTIFICATION_TIME, null)?.toIntOrNull())
+        set(value) = sp.edit { putString(NOTIFICATION_TIME, value.toString()) }
 
-    val mapRotate: Boolean get() = sp.getBoolean(MAP_ROTATE, false)
+    var mapRotate: Boolean
+        get() = sp.getBoolean(MAP_ROTATE, false)
+        set(value) = sp.edit { putBoolean(MAP_ROTATE, value) }
 
     var mapZoom: Boolean
         get() = sp.getBoolean(MAP_ZOOM, false)

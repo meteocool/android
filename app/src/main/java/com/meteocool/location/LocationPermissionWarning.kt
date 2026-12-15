@@ -1,14 +1,11 @@
 package com.meteocool.location
 
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.app.Dialog
 import android.app.PendingIntent
 import android.content.Context
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.R
 import com.meteocool.app.app
 import com.meteocool.permissions.PermUtils
@@ -40,11 +37,12 @@ object LocationPermissionWarning {
     }
 
     /**
-     * Once per downgrade. "Allow all the time" is noted whenever it is seen,
+     * Whether to warn now, on opening (over the map) or in the worker: once
+     * per downgrade. "Allow all the time" is noted whenever it is seen,
      * and the note is used up by the warning, so only a grant after it arms
      * the next one.
      */
-    private fun shouldWarn(context: Context): Boolean {
+    fun isDue(context: Context): Boolean {
         val prefs = context.app.prefs
         if (PermUtils.isBackgroundLocationPermissionGranted(context)) {
             prefs.alwaysLocationSeen = true
@@ -57,23 +55,10 @@ object LocationPermissionWarning {
         return true
     }
 
-    /** On opening: an alert, with the way to Settings. Returns it, or null. */
-    fun showIfNeeded(activity: Activity): Dialog? {
-        if (!shouldWarn(activity)) return null
-        return MaterialAlertDialogBuilder(activity)
-            .setTitle(R.string.location_permission_downgraded_title)
-            .setMessage(R.string.location_permission_downgraded_body)
-            .setPositiveButton(R.string.change_in_settings) { _, _ ->
-                activity.startActivity(PermUtils.appSettingsIntent(activity))
-            }
-            .setNegativeButton(R.string.dismiss, null)
-            .show()
-    }
-
     /** In the background worker: a notification that opens the app's settings. */
     @SuppressLint("MissingPermission") // areNotificationsEnabled() covers POST_NOTIFICATIONS
     fun notifyIfNeeded(context: Context) {
-        if (!PermUtils.areNotificationsEnabled(context) || !shouldWarn(context)) return
+        if (!PermUtils.areNotificationsEnabled(context) || !isDue(context)) return
         val pending = PendingIntent.getActivity(
             context, NOTIFICATION_ID, PermUtils.appSettingsIntent(context),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

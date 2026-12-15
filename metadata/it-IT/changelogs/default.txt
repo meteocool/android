@@ -1,0 +1,9 @@
+meteocool 4.1:
+• Radar anche per il Canada meridionale
+• Widget per la schermata Home: radar pioggia, orologio della pioggia, grafico delle previsioni e i tuoi luoghi
+• Mappa di base satellitare
+• Silenzia gli avvisi pioggia con un tocco
+• Condividi la mappa e apri i link condivisi nell’app
+• Nuovo aspetto Material 3; funziona da Android 6 in poi
+• Ora in 15 lingue, con olandese, danese, svedese, norvegese, finlandese, estone, lituano, croato e slovacco
+• Consuma meno batteria

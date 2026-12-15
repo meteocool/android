@@ -2,7 +2,7 @@ Vill du slippa bli blöt, eller vill du följa ett åskväder? meteocool visar r
 
 <b>Funktioner</b>
 <ul>
-<li>Liveradar, uppdaterad med några minuters mellanrum: Tyskland, Schweiz, Frankrike, Tjeckien, Polen, Belgien, Slovakien, Litauen, Estland, Irland, Kroatien, Danmark, Nederländerna, Finland, Sverige, Norge och USA</li>
+<li>Liveradar, uppdaterad med några minuters mellanrum: Tyskland, Schweiz, Frankrike, Tjeckien, Polen, Belgien, Slovakien, Litauen, Estland, Irland, Kroatien, Danmark, Nederländerna, Finland, Sverige, Norge, USA och södra Kanada</li>
 <li>Korttidsprognos: se vart regnet rör sig de kommande 2 timmarna. Enligt vår erfarenhet stämmer de första 45 minuterna riktigt bra</li>
 <li>Blixtnedslag live, från Blitzortung.org</li>
 <li>Åskceller, med en 3D-radarvy av var och en</li>
@@ -18,4 +18,4 @@ Regnvarningar, aviseringen innan regnet når dig, kräver Googles pushtjänst oc
 
 meteocool är open core, byggt och drivet av frivilliga på deras fritid. Den här appen är öppen källkod (AGPL-3.0), gratis och utan reklam.
 
-Radardata från DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway och NOAA; appen listar varje källa och dess licens under Inställningar.
+Radardata från DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA och Environment Canada; appen listar varje källa och dess licens under Inställningar.

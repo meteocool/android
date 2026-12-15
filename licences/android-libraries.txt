@@ -1,9 +1,6 @@
-AndroidX (Core, AppCompat, Activity, Fragment, ConstraintLayout, DrawerLayout,
-Preference, WebKit, Lifecycle, WorkManager)
+AndroidX (Core, Activity, Jetpack Compose with Material 3, WebKit, Lifecycle,
+WorkManager, Car App Library)
 Copyright The Android Open Source Project
-
-Material Components for Android
-Copyright Google LLC
 
 Kotlin Standard Library
 Copyright JetBrains s.r.o. and Kotlin Programming Language contributors

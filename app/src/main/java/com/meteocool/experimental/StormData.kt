@@ -2,10 +2,6 @@ package com.meteocool.experimental
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneOffset
-import java.time.format.DateTimeParseException
 
 internal fun JsonObject.number(name: String): Double? = get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asDouble?.takeIf { it.isFinite() }
 internal fun JsonObject.word(name: String): String? = get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
@@ -119,12 +115,7 @@ object StormData {
     }
     fun timestamp(value: String?): Double? {
         if (value == null || value.length !in 19..35) return null
-        return try { Instant.parse(value).toEpochMilli() / 1_000.0 }
-        catch (_: DateTimeParseException) {
-            // Older BSON timestamps omit their UTC offset.
-            try { LocalDateTime.parse(value).toInstant(ZoneOffset.UTC).toEpochMilli() / 1_000.0 }
-            catch (_: DateTimeParseException) { null }
-        }
+        return UtcTime.parseIso(value)?.let { it / 1_000.0 }
     }
     fun fresh(at: Double, now: Double) = at.isFinite() && now.isFinite() && now - at in -60.0..1_200.0
     fun storms(json: String, now: Double): List<Storm>? { return try {

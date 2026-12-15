@@ -1,13 +1,27 @@
 package com.meteocool.ui.map
 
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.view.HapticFeedbackConstants
-import android.view.View
-import android.view.ViewGroup
+import android.os.Build
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -22,46 +36,40 @@ class TapRun {
     }
 }
 
-object LogoConfetti {
-    fun burst(container: ViewGroup, source: View) {
-        val position = IntArray(2)
-        val origin = IntArray(2)
-        source.getLocationInWindow(position)
-        container.getLocationInWindow(origin)
-        val x = position[0] - origin[0] + source.width / 2f
-        val y = position[1] - origin[1] + source.height / 2f
-        val calm = !ValueAnimator.areAnimatorsEnabled()
-        val colors = intArrayOf(0xff007aff.toInt(), 0xff60b3d4.toInt(), 0xff34d65b.toInt(),
-            0xffffe200.toInt(), 0xffff9300.toInt(), 0xffe90000.toInt(), 0xff9300ef.toInt())
-        var progress = 0f
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        val animator = ValueAnimator.ofFloat(0f, 1f)
-        val decoration = object : View(source.context) {
-            init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO; isClickable = false }
-            override fun onDraw(canvas: Canvas) {
-                repeat(42) { index ->
-                    val angle = (index % 14) * Math.PI / 26
-                    val speed = (0.25 + (index % 7) * 0.06) * width
-                    val distance = if (calm) 25.0 + index else progress * speed
-                    paint.color = colors[index % colors.size]
-                    paint.alpha = if (calm) 200 else ((1 - progress) * 255).toInt()
-                    val px = x + cos(angle) * distance
-                    val py = y + sin(angle) * distance + if (calm) 0.0 else progress * progress * height * 0.7
-                    canvas.drawCircle(px.toFloat(), py.toFloat(), 3 * resources.displayMetrics.density, paint)
-                }
-            }
-            override fun onDetachedFromWindow() { animator.cancel(); super.onDetachedFromWindow() }
-        }
-        container.addView(decoration, ViewGroup.LayoutParams(-1, -1))
-        source.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
-        if (calm) decoration.postDelayed({ container.removeView(decoration) }, 600)
-        else animator.apply {
-            duration = 2500
-            addUpdateListener { progress = it.animatedValue as Float; decoration.invalidate() }
-            addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator) { container.removeView(decoration) }
-            })
-            start()
+private val COLORS = listOf(0xff007aff, 0xff60b3d4, 0xff34d65b, 0xffffe200, 0xffff9300, 0xffe90000, 0xff9300ef).map { Color(it) }
+
+/** Three quick taps on the logo, at [origin]: a burst of confetti for each new count of [bursts], and a still one where animations are off. */
+@Composable
+fun Confetti(bursts: Int, origin: Offset) {
+    var shown by remember { mutableStateOf(false) }
+    var calm by remember { mutableStateOf(false) }
+    var corner by remember { mutableStateOf(Offset.Zero) }
+    val progress = remember { Animatable(0f) }
+    val haptics = LocalHapticFeedback.current
+
+    LaunchedEffect(bursts) {
+        if (bursts == 0) return@LaunchedEffect
+        calm = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !ValueAnimator.areAnimatorsEnabled()
+        progress.snapTo(0f)
+        shown = true
+        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        if (calm) delay(600) else progress.animateTo(1f, tween(2500, easing = FastOutSlowInEasing))
+        shown = false
+    }
+    if (!shown) return
+    Canvas(Modifier.fillMaxSize().onGloballyPositioned { corner = it.positionInRoot() }) {
+        val from = origin - corner
+        repeat(42) { index ->
+            val angle = (index % 14) * Math.PI / 26
+            val speed = (0.25 + (index % 7) * 0.06) * size.width
+            val distance = if (calm) 25.0 + index else progress.value * speed
+            val fall = if (calm) 0.0 else progress.value * progress.value * size.height * 0.7
+            drawCircle(
+                COLORS[index % COLORS.size],
+                radius = 3.dp.toPx(),
+                center = Offset((from.x + cos(angle) * distance).toFloat(), (from.y + sin(angle) * distance + fall).toFloat()),
+                alpha = if (calm) 0.8f else 1 - progress.value,
+            )
         }
     }
 }

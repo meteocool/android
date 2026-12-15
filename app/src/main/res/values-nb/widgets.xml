@@ -10,7 +10,6 @@
     <string name="widget_overlay">Varsel på kartet</string>
     <string name="widget_dial">Urskive</string>
     <string name="widget_intensity">Intensitet</string>
-    <string name="widget_show_map">Vis radarkart</string>
     <string name="widget_refresh">Oppdater</string>
     <string name="widget_configure">Konfigurer widget</string>
     <string name="widget_location_help">Velg et sted, eller bruk din nåværende posisjon. Den krever tilgang til posisjon og en fersk posisjon; åpne meteocool hvis den mangler. En høy Steder-widget har plass til opptil seks steder, mindre størrelser viser færre.</string>
@@ -66,4 +65,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">For å oppdatere posisjonen når meteocool er lukket, velg Posisjon → Tillat hele tiden i Android-appinnstillingene. Regnvarsling trenger ikke å være slått på.</string>
+    <string name="widget_radar_description">Nedbørradaren rundt ett sted og det neste regnet der.</string>
+    <string name="widget_forecast_description">Hvor mye regn som ventes på ett sted, som stolpediagram.</string>
+    <string name="widget_clock_description">Regnet på ett sted den neste timen eller to, på en urskive.</string>
+    <string name="widget_places_description">Nedbørvarselet for opptil seks steder, under hverandre.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Regn fra 14:20</string>
+    <string name="widget_preview_rain_until">Regn til 14:50</string>
+    <string name="widget_preview_dry">Ikke ventet regn fram til 16:00</string>
 </resources>

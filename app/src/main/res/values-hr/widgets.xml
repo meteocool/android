@@ -10,7 +10,6 @@
     <string name="widget_overlay">Prognoza na karti</string>
     <string name="widget_dial">Brojčanik</string>
     <string name="widget_intensity">Jačina</string>
-    <string name="widget_show_map">Prikaži radarsku kartu</string>
     <string name="widget_refresh">Osvježi</string>
     <string name="widget_configure">Postavi widget</string>
     <string name="widget_location_help">Odaberi mjesto ili koristi trenutačnu lokaciju. Za trenutačnu lokaciju potrebni su dopuštenje za lokaciju i nedavno određen položaj; ako nije dostupna, otvori meteocool. U visoki widget Mjesta stane do šest mjesta, u manje veličine manje.</string>
@@ -66,4 +65,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Za ažuriranje lokacije dok je meteocool zatvoren odaberi Lokacija → Dopusti cijelo vrijeme u Androidovim postavkama aplikacije. Upozorenja na kišu ne moraju biti uključena.</string>
+    <string name="widget_radar_description">Radar kiše oko jednog mjesta i sljedeća kiša ondje.</string>
+    <string name="widget_forecast_description">Koliko se kiše očekuje na jednom mjestu, kao stupčasti grafikon.</string>
+    <string name="widget_clock_description">Kiša na jednom mjestu u sljedećih sat ili dva, na brojčaniku.</string>
+    <string name="widget_places_description">Prognoza kiše za najviše šest mjesta, jedno ispod drugog.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Kiša od 14:20</string>
+    <string name="widget_preview_rain_until">Kiša do 14:50</string>
+    <string name="widget_preview_dry">Kiša se ne očekuje do 16:00</string>
 </resources>

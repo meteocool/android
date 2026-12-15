@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Tęsti</string>
     <string name="action_not_now">Ne dabar</string>
+    <string name="action_back">Atgal</string>
     <string name="dismiss">Gerai</string>
     <string name="change_in_settings">Keisti nustatymuose</string>
     <string name="title_settings">Nustatymai</string>
@@ -69,6 +70,7 @@
     <string name="basemap_light">Šviesus</string>
     <string name="basemap_dark">Tamsus</string>
     <string name="basemap_cyclosm">CyclOSM (dviračiams)</string>
+    <string name="basemap_satellite">Palydovinis</string>
     <string name="system_detail">Dabar: %1$s</string>
     <string name="radar_color_map">Radaro spalvų skalė</string>
     <string name="colormap_classic">Klasikinė</string>
@@ -90,9 +92,10 @@
     <string name="mode_footer">Įsigalioja iškart: žemėlapis persikrauna, o įspėjimai apie lietų ateina iš pasirinkto režimo.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licencijos</string>
     <string name="data_sources_header">Duomenų šaltiniai ir licencijos</string>
     <string name="data_sources_footer">Duomenų teikėjai neremia meteocool ir neteikia jokių garantijų. Bakstelėk šaltinį, kad pamatytum jo licenciją.</string>
-    <string name="source_dwd">Vokietijos radaras, audrų celės, mezociklonai, orų žemėlapiai, meteorologijos stočių stebėjimai · CC BY 4.0, su pakeitimais</string>
+    <string name="source_dwd">Vokietijos radaras, audrų celės, mezociklonai, 3D tūriai, orų žemėlapiai, meteorologijos stočių stebėjimai · CC BY 4.0, su pakeitimais</string>
     <string name="source_meteoswiss">Šveicarijos radaras · CC BY 4.0, su pakeitimais</string>
     <string name="source_meteofrance">Prancūzijos radaras · Licence Ouverte 2.0 (Etalab), su pakeitimais</string>
     <string name="source_chmi">Čekijos radaras · CC BY 4.0, su pakeitimais</string>
@@ -103,11 +106,15 @@
     <string name="source_openmeteo">Modelių palyginimas · CC BY 4.0</string>
     <string name="source_osm">Fono žemėlapio duomenys · ODbL</string>
     <string name="source_protomaps">Fono žemėlapio plytelės</string>
+    <string name="source_stations">Meteorologijos stotys už Vokietijos ribų, iš EUMETNET ir jos narių meteorologijos tarnybų · CC BY 4.0, su pakeitimais</string>
+    <string name="source_eumetsat">Palydoviniai debesys · Yra pakeistų EUMETSAT „Meteosat“ duomenų, apdorojo KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Palydovinis žemėlapis · Yra pakeistų „Copernicus Sentinel“ duomenų (CC BY 4.0), „NASA Blue Marble“ (viešoji nuosavybė) ir nacionalinių kartografijos agentūrų aerofotonuotraukų. Bakstelėk, kad pamatytum visus šaltinius ir jų licencijas.</string>
+    <string name="source_aircraft">Lėktuvas „meteoair“: „Airbus A320 Lufthansa With cockpit interior“ · CC BY 4.0, su pakeitimais</string>
 
     <string name="level_intense_rain">Stiprus lietus</string>
     <string name="map_view_explanation">Žemėlapio sukimas dviem pirštais:\nSuk žemėlapį dviem pirštais. Kai išjungta, šiaurė visada lieka viršuje.\n\nAutomatinis priartinimas paleidus:\nPriartina prie tavo vietos kaskart, kai programėlė atidaroma ar vėl grįžta į pirmą planą. Reikia vietovės prieigos.</string>
     <string name="basemap_system_explanation">Naudoja šviesų arba tamsų žemėlapį pagal tavo telefono išvaizdą. Išjunk, jei nori žemėlapį pasirinkti pats.</string>
-    <string name="basemap_explanation">Visi žemėlapiai yra prislopintų spalvų, kad radaras liktų įskaitomas.\n\nŠviesus ir tamsus:\nSausuma, vanduo, greitkeliai ir sienos, beveik nieko daugiau.\n\nOpenStreetMap:\nKaip klasikinis OpenStreetMap: su žemėnauda, visais keliais, pastatais ir regionų ribomis.\n\nCyclOSM (dviračiams):\nKeliaujantiems lauke: miškai ir parkai spalvoti, pažymėti keliukai ir takai, greitkeliai mažiau ryškūs.</string>
+    <string name="basemap_explanation">Visi žemėlapiai yra prislopintų spalvų, kad radaras liktų įskaitomas.\n\nŠviesus ir tamsus:\nSausuma, vanduo, greitkeliai ir sienos, beveik nieko daugiau.\n\nOpenStreetMap:\nKaip klasikinis OpenStreetMap: su žemėnauda, visais keliais, pastatais ir regionų ribomis.\n\nCyclOSM (dviračiams):\nKeliaujantiems lauke: miškai ir parkai spalvoti, pažymėti keliukai ir takai, greitkeliai mažiau ryškūs.\n\nPalydovinis:\nPalydovinės ir aerofotonuotraukos natūraliomis spalvomis, ant jų nubrėžtos pakrantės, sienos ir greitkeliai.</string>
     <string name="source_eumetnet">Šveicarijos, Prancūzijos, Čekijos, Lenkijos, Belgijos, Slovakijos, Lietuvos, Estijos, Airijos, Kroatijos, Danijos, Nyderlandų, Suomijos, Švedijos ir Norvegijos radarai, gaunami per jį</string>
     <string name="source_mapterhorn">Reljefas 3D žemėlapyje · atvirieji aukščių duomenys, daugiausia CC BY 4.0. Bakstelėk, kad pamatytum visus šaltinius.</string>
     <string name="source_gorbachev">Legendos piktogramos</string>

@@ -1,0 +1,9 @@
+meteocool 4.1:
+• Radaras dabar ir pietų Kanadai
+• Pradžios ekrano valdikliai: lietaus radaras, lietaus laikrodis, prognozės diagrama ir tavo vietos
+• Palydovinis pagrindo žemėlapis
+• Įspėjimus apie lietų nutildysi vienu palietimu
+• Bendrink žemėlapį ir atidaryk bendrintas nuorodas programėlėje
+• Nauja Material 3 išvaizda; veikia nuo Android 6
+• Dabar 15 kalbų, naujos: olandų, danų, švedų, norvegų, suomių, estų, lietuvių, kroatų ir slovakų
+• Mažiau eikvoja bateriją

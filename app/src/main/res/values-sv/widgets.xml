@@ -10,7 +10,6 @@
     <string name="widget_overlay">Prognos på kartan</string>
     <string name="widget_dial">Urtavla</string>
     <string name="widget_intensity">Intensitet</string>
-    <string name="widget_show_map">Visa radarkarta</string>
     <string name="widget_refresh">Uppdatera</string>
     <string name="widget_configure">Ställ in widget</string>
     <string name="widget_location_help">Välj en plats eller använd din nuvarande plats. Nuvarande plats kräver platsbehörighet och en färsk position. Öppna meteocool om den saknas. En hög Platser-widget rymmer upp till sex platser, mindre storlekar visar färre.</string>
@@ -66,4 +65,12 @@
         <item>@string/level_heavy_rain</item>
     </string-array>
     <string name="widget_background_location_help">Välj Plats → Tillåt alltid i Androids appinställningar för att uppdatera positionen när meteocool är stängt. Regnvarningar behöver inte vara aktiverade.</string>
+    <string name="widget_radar_description">Regnradarn runt en plats och nästa regn där.</string>
+    <string name="widget_forecast_description">Hur mycket regn som väntas på en plats, som stapeldiagram.</string>
+    <string name="widget_clock_description">Regnet på en plats den närmaste timmen eller två, på en urtavla.</string>
+    <string name="widget_places_description">Regnprognosen för upp till sex platser, under varandra.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Regn från 14:20</string>
+    <string name="widget_preview_rain_until">Regn till 14:50</string>
+    <string name="widget_preview_dry">Inget regn väntas fram till 16:00</string>
 </resources>

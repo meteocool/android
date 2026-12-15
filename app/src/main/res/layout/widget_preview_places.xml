@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the widget chooser shows from Android 12 on: the widget with a sample forecast. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:paddingStart="14dp" android:paddingTop="8dp" android:paddingEnd="14dp" android:paddingBottom="9dp" android:background="#182330">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:text="@string/widget_preview_berlin" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"
+                android:maxLines="1" android:ellipsize="end" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:paddingTop="1dp" android:text="@string/widget_preview_dry" android:textColor="#E0E5EC" android:textSize="11sp"
+                android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:text="@string/widget_preview_hamburg" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"
+                android:maxLines="1" android:ellipsize="end" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:paddingTop="1dp" android:text="@string/widget_preview_rain_until" android:textColor="#E0E5EC" android:textSize="11sp"
+                android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <ImageView android:layout_width="72dp" android:layout_height="26dp" android:layout_marginStart="8dp"
+            android:scaleType="fitXY" android:src="@drawable/widget_preview_chart_ending" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:text="@string/widget_preview_jihlava" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"
+                android:maxLines="1" android:ellipsize="end" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:paddingTop="1dp" android:text="@string/widget_preview_rain_from" android:textColor="#E0E5EC" android:textSize="11sp"
+                android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <ImageView android:layout_width="72dp" android:layout_height="26dp" android:layout_marginStart="8dp"
+            android:scaleType="fitXY" android:src="@drawable/widget_preview_chart_coming" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:text="@string/widget_preview_oslo" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold"
+                android:maxLines="1" android:ellipsize="end" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+                android:paddingTop="1dp" android:text="@string/widget_preview_dry" android:textColor="#E0E5EC" android:textSize="11sp"
+                android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false"
+        android:paddingTop="4dp" android:text="@string/widget_preview_now" android:textColor="#BEC8D4" android:textSize="11sp"
+        android:maxLines="1" />
+</LinearLayout>

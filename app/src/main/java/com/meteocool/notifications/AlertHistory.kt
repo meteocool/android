@@ -3,6 +3,7 @@ package com.meteocool.notifications
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
 import android.util.AtomicFile
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
@@ -59,7 +60,9 @@ object AlertHistory {
             if (item.notification.flags and Notification.FLAG_ONGOING_EVENT != 0) return@forEach
             val title = extra.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: return@forEach
             val body = (extra.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: extra.getCharSequence(Notification.EXTRA_TEXT))?.toString() ?: return@forEach
-            val rain = item.notification.channelId == context.getString(com.meteocool.R.string.notification_channel_id)
+            // Channels came with Android 8. Before it, only alerts get here: the car's notification is ongoing.
+            val rain = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+                item.notification.channelId == context.getString(com.meteocool.R.string.notification_channel_id)
             if (rain) add(context, ReceivedAlert(item.key, title, body, item.postTime))
         }
     }

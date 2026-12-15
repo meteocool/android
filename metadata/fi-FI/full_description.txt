@@ -2,7 +2,7 @@ Etkö halua kastua, vai haluatko seurata ukkosta? meteocool näyttää sateet ja
 
 <b>Ominaisuudet</b>
 <ul>
-<li>Reaaliaikainen tutka, päivittyy muutaman minuutin välein: Saksa, Sveitsi, Ranska, Tšekki, Puola, Belgia, Slovakia, Liettua, Viro, Irlanti, Kroatia, Tanska, Alankomaat, Suomi, Ruotsi, Norja ja Yhdysvallat</li>
+<li>Reaaliaikainen tutka, päivittyy muutaman minuutin välein: Saksa, Sveitsi, Ranska, Tšekki, Puola, Belgia, Slovakia, Liettua, Viro, Irlanti, Kroatia, Tanska, Alankomaat, Suomi, Ruotsi, Norja, Yhdysvallat ja Etelä-Kanada</li>
 <li>Lähiennuste: katso, minne sade liikkuu seuraavien 2 tunnin aikana. Kokemuksemme mukaan ensimmäiset 45 minuuttia osuvat aika hyvin kohdalleen</li>
 <li>Salamat reaaliaikaisesti Blitzortung.orgista</li>
 <li>Ukkossolut, ja jokaisesta 3D-tutkanäkymä</li>
@@ -18,4 +18,4 @@ Sadehälytykset eli ilmoitukset ennen kuin sade ehtii luoksesi tarvitsevat Googl
 
 meteocool on open core -projekti, jota vapaaehtoiset tekevät ja ylläpitävät vapaa-ajallaan. Tämä sovellus on avointa lähdekoodia (AGPL-3.0), maksuton ja mainokseton.
 
-Tutkatiedot: DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway ja NOAA; sovellus listaa kaikki lähteet ja niiden lisenssit kohdassa Asetukset.
+Tutkatiedot: DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA ja Environment Canada; sovellus listaa kaikki lähteet ja niiden lisenssit kohdassa Asetukset.

@@ -8,6 +8,7 @@
     <!-- Common -->
     <string name="action_continue">Fortsæt</string>
     <string name="action_not_now">Ikke nu</string>
+    <string name="action_back">Tilbage</string>
     <string name="dismiss">Forstået</string>
     <string name="change_in_settings">Skift i Indstillinger</string>
     <string name="title_settings">Indstillinger</string>
@@ -69,6 +70,7 @@
     <string name="basemap_light">Lyst</string>
     <string name="basemap_dark">Mørkt</string>
     <string name="basemap_cyclosm">CyclOSM (cykling)</string>
+    <string name="basemap_satellite">Satellit</string>
     <string name="system_detail">Lige nu %1$s</string>
     <string name="radar_color_map">Radarfarveskala</string>
     <string name="colormap_classic">Klassisk</string>
@@ -90,9 +92,10 @@
     <string name="mode_footer">Træder i kraft med det samme: kortet genindlæses, og regnvarsler kommer fra den valgte tilstand.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licenser</string>
     <string name="data_sources_header">Datakilder og licenser</string>
     <string name="data_sources_footer">Udbyderne står ikke inde for meteocool og giver ingen garanti. Tryk på en kilde for at se dens licens.</string>
-    <string name="source_dwd">Radar Tyskland, uvejrsceller, mesocykloner, vejrkort, målinger fra vejrstationer · CC BY 4.0, bearbejdet</string>
+    <string name="source_dwd">Radar Tyskland, uvejrsceller, mesocykloner, 3D-volumener, vejrkort, målinger fra vejrstationer · CC BY 4.0, bearbejdet</string>
     <string name="source_meteoswiss">Radar Schweiz · CC BY 4.0, bearbejdet</string>
     <string name="source_meteofrance">Radar Frankrig · Licence Ouverte 2.0 (Etalab), bearbejdet</string>
     <string name="source_chmi">Radar Tjekkiet · CC BY 4.0, bearbejdet</string>
@@ -103,11 +106,15 @@
     <string name="source_openmeteo">Modelsammenligning · CC BY 4.0</string>
     <string name="source_osm">Data til baggrundskort · ODbL</string>
     <string name="source_protomaps">Fliser til baggrundskort</string>
+    <string name="source_stations">Vejrstationer uden for Tyskland, fra EUMETNET og dets medlemmers vejrtjenester · CC BY 4.0, bearbejdet</string>
+    <string name="source_eumetsat">Satellitskyer · Indeholder bearbejdede Meteosat-data fra EUMETSAT, behandlet af KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satellitkort · Indeholder bearbejdede Copernicus Sentinel-data (CC BY 4.0), NASA Blue Marble (offentligt eje) og luftfotos fra nationale kortmyndigheder. Tryk for at se alle kilder og deres licenser.</string>
+    <string name="source_aircraft">Fly i meteoair: “Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, bearbejdet</string>
 
     <string name="level_intense_rain">Ret kraftig regn</string>
     <string name="map_view_explanation">Kortrotation med to fingre:\nDrej kortet med to fingre. Når det er slået fra, peger nord altid opad.\n\nAuto-zoom ved start:\nZoomer ind på din placering, hver gang appen åbnes eller kommer tilbage i forgrunden. Kræver adgang til placering.</string>
     <string name="basemap_system_explanation">Bruger Lyst eller Mørkt, så det passer til din telefons udseende. Slå det fra for selv at vælge et kort.</string>
-    <string name="basemap_explanation">Alle kort holdes i dæmpede farver, så radaren er nem at aflæse.\n\nLyst og Mørkt:\nLand, vand, motorveje og grænser, ikke meget andet.\n\nOpenStreetMap:\nSom det klassiske OpenStreetMap, med arealanvendelse, alle veje, bygninger og regionale grænser.\n\nCyclOSM (cykling):\nTil udendørs brug: skove og parker i farver, markveje og stier tegnet ind, motorveje tonet ned.</string>
+    <string name="basemap_explanation">Alle kort holdes i dæmpede farver, så radaren er nem at aflæse.\n\nLyst og Mørkt:\nLand, vand, motorveje og grænser, ikke meget andet.\n\nOpenStreetMap:\nSom det klassiske OpenStreetMap, med arealanvendelse, alle veje, bygninger og regionale grænser.\n\nCyclOSM (cykling):\nTil udendørs brug: skove og parker i farver, markveje og stier tegnet ind, motorveje tonet ned.\n\nSatellit:\nSatellit- og luftfotos i naturlige farver med kyster, grænser og motorveje tegnet ovenpå.</string>
     <string name="source_eumetnet">Radar Schweiz, Frankrig, Tjekkiet, Polen, Belgien, Slovakiet, Litauen, Estland, Irland, Kroatien, Danmark, Nederlandene, Finland, Sverige og Norge, leveret herigennem</string>
     <string name="source_mapterhorn">Terræn i 3D-kortet · åbne højdedata, for det meste CC BY 4.0. Tryk for at se alle kilder.</string>
     <string name="source_gorbachev">Ikoner i signaturforklaringen</string>

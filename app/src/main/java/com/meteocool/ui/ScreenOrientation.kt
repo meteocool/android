@@ -9,7 +9,7 @@ import com.meteocool.R
 /**
  * Which way the app's screens may turn, as on iOS: on a phone they stay
  * upright, as the map, its sheets, the settings and every other screen are
- * laid out for portrait. Only the 3D map turns with the phone (WebFragment),
+ * laid out for portrait. Only the 3D map turns with the phone ([com.meteocool.ui.map.WebMap]),
  * and the flight game holds landscape while it is up ([com.meteocool.ui.map.FlightMode]).
  * On a tablet everything turns.
  *

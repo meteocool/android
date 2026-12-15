@@ -1,0 +1,9 @@
+meteocool 4.1:
+• Radar nově i pro jižní Kanadu
+• Widgety na plochu: srážkový radar, srážkové hodiny, graf předpovědi a tvoje místa
+• Satelitní podkladová mapa
+• Upozornění na déšť ztlumíš jedním klepnutím
+• Sdílení mapy a otevírání sdílených odkazů v aplikaci
+• Nový vzhled Material 3; funguje od Androidu 6
+• Nově v 15 jazycích, nově nizozemsky, dánsky, švédsky, norsky, finsky, estonsky, litevsky, chorvatsky a slovensky
+• Méně vybíjí baterii
