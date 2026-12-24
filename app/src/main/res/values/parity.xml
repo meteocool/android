@@ -27,7 +27,7 @@
     <string name="source_shmu">Radar Slovakia · CC BY 4.0, modified</string>
     <string name="source_lhmt">Radar Lithuania · CC BY 4.0 / CC BY-SA 4.0, modified</string>
     <string name="source_kaur">Radar Estonia · CC BY 4.0, modified</string>
-    <string name="source_met_eireann">Radar Ireland · Copyright Met Éireann. Source: www.met.ie. Published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The data has been modified: composited, reprojected, cleared of ground clutter and speckle, and colored by meteocool.</string>
+    <string name="source_met_eireann">Radar Ireland · Copyright Met Éireann. Source: www.met.ie. Published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The data has been modified: composited, reprojected, cleared of ground clutter and speckle, and colored by meteocool. Met Éireann does not accept any liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.</string>
     <string name="source_dhmz">Radar Croatia · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, modified, last at the scan time shown on the map</string>
     <string name="source_dmi">Radar Denmark · CC BY 4.0, modified</string>
     <string name="source_knmi">Radar Netherlands (Den Helder, Herwijnen) · CC BY 4.0, modified</string>
@@ -36,9 +36,6 @@
     <string name="source_met_norway">Radar Norway · Based on data from MET Norway. NLOD 2.0 / CC BY 4.0, modified</string>
     <string name="weather_tools">Weather Tools</string>
     <string name="rain_monitor">Rain Status</string>
-    <string name="rain_track">Track This Rain</string>
-    <string name="rain_stop">Stop Tracking</string>
-    <string name="rain_tracking">Monitoring rain for up to two hours.</string>
     <string name="rain_monitor_help">Checks the rain at your current location every minute while tracking. Stops after the rain ends or after two hours. You can stop at any time.</string>
     <string name="rain_continues_until">Rain expected through %1$s</string>
 </resources>

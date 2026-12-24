@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -20,6 +22,7 @@ import com.meteocool.widgets.WidgetData
 import com.meteocool.widgets.validCoordinate
 
 /** Fetch outside FCM's callback lifetime, then update the same alert under the app's lock. */
+@RequiresApi(Build.VERSION_CODES.N)
 class AlertPreviewWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     @SuppressLint("MissingPermission") // Checked again after the network request.
     override suspend fun doWork(): Result {
@@ -55,7 +58,12 @@ class AlertPreviewWorker(context: Context, parameters: WorkerParameters) : Corou
             val work = OneTimeWorkRequestBuilder<AlertPreviewWorker>()
                 .setInputData(workDataOf("latitude" to lat, "longitude" to lon, "instance" to instance,
                     "origin" to MeteocoolEnvironment.currentApiBase, "received" to System.currentTimeMillis()))
-                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST).build()
+                .apply {
+                    // Before Android 12, expedited work runs as a foreground service with a notification of its own.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                    }
+                }.build()
             WorkManager.getInstance(context).enqueueUniqueWork("rain-alert-preview", ExistingWorkPolicy.REPLACE, work)
         }
     }

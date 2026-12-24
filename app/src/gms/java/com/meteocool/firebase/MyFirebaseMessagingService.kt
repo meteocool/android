@@ -1,5 +1,6 @@
 package com.meteocool.firebase
 
+import android.os.Build
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.google.firebase.messaging.FirebaseMessagingService
@@ -45,7 +46,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         }
         val instance = java.util.UUID.randomUUID().toString()
         if (AlertNotification.show(this, title, body, instance, message.data[Notifications.DELIVERY_ID], message.sentTime)) {
-            AlertPreviewWorker.enqueue(this, message.data, instance)
+            // Android 6 cannot rebuild a notification it shows, so its alerts stay without a map.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) AlertPreviewWorker.enqueue(this, message.data, instance)
         }
     }
 

@@ -19,10 +19,7 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
     APP("app", "https://app.meteocool.com", "https://app.meteocool.com/"),
 
     /** "Experimental Features": ng's v4 in the staging namespace, and core's staging build. */
-    STAGING("staging", "https://next.meteocool.com", "https://api-next.meteocool.com/"),
-
-    /** "Demo": the staging code replaying a recorded storm as if it were happening now. */
-    DEMO("demo", "https://demo.meteocool.com", "https://api-demo.meteocool.com/");
+    STAGING("staging", "https://next.meteocool.com", "https://api-next.meteocool.com/");
 
     /** The page the map view loads. The frontend reads `version` to decide which native calls it may make. */
     val mapUrl: String
@@ -40,6 +37,16 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
 
     companion object {
         private val selected = MutableStateFlow(APP)
+
+        /**
+         * "Demo", a third mode until its deployment was retired: the key it was
+         * stored under and the API it registered with, for [retireDemo].
+         */
+        private const val RETIRED_DEMO_KEY = "demo"
+        private const val RETIRED_DEMO_API = "https://api-demo.meteocool.com/"
+
+        /** Map links shared from demo still open; the host only redirects now. */
+        private const val RETIRED_DEMO_WEB_HOST = "demo.meteocool.com"
 
         /**
          * The deployment chosen under Mode. Only [select] changes it, and
@@ -71,7 +78,20 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
             get() = testApiOverride ?: current.apiBase
 
         fun init(prefs: Prefs) {
+            retireDemo(prefs)
             selected.value = stored(prefs)
+        }
+
+        /**
+         * Moves whoever was on demo to production. A registration on demo's
+         * API is forgotten rather than removed there: nothing answers any
+         * more, and one still to be removed keeps the app from registering
+         * anywhere else. Also when the mode was switched before, because
+         * removing it may have failed ever since.
+         */
+        private fun retireDemo(prefs: Prefs) {
+            if (prefs.environment == RETIRED_DEMO_KEY) prefs.environment = APP.key
+            if (prefs.registrationOrigin == RETIRED_DEMO_API) prefs.registrationOrigin = null
         }
 
         /** Switches the whole app to [environment], without a restart. */
@@ -84,6 +104,10 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
         /** The stored deployment; production until one is picked under Mode. */
         fun stored(prefs: Prefs): MeteocoolEnvironment =
             entries.firstOrNull { it.key == prefs.environment } ?: APP
+
+        /** Whether [host] is one that map links are shared on, now or earlier. */
+        fun isMapHost(host: String): Boolean =
+            host == RETIRED_DEMO_WEB_HOST || entries.any { it.webHostName == host }
 
         /**
          * The API a stored registration origin belongs to, or null if it is

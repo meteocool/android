@@ -1,0 +1,9 @@
+meteocool 4.1:
+• Tutka nyt myös Etelä-Kanadasta
+• Aloitusnäytön widgetit: sadetutka, sadekello, ennustekaavio ja omat paikkasi
+• Satelliittitaustakartta
+• Mykistä sadehälytykset yhdellä napautuksella
+• Jaa kartta ja avaa jaetut linkit sovelluksessa
+• Uusi Material 3 -ulkoasu; toimii Android 6:sta alkaen
+• Nyt 15 kielellä, uutena hollanti, tanska, ruotsi, norja, suomi, viro, liettua, kroatia ja slovakki
+• Kuluttaa vähemmän akkua

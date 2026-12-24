@@ -71,7 +71,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         prefs.sp.registerOnSharedPreferenceChangeListener(listener)
-        // Mode, or the demo notice's "Disable Demo Mode", switched deployment.
+        // Mode switched deployment.
         viewModelScope.launch { MeteocoolEnvironment.changes.drop(1).collect { reloadMap() } }
     }
 

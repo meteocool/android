@@ -7,7 +7,7 @@
     <string name="experimental_flash_bang_thunder_hint">Trykk når du hører tordenen</string>
     <string name="experimental_flash_bang_about">Ca. %s km unna</string>
     <string name="experimental_flash_bang_counted_about">Talt %1$s s: ca. %2$s km</string>
-    <string name="experimental_flash_bang_searching">Leter etter nedslaget i sanntidsdataene …</string>
+    <string name="experimental_flash_bang_searching">Leter etter nedslaget i sanntidsdataene…</string>
     <string name="experimental_flash_bang_matched">Nedslag kl. %1$s, %2$s</string>
     <string name="experimental_flash_bang_close">passer nøyaktig</string>
     <string name="experimental_flash_bang_fair">passer godt</string>
@@ -58,12 +58,12 @@
     <string name="experimental_native_map_layer_mesocyclones">Mesosykloner</string>
     <string name="experimental_ar_rotation_signature">Rotasjonssignatur</string>
     <string name="experimental_ar_menu_rotation">Rotasjon</string>
-    <string name="experimental_history">Tidligere skanninger</string>
+    <string name="experimental_history">Tidligere skann</string>
     <string name="experimental_latest">Nyeste</string>
-    <string name="experimental_historical">Tidligere skanning: %s</string>
-    <string name="experimental_no_scan">Ingen radarvolum tilgjengelig for denne skanningen.</string>
+    <string name="experimental_historical">Tidligere skann: %s</string>
+    <string name="experimental_no_scan">Ikke noe radarvolum tilgjengelig for dette skannet.</string>
     <string name="experimental_ar_marker_echo">Radarekko i %.1f km høyde</string>
-    <string name="experimental_ar_marker_assumed">Ingen radarekko · skybase antatt til %.1f km</string>
+    <string name="experimental_ar_marker_assumed">Ikke noe radarekko · skybase antatt til %.1f km</string>
     <string name="experimental_ar_marker_ground">På bakken</string>
     <string name="experimental_ar_mark">Marker en sky</string>
     <string name="experimental_ar_mark_cancel">Avbryt markering</string>

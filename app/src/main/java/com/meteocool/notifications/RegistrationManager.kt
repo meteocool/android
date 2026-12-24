@@ -119,7 +119,7 @@ class RegistrationManager internal constructor(
             platform.areNotificationsEnabled() &&
             platform.isLocationPermissionGranted() &&
             Registration.isValidToken(prefs.pushToken) &&
-            prefs.registrationOrigin.let { it == null || it == currentApi }
+            !Registration.livesElsewhere(prefs.registrationOrigin, currentApi)
 
     /** Whether background periodic location registration can run. */
     fun canRegisterInBackground(): Boolean =
@@ -135,7 +135,7 @@ class RegistrationManager internal constructor(
             lang = platform.language(),
             locationPermission = platform.reportedPermission(),
             pausedUntil = pausedUntil,
-            stormLog = MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING &&
+            stormLog = com.meteocool.weather.WeatherTools.ENABLED && MeteocoolEnvironment.current == MeteocoolEnvironment.STAGING &&
                 StormLogRules.collectionEnabled(prefs.sp, currentApi, token),
         )
 
@@ -215,7 +215,7 @@ class RegistrationManager internal constructor(
 
     private suspend fun refreshAuthorizationNow() {
         val origin = prefs.registrationOrigin
-        if (origin != null && origin != currentApi) {
+        if (Registration.livesElsewhere(origin, currentApi)) {
             if (unregisterNow() && canRegister()) refreshRegistrationNow()
         } else if (canRegister()) {
             refreshRegistrationNow()

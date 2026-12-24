@@ -32,7 +32,7 @@ object SharedLink {
         }
         if (uri.scheme != "https") return null
         val host = uri.host?.lowercase() ?: return null
-        if (MeteocoolEnvironment.entries.none { it.webHostName == host }) return null
+        if (!MeteocoolEnvironment.isMapHost(host)) return null
         if (!uri.rawPath.isNullOrEmpty() && uri.rawPath != "/") return null
         val query = uri.rawQuery?.takeIf { it.isNotEmpty() } ?: return null
         return "?$query"
@@ -52,7 +52,7 @@ object SharedLink {
         }
         if (uri.scheme != "https" || uri.port != -1 || uri.rawUserInfo != null) return null
         val host = uri.host?.lowercase() ?: return null
-        if (MeteocoolEnvironment.entries.none { it.webHostName == host }) return null
+        if (!MeteocoolEnvironment.isMapHost(host)) return null
         if (uri.rawPath?.lowercase() !in setOf("/meteoair.html", "/meteoair")) return null
         return uri.rawQuery ?: ""
     }

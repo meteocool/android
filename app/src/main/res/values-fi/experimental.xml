@@ -7,7 +7,7 @@
     <string name="experimental_flash_bang_thunder_hint">Napauta, kun kuulet jyrinän</string>
     <string name="experimental_flash_bang_about">Noin %s km päässä</string>
     <string name="experimental_flash_bang_counted_about">Laskettu %1$s s: noin %2$s km</string>
-    <string name="experimental_flash_bang_searching">Etsitään iskua reaaliaikaisesta datasta …</string>
+    <string name="experimental_flash_bang_searching">Etsitään iskua reaaliaikaisesta datasta…</string>
     <string name="experimental_flash_bang_matched">Isku klo %1$s, %2$s</string>
     <string name="experimental_flash_bang_close">tarkka osuma</string>
     <string name="experimental_flash_bang_fair">hyvä osuma</string>
@@ -56,12 +56,12 @@
     <string name="experimental_ar_menu_lightning">Salamat</string>
     <string name="experimental_native_map_mesocyclone">Mesosykloni, voimakkuus %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mesosyklonit</string>
-    <string name="experimental_ar_rotation_signature">Pyörimissignatuuri</string>
+    <string name="experimental_ar_rotation_signature">Pyörteen tunnusmerkki</string>
     <string name="experimental_ar_menu_rotation">Pyöriminen</string>
-    <string name="experimental_history">Aiemmat tutkakuvat</string>
+    <string name="experimental_history">Aiemmat keilaukset</string>
     <string name="experimental_latest">Uusin</string>
-    <string name="experimental_historical">Aiempi tutkakuva: %s</string>
-    <string name="experimental_no_scan">Tälle kuvalle ei ole saatavilla tutkatilavuutta.</string>
+    <string name="experimental_historical">Aiempi keilaus: %s</string>
+    <string name="experimental_no_scan">Tälle keilaukselle ei ole saatavilla tutkatilavuutta.</string>
     <string name="experimental_ar_marker_echo">Tutkakaiku %.1f km:n korkeudessa</string>
     <string name="experimental_ar_marker_assumed">Ei tutkakaikua · pilven alarajaksi oletettu %.1f km</string>
     <string name="experimental_ar_marker_ground">Maassa</string>

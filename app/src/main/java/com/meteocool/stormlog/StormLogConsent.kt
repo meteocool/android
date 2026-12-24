@@ -25,13 +25,15 @@ class StormLogConsent(private val preferences: SharedPreferences) {
         putBoolean(ENABLE_PENDING, enableAfterWipe)
     }
 
-    fun complete(context: String) {
-        if (!pending(context)) return
+    /** The wipe went through. Whether it turned the log on, so the phone has to register again. */
+    fun complete(context: String): Boolean {
+        if (!pending(context)) return false
         val enable = enabling(context)
         preferences.edit(commit = true) {
             putBoolean(WIPE_PENDING, false)
             putBoolean(ENABLE_PENDING, false)
             putBoolean(ENABLED, enable)
         }
+        return enable
     }
 }

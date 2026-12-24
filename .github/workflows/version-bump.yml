@@ -1,0 +1,40 @@
+# Fails a pull request whose versionName bump doesn't match its Conventional
+# Commit types, as AGENTS.md describes. The rules live in
+# .github/scripts/check_version_bump.py.
+#
+# Read-only: plain pull_request, no secrets, no write permissions. Never switch
+# this to pull_request_target.
+name: version-bump
+
+on:
+  pull_request:
+    branches: [main]
+    # edited: the PR title decides the bump too, so re-check when it changes.
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: version-bump-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: semver bump
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # needs main and every commit of the PR
+          persist-credentials: false
+
+      # Title and body are attacker-controlled text: pass them as env, never
+      # interpolate them into the script.
+      - name: Check the versionName bump
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 -I .github/scripts/check_version_bump.py "$BASE_SHA" "$HEAD_SHA"

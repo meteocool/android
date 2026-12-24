@@ -1,0 +1,107 @@
+# Builds the Play bundle for every merge to main, and tags each new versionName
+# so that F-Droid releases the same version.
+#
+# The bundle is unsigned on purpose. Signing and the Play upload happen on a
+# separate machine that holds the upload key and the Play credentials; it pulls
+# the artifact from this run and only accepts it if the build provenance below
+# proves it was built by this workflow, from refs/heads/main, on a
+# GitHub-hosted runner. No signing secret exists in this repository.
+#
+# Only push events to main trigger this. Never add pull_request or
+# pull_request_target here: this workflow can write attestations.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write      # sign the provenance attestation
+      attestations: write  # store it
+    steps:
+      # Above every versionCode Play has seen so far (36), and always rising.
+      # Computed in the shell: workflow expressions have no arithmetic.
+      - name: Compute the Play versionCode
+        run: echo "PLAY_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # Firebase config for the gms flavor. Not a secret in the strict sense (it
+      # ships inside every APK), but it is gitignored, so it comes from here.
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          test -n "$GOOGLE_SERVICES_JSON" || { echo "::error::secret GOOGLE_SERVICES_JSON is not set"; exit 1; }
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: Test and build the unsigned bundle
+        run: ./gradlew testGmsReleaseUnitTest bundleGmsRelease -PplayVersionCode="$PLAY_VERSION_CODE"
+
+      - name: Collect release files
+        run: |
+          mkdir -p build/play
+          cp app/build/outputs/bundle/gmsRelease/app-gms-release.aab build/play/app.aab
+          tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='@0' \
+              -czf build/play/metadata.tar.gz metadata
+          echo "$PLAY_VERSION_CODE" > build/play/version-code
+          ls -l build/play
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            build/play/app.aab
+            build/play/metadata.tar.gz
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: play-release
+          path: build/play/
+          retention-days: 30
+          if-no-files-found: error
+
+  # F-Droid watches the tags and builds the one with the highest versionCode.
+  # Runs only once the bundle is built, so F-Droid never gets a version that
+  # Play doesn't. A merge that keeps the versionName finds its tag and does
+  # nothing.
+  tag:
+    needs: bundle
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # create the tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # needs the tags
+          persist-credentials: false
+
+      - name: Tag a new version for F-Droid
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -nE 's/^ *versionName "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' app/build.gradle)
+          test -n "$version" || { echo "::error::no versionName in app/build.gradle"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/$version" > /dev/null; then
+            echo "$version is already tagged"
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$version" -f sha="$GITHUB_SHA"

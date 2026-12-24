@@ -7,7 +7,7 @@
     <string name="experimental_flash_bang_thunder_hint">Tik zodra je de donder hoort</string>
     <string name="experimental_flash_bang_about">Ongeveer %s km weg</string>
     <string name="experimental_flash_bang_counted_about">%1$s s geteld: ongeveer %2$s km</string>
-    <string name="experimental_flash_bang_searching">Inslag zoeken in de live-gegevens …</string>
+    <string name="experimental_flash_bang_searching">Inslag zoeken in de live-gegevens…</string>
     <string name="experimental_flash_bang_matched">Inslag om %1$s, %2$s</string>
     <string name="experimental_flash_bang_close">nauwe match</string>
     <string name="experimental_flash_bang_fair">redelijke match</string>

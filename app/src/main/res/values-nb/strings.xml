@@ -8,10 +8,12 @@
     <!-- Common -->
     <string name="action_continue">Fortsett</string>
     <string name="action_not_now">Ikke nå</string>
+    <string name="action_back">Tilbake</string>
     <string name="dismiss">Lukk</string>
     <string name="change_in_settings">Endre i Innstillinger</string>
     <string name="title_settings">Innstillinger</string>
     <string name="version_label">Versjon: %1$s</string>
+    <string name="tagline">Den åpne regnradaren</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Velkommen til meteocool</string>
@@ -24,9 +26,9 @@
     <string name="onboarding_feature_free_title">Gratis og åpen kildekode</string>
     <string name="onboarding_feature_free_text">Utviklet og drevet av frivillige på fritiden.</string>
     <string name="location_access">Tilgang til posisjon</string>
-    <string name="onboarding_location_permission">For å vise hvor du er på kartet, trenger vi tillatelse til å bruke posisjonen din.\n\nVi kommer aldri til å dele eller lagre posisjonsdataene dine.</string>
+    <string name="onboarding_location_permission">For å vise hvor du er på kartet, trenger vi tillatelse til å bruke posisjonen din.\n\nVi kommer aldri til å dele posisjonsdataene dine.</string>
     <string name="allow_location_access">Gi tilgang til posisjon</string>
-    <string name="onboarding_notification_text">Få et varsel like før det begynner å regne der du er, også når meteocool er lukket.\n\nDa vil enheten også be om tilgang til posisjonen din i bakgrunnen. Ikke bekymre deg, det tapper ikke batteriet.</string>
+    <string name="onboarding_notification_text">Få et varsel like før det begynner å regne der du er, også når meteocool er lukket.\n\nDa vil enheten også be om tilgang til posisjonen din i bakgrunnen. Ikke bekymre deg, det tapper ikke batteriet.\n\nmeteocool er ikke en offisiell varslingstjeneste.</string>
     <string name="tell_me_before_it_rains">Si fra før det regner!</string>
     <string name="onboarding_settings_footnote">Du kan endre dette når som helst i Innstillinger.</string>
     <string name="background_location_title">Varslinger når meteocool er lukket</string>
@@ -34,6 +36,7 @@
 
     <!-- Map -->
     <string name="map_layers">Kartlag</string>
+    <string name="layers_new">Ny</string>
     <string name="location_button">Posisjon</string>
     <string name="location_button_off">Av</string>
     <string name="location_button_active">Viser posisjonen din</string>
@@ -41,12 +44,6 @@
     <string name="map_load_failed">Kartet kunne ikke lastes. Prøver igjen…</string>
     <string name="location_permission_required">Tilgang til posisjon kreves</string>
     <string name="location_permission_general">For å bruke posisjonsknappen eller autozoom må du gi tilgang til posisjon i innstillingene på enheten. Vi lagrer eller deler aldri posisjonsdata.</string>
-
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Dette er ikke et ekte uvær</string>
-    <string name="demo_notice_message">Demomodus er på: kartet spiller av et innspilt uvær som om det skjer nå. Ingenting av det som vises, er aktuelt vær.</string>
-    <string name="demo_notice_disable">Slå av demomodus</string>
-    <string name="demo_notice_continue">Fortsett til demo</string>
 
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Push-varslinger</string>
@@ -58,8 +55,8 @@
     <string name="level_light">Lett regn</string>
     <string name="level_rain">Regn</string>
     <string name="level_heavy_rain">Kraftig regn</string>
-    <string name="notifications_explanation">Hvis du vil, kan vi varsle deg om nedbør som er på vei mot der du er. Da sender appen posisjonen din til serverne våre i bakgrunnen.</string>
-    <string name="meteorological_details_help">Intensitetsgrense:\nVarsle bare om nedbør som ventes å bli minst så kraftig.\n\nVarslingstid:\nHvor lenge før nedbøren du vil få varsel.</string>
+    <string name="notifications_explanation">Hvis du vil, kan vi varsle deg om nedbør som er på vei mot der du er. Da sender appen posisjonen din til serverne våre i bakgrunnen. Når du bruker denne funksjonen, godtar du personvernerklæringen vår (se nedenfor).\n\nmeteocool er ikke en offisiell varslingstjeneste. Varsler kan komme for sent eller utebli. Følg farevarslene fra din nasjonale værtjeneste ved farlig vær.</string>
+    <string name="meteorological_details_help">Intensitetsgrense:\nVarsle bare om nedbør som ventes å bli minst så kraftig.\n\nVarslingstid:\nHvor lenge før nedbøren du vil få varsel.\n\nNår du bruker varslinger, godtar du personvernerklæringen vår (se nedenfor).</string>
     <string name="notification_permissions_title">Sjekk tillatelsene</string>
     <string name="notification_permissions_help">Regnvarsling krever varslinger og tilgang til posisjon. Hvis du vil ha varslinger mens du er på farten og appen er lukket, setter du posisjonstilgangen til «Tillat hele tiden» i Innstillinger. Du kan bruke kartet også uten disse tillatelsene.</string>
     <string name="notification_sync_failed">Endringene i varslingene nådde ikke fram til serveren. Varslingene kan fortsatt bruke de forrige innstillingene dine. Sjekk tilkoblingen og åpne appen på nytt for å prøve igjen.</string>
@@ -73,6 +70,7 @@
     <string name="basemap_light">Lyst</string>
     <string name="basemap_dark">Mørkt</string>
     <string name="basemap_cyclosm">CyclOSM (sykkel)</string>
+    <string name="basemap_satellite">Satellitt</string>
     <string name="system_detail">Nå: %1$s</string>
     <string name="radar_color_map">Fargeskala for radar</string>
     <string name="colormap_classic">Klassisk</string>
@@ -91,28 +89,32 @@
     <string name="mode_production">Produksjon</string>
     <string name="mode_production_detail">Aktuelt vær. Anbefalt.</string>
     <string name="mode_experimental_detail">Aktuelt vær, med funksjoner som fortsatt er under utvikling. Kan oppføre seg uventet. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Et innspilt uvær, spilt av som om det skjer nå. Ikke aktuelt vær.</string>
     <string name="mode_footer">Gjelder med en gang: kartet lastes inn på nytt, og regnvarslingene kommer fra den valgte modusen.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Lisenser</string>
     <string name="data_sources_header">Datakilder og lisenser</string>
     <string name="data_sources_footer">Leverandørene står ikke bak meteocool og gir ingen garantier. Trykk på en kilde for å se lisensen.</string>
-    <string name="source_dwd">Radar Tyskland, tordenceller, mesosykloner, værkart, målinger fra værstasjoner · CC BY 4.0, bearbeidet</string>
+    <string name="source_dwd">Radar Tyskland, tordenceller, mesosykloner, 3D-volumer, værkart, målinger fra værstasjoner · CC BY 4.0, bearbeidet</string>
     <string name="source_meteoswiss">Radar Sveits · CC BY 4.0, bearbeidet</string>
     <string name="source_meteofrance">Radar Frankrike · Licence Ouverte 2.0 (Etalab), bearbeidet</string>
     <string name="source_chmi">Radar Tsjekkia · CC BY 4.0, bearbeidet</string>
     <string name="source_imgw">Radar Polen · CC BY 4.0. Datakilden er Instituttet for meteorologi og vannforvaltning – nasjonalt forskningsinstitutt (IMGW-PIB). Dataene fra IMGW-PIB er bearbeidet av meteocool.</string>
-    <string name="source_noaa">Radar USA · allemannseie. Kompositt, kolonnemaksimum, ekkotopper, VIL og 3D-volumer fra MRMS-mosaikken til NOAA NSSL; hver radars egne skann er NEXRAD Level III fra NOAAs National Weather Service. Bearbeidet av meteocool, så det er ikke NOAAs originaldata. NOAA står ikke bak meteocool.</string>
-    <string name="source_blitzortung">Lyn</string>
+    <string name="source_noaa">Radar USA og det sørlige Canada · allemannseie. Kompositt, kolonnemaksimum, ekkotopper, VIL og 3D-volumer fra MRMS-mosaikken til NOAA NSSL; hver amerikansk radars egne skann er NEXRAD Level III fra NOAAs National Weather Service. Bearbeidet av meteocool, så det er ikke NOAAs originaldata. NOAA står ikke bak meteocool.</string>
+    <string name="source_environment_canada">Radar det sørlige Canada, i MRMS-mosaikken · Canadian radar data was provided courtesy of Environment Canada</string>
+    <string name="source_blitzortung">Lyn · CC BY-SA 4.0, bearbeidet</string>
     <string name="source_openmeteo">Modellsammenligning · CC BY 4.0</string>
     <string name="source_osm">Kartdata for bakgrunnskart · ODbL</string>
     <string name="source_protomaps">Kartfliser for bakgrunnskart</string>
+    <string name="source_stations">Værstasjoner utenfor Tyskland, fra EUMETNET og medlemmenes værtjenester · CC BY 4.0, bearbeidet</string>
+    <string name="source_eumetsat">Satellittskyer · Inneholder bearbeidede Meteosat-data fra EUMETSAT, behandlet av KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satellittkart · Inneholder bearbeidede Copernicus Sentinel-data (CC BY 4.0), NASA Blue Marble (offentlig eiendom) og flyfoto fra nasjonale kartmyndigheter. Trykk for å se alle kildene og lisensene deres.</string>
+    <string name="source_aircraft">Fly i meteoair: «Airbus A320 Lufthansa With cockpit interior» · CC BY 4.0, bearbeidet</string>
 
     <string name="level_intense_rain">Mye regn</string>
     <string name="map_view_explanation">Drei kartet med to fingre:\nKartet kan dreies med to fingre. Når dette er av, ligger nord alltid opp.\n\nAutozoom ved start:\nZoomer inn på posisjonen din hver gang appen åpnes eller kommer tilbake i forgrunnen. Krever tilgang til posisjon.</string>
     <string name="basemap_system_explanation">Bruker Lyst eller Mørkt i tråd med utseendet på telefonen din. Slå det av for å velge kart selv.</string>
-    <string name="basemap_explanation">Alle kartene er dempet, slik at radaren er lett å lese.\n\nLyst og Mørkt:\nLand, vann, motorveier og grenser, lite annet.\n\nOpenStreetMap:\nSom det klassiske OpenStreetMap, med arealbruk, alle veier, bygninger og regionale grenser.\n\nCyclOSM (sykkel):\nFor turbruk: skog og parker i farger, stier og traktorveier inntegnet, motorveier tonet ned.</string>
+    <string name="basemap_explanation">Alle kartene er dempet, slik at radaren er lett å lese.\n\nLyst og Mørkt:\nLand, vann, motorveier og grenser, lite annet.\n\nOpenStreetMap:\nSom det klassiske OpenStreetMap, med arealbruk, alle veier, bygninger og regionale grenser.\n\nCyclOSM (sykkel):\nFor turbruk: skog og parker i farger, stier og traktorveier inntegnet, motorveier tonet ned.\n\nSatellitt:\nSatellitt- og flyfoto i naturlige farger, med kyster, grenser og motorveier tegnet oppå.</string>
     <string name="source_eumetnet">Radar Sveits, Frankrike, Tsjekkia, Polen, Belgia, Slovakia, Litauen, Estland, Irland, Kroatia, Danmark, Nederland, Finland, Sverige og Norge, levert herfra</string>
     <string name="source_mapterhorn">Terreng i 3D-kartet · åpne høydedata, for det meste CC BY 4.0. Trykk for å se alle kildene.</string>
     <string name="source_gorbachev">Ikoner i tegnforklaringen</string>

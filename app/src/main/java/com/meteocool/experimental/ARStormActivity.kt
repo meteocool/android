@@ -6,32 +6,23 @@ import android.hardware.GeomagneticField
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.TextureView
-import com.google.android.material.button.MaterialButton
 import android.view.View
 import android.view.WindowManager
-import android.widget.ArrayAdapter
-import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.SeekBar
-import android.widget.Spinner
-import android.widget.TextView
-import com.google.android.material.checkbox.MaterialCheckBox
-import java.text.DateFormat
-import java.util.Date
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.meteocool.R
 import com.meteocool.app.MeteocoolApp
 import com.meteocool.permissions.PermUtils
-import kotlinx.coroutines.Job
+import com.meteocool.ui.theme.setScreen
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.DateFormat
+import java.util.Date
 import java.util.Locale
 
 class ARStormActivity : ExperimentalActivity() {
@@ -45,9 +36,7 @@ class ARStormActivity : ExperimentalActivity() {
     private lateinit var orientation: StormOrientation
     private lateinit var texture: TextureView
     private lateinit var scene: StormView
-    private lateinit var status: TextView
-    private lateinit var details: TextView
-    private lateinit var modes: Spinner
+    private val ui = ARStormState()
     private var storms = emptyList<StormData.Storm>()
     private var cells = emptyList<StormData.Cell>()
     private var clouds = emptyList<StormView.Cloud>()
@@ -60,24 +49,16 @@ class ARStormActivity : ExperimentalActivity() {
     private var manualRefresh: Job? = null
     private var failed = false
     private var expectedVolumes = 0
-    private var selectedMode = 0
     private var requestedTarget: String? = null
     private var marker: SkyMarker? = null
     private var selectedTrack: StormData.Track? = null
-    private lateinit var markerInfo: TextView
-    private lateinit var markerMap: MaterialButton
-    private lateinit var markerRemove: MaterialButton
-    private lateinit var markButton: MaterialButton
-    private lateinit var sliderValue: TextView
     private var latestStorms = emptyList<StormData.Storm>()
     private var historyScan: Long? = null
     private var historyJob: Job? = null
     private var historyLoading = false
-    private var extrapolate = false
     private var alignmentMessage: String? = null
     private var mesocyclones = emptyList<StormData.Mesocyclone>()
     private var lightning = emptyList<Strike>()
-    private lateinit var motionToggle: MaterialCheckBox
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,21 +67,12 @@ class ARStormActivity : ExperimentalActivity() {
         feed = StormFeed()
         requestedTarget = intent.getStringExtra(EXTRA_TARGET)?.takeIf { StormData.validTarget(it) }
         marker = GeoPoint(intent.getDoubleExtra(EXTRA_LATITUDE, Double.NaN), intent.getDoubleExtra(EXTRA_LONGITUDE, Double.NaN)).takeIf { it.valid }?.let { SkyMarker(it, null, SkyMarker.Source.MAP) }
-        val outer = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        fitInsets(outer)
-        val controls = column()
-        val top = LinearLayout(this)
-        top.addView(button(getString(R.string.experimental_ar_close)) { finish() }, LinearLayout.LayoutParams(0, -2, 1f))
-        top.addView(button(getString(R.string.experimental_point_menu_ar)) { requestCamera() }, LinearLayout.LayoutParams(0, -2, 1f))
-        controls.addView(top)
-        status = label(getString(R.string.experimental_ar_status_loading), 14f); controls.addView(status)
-        outer.addView(controls)
         texture = TextureView(this)
         scene = StormView(this) { choose(it) }.apply { palette = (application as MeteocoolApp).prefs.radarColorMapping }
         scene.onMarked = { marked ->
-            markButton.setText(R.string.experimental_ar_mark)
+            ui.marking = false
             if (marked == null) {
-                details.setText(R.string.experimental_ar_mark_missed)
+                ui.details = getString(R.string.experimental_ar_mark_missed)
                 scene.performHapticFeedback(HapticFeedbackConstants.REJECT)
             } else {
                 marker = marked
@@ -108,99 +80,10 @@ class ARStormActivity : ExperimentalActivity() {
                 applyScene()
             }
         }
-        val frame = FrameLayout(this).apply { addView(texture, FrameLayout.LayoutParams(-1, -1)); addView(scene, FrameLayout.LayoutParams(-1, -1)) }
-        outer.addView(frame, LinearLayout.LayoutParams(-1, 0, 1f))
-        val bottom = column()
-        details = label(getString(R.string.experimental_ar_accuracy), 14f).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }; bottom.addView(details)
-        modes = Spinner(this).apply {
-            adapter = ArrayAdapter(this@ARStormActivity, android.R.layout.simple_spinner_dropdown_item, listOf(
-                getString(R.string.experimental_ar_mode_live), getString(R.string.experimental_ar_mode_peel), getString(R.string.experimental_ar_mode_slice),
-                getString(R.string.experimental_ar_mode_turn), getString(R.string.experimental_ar_mode_track), getString(R.string.experimental_ar_mode_floor),
-                getString(R.string.experimental_ar_mode_shells), getString(R.string.experimental_ar_mode_shaft), getString(R.string.experimental_ar_mode_tops),
-            ))
-        }
-        sliderValue = label(size = 14f)
-        val slider = SeekBar(this).apply {
-            max = 100; progress = 0
-            contentDescription = getString(R.string.experimental_ar_mode_peel)
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
-                    scene.amount = value / 100.0
-                    updateSliderValue()
-                }
-                override fun onStartTrackingTouch(bar: SeekBar?) {}
-                override fun onStopTrackingTouch(bar: SeekBar?) {}
-            })
-        }
-        modes.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
-            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
-            override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
-                if (position != 0 && (selection?.tier ?: 2) < 2) {
-                    modes.setSelection(0)
-                    details.setText(R.string.experimental_ar_label_poorly_seen)
-                    return
-                }
-                if (position == 4 && scene.trackHeading == null) {
-                    modes.setSelection(0)
-                    details.setText(R.string.experimental_ar_status_failed)
-                    return
-                }
-                selectedMode = position; slider.progress = 50; slider.isEnabled = position in 1..5
-                scene.mode = StormCut.Mode.entries[position]; scene.amount = 0.5
-                updateSliderValue()
-                slider.contentDescription = modes.selectedItem.toString()
-            }
-        }
-        bottom.addView(modes); bottom.addView(sliderValue); bottom.addView(slider)
-        val actions = LinearLayout(this)
-        actions.addView(button(getString(R.string.experimental_ar_status_storms, 0)) { listStorms() }.apply { tag = "storms" }, LinearLayout.LayoutParams(0, -2, 1f))
-        actions.addView(button(getString(R.string.experimental_ar_alignment_preview)) {
-            preview = true; cameraReady = false; camera.stop(); applyScene()
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        bottom.addView(actions)
-        val calibration = LinearLayout(this)
-        calibration.addView(button(getString(R.string.experimental_ar_menu_reset_alignment)) { scene.resetAlignment(); alignmentMessage = null; applyScene() }, LinearLayout.LayoutParams(0, -2, 1f))
-        calibration.addView(button(getString(R.string.experimental_ar_open_settings)) { appSettings() }, LinearLayout.LayoutParams(0, -2, 1f))
-        bottom.addView(calibration)
-        bottom.addView(button(getString(R.string.experimental_ar_menu_sun_fix)) { alignSun() })
-        val history = LinearLayout(this)
-        history.addView(button(getString(R.string.experimental_history)) { pickHistory() }, LinearLayout.LayoutParams(0, -2, 1f))
-        history.addView(button(getString(R.string.experimental_latest)) {
-            selectionRevision++; historyJob?.cancel(); historyScan = null; historyLoading = false
-            clouds = emptyList(); selection = null; requestedTarget = null
-            manualRefresh?.cancel(); manualRefresh = lifecycleScope.launch { refresh() }
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        bottom.addView(history)
-        motionToggle = MaterialCheckBox(this).apply {
-            setText(R.string.experimental_ar_menu_extrapolate)
-            setOnCheckedChangeListener { _, on -> extrapolate = on; applyScene() }
-        }
-        bottom.addView(motionToggle)
-        bottom.addView(MaterialCheckBox(this).apply {
-            setText(R.string.experimental_ar_menu_rotation); isChecked = true
-            setOnCheckedChangeListener { _, on -> scene.showMesocyclones = on; scene.invalidate() }
-        })
-        bottom.addView(MaterialCheckBox(this).apply {
-            setText(R.string.experimental_ar_menu_lightning); isChecked = true
-            setOnCheckedChangeListener { _, on -> scene.showLightning = on; scene.invalidate() }
-        })
-        markButton = button(getString(R.string.experimental_ar_mark)) {
-            scene.sunTap = null
-            scene.markArmed = !scene.markArmed
-            markButton.setText(if (scene.markArmed) R.string.experimental_ar_mark_cancel else R.string.experimental_ar_mark)
-            details.setText(if (scene.markArmed) R.string.experimental_ar_mark_instructions else R.string.experimental_ar_mark_hint)
-        }
-        bottom.addView(markButton)
-        bottom.addView(label(getString(R.string.experimental_ar_mark_hint), 14f))
-        markerInfo = label(size = 14f); bottom.addView(markerInfo)
-        val markerActions = LinearLayout(this)
-        markerMap = button(getString(R.string.experimental_ar_open_on_map)) { marker?.let { openMap(it.mapSearch) } }
-        markerRemove = button(getString(R.string.experimental_ar_marker_remove)) { marker = null; applyScene() }
-        markerActions.addView(markerMap, LinearLayout.LayoutParams(0, -2, 1f))
-        markerActions.addView(markerRemove, LinearLayout.LayoutParams(0, -2, 1f))
-        bottom.addView(markerActions)
-        outer.addView(ScrollView(this).apply { addView(bottom) }, LinearLayout.LayoutParams(-1, 0, 1f))
-        setContentView(outer)
+        ui.status = getString(R.string.experimental_ar_status_loading)
+        ui.details = getString(R.string.experimental_ar_accuracy)
+        setMode(StormCut.Mode.LIVE)
+        setScreen { ARStormScreen(ui, texture, scene, actions) }
         camera = StormCamera(texture) { available, field ->
             cameraReady = available
             if (available) scene.horizontalFov = field
@@ -208,7 +91,7 @@ class ARStormActivity : ExperimentalActivity() {
         }
         orientation = StormOrientation(this) { matrix, reliable ->
             if (matrix != null) scene.orientation(matrix)
-            if (!reliable && ::details.isInitialized && !preview && alignmentMessage == null && scene.sunTap == null && !scene.markArmed) details.setText(R.string.experimental_ar_accuracy)
+            if (!reliable && !preview && alignmentMessage == null && scene.sunTap == null && !scene.markArmed) ui.details = getString(R.string.experimental_ar_accuracy)
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -216,13 +99,64 @@ class ARStormActivity : ExperimentalActivity() {
                 launch {
                     while (true) {
                         delay(10_000)
-                        if (place == null || extrapolate || historyScan == null && clouds.any { !StormData.fresh(it.storm.scannedAt, System.currentTimeMillis() / 1_000.0) }) applyScene()
+                        if (place == null || ui.extrapolate || historyScan == null && clouds.any { !StormData.fresh(it.storm.scannedAt, System.currentTimeMillis() / 1_000.0) }) applyScene()
                     }
                 }
             }
         }
         if (savedInstanceState == null) requestCamera()
     }
+
+    private val actions = object : ARStormActions {
+        override fun leave() = finish()
+        override fun startCamera() = requestCamera()
+        override fun preview() { preview = true; cameraReady = false; camera.stop(); applyScene() }
+        override fun listStorms() { ui.dialog = stormList() }
+        override fun pickHistory() { ui.dialog = historyList() }
+        override fun latest() {
+            selectionRevision++; historyJob?.cancel(); historyScan = null; historyLoading = false
+            clouds = emptyList(); selection = null; requestedTarget = null
+            manualRefresh?.cancel(); manualRefresh = lifecycleScope.launch { refresh() }
+        }
+        override fun pickMode(mode: StormCut.Mode) = this@ARStormActivity.pickMode(mode)
+        override fun setAmount(amount: Float) { ui.amount = amount; scene.amount = amount.toDouble(); updateSliderValue() }
+        override fun resetAlignment() { scene.resetAlignment(); alignmentMessage = null; applyScene() }
+        override fun appSettings() = this@ARStormActivity.appSettings()
+        override fun alignSun() = this@ARStormActivity.alignSun()
+        override fun setExtrapolate(on: Boolean) { ui.extrapolate = on; applyScene() }
+        override fun setRotation(on: Boolean) { ui.rotation = on; scene.showMesocyclones = on; scene.invalidate() }
+        override fun setLightning(on: Boolean) { ui.lightning = on; scene.showLightning = on; scene.invalidate() }
+        override fun mark() {
+            scene.sunTap = null
+            ui.marking = !ui.marking
+            scene.markArmed = ui.marking
+            ui.details = getString(if (ui.marking) R.string.experimental_ar_mark_instructions else R.string.experimental_ar_mark_hint)
+        }
+        override fun openMarker() { marker?.let { openMap(it.mapSearch) } }
+        override fun removeMarker() { marker = null; applyScene() }
+    }
+
+    private fun pickMode(mode: StormCut.Mode) {
+        when {
+            mode != StormCut.Mode.LIVE && (selection?.tier ?: 2) < 2 -> {
+                setMode(StormCut.Mode.LIVE)
+                ui.details = getString(R.string.experimental_ar_label_poorly_seen)
+            }
+            mode == StormCut.Mode.TRACK && scene.trackHeading == null -> {
+                setMode(StormCut.Mode.LIVE)
+                ui.details = getString(R.string.experimental_ar_status_failed)
+            }
+            else -> setMode(mode)
+        }
+    }
+
+    private fun setMode(mode: StormCut.Mode) {
+        if (ui.mode == mode && scene.mode == mode && ui.sliderValue != null) return
+        ui.mode = mode; ui.amount = 0.5f
+        scene.mode = mode; scene.amount = 0.5
+        updateSliderValue()
+    }
+
     private fun requestCamera() {
         preview = false
         val permissions = mutableListOf<String>()
@@ -245,7 +179,7 @@ class ARStormActivity : ExperimentalActivity() {
         refreshRequested = false
         manualRefresh?.cancel()
         historyJob?.cancel(); historyLoading = false
-        if (::scene.isInitialized) { scene.sunTap = null; scene.markArmed = false }
+        if (::scene.isInitialized) { scene.sunTap = null; scene.markArmed = false; ui.marking = false }
         if (::camera.isInitialized) { camera.stop(); orientation.stop() }
         super.onStop()
     }
@@ -318,13 +252,13 @@ class ARStormActivity : ExperimentalActivity() {
         scene.declination = GeomagneticField(point.latitude.toFloat(), point.longitude.toFloat(), eyeAltitude.toFloat(), System.currentTimeMillis()).declination.toDouble()
         val motionCell = StormData.strongestCell(selected, storms, cells)
         scene.trackHeading = motionCell?.heading
-        if ((selected?.tier ?: 2) < 2 || scene.mode == StormCut.Mode.TRACK && scene.trackHeading == null) modes.setSelection(0)
+        if ((selected?.tier ?: 2) < 2 || scene.mode == StormCut.Mode.TRACK && scene.trackHeading == null) setMode(StormCut.Mode.LIVE)
         scene.marker = marker
         scene.mesocyclones = if (historyScan == null) mesocyclones.filter { GeoMath.distance(point, it.point) <= 180_000 } else emptyList()
         scene.lightning = if (historyScan == null) lightning.filter { GeoMath.distance(point, it.point) <= 180_000 } else emptyList()
         val motionAvailable = historyScan == null && motionCell?.heading?.isFinite() == true && motionCell.speedKmh?.let { it.isFinite() && it > 0 } == true
-        if (::motionToggle.isInitialized) motionToggle.isEnabled = motionAvailable
-        val minutes = if (extrapolate && motionAvailable && selected != null) StormMotion.minutes(selected.scannedAt, now) else 0.0
+        ui.motionAvailable = motionAvailable
+        val minutes = if (ui.extrapolate && motionAvailable && selected != null) StormMotion.minutes(selected.scannedAt, now) else 0.0
         val placed = if (minutes > 0 && motionCell != null) clouds.map { cloud ->
             cloud.copy(centre = StormMotion.advance(cloud.centre, motionCell.heading, motionCell.speedKmh, minutes),
                 storm = cloud.storm.copy(point = StormMotion.advance(cloud.storm.point, motionCell.heading, motionCell.speedKmh, minutes)))
@@ -334,21 +268,17 @@ class ARStormActivity : ExperimentalActivity() {
         scene.targetPoint = placed.firstOrNull { it.storm.path == selected?.path }?.storm?.point ?: selected?.point
         scene.scene(placed, point, eyeAltitude)
         updateSliderValue()
-        if (::markerInfo.isInitialized) {
-            markerInfo.visibility = if (marker == null) View.GONE else View.VISIBLE
-            markerMap.visibility = markerInfo.visibility; markerRemove.visibility = markerInfo.visibility
-            markerInfo.text = marker?.let { marked ->
-                val distance = String.format(Locale.getDefault(), "%.1f km", GeoMath.distance(point, marked.point) / 1_000)
-                val origin = when (marked.source) {
-                    SkyMarker.Source.MAP -> getString(R.string.experimental_ar_marker_from_map)
-                    SkyMarker.Source.ECHO -> getString(R.string.experimental_ar_marker_echo, (marked.altitude ?: 0.0) / 1_000)
-                    SkyMarker.Source.ASSUMED_BASE -> getString(R.string.experimental_ar_marker_assumed, SkyMarkerRules.ASSUMED_BASE / 1_000)
-                    SkyMarker.Source.GROUND -> getString(R.string.experimental_ar_marker_ground)
-                }
-                distance + " · " + origin
-            }.orEmpty()
+        ui.marker = marker?.let { marked ->
+            val distance = String.format(Locale.getDefault(), "%.1f km", GeoMath.distance(point, marked.point) / 1_000)
+            val origin = when (marked.source) {
+                SkyMarker.Source.MAP -> getString(R.string.experimental_ar_marker_from_map)
+                SkyMarker.Source.ECHO -> getString(R.string.experimental_ar_marker_echo, (marked.altitude ?: 0.0) / 1_000)
+                SkyMarker.Source.ASSUMED_BASE -> getString(R.string.experimental_ar_marker_assumed, SkyMarkerRules.ASSUMED_BASE / 1_000)
+                SkyMarker.Source.GROUND -> getString(R.string.experimental_ar_marker_ground)
+            }
+            "$distance · $origin"
         }
-        status.text = when {
+        ui.status = when {
             historyLoading -> getString(R.string.experimental_ar_status_loading)
             historyScan != null -> getString(R.string.experimental_historical, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(historyScan!! * 1_000)))
             here == null -> getString(R.string.experimental_ar_location_denied)
@@ -357,28 +287,26 @@ class ARStormActivity : ExperimentalActivity() {
             else -> getString(R.string.experimental_ar_status_storms, storms.map { it.system }.distinct().size)
         }
         if (selected != null) {
-            details.text = getString(R.string.experimental_ar_label_age, ((now - selected.scannedAt).coerceAtLeast(0.0) / 60).toInt()) + " · " +
+            ui.details = getString(R.string.experimental_ar_label_age, ((now - selected.scannedAt).coerceAtLeast(0.0) / 60).toInt()) + " · " +
                 String.format(Locale.getDefault(), "%.1f km", GeoMath.distance(point, selected.point) / 1_000) + "\n" +
                 (alignmentMessage ?: getString(if (scene.cameraMode) R.string.experimental_ar_accuracy else R.string.experimental_volume_hint)) +
                 cellDetails(motionCell) +
                 (if (minutes > 0) "\n" + getString(R.string.experimental_ar_label_extrapolated, minutes.toInt()) else "") +
                 if (clouds.size < expectedVolumes) "\n" + getString(R.string.experimental_partial_volumes, clouds.size, expectedVolumes) else ""
-        } else details.setText(R.string.experimental_safety)
-        findViewById<View>(android.R.id.content).findViewWithTag<com.google.android.material.button.MaterialButton>("storms")?.text = getString(R.string.experimental_ar_status_storms, storms.map { it.system }.distinct().size)
+        } else ui.details = getString(R.string.experimental_safety)
+        ui.storms = storms.map { it.system }.distinct().size
     }
-    private fun listStorms() {
+    private fun stormList(): ARStormDialog {
         val unique = storms.distinctBy { it.system }
-        MaterialAlertDialogBuilder(this).setTitle(R.string.experimental_ar_status_loading)
-            .setItems(unique.map { storm ->
-                val distance = place?.let { String.format(Locale.getDefault(), "%.1f km · ", GeoMath.distance(it, storm.point) / 1_000) }.orEmpty()
-                distance + (storm.peakDbz?.let { String.format(Locale.getDefault(), "%.0f dBZ", it) } ?: storm.code)
-            }.toTypedArray()) { _, index -> choose(unique[index]) }
-            .setNegativeButton(R.string.experimental_ar_close, null).show()
+        return ARStormDialog.Choice(getString(R.string.experimental_ar_status_storms, unique.size), unique.map { storm ->
+            val distance = place?.let { String.format(Locale.getDefault(), "%.1f km · ", GeoMath.distance(it, storm.point) / 1_000) }.orEmpty()
+            distance + (storm.peakDbz?.let { String.format(Locale.getDefault(), "%.0f dBZ", it) } ?: storm.code)
+        }) { choose(unique[it]) }
     }
+
     private fun updateSliderValue() {
-        if (!::sliderValue.isInitialized) return
         val value = scene.amount
-        sliderValue.text = when (scene.mode) {
+        ui.sliderValue = when (scene.mode) {
             StormCut.Mode.PEEL -> String.format(Locale.getDefault(), "%.0f dBZ", 20 + value * (scene.peelFloor - 20))
             StormCut.Mode.SLICE -> String.format(Locale.getDefault(), "%+.1f km", value * 30 - 15)
             StormCut.Mode.TURN -> String.format(Locale.getDefault(), "%+.0f°", value * 160 - 80)
@@ -402,11 +330,11 @@ class ARStormActivity : ExperimentalActivity() {
     }
     private fun alignSun() {
         val point = place
-        if (!scene.cameraMode || point == null) { details.setText(R.string.experimental_ar_camera_denied); return }
+        if (!scene.cameraMode || point == null) { ui.details = getString(R.string.experimental_ar_camera_denied); return }
         val sun = SunAlignment.at(System.currentTimeMillis() / 1_000.0, point) ?: return
-        if (sun.elevation <= -0.5) { details.setText(R.string.experimental_ar_sun_fix_night); return }
-        scene.markArmed = false; markButton.setText(R.string.experimental_ar_mark)
-        details.setText(R.string.experimental_ar_sun_fix_instructions)
+        if (sun.elevation <= -0.5) { ui.details = getString(R.string.experimental_ar_sun_fix_night); return }
+        scene.markArmed = false; ui.marking = false
+        ui.details = getString(R.string.experimental_ar_sun_fix_instructions)
         scene.sunTap = { azimuth, elevation ->
             val currentSun = SunAlignment.at(System.currentTimeMillis() / 1_000.0, point) ?: sun
             val result = SunAlignment.fix(azimuth, elevation, currentSun)
@@ -414,43 +342,47 @@ class ARStormActivity : ExperimentalActivity() {
                 scene.adjustForSun(result.correction)
                 alignmentMessage = getString(R.string.experimental_ar_sun_fix_done, result.correction)
                 applyScene()
-            } else details.setText(if (result.failure == SunAlignment.Failure.BELOW_HORIZON) R.string.experimental_ar_sun_fix_night else R.string.experimental_ar_sun_fix_missed)
+            } else ui.details = getString(if (result.failure == SunAlignment.Failure.BELOW_HORIZON) R.string.experimental_ar_sun_fix_night else R.string.experimental_ar_sun_fix_missed)
         }
     }
-    private fun pickHistory() {
-        val newest = latestStorms.mapNotNull { StormHistory.scan(it.path) }.maxOrNull() ?: return
+    private fun historyList(): ARStormDialog? {
+        val newest = latestStorms.mapNotNull { StormHistory.scan(it.path) }.maxOrNull() ?: return null
         val scans = StormHistory.earlier(newest)
-        MaterialAlertDialogBuilder(this).setTitle(R.string.experimental_history)
-            .setItems(scans.map { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it * 1_000)) }.toTypedArray()) { _, index ->
-                historyJob?.cancel()
-                selectionRevision++; historyScan = scans[index]; historyLoading = true; motionToggle.isChecked = false
-                clouds = emptyList(); applyScene()
-                val listed = latestStorms.toList()
-                historyJob = lifecycleScope.launch {
-                    try {
-                        val result = StormHistoryLoader(feed).load(scans[index], listed)
-                        if (!enabled || historyScan != scans[index]) return@launch
-                        clouds = result.clouds; storms = result.clouds.map { it.storm }
-                        selection = storms.firstOrNull(); cells = emptyList()
-                        expectedVolumes = result.available
-                        historyLoading = false; applyScene()
-                        if (clouds.isEmpty()) details.setText(R.string.experimental_no_scan)
-                    } finally { historyLoading = false }
-                }
-            }.setNegativeButton(R.string.experimental_ar_close, null).show()
+        val format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+        return ARStormDialog.Choice(getString(R.string.experimental_history), scans.map { format.format(Date(it * 1_000)) }) { showHistory(scans[it]) }
+    }
+    private fun showHistory(scan: Long) {
+        historyJob?.cancel()
+        selectionRevision++; historyScan = scan; historyLoading = true; ui.extrapolate = false
+        clouds = emptyList(); applyScene()
+        val listed = latestStorms.toList()
+        historyJob = lifecycleScope.launch {
+            try {
+                val result = StormHistoryLoader(feed).load(scan, listed)
+                if (!enabled || historyScan != scan) return@launch
+                clouds = result.clouds; storms = result.clouds.map { it.storm }
+                selection = storms.firstOrNull(); cells = emptyList()
+                expectedVolumes = result.available
+                historyLoading = false; applyScene()
+                if (clouds.isEmpty()) ui.details = getString(R.string.experimental_no_scan)
+            } finally { historyLoading = false }
+        }
     }
     private fun choose(storm: StormData.Storm) {
         val cell = StormData.strongestCell(storm, storms, cells)
-        MaterialAlertDialogBuilder(this).setTitle(storm.code)
-            .setMessage(getString(R.string.experimental_ar_label_age, ((System.currentTimeMillis() / 1_000.0 - storm.scannedAt).coerceAtLeast(0.0) / 60).toInt()) +
-                (cell?.echoTop?.let { String.format(Locale.getDefault(), "\n%.1f km", it / 1_000) } ?: ""))
-            .setPositiveButton(R.string.experimental_ar_open_on_map) { _, _ -> StormData.mapSearch(storm, cell)?.let { openMap(it) } }
-            .setNeutralButton(R.string.experimental_point_menu_ar) { _, _ ->
-                if (historyScan != null) { selection = storm; applyScene(); return@setNeutralButton }
-                selectionRevision++; requestedTarget = storm.path
-                manualRefresh?.cancel()
-                manualRefresh = lifecycleScope.launch { refresh() }
-            }
-            .setNegativeButton(R.string.experimental_ar_close, null).show()
+        ui.dialog = ARStormDialog.Storm(
+            storm.code,
+            getString(R.string.experimental_ar_label_age, ((System.currentTimeMillis() / 1_000.0 - storm.scannedAt).coerceAtLeast(0.0) / 60).toInt()) +
+                (cell?.echoTop?.let { String.format(Locale.getDefault(), "\n%.1f km", it / 1_000) } ?: ""),
+            onMap = { StormData.mapSearch(storm, cell)?.let { openMap(it) } },
+            onShow = {
+                if (historyScan != null) { selection = storm; applyScene() }
+                else {
+                    selectionRevision++; requestedTarget = storm.path
+                    manualRefresh?.cancel()
+                    manualRefresh = lifecycleScope.launch { refresh() }
+                }
+            },
+        )
     }
 }

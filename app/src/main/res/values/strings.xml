@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="app_name" translatable="false">meteocool.com</string>
+    <!-- The website, at the top of the settings: its German address in German, this one in every other language. -->
+    <string name="site_name" tools:ignore="MissingTranslation">meteocool.com</string>
 
     <!-- Notification channel -->
     <string name="notification_channel_id" translatable="false">rain_alerts</string>
@@ -11,10 +13,12 @@
     <!-- Common -->
     <string name="action_continue">Continue</string>
     <string name="action_not_now">Not Now</string>
+    <string name="action_back">Back</string>
     <string name="dismiss">Dismiss</string>
     <string name="change_in_settings">Change in Settings</string>
     <string name="title_settings">Settings</string>
     <string name="version_label">Version: %1$s</string>
+    <string name="tagline">The open rain radar</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Welcome to meteocool</string>
@@ -27,9 +31,9 @@
     <string name="onboarding_feature_free_title">Free and Open Source</string>
     <string name="onboarding_feature_free_text">Built and run by volunteers in their spare time.</string>
     <string name="location_access">Location Access</string>
-    <string name="onboarding_location_permission">To show your current location on the map, we need your permission.\n\nWe won\'t ever share or store your location data.</string>
+    <string name="onboarding_location_permission">To show your current location on the map, we need your permission.\n\nWe won\'t ever share your location data.</string>
     <string name="allow_location_access">Allow Location Access</string>
-    <string name="onboarding_notification_text">Get notified shortly before it starts raining where you are, even while meteocool is closed.\n\nFor that, your device will also ask for background location access. Don\'t worry, this won\'t drain your battery.</string>
+    <string name="onboarding_notification_text">Get notified shortly before it starts raining where you are, even while meteocool is closed.\n\nFor that, your device will also ask for background location access. Don\'t worry, this won\'t drain your battery.\n\nmeteocool is not an official warning service.</string>
     <string name="tell_me_before_it_rains">Tell Me Before It Rains!</string>
     <string name="onboarding_settings_footnote">You can change this anytime in Settings.</string>
     <string name="background_location_title">Alerts While meteocool Is Closed</string>
@@ -37,6 +41,7 @@
 
     <!-- Map -->
     <string name="map_layers">Map Layers</string>
+    <string name="layers_new">New</string>
     <string name="location_button">Location</string>
     <string name="location_button_off">Off</string>
     <string name="location_button_active">Showing your location</string>
@@ -44,12 +49,6 @@
     <string name="map_load_failed">The map could not load. Trying again…</string>
     <string name="location_permission_required">Location Permission Required</string>
     <string name="location_permission_general">To use the location button or auto-zoom, you need to allow access to Location in your device\'s Settings. We won\'t store or share any location information.</string>
-
-    <!-- Demo mode -->
-    <string name="demo_notice_title">This Is Not a Real Storm</string>
-    <string name="demo_notice_message">Demo Mode is on: the map replays a recorded storm as if it were happening now. Nothing it shows is current weather.</string>
-    <string name="demo_notice_disable">Disable Demo Mode</string>
-    <string name="demo_notice_continue">Continue to Demo</string>
 
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Push Notifications</string>
@@ -61,8 +60,8 @@
     <string name="level_light">Light rain</string>
     <string name="level_rain">Rain</string>
     <string name="level_heavy_rain">Heavy rain</string>
-    <string name="notifications_explanation">If you like, we can warn you about precipitation coming to your current location. For this, the app sends your location to our servers in the background.</string>
-    <string name="meteorological_details_help">Intensity Threshold:\nNotify only about precipitation expected to be at least this intense.\n\nNotification Timeframe:\nHow far ahead of the precipitation you want to be notified.</string>
+    <string name="notifications_explanation">If you like, we can warn you about precipitation coming to your current location. For this, the app sends your location to our servers in the background. By using this feature, you agree to our privacy policy (see below).\n\nmeteocool is not an official warning service. Alerts can be late or missing. For severe weather, follow your national weather service\'s warnings.</string>
+    <string name="meteorological_details_help">Intensity Threshold:\nNotify only about precipitation expected to be at least this intense.\n\nNotification Timeframe:\nHow far ahead of the precipitation you want to be notified.\n\nBy using notifications, you agree to our privacy policy (see below).</string>
     <string name="notification_permissions_title">Check Permissions</string>
     <string name="notification_permissions_help">Rain alerts need notifications and location access. For alerts as you move while the app is closed, set location access to \"Allow all the time\" in Settings. You can still browse the map without these permissions.</string>
     <string name="notification_sync_failed">Notification changes could not reach the server. Alerts may still use your previous settings. Check your connection and reopen the app to retry.</string>
@@ -77,6 +76,7 @@
     <string name="basemap_dark">Dark</string>
     <string name="basemap_osm" translatable="false">OpenStreetMap</string>
     <string name="basemap_cyclosm">CyclOSM (Biking)</string>
+    <string name="basemap_satellite">Satellite</string>
     <string name="system_detail">Currently %1$s</string>
     <string name="radar_color_map">Radar Color Map</string>
     <string name="colormap_classic">Classic</string>
@@ -98,29 +98,34 @@
     <string name="mode_production">Production</string>
     <string name="mode_production_detail">Current weather. Recommended.</string>
     <string name="mode_experimental_detail">Current weather, with features still in development. Might cause unexpected behaviour. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">A recorded storm, replayed as if it were happening now. Not current weather.</string>
     <string name="mode_footer">Takes effect right away: the map reloads, and rain alerts come from the selected mode.</string>
 
     <!-- Settings: data sources -->
-    <string name="data_sources_header">Data Sources &amp; Licences</string>
-    <string name="data_sources_footer">The providers do not endorse meteocool and give no warranty. Tap a source for its licence.</string>
-    <string name="source_dwd">Radar Germany, storm cells, mesocyclones, weather maps, weather station observations · CC BY 4.0, modified</string>
+    <string name="licences">Licenses</string>
+    <string name="data_sources_header">Data Sources &amp; Licenses</string>
+    <string name="data_sources_footer">The providers do not endorse meteocool and give no warranty. Tap a source for its license.</string>
+    <string name="source_dwd">Radar Germany, storm cells, mesocyclones, 3D volumes, weather maps, weather station observations · CC BY 4.0, modified</string>
     <string name="source_meteoswiss">Radar Switzerland · CC BY 4.0, modified</string>
     <string name="source_meteofrance">Radar France · Licence Ouverte 2.0 (Etalab), modified</string>
     <string name="source_chmi">Radar Czechia · CC BY 4.0, modified</string>
     <string name="source_imgw">Radar Poland · CC BY 4.0. The source of data is the Institute of Meteorology and Water Management – National Research Institute. Data from IMGW-PIB has been processed by meteocool.</string>
-    <string name="source_noaa">Radar United States · public domain. Composite, column maximum, echo tops, VIL and 3D volumes from NOAA NSSL\'s MRMS mosaic; each radar\'s own scans are NEXRAD Level III from NOAA\'s National Weather Service. Processed by meteocool, so not NOAA\'s original data. NOAA does not endorse meteocool.</string>
-    <string name="source_blitzortung">Lightning</string>
+    <string name="source_noaa">Radar United States and southern Canada · public domain. Composite, column maximum, echo tops, VIL and 3D volumes from NOAA NSSL\'s MRMS mosaic; each US radar\'s own scans are NEXRAD Level III from NOAA\'s National Weather Service. Processed by meteocool, so not NOAA\'s original data. NOAA does not endorse meteocool.</string>
+    <string name="source_environment_canada">Radar southern Canada, within the MRMS mosaic · Canadian radar data was provided courtesy of Environment Canada</string>
+    <string name="source_blitzortung">Lightning · CC BY-SA 4.0, modified</string>
     <string name="source_openmeteo">Model comparison · CC BY 4.0</string>
     <string name="source_osm">Base map data · ODbL</string>
     <string name="source_protomaps">Base map tiles</string>
-    <string name="source_freepik" translatable="false">Artwork designed by Freepik from Flaticon</string>
+    <string name="source_stations">Weather stations outside Germany, from EUMETNET and its member weather services · CC BY 4.0, modified</string>
+    <string name="source_eumetsat">Satellite clouds · Contains modified EUMETSAT Meteosat data, processed by KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satellite base map · Contains modified Copernicus Sentinel data (CC BY 4.0), NASA Blue Marble (public domain) and aerial photos from national mapping agencies. Tap for every source and its license.</string>
+    <string name="source_aircraft">Aircraft in meteoair: “Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, modified</string>
+    <string name="source_matplotlib" translatable="false">Viridis, by Nathaniel J. Smith, Stéfan van der Walt and Eric Firing · CC0</string>
+    <string name="source_freepik" translatable="false">Artwork designed by Freepik</string>
 
     <string name="level_intense_rain">Intense rain</string>
     <string name="map_view_explanation">Two-Finger Map Rotation:\nTurn the map with two fingers. When off, north always stays up.\n\nAuto-Zoom After Start:\nZoom to your location whenever the app opens or comes back to the foreground. Needs location access.</string>
     <string name="basemap_system_explanation">Uses Light or Dark to match your phone\'s appearance. Turn it off to pick a map yourself.</string>
-    <string name="basemap_explanation">All maps are kept muted so the radar stays readable.\n\nLight and Dark:\nLand, water, motorways and borders, little else.\n\nOpenStreetMap:\nLike the classic OpenStreetMap, with land use, all roads, buildings and regional borders.\n\nCyclOSM (Biking):\nFor outdoors: forests and parks in color, tracks and paths drawn, motorways pushed back.</string>
+    <string name="basemap_explanation">All maps are kept muted so the radar stays readable.\n\nLight and Dark:\nLand, water, motorways and borders, little else.\n\nOpenStreetMap:\nLike the classic OpenStreetMap, with land use, all roads, buildings and regional borders.\n\nCyclOSM (Biking):\nFor outdoors: forests and parks in color, tracks and paths drawn, motorways pushed back.\n\nSatellite:\nPhotos from satellites and planes in natural colors, with coasts, borders and motorways drawn on top.</string>
     <string name="source_eumetnet">Radar Switzerland, France, Czechia, Poland, Belgium, Slovakia, Lithuania, Estonia, Ireland, Croatia, Denmark, the Netherlands, Finland, Sweden and Norway, delivered through it</string>
     <string name="source_mapterhorn">Terrain in the 3D map · open elevation data, mostly CC BY 4.0. Tap for every source.</string>
     <string name="source_gorbachev">Legend icons</string>

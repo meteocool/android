@@ -1,19 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?><!--<resources>-->
-<!--    <color name="colorPrimary">#ffffff</color>-->
-<!--    <color name="colorPrimaryDark">#f8f9fa</color>-->
-<!--    <color name="textColor">#000000</color>-->
-<!--    <color name="colorAccent">#8bcdd8</color>-->
-<!--    <color name="cloudAccent">#8bcdd8</color>-->
-<!--</resources>-->
-
-
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="red_600">#b00020</color>
-    <color name="white_0">#ffffff</color>
-    <color name="white_10">#f8f9fa</color>
     <color name="turquoise_cloud_0">#8bcdd8</color>
 
-    <color name="black_10">#333333</color>
-    <color name="black_0">#000000</color>
-
+    <!-- The map page's own background (MapScreen), from the first frame on. -->
+    <color name="window_background">#f8f9fa</color>
 </resources>

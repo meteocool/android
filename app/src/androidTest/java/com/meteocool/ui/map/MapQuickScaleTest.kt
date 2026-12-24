@@ -3,8 +3,8 @@ package com.meteocool.ui.map
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
-import android.view.View
 import android.webkit.WebView
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -48,7 +48,7 @@ class MapQuickScaleTest {
         instrumentation.runOnMainSync { assertEquals("Fixture origin", URL, web.url) }
         assertEquals("Readiness function", "true", js(MapRecovery.PROBE_SCRIPT))
         instrumentation.runOnMainSync { web.evaluateJavascript("Android.requestSettings()", null) }
-        await { scenario.onActivity { ready = it.findViewById<View>(R.id.layers).isEnabled }; ready }
+        await { scenario.onActivity { ready = ViewModelProvider(it)[MapViewModel::class.java].pageReady }; ready }
     }
 
     @After fun closeMap() {

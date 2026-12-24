@@ -44,14 +44,15 @@ class StormLogRulesTest {
     }
 
     @Test fun sharingRebuildsOnlyPublicStormParametersOnOwnDeployment() {
-        val link = StormLogRules.shareUrl(passage().shareUrl + "&token=secret&place=home&redirect=evil", "https://demo.meteocool.com")!!
-        assertTrue(link.startsWith("https://demo.meteocool.com/?layer=radar&latLonZ=48.2,11.4,9"))
+        val link = StormLogRules.shareUrl(passage().shareUrl + "&token=secret&place=home&redirect=evil", "https://next.meteocool.com")!!
+        assertTrue(link.startsWith("https://next.meteocool.com/?layer=radar&latLonZ=48.2,11.4,9"))
         assertFalse(link.contains("secret"))
         assertFalse(link.contains("home"))
         assertFalse(link.contains("redirect"))
         assertNull(StormLogRules.shareUrl(passage().shareUrl.replace("48.2,11.4", "NaN,11.4"), "https://next.meteocool.com"))
         assertNull(StormLogRules.shareUrl(passage().shareUrl.replace("https:", "javascript:"), "https://next.meteocool.com"))
         assertNull(StormLogRules.shareUrl(passage().shareUrl, "https://attacker.example"))
+        assertNull(StormLogRules.shareUrl(passage().shareUrl, "https://demo.meteocool.com"))
     }
 
     @Test fun invalidTrackIsRejectedAndApproximateAreaRemainsAnArea() {

@@ -7,9 +7,7 @@ import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import androidx.preference.PreferenceManager
 import com.meteocool.BuildConfig
-import com.meteocool.R
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.location.BackgroundLocationWorker
 import com.meteocool.location.service.LocationProviders
@@ -19,6 +17,7 @@ import com.meteocool.notifications.RegistrationManager
 import com.meteocool.preferences.Prefs
 import com.meteocool.push.PushSupport
 import com.meteocool.sensors.PressureReader
+import com.meteocool.ui.ScreenOrientation
 import com.meteocool.widgets.RainWidgetProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,12 +47,10 @@ class MeteocoolApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Timber.plant(if (BuildConfig.DEBUG) DebugTree() else ReleaseTree())
+        ScreenOrientation.install(this)
 
         prefs = Prefs(this)
-        val reset = prefs.resetOldSettings(getSharedPreferences("default", MODE_PRIVATE))
-        // Written now, so the settings screen does not write them later and set off the listeners below.
-        // Again after a reset: the flag that they were written lives in a file of its own.
-        PreferenceManager.setDefaultValues(this, R.xml.root_preferences, reset)
+        prefs.resetOldSettings(getSharedPreferences("default", MODE_PRIVATE))
         MeteocoolEnvironment.init(prefs)
         if (BuildConfig.DEBUG) DebugHooks.apply(prefs)
         // Only builds that can receive alerts get a channel to show them on.
@@ -83,7 +80,6 @@ class MeteocoolApp : Application() {
         })
         RainWidgetProvider.schedule(this)
         scope.launch { MeteocoolEnvironment.changes.drop(1).collect {
-            stopService(android.content.Intent(this@MeteocoolApp, com.meteocool.weather.RainMonitorService::class.java))
             registration.moveRegistration()
             RainWidgetProvider.refresh(this@MeteocoolApp)
         } }

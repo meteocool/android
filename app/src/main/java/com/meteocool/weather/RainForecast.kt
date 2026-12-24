@@ -65,9 +65,13 @@ data class RainForecast(
             if (entries.size !in 2..1000) return null
             val interval = entries[1].first - entries[0].first
             if (interval !in 1..1800 || entries.zipWithNext().any { (a, b) -> b.first - a.first != interval }) return null
+            // The API pads the series with empty frames beyond the forecast horizon; those end it rather than
+            // count as missing radar. An empty frame inside the series still makes it unavailable.
+            val series = entries.dropLastWhile { it.second.isJsonNull }
+            if (series.size < 2) return null
             var observed = 0
             var forecastSeen = false
-            val values = entries.mapIndexed { index, (_, frame) ->
+            val values = series.mapIndexed { index, (_, frame) ->
                 if (frame.isJsonNull) null else {
                     val obj = frame.asJsonObject
                     if (obj.get("source")?.asString == "observation") {

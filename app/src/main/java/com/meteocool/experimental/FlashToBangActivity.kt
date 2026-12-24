@@ -1,19 +1,49 @@
 package com.meteocool.experimental
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
-import android.view.MotionEvent
-import android.view.View
-import android.widget.ScrollView
-import android.widget.TextView
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.android.material.button.MaterialButton
 import com.meteocool.R
 import com.meteocool.permissions.PermUtils
+import com.meteocool.ui.components.CenteredColumn
+import com.meteocool.ui.components.ContentWidth
+import com.meteocool.ui.components.Screen
+import com.meteocool.ui.theme.setScreen
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -21,14 +51,21 @@ import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Date
 
+/** What the screen says right now; [FlashToBangActivity.update] makes a new one ten times a second. */
+private data class FlashToBangState(
+    val ready: Boolean = false,
+    val status: String = "",
+    val report: String = "",
+    val target: String = "",
+    val hint: String = "",
+    val matched: Boolean = false,
+)
+
 class FlashToBangActivity : ExperimentalActivity() {
     private val session = FlashToBangRules.Session()
     private val strikes = LinkedHashSet<Strike>()
     private lateinit var feed: StormFeed
-    private lateinit var target: MaterialButton
-    private lateinit var report: TextView
-    private lateinit var status: TextView
-    private lateinit var map: MaterialButton
+    private var state by mutableStateOf(FlashToBangState())
     private var feedOk = false
     private var locating = false
     private var manualLocation: Job? = null
@@ -38,44 +75,19 @@ class FlashToBangActivity : ExperimentalActivity() {
     private fun now() = wallAnchor + (SystemClock.elapsedRealtime() - monoAnchor) / 1_000.0
     private fun decimal(n: Double) = NumberFormat.getNumberInstance().apply { minimumFractionDigits = 1; maximumFractionDigits = 1 }.format(n)
 
-    @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!enabled) return
         feed = StormFeed()
-        title = getString(R.string.experimental_flash_bang)
-        val content = column()
-        content.addView(button(getString(R.string.experimental_ar_close)) { finish() })
-        content.addView(label(title, 26f))
-        content.addView(label(getString(R.string.experimental_safety)))
-        status = label(getString(R.string.experimental_ar_finding_location)); content.addView(status)
-        content.addView(button(getString(R.string.location_button)) { requestLocation() })
-        content.addView(button(getString(R.string.experimental_ar_open_settings)) { appSettings() })
-        report = label(size = 22f); content.addView(report)
-        target = button(getString(R.string.experimental_flash_bang_flash)) {
-            val point = place ?: return@button
-            when (session.tap(now(), point)) {
-                FlashToBangRules.Session.Tap.FLASH -> target.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                FlashToBangRules.Session.Tap.BANG -> target.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                FlashToBangRules.Session.Tap.IGNORED -> Unit
-            }
-            update()
-        }.apply {
-            minHeight = dp(100)
-            setOnTouchListener { view, event ->
-                when (event.actionMasked) {
-                    MotionEvent.ACTION_DOWN -> if (view.isEnabled) { view.isPressed = true; view.performClick() }
-                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> view.isPressed = false
-                }
-                true
-            }
+        state = FlashToBangState(status = getString(R.string.experimental_ar_finding_location))
+        setScreen {
+            FlashToBangScreen(
+                state, onLeave = ::finish, onLocate = ::requestLocation, onAppSettings = ::appSettings, onTap = ::tap,
+                onMap = {
+                    session.measurement?.match?.strike?.point?.let { openMap("?layer=lightning&lat=${it.latitude}&lon=${it.longitude}&zoom=12") }
+                },
+            )
         }
-        content.addView(target)
-        content.addView(label(getString(R.string.experimental_flash_bang_flash_hint)))
-        map = button(getString(R.string.experimental_flash_bang_show)) {
-            session.measurement?.match?.strike?.point?.let { openMap("?layer=lightning&lat=${it.latitude}&lon=${it.longitude}&zoom=12") }
-        }; content.addView(map)
-        val scroll = ScrollView(this).apply { addView(content) }; fitInsets(scroll); setContentView(scroll)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { refreshLocation(); while (true) { delay(30_000); refreshLocation() } }
@@ -88,7 +100,7 @@ class FlashToBangActivity : ExperimentalActivity() {
                                 val additions = found.filter { it !in strikes }
                                 strikes.addAll(found)
                                 if (now() - lastTick > 0.2 && additions.any { now() - it.time < 10 && GeoMath.distance(point, it.point) <= FlashToBangRules.TICK_WITHIN }) {
-                                    lastTick = now(); target.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                    lastTick = now(); haptic(HapticFeedbackConstants.CLOCK_TICK)
                                 }
                             }
                             update()
@@ -101,6 +113,19 @@ class FlashToBangActivity : ExperimentalActivity() {
         }
         if (!PermUtils.isLocationPermissionGranted(this)) requestLocation()
     }
+
+    private fun haptic(effect: Int) = window.decorView.performHapticFeedback(effect)
+
+    private fun tap() {
+        val point = place ?: return
+        when (session.tap(now(), point)) {
+            FlashToBangRules.Session.Tap.FLASH -> haptic(HapticFeedbackConstants.VIRTUAL_KEY)
+            FlashToBangRules.Session.Tap.BANG -> haptic(HapticFeedbackConstants.LONG_PRESS)
+            FlashToBangRules.Session.Tap.IGNORED -> Unit
+        }
+        update()
+    }
+
     override fun permissionsChanged() {
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         manualLocation?.cancel()
@@ -113,24 +138,19 @@ class FlashToBangActivity : ExperimentalActivity() {
         update()
     }
     private fun update() {
-        if (!::target.isInitialized) return
         val now = now()
         strikes.removeAll { now - it.time > FlashToBangRules.KEEP_FOR }
         val previous = session.measurement?.match
         session.update(now, strikes)
-        if (previous == null && session.measurement?.match != null) target.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        target.isEnabled = place != null
-        status.text = when {
+        if (previous == null && session.measurement?.match != null) haptic(HapticFeedbackConstants.LONG_PRESS)
+        val status = when {
             place == null -> getString(R.string.experimental_ar_location_denied)
             !feedOk -> getString(R.string.experimental_ar_status_failed)
             else -> ""
         }
         val counting = session.phase == FlashToBangRules.Session.Phase.COUNTING
-        target.text = getString(if (counting) R.string.experimental_flash_bang_thunder else R.string.experimental_flash_bang_flash) + if (counting) "\n${decimal((now - session.flash).coerceAtLeast(0.0))} s" else ""
-        target.contentDescription = getString(if (counting) R.string.experimental_flash_bang_thunder_hint else R.string.experimental_flash_bang_flash_hint)
-        map.visibility = if (session.measurement?.match == null) View.GONE else View.VISIBLE
         val measurement = session.measurement
-        report.text = when {
+        val report = when {
             session.phase == FlashToBangRules.Session.Phase.TOO_FAR -> getString(R.string.experimental_no_thunder)
             measurement == null -> ""
             else -> buildString {
@@ -152,11 +172,70 @@ class FlashToBangActivity : ExperimentalActivity() {
                 if (measurement.withinStrikingRange) append("\n" + getString(R.string.experimental_flash_bang_shelter))
             }
         }
+        state = FlashToBangState(
+            ready = place != null,
+            status = status,
+            report = report,
+            target = getString(if (counting) R.string.experimental_flash_bang_thunder else R.string.experimental_flash_bang_flash) +
+                if (counting) "\n${decimal((now - session.flash).coerceAtLeast(0.0))} s" else "",
+            hint = getString(if (counting) R.string.experimental_flash_bang_thunder_hint else R.string.experimental_flash_bang_flash_hint),
+            matched = measurement?.match != null,
+        )
     }
     override fun onStop() {
         manualLocation?.cancel()
         if (session.phase == FlashToBangRules.Session.Phase.COUNTING) session.reset()
         session.measurement?.searching = false
         super.onStop()
+    }
+}
+
+@Composable
+private fun FlashToBangScreen(
+    state: FlashToBangState,
+    onLeave: () -> Unit,
+    onLocate: () -> Unit,
+    onAppSettings: () -> Unit,
+    onTap: () -> Unit,
+    onMap: () -> Unit,
+) {
+    Screen(stringResource(R.string.experimental_flash_bang), onLeave) { insets ->
+        CenteredColumn(Modifier.verticalScroll(rememberScrollState()).padding(insets).padding(16.dp), spacing = 12) {
+            val width = Modifier.widthIn(max = ContentWidth).fillMaxWidth()
+            Text(stringResource(R.string.experimental_safety), width, style = MaterialTheme.typography.bodyMedium)
+            if (state.status.isNotEmpty()) Text(state.status, width, style = MaterialTheme.typography.bodyLarge)
+            OutlinedButton(onLocate, width) { Text(stringResource(R.string.location_button)) }
+            OutlinedButton(onAppSettings, width) { Text(stringResource(R.string.experimental_ar_open_settings)) }
+            if (state.report.isNotEmpty()) Text(state.report, width, style = MaterialTheme.typography.titleLarge)
+            DownButton(state.target, state.hint, state.ready, width, onTap)
+            Text(stringResource(R.string.experimental_flash_bang_flash_hint), width, style = MaterialTheme.typography.bodyMedium)
+            if (state.matched) Button(onMap, width) { Text(stringResource(R.string.experimental_flash_bang_show)) }
+        }
+    }
+}
+
+/** A button that counts from the moment it is touched, as every tenth of a second is 34 metres. */
+@Composable
+private fun DownButton(text: String, hint: String, enabled: Boolean, modifier: Modifier, onDown: () -> Unit) {
+    val down by rememberUpdatedState(onDown)
+    Surface(
+        modifier.heightIn(min = 100.dp).alpha(if (enabled) 1f else 0.38f)
+            .pointerInput(enabled) {
+                if (enabled) awaitEachGesture {
+                    awaitFirstDown().consume()
+                    down()
+                }
+            }
+            .clearAndSetSemantics {
+                contentDescription = hint
+                role = Role.Button
+                if (enabled) onClick { down(); true } else disabled()
+            },
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.primary,
+    ) {
+        Box(Modifier.padding(16.dp), contentAlignment = Alignment.Center) {
+            Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineSmall)
+        }
     }
 }

@@ -1,6 +1,8 @@
 # iOS features on Android
 
-The Android app requires API 36 for both installation and its target behavior.
+The Android app runs on API 23 and later and targets API 36. What needs a newer
+system is left out below it, such as the link offered after a screenshot (API 34)
+and the radar picture in an alert (API 24).
 The map uses Meteocool's shared frontend; native Android screens provide the
 platform integrations below.
 
@@ -8,7 +10,7 @@ platform integrations below.
 | --- | --- |
 | Rain Live Activity | User-started rain monitoring with an ongoing notification and Android 16 Live Update request; Stop ends the session. |
 | Radar, forecast, clock, and places widgets | Four configurable Android home-screen widgets, with current or chosen locations, refresh, and map links. |
-| CarPlay rain status | Android Auto weather app with current rain status, observation time, and refresh. |
+| CarPlay rain status | Switched off for now: an Android Auto weather app with current rain status, observation time, and refresh. The code stays; `RainCarAppService` says how to bring it back. |
 | Past alerts and rich radar notifications | Local bounded alert history; Google Play data notifications attach a radar preview without delaying the text alert. |
 | Pause alerts | Until tomorrow, for a week, or through the current/next rain spell; the server also enforces the pause. |
 | Alert coverage warning | Native notification settings show when the registered position is outside alert coverage. |
@@ -18,7 +20,7 @@ platform integrations below.
 | Map sharing, screenshot sharing, map links | Native Android share sheet and capture callback; verified HTTPS links and `meteocool://map` links. |
 | Radar data credits and logo confetti | Native settings credits and a three-tap animation respecting disabled system animations. |
 
-New controls use the same 14 app languages as the existing Android interface.
+New controls use the same 15 app languages as the existing Android interface.
 Storm logging requires push registration and is therefore available in the
 Google Play build. Its collection defaults to off. Alert history and widget
 locations are excluded from Android backups.
@@ -34,8 +36,9 @@ locations are excluded from Android backups.
   to run at an exact time; stale or incomplete data is shown as unavailable.
   Current-location widgets need a recent location from the app or background
   location permission. Fixed-place widgets do not need location permission.
-- The car screen uses Android's [weather app category](https://developer.android.com/training/cars/apps/weather).
-  It deliberately matches the current iOS rain status screen. Car hosts control
+- The car screen is switched off and missing from the manifest for now. It uses
+  Android's [weather app category](https://developer.android.com/training/cars/apps/weather)
+  and deliberately matches the current iOS rain status screen. Car hosts control
   availability and presentation; store approval and real-car testing remain
   release requirements.
 - Storm camera positioning uses device sensors and explicit calibration. It does

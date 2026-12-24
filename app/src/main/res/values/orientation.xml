@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A phone: the app stays upright, except the 3D map and the flight game. See ScreenOrientation. -->
+    <bool name="portrait_only">true</bool>
+</resources>

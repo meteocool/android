@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample one-hour chart for the widget chooser, drawn as WidgetGraphics.bars draws a real one. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp" android:height="20dp"
+    android:viewportWidth="240" android:viewportHeight="60">
+    <path android:fillColor="#8C6D7582" android:pathData="M1,56H19V58H1Z" />
+    <path android:fillColor="#8C6D7582" android:pathData="M21,56H39V58H21Z" />
+    <path android:fillColor="#8C9AA1B3" android:pathData="M41,51.7H59V58H41Z" />
+    <path android:fillColor="#8C5E72A7" android:pathData="M61,47.2H79V58H61Z" />
+    <path android:fillColor="#FF60B3D4" android:pathData="M81,40.9H99V58H81Z" />
+    <path android:fillColor="#FF0FB613" android:pathData="M101,34.6H119V58H101Z" />
+    <path android:fillColor="#FF086B0A" android:pathData="M121,29.2H139V58H121Z" />
+    <path android:fillColor="#FFFFE200" android:pathData="M141,24.7H159V58H141Z" />
+    <path android:fillColor="#FFFF9300" android:pathData="M161,21.1H179V58H161Z" />
+    <path android:fillColor="#FFFFC800" android:pathData="M181,23.8H199V58H181Z" />
+    <path android:fillColor="#FF467C08" android:pathData="M201,27.4H219V58H201Z" />
+    <path android:fillColor="#FF0A830E" android:pathData="M221,31H239V58H221Z" />
+</vector>

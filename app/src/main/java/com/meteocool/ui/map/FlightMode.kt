@@ -2,6 +2,7 @@ package com.meteocool.ui.map
 
 import android.app.Activity
 import android.content.pm.ActivityInfo
+import android.os.Build
 import android.view.WindowManager
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -12,7 +13,7 @@ import androidx.core.view.WindowInsetsControllerCompat
  * the flight itself: turned to landscape, the system bars hidden until
  * swiped in, laid out into the display cutout, and the screen kept on, as a
  * flight steered by tilting the phone has no touches to keep it awake. The
- * fragment hides its own buttons and hands the cutout to the page.
+ * map hides its own buttons and hands the cutout to the page ([WebMap]).
  *
  * What the window had before is kept and put back on [leave], so a page that
  * goes away mid-flight never leaves the app in landscape. The activity
@@ -37,10 +38,16 @@ class FlightMode(private val activity: Activity) {
         active = true
         orientation = activity.requestedOrientation
         barsBehavior = bars.systemBarsBehavior
-        cutoutMode = activity.window.attributes.layoutInDisplayCutoutMode
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            cutoutMode = activity.window.attributes.layoutInDisplayCutoutMode
+        }
         keptOn = activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON != 0
         // enableEdgeToEdge asks for the same; the flight does not rely on it.
-        setCutoutMode(WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            setCutoutMode(WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            setCutoutMode(WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES)
+        }
         activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         hideBars()
@@ -66,7 +73,9 @@ class FlightMode(private val activity: Activity) {
         bars.hide(WindowInsetsCompat.Type.systemBars())
     }
 
+    /** Display cutouts came with Android 9. */
     private fun setCutoutMode(mode: Int) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
         val window = activity.window
         if (window.attributes.layoutInDisplayCutoutMode == mode) return
         window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = mode }

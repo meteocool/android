@@ -7,7 +7,7 @@
     <string name="experimental_flash_bang_thunder_hint">Puuduta, kui kuuled müristamist</string>
     <string name="experimental_flash_bang_about">Umbes %s km kaugusel</string>
     <string name="experimental_flash_bang_counted_about">Loendatud %1$s s: umbes %2$s km</string>
-    <string name="experimental_flash_bang_searching">Otsin lööki reaalajas andmetest …</string>
+    <string name="experimental_flash_bang_searching">Otsin lööki reaalajas andmetest…</string>
     <string name="experimental_flash_bang_matched">Löök kell %1$s, %2$s</string>
     <string name="experimental_flash_bang_close">täpne vaste</string>
     <string name="experimental_flash_bang_fair">hea vaste</string>
@@ -24,7 +24,7 @@
     <string name="experimental_ar_status_failed">Äikesed pole saadaval</string>
     <string name="experimental_ar_status_storms">Äikesi läheduses: %d</string>
     <string name="experimental_ar_alignment_preview">Eelvaade ilma kaamerata</string>
-    <string name="experimental_ar_menu_reset_alignment">Lähtesta kompassile</string>
+    <string name="experimental_ar_menu_reset_alignment">Lähtesta kompassi järgi</string>
     <string name="experimental_ar_mode_live">Reaalajas</string>
     <string name="experimental_ar_mode_peel">Koori</string>
     <string name="experimental_ar_mode_slice">Lõige</string>
@@ -44,8 +44,8 @@
     <string name="experimental_ar_mode_floor">Kõrguslõige (CAPPI)</string>
     <string name="experimental_ar_mode_shells">Kestad</string>
     <string name="experimental_ar_mode_shaft">Vihmasammas</string>
-    <string name="experimental_ar_mode_tops">Tipud</string>
-    <string name="experimental_partial_volumes">Kuvatakse %1$d radari ruumala %2$d-st.</string>
+    <string name="experimental_ar_mode_tops">Ülapiirid</string>
+    <string name="experimental_partial_volumes">Kuvatakse %1$d radarimahtu %2$d-st.</string>
     <string name="experimental_ar_menu_extrapolate">Nihuta äikesed praegusesse hetke</string>
     <string name="experimental_ar_label_extrapolated">nihutatud %d min ette</string>
     <string name="experimental_ar_menu_sun_fix">Joonda päikese järgi</string>
@@ -56,12 +56,12 @@
     <string name="experimental_ar_menu_lightning">Välk</string>
     <string name="experimental_native_map_mesocyclone">Mesotsüklon, tugevus %d</string>
     <string name="experimental_native_map_layer_mesocyclones">Mesotsüklonid</string>
-    <string name="experimental_ar_rotation_signature">Pöörlemissignatuur</string>
+    <string name="experimental_ar_rotation_signature">Pöörlemise tunnus</string>
     <string name="experimental_ar_menu_rotation">Pöörlemine</string>
-    <string name="experimental_history">Varasemad skannid</string>
-    <string name="experimental_latest">Uusim</string>
-    <string name="experimental_historical">Varasem skann: %s</string>
-    <string name="experimental_no_scan">Selle skanni radari ruumala pole saadaval.</string>
+    <string name="experimental_history">Varasemad skaneeringud</string>
+    <string name="experimental_latest">Värskeim</string>
+    <string name="experimental_historical">Varasem skaneering: %s</string>
+    <string name="experimental_no_scan">Selle skaneeringu radarimaht pole saadaval.</string>
     <string name="experimental_ar_marker_echo">Radarikaja %.1f km kõrgusel</string>
     <string name="experimental_ar_marker_assumed">Radarikaja pole · pilve alus eeldatud %.1f km</string>
     <string name="experimental_ar_marker_ground">Maapinnal</string>
@@ -75,5 +75,5 @@
     <string name="experimental_ar_compass_points">P P-KI KI I-KI I I-KA KA L-KA L L-ED ED LÄ-ED LÄ LÄ-LO LO P-LO</string>
     <string name="experimental_ar_label_top">ülapiir %.1f km</string>
     <string name="experimental_ar_label_lightning">välke/5 min: %d</string>
-    <string name="experimental_wind_gusts">Tuuleiilid</string>
+    <string name="experimental_wind_gusts">Tuulepuhangud</string>
 </resources>

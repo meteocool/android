@@ -46,7 +46,7 @@ object StormLogRules {
     const val PATH = "v4/storm-log"
     const val TOKEN_HEADER = "X-Push-Token"
     const val LIMIT = 200
-    private val hosts = setOf("app.meteocool.com", "next.meteocool.com", "demo.meteocool.com")
+    private val hosts = setOf("app.meteocool.com", "next.meteocool.com")
     private val timestamp = Regex("^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2})(?:\\.(\\d{1,9}))?(Z|[+-]\\d{2}:\\d{2})?$")
 
     fun context(apiBase: String, token: String): String = MessageDigest.getInstance("SHA-256")

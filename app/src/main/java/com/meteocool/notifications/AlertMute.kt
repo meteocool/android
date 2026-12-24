@@ -1,6 +1,9 @@
 package com.meteocool.notifications
 
+import android.content.Context
+import android.text.format.DateUtils
 import com.google.gson.Gson
+import com.meteocool.R
 import com.google.gson.annotations.SerializedName
 import com.meteocool.preferences.Prefs
 import com.meteocool.weather.RainForecast
@@ -19,6 +22,17 @@ data class AlertMute(
             is RainForecast.Phase.Approaching -> if (rainBegan) null else rain(forecast, now)
             is RainForecast.Phase.Raining -> rain(forecast, now)
         }
+    }
+
+    /**
+     * "Muted until Thu, 7:02 PM", as Settings and the map's snackbar say it;
+     * a week ahead, where the weekday would be today's, with the date instead.
+     */
+    fun untilText(context: Context, now: Long = System.currentTimeMillis() / 1000): String {
+        val day = if (until - now < 6 * 24 * 3600) DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY
+            else DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_NO_YEAR or DateUtils.FORMAT_ABBREV_MONTH
+        return context.getString(R.string.mute_until,
+            DateUtils.formatDateTime(context, until * 1000, day or DateUtils.FORMAT_SHOW_TIME))
     }
 
     companion object {

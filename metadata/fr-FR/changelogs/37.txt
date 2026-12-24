@@ -1,0 +1,8 @@
+meteocool 4.1 :
+• Radar aussi pour le sud du Canada
+• Widgets pour l’écran d’accueil : radar de pluie, horloge de pluie, graphique des prévisions et vos lieux
+• Fond de carte satellite
+• Partager la carte et ouvrir les liens partagés dans l’app
+• Nouveau design Material 3 ; fonctionne dès Android 6
+• Désormais en 15 langues, dont néerlandais, danois, suédois, norvégien, finnois, estonien, lituanien, croate et slovaque
+• Consomme moins de batterie

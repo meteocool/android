@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="storm_log_area_note">Sirkelen viser det omtrentlige området. Linjen viser uværets bane, og prikken markerer slutten.</string>
+    <string name="storm_log_area_note">Sirkelen viser det omtrentlige området. Linjen viser tordenværets bane, og prikken markerer slutten.</string>
     <string name="storm_log_cancel">Avbryt</string>
     <string name="storm_log_closest">%1$s unna</string>
     <string name="storm_log_closest_label">Nærmest</string>
     <string name="storm_log_delete">Slett logg</string>
     <string name="storm_log_delete_message">Alle oppføringer slettes, også for stedene dine. Tordenvær som passerer senere, logges igjen.</string>
     <string name="storm_log_delete_title">Slette tordenværsloggen?</string>
-    <string name="storm_log_empty">Ingen tordenvær ennå. Et tordenvær logges når det passerer over, eller innen 10 km fra, posisjonen du får regnvarsling for, eller et av stedene dine. Det krever at varsler er på og at posisjonen alltid er tillatt.</string>
+    <string name="storm_log_empty">Ingen tordenvær ennå. Et tordenvær logges når det passerer over, eller innen 10 km fra, posisjonen du får regnvarsling for, eller et av stedene dine. Det krever at varslinger er på, og at bruk av posisjonen alltid er tillatt.</string>
     <string name="storm_log_extreme">Ekstremt tordenvær</string>
     <string name="storm_log_failed">Tordenværsloggen kunne ikke lastes inn.</string>
     <string name="storm_log_footer">Tordenvær som kom innen 10 km fra posisjonen din eller stedene dine, lagret i omtrent 13 måneder.</string>
@@ -16,7 +16,7 @@
     <string name="storm_log_moderate">Moderat tordenvær</string>
     <string name="storm_log_my_location">Min posisjon</string>
     <string name="storm_log_onboarding_area_text">Regnvarsling sender allerede posisjonen din og stedene dine til meteocool-serveren. Loggen beholder bare området på omtrent 10 km som posisjonen din ligger i, og navnene på stedene dine.</string>
-    <string name="storm_log_onboarding_footnote">Den starter tom. Den krever at regnvarsling er på og at posisjonen alltid er tillatt.</string>
+    <string name="storm_log_onboarding_footnote">Den starter tom. Den krever at regnvarsling er på, og at bruk av posisjonen alltid er tillatt.</string>
     <string name="storm_log_onboarding_message">En dagbok over tordenvær som passerer over, eller innen 10 km fra, posisjonen din og stedene dine.</string>
     <string name="storm_log_onboarding_off_text">Når du slår den av, slettes loggen fra serveren. Å slå av regnvarsling sletter den også.</string>
     <string name="storm_log_onboarding_saves_text">For hvert tordenvær: når det kom og gikk, hvor nær det kom, hvor kraftig og hvor høyt det var, hagl, lynene i nærheten og banen.</string>
@@ -39,15 +39,15 @@
     <string name="storm_log_strong">Kraftig tordenvær</string>
     <string name="storm_log_title">Tordenværslogg</string>
     <string name="storm_log_top_label">Ekkotopp</string>
-    <string name="storm_log_track">Oversikt over uværets bane</string>
+    <string name="storm_log_track">Oversikt over tordenværets bane</string>
     <string name="storm_log_turn_off">Slå av tordenværslogg</string>
     <string name="storm_log_turn_off_confirm">Slå av</string>
     <string name="storm_log_turn_off_message">Alle oppføringer slettes fra serveren, også for stedene dine. Du kan slå den på igjen senere.</string>
     <string name="storm_log_turn_off_title">Slå av tordenværsloggen?</string>
     <string name="storm_log_turn_on">Slå på</string>
-    <string name="storm_log_unregistered">Tordenvær logges når det passerer over posisjonen du får regnvarsling for. Slå på varsler og tillat posisjonen alltid.</string>
+    <string name="storm_log_unregistered">Tordenvær logges når det passerer over posisjonen du får regnvarsling for. Slå på varslinger, og tillat alltid bruk av posisjonen.</string>
     <string name="storm_log_weak">Svakt tordenvær</string>
     <string name="storm_log_when">Når</string>
-    <string name="storm_log_wipe_pending">Registrering er slått av. Tidligere oppføringer er ennå ikke slettet. Prøv igjen.</string>
+    <string name="storm_log_wipe_pending">Loggingen er slått av. Tidligere oppføringer er ennå ikke slettet. Prøv igjen for å fullføre.</string>
     <string name="storm_log_yes">Ja</string>
 </resources>

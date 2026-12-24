@@ -41,7 +41,8 @@ object WidgetData {
         if (!validCoordinate(latitude, longitude)) return@withContext null
         val prefs = context.app.prefs
         val baseLayer = prefs.baseLayer.let {
-            if (it != "system") it else if (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES) "dark" else "light"
+            // The pictures have no satellite imagery, so there it is drawn as Match System.
+            if (it != "system" && it != "satellite") it else if (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES) "dark" else "light"
         }
         val url = Uri.parse(MeteocoolEnvironment.currentApiBase + "v3/preview/og.png").buildUpon()
             .appendQueryParameter("latLonZ", "$latitude,$longitude,$zoom")

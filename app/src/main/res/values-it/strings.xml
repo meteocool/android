@@ -8,10 +8,12 @@
     <!-- Common -->
     <string name="action_continue">Continua</string>
     <string name="action_not_now">Non ora</string>
+    <string name="action_back">Indietro</string>
     <string name="dismiss">OK</string>
     <string name="change_in_settings">Modifica nelle impostazioni</string>
     <string name="title_settings">Impostazioni</string>
     <string name="version_label">Versione: %1$s</string>
+    <string name="tagline">Il radar pioggia aperto</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Benvenuto in meteocool</string>
@@ -24,9 +26,9 @@
     <string name="onboarding_feature_free_title">Gratuito e open source</string>
     <string name="onboarding_feature_free_text">Sviluppato e gestito da volontari nel loro tempo libero.</string>
     <string name="location_access">Accesso alla posizione</string>
-    <string name="onboarding_location_permission">Per mostrare la tua posizione attuale sulla mappa, ci serve il tuo permesso.\n\nNon condivideremo né conserveremo mai i tuoi dati di posizione.</string>
+    <string name="onboarding_location_permission">Per mostrare la tua posizione attuale sulla mappa, ci serve il tuo permesso.\n\nNon condivideremo mai i tuoi dati di posizione.</string>
     <string name="allow_location_access">Consenti l\'accesso alla posizione</string>
-    <string name="onboarding_notification_text">Ricevi un avviso poco prima che inizi a piovere dove ti trovi, anche quando meteocool è chiuso.\n\nPer questo il dispositivo chiederà anche l\'accesso alla posizione in background. Non preoccuparti, la batteria non ne risentirà.</string>
+    <string name="onboarding_notification_text">Ricevi un avviso poco prima che inizi a piovere dove ti trovi, anche quando meteocool è chiuso.\n\nPer questo il dispositivo chiederà anche l\'accesso alla posizione in background. Non preoccuparti, la batteria non ne risentirà.\n\nmeteocool non è un servizio di allerta ufficiale.</string>
     <string name="tell_me_before_it_rains">Avvisami prima che piova!</string>
     <string name="onboarding_settings_footnote">Puoi cambiarlo in qualsiasi momento nelle impostazioni.</string>
     <string name="background_location_title">Avvisi con meteocool chiuso</string>
@@ -34,6 +36,7 @@
 
     <!-- Map -->
     <string name="map_layers">Livelli della mappa</string>
+    <string name="layers_new">Nuovo</string>
     <string name="location_button">Posizione</string>
     <string name="location_button_off">Disattivata</string>
     <string name="location_button_active">Mostra la tua posizione</string>
@@ -41,12 +44,6 @@
     <string name="map_load_failed">Impossibile caricare la mappa. Nuovo tentativo…</string>
     <string name="location_permission_required">Serve il permesso di posizione</string>
     <string name="location_permission_general">Per usare il pulsante della posizione o lo zoom automatico devi consentire l\'accesso alla posizione nelle impostazioni del dispositivo. Non conserviamo né condividiamo alcun dato di posizione.</string>
-
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Questo non è un vero temporale</string>
-    <string name="demo_notice_message">La modalità demo è attiva: la mappa riproduce un temporale registrato come se stesse accadendo ora. Niente di ciò che mostra è il meteo attuale.</string>
-    <string name="demo_notice_disable">Disattiva la modalità demo</string>
-    <string name="demo_notice_continue">Continua con la demo</string>
 
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Notifiche push</string>
@@ -58,8 +55,8 @@
     <string name="level_light">Pioggia debole</string>
     <string name="level_rain">Pioggia</string>
     <string name="level_heavy_rain">Pioggia forte</string>
-    <string name="notifications_explanation">Se vuoi, possiamo avvisarti delle precipitazioni in arrivo sulla tua posizione attuale. Per questo l\'app invia la tua posizione ai nostri server in background.</string>
-    <string name="meteorological_details_help">Soglia di intensità:\nAvvisa solo delle precipitazioni previste almeno così intense.\n\nAnticipo dell\'avviso:\nQuanto tempo prima delle precipitazioni vuoi essere avvisato.</string>
+    <string name="notifications_explanation">Se vuoi, possiamo avvisarti delle precipitazioni in arrivo sulla tua posizione attuale. Per questo l\'app invia la tua posizione ai nostri server in background. Usando questa funzione accetti la nostra informativa sulla privacy (vedi sotto).\n\nmeteocool non è un servizio di allerta ufficiale. Le notifiche possono arrivare in ritardo o non arrivare affatto. In caso di maltempo pericoloso, segui le allerte del tuo servizio meteorologico nazionale.</string>
+    <string name="meteorological_details_help">Soglia di intensità:\nAvvisa solo delle precipitazioni previste almeno così intense.\n\nAnticipo dell\'avviso:\nQuanto tempo prima delle precipitazioni vuoi essere avvisato.\n\nUsando le notifiche accetti la nostra informativa sulla privacy (vedi sotto).</string>
     <string name="notification_permissions_title">Controlla i permessi</string>
     <string name="notification_permissions_help">Gli avvisi pioggia richiedono le notifiche e l\'accesso alla posizione. Per ricevere avvisi in movimento con l\'app chiusa, imposta l\'accesso alla posizione su «Consenti sempre» nelle impostazioni. Puoi usare la mappa anche senza questi permessi.</string>
     <string name="notification_sync_failed">Le modifiche alle notifiche non sono arrivate al server. Gli avvisi potrebbero usare ancora le impostazioni precedenti. Controlla la connessione e riapri l\'app per riprovare.</string>
@@ -73,6 +70,7 @@
     <string name="basemap_light">Chiara</string>
     <string name="basemap_dark">Scura</string>
     <string name="basemap_cyclosm">CyclOSM (bici)</string>
+    <string name="basemap_satellite">Satellite</string>
     <string name="system_detail">Ora %1$s</string>
     <string name="radar_color_map">Scala colori del radar</string>
     <string name="colormap_classic">Classica</string>
@@ -91,28 +89,32 @@
     <string name="mode_production">Produzione</string>
     <string name="mode_production_detail">Meteo attuale. Consigliata.</string>
     <string name="mode_experimental_detail">Meteo attuale, con funzioni ancora in sviluppo. Può causare comportamenti imprevisti. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Un temporale registrato, riprodotto come se stesse accadendo ora. Non è il meteo attuale.</string>
     <string name="mode_footer">Ha effetto subito: la mappa si ricarica e gli avvisi pioggia arrivano dalla modalità scelta.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licenze</string>
     <string name="data_sources_header">Fonti dei dati e licenze</string>
     <string name="data_sources_footer">I fornitori non approvano meteocool e non offrono alcuna garanzia. Tocca una fonte per vederne la licenza.</string>
-    <string name="source_dwd">Radar Germania, celle temporalesche, mesocicloni, mappe meteo, osservazioni delle stazioni meteo · CC BY 4.0, modificato</string>
+    <string name="source_dwd">Radar Germania, celle temporalesche, mesocicloni, volumi 3D, mappe meteo, osservazioni delle stazioni meteo · CC BY 4.0, modificato</string>
     <string name="source_meteoswiss">Radar Svizzera · CC BY 4.0, modificato</string>
     <string name="source_meteofrance">Radar Francia · Licence Ouverte 2.0 (Etalab), modificato</string>
     <string name="source_chmi">Radar Cechia · CC BY 4.0, modificato</string>
-    <string name="source_imgw">Radar Polonia · CC BY 4.0. La fonte dei dati è l\'Istituto di meteorologia e gestione delle acque – Istituto nazionale di ricerca (IMGW-PIB). I dati sono stati elaborati da meteocool.</string>
-    <string name="source_noaa">Radar Stati Uniti · pubblico dominio. Composito, massimo della colonna, top dell\'eco, VIL e volumi 3D dal mosaico MRMS del NOAA NSSL; le scansioni dei singoli radar sono prodotti NEXRAD Level III del National Weather Service della NOAA. Dati elaborati da meteocool, quindi non sono i dati originali della NOAA. La NOAA non approva meteocool.</string>
-    <string name="source_blitzortung">Fulmini</string>
+    <string name="source_imgw">Radar Polonia · CC BY 4.0. La fonte dei dati è l’Istituto di meteorologia e gestione delle acque – Istituto nazionale di ricerca (IMGW-PIB). I dati dell’IMGW-PIB sono stati elaborati da meteocool.</string>
+    <string name="source_noaa">Radar Stati Uniti e Canada meridionale · pubblico dominio. Composito, massimo della colonna, top dell\'eco, VIL e volumi 3D dal mosaico MRMS del NOAA NSSL; le scansioni dei singoli radar statunitensi sono prodotti NEXRAD Level III del National Weather Service della NOAA. Dati elaborati da meteocool, quindi non sono i dati originali della NOAA. La NOAA non approva meteocool.</string>
+    <string name="source_environment_canada">Radar Canada meridionale, nel mosaico MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
+    <string name="source_blitzortung">Fulmini · CC BY-SA 4.0, modificato</string>
     <string name="source_openmeteo">Confronto dei modelli · CC BY 4.0</string>
-    <string name="source_osm">Dati della mappa · ODbL</string>
-    <string name="source_protomaps">Tasselli della mappa</string>
+    <string name="source_osm">Dati della mappa di base · ODbL</string>
+    <string name="source_protomaps">Tasselli della mappa di base</string>
+    <string name="source_stations">Stazioni meteo fuori dalla Germania, di EUMETNET e dei suoi servizi meteorologici membri · CC BY 4.0, modificato</string>
+    <string name="source_eumetsat">Nubi da satellite · Contiene dati Meteosat di EUMETSAT modificati, elaborati dal KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Mappa satellitare · Contiene dati Copernicus Sentinel modificati (CC BY 4.0), NASA Blue Marble (pubblico dominio) e foto aeree degli enti cartografici nazionali. Tocca per tutte le fonti e le loro licenze.</string>
+    <string name="source_aircraft">Aereo in meteoair: “Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, modificato</string>
 
     <string name="level_intense_rain">Pioggia sostenuta</string>
     <string name="map_view_explanation">Rotazione della mappa con due dita:\nRuota la mappa con due dita. Se disattivata, il nord resta sempre in alto.\n\nZoom automatico all\'avvio:\nIngrandisce sulla tua posizione ogni volta che l\'app si apre o torna in primo piano. Richiede l\'accesso alla posizione.</string>
     <string name="basemap_system_explanation">Usa Chiara o Scura in base all\'aspetto del dispositivo. Disattivalo per scegliere tu una mappa.</string>
-    <string name="basemap_explanation">Tutte le mappe sono sobrie, perché il radar resti leggibile.\n\nChiara e Scura:\nTerra, acqua, autostrade e confini, poco altro.\n\nOpenStreetMap:\nCome la classica OpenStreetMap, con uso del suolo, tutte le strade, gli edifici e i confini regionali.\n\nCyclOSM (bici):\nPer chi sta all\'aperto: boschi e parchi a colori, sentieri e piste disegnati, autostrade in secondo piano.</string>
+    <string name="basemap_explanation">Tutte le mappe sono sobrie, perché il radar resti leggibile.\n\nChiara e Scura:\nTerra, acqua, autostrade e confini, poco altro.\n\nOpenStreetMap:\nCome la classica OpenStreetMap, con uso del suolo, tutte le strade, gli edifici e i confini regionali.\n\nCyclOSM (bici):\nPer chi sta all\'aperto: boschi e parchi a colori, sentieri e piste disegnati, autostrade in secondo piano.\n\nSatellite:\nFoto satellitari e aeree in colori naturali, con coste, confini e autostrade disegnati sopra.</string>
     <string name="source_eumetnet">Radar Svizzera, Francia, Cechia, Polonia, Belgio, Slovacchia, Lituania, Estonia, Irlanda, Croazia, Danimarca, Paesi Bassi, Finlandia, Svezia e Norvegia, forniti tramite questo servizio</string>
     <string name="source_mapterhorn">Rilievo della mappa 3D · dati altimetrici aperti, per lo più CC BY 4.0. Tocca per tutte le fonti.</string>
     <string name="source_gorbachev">Icone della legenda</string>
@@ -123,7 +125,7 @@
     <string name="open_source_header">Licenze open source</string>
     <string name="open_source_footer">Le licenze di meteocool e del software su cui si basa. Toccane una per leggerla.</string>
     <string name="licence_android_libraries">Librerie Android</string>
-    <string name="licence_pyart">Scale di colori Py-ART</string>
+    <string name="licence_pyart">Scale colori Py-ART</string>
     <string name="licence_web_map">Librerie della mappa web</string>
 
 </resources>

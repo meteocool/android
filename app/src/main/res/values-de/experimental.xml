@@ -33,7 +33,7 @@
     <string name="experimental_point_menu_ar">In AR ansehen</string>
     <string name="experimental_safety">Wenn du Donner hörst, geh ins Haus. Schätzungen und fehlende Daten bedeuten keine Sicherheit.</string>
     <string name="experimental_no_thunder">Kein Donner innerhalb von 60 s erfasst. Entfernung unbekannt.</string>
-    <string name="experimental_ar_accuracy">Die Kompassausrichtung ist ungenau. Zum Anpassen ziehen.</string>
+    <string name="experimental_ar_accuracy">Die Kompassausrichtung ist nur ungefähr. Zum Anpassen ziehen.</string>
     <string name="experimental_volume_hint">Zum Drehen ziehen. Mit zwei Fingern zoomen.</string>
     <string name="experimental_ar_marker">Markierung</string>
     <string name="experimental_ar_marker_from_map">Auf der Karte markiert</string>
@@ -43,8 +43,8 @@
     <string name="experimental_ar_mode_track">Entlang der Zugbahn</string>
     <string name="experimental_ar_mode_floor">Boden (CAPPI)</string>
     <string name="experimental_ar_mode_shells">Schalen</string>
-    <string name="experimental_ar_mode_shaft">Niederschlag</string>
-    <string name="experimental_ar_mode_tops">Obergrenze</string>
+    <string name="experimental_ar_mode_shaft">Regenvorhang</string>
+    <string name="experimental_ar_mode_tops">Echotops</string>
     <string name="experimental_partial_volumes">%1$d von %2$d Radarvolumen werden angezeigt.</string>
     <string name="experimental_ar_menu_extrapolate">Gewitter auf jetzt vorrechnen</string>
     <string name="experimental_ar_label_extrapolated">%d min vorausgerechnet</string>

@@ -41,6 +41,12 @@ object Registration {
     /** The backend rejects tokens outside 32..192 characters. */
     fun isValidToken(token: String?): Boolean = token != null && token.length in 32..192
 
+    /**
+     * Whether a registration made on [origin] has to be removed there before
+     * one can be made on [api].
+     */
+    fun livesElsewhere(origin: String?, api: String): Boolean = origin != null && origin != api
+
     fun isFresh(fix: MeteocoolLocation, nowElapsedNanos: Long): Boolean =
         fix.accuracy >= 0 && nowElapsedNanos - fix.elapsedRealtimeNanos in 0 until MAX_FIX_AGE_NANOS
 

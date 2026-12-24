@@ -27,7 +27,7 @@
     <string name="source_shmu">Radar Slowakei · CC BY 4.0, bearbeitet</string>
     <string name="source_lhmt">Radar Litauen · CC BY 4.0 / CC BY-SA 4.0, bearbeitet</string>
     <string name="source_kaur">Radar Estland · CC BY 4.0, bearbeitet</string>
-    <string name="source_met_eireann">Radar Irland · Copyright Met Éireann. Quelle: www.met.ie. Veröffentlicht unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Die Daten wurden bearbeitet: von meteocool zusammengesetzt, umprojiziert, von Bodenechos und Rauschen bereinigt und eingefärbt.</string>
+    <string name="source_met_eireann">Radar Irland · Copyright Met Éireann. Quelle: www.met.ie. Veröffentlicht unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0). Die Daten wurden bearbeitet: von meteocool zusammengesetzt, umprojiziert, von Bodenechos und Störpunkten bereinigt und eingefärbt. Met Éireann übernimmt keinerlei Haftung für Fehler oder Auslassungen in den Daten, für deren Verfügbarkeit oder für Verluste oder Schäden, die aus ihrer Nutzung entstehen.</string>
     <string name="source_dhmz">Radar Kroatien · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, bearbeitet, zuletzt zur Scanzeit auf der Karte</string>
     <string name="source_dmi">Radar Dänemark · CC BY 4.0, bearbeitet</string>
     <string name="source_knmi">Radar Niederlande (Den Helder, Herwijnen) · CC BY 4.0, bearbeitet</string>
@@ -36,9 +36,6 @@
     <string name="source_met_norway">Radar Norwegen · Basierend auf Daten von MET Norway. NLOD 2.0 / CC BY 4.0, bearbeitet</string>
     <string name="weather_tools">Wetterwerkzeuge</string>
     <string name="rain_monitor">Regenstatus</string>
-    <string name="rain_track">Diesen Regen verfolgen</string>
-    <string name="rain_stop">Verfolgung beenden</string>
-    <string name="rain_tracking">Regen wird bis zu zwei Stunden verfolgt.</string>
     <string name="rain_monitor_help">Prüft beim Verfolgen jede Minute den Regen an deinem aktuellen Standort. Endet nach dem Regen oder nach zwei Stunden. Du kannst jederzeit beenden.</string>
     <string name="rain_continues_until">Regen erwartet bis %1$s</string>
 </resources>

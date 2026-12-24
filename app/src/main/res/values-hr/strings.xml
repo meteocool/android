@@ -8,10 +8,12 @@
     <!-- Common -->
     <string name="action_continue">Nastavi</string>
     <string name="action_not_now">Ne sada</string>
+    <string name="action_back">Natrag</string>
     <string name="dismiss">U redu</string>
     <string name="change_in_settings">Promijeni u Postavkama</string>
     <string name="title_settings">Postavke</string>
     <string name="version_label">Verzija: %1$s</string>
+    <string name="tagline">Otvoreni radar oborina</string>
 
     <!-- Onboarding -->
     <string name="onboarding_welcome_title">Dobro došli u meteocool</string>
@@ -24,9 +26,9 @@
     <string name="onboarding_feature_free_title">Besplatno i otvorenog koda</string>
     <string name="onboarding_feature_free_text">Razvijaju ga i održavaju volonteri u slobodno vrijeme.</string>
     <string name="location_access">Pristup lokaciji</string>
-    <string name="onboarding_location_permission">Da bismo prikazali tvoju trenutačnu lokaciju na karti, trebamo tvoje dopuštenje.\n\nTvoje podatke o lokaciji nikada nećemo dijeliti ni pohranjivati.</string>
+    <string name="onboarding_location_permission">Da bismo prikazali tvoju trenutačnu lokaciju na karti, trebamo tvoje dopuštenje.\n\nTvoje podatke o lokaciji nikada nećemo dijeliti.</string>
     <string name="allow_location_access">Dopusti pristup lokaciji</string>
-    <string name="onboarding_notification_text">Primi obavijest malo prije nego što počne kišiti ondje gdje jesi, čak i kad je meteocool zatvoren.\n\nZa to će tvoj uređaj zatražiti i pristup lokaciji u pozadini. Bez brige, to ti neće isprazniti bateriju.</string>
+    <string name="onboarding_notification_text">Primi obavijest malo prije nego što počne kišiti ondje gdje jesi, čak i kad je meteocool zatvoren.\n\nZa to će tvoj uređaj zatražiti i pristup lokaciji u pozadini. Bez brige, to ti neće isprazniti bateriju.\n\nmeteocool nije službena služba za upozorenja.</string>
     <string name="tell_me_before_it_rains">Javi mi prije kiše!</string>
     <string name="onboarding_settings_footnote">To uvijek možeš promijeniti u Postavkama.</string>
     <string name="background_location_title">Upozorenja dok je meteocool zatvoren</string>
@@ -34,6 +36,7 @@
 
     <!-- Map -->
     <string name="map_layers">Slojevi karte</string>
+    <string name="layers_new">Novo</string>
     <string name="location_button">Lokacija</string>
     <string name="location_button_off">Isključeno</string>
     <string name="location_button_active">Prikazuje tvoju lokaciju</string>
@@ -41,12 +44,6 @@
     <string name="map_load_failed">Karta se nije mogla učitati. Pokušavam ponovno…</string>
     <string name="location_permission_required">Potreban je pristup lokaciji</string>
     <string name="location_permission_general">Za gumb lokacije ili automatsko zumiranje moraš dopustiti pristup lokaciji u Postavkama uređaja. Nikakve podatke o lokaciji nećemo pohranjivati ni dijeliti.</string>
-
-    <!-- Demo mode -->
-    <string name="demo_notice_title">Ovo nije stvarna oluja</string>
-    <string name="demo_notice_message">Uključen je demo način: karta reproducira snimljenu oluju kao da se događa sada. Ništa od prikazanog nije trenutačno vrijeme.</string>
-    <string name="demo_notice_disable">Isključi demo način</string>
-    <string name="demo_notice_continue">Nastavi na demo</string>
 
     <!-- Settings: rain alerts -->
     <string name="settings_notifications">Obavijesti</string>
@@ -58,8 +55,8 @@
     <string name="level_light">Slaba kiša</string>
     <string name="level_rain">Kiša</string>
     <string name="level_heavy_rain">Jaka kiša</string>
-    <string name="notifications_explanation">Ako želiš, možemo te upozoriti na oborinu koja se približava tvojoj trenutačnoj lokaciji. Za to aplikacija u pozadini šalje tvoju lokaciju našim poslužiteljima.</string>
-    <string name="meteorological_details_help">Prag jačine:\nObavijesti samo o oborini za koju se očekuje da će biti barem ovoliko jaka.\n\nObavijest unaprijed:\nKoliko prije oborine želiš dobiti obavijest.</string>
+    <string name="notifications_explanation">Ako želiš, možemo te upozoriti na oborinu koja se približava tvojoj trenutačnoj lokaciji. Za to aplikacija u pozadini šalje tvoju lokaciju našim poslužiteljima. Korištenjem ove funkcije prihvaćaš naša pravila privatnosti (vidi dolje).\n\nmeteocool nije službena služba za upozorenja. Obavijesti mogu kasniti ili izostati. Kod opasnog vremena prati upozorenja svoje nacionalne meteorološke službe.</string>
+    <string name="meteorological_details_help">Prag jačine:\nObavijesti samo o oborini za koju se očekuje da će biti barem ovoliko jaka.\n\nObavijest unaprijed:\nKoliko prije oborine želiš dobiti obavijest.\n\nKorištenjem obavijesti prihvaćaš naša pravila privatnosti (vidi dolje).</string>
     <string name="notification_permissions_title">Provjeri dopuštenja</string>
     <string name="notification_permissions_help">Upozorenja na kišu trebaju obavijesti i pristup lokaciji. Za upozorenja dok se krećeš, a aplikacija je zatvorena, u Postavkama postavi pristup lokaciji na „Dopusti cijelo vrijeme”. Kartu možeš pregledavati i bez tih dopuštenja.</string>
     <string name="notification_sync_failed">Promjene obavijesti nisu stigle do poslužitelja. Upozorenja možda još koriste tvoje prethodne postavke. Provjeri vezu i ponovno otvori aplikaciju da pokušaš opet.</string>
@@ -73,6 +70,7 @@
     <string name="basemap_light">Svijetla</string>
     <string name="basemap_dark">Tamna</string>
     <string name="basemap_cyclosm">CyclOSM (biciklizam)</string>
+    <string name="basemap_satellite">Satelitska</string>
     <string name="system_detail">Trenutačno %1$s</string>
     <string name="radar_color_map">Paleta boja radara</string>
     <string name="colormap_classic">Klasična</string>
@@ -91,28 +89,32 @@
     <string name="mode_production">Standardni</string>
     <string name="mode_production_detail">Trenutačno vrijeme. Preporučeno.</string>
     <string name="mode_experimental_detail">Trenutačno vrijeme, sa značajkama koje su još u razvoju. Moguće je neočekivano ponašanje. 🐛</string>
-    <string name="mode_demo">Demo</string>
-    <string name="mode_demo_detail">Snimljena oluja, reproducirana kao da se događa sada. Nije trenutačno vrijeme.</string>
     <string name="mode_footer">Primjenjuje se odmah: karta se ponovno učitava, a upozorenja na kišu dolaze iz odabranog načina rada.</string>
 
     <!-- Settings: data sources -->
+    <string name="licences">Licence</string>
     <string name="data_sources_header">Izvori podataka i licence</string>
     <string name="data_sources_footer">Pružatelji podataka ne podržavaju službeno meteocool i ne daju nikakva jamstva. Dodirni izvor za njegovu licencu.</string>
-    <string name="source_dwd">Radar Njemačka, olujne ćelije, mezociklone, vremenske karte, mjerenja meteoroloških postaja · CC BY 4.0, izmijenjeno</string>
+    <string name="source_dwd">Radar Njemačka, olujne ćelije, mezociklone, 3D volumeni, vremenske karte, mjerenja meteoroloških postaja · CC BY 4.0, izmijenjeno</string>
     <string name="source_meteoswiss">Radar Švicarska · CC BY 4.0, izmijenjeno</string>
     <string name="source_meteofrance">Radar Francuska · Licence Ouverte 2.0 (Etalab), izmijenjeno</string>
     <string name="source_chmi">Radar Češka · CC BY 4.0, izmijenjeno</string>
     <string name="source_imgw">Radar Poljska · CC BY 4.0. Izvor podataka je Institut za meteorologiju i vodno gospodarstvo – Nacionalni istraživački institut (IMGW-PIB). Podatke IMGW-PIB-a obradio je meteocool.</string>
-    <string name="source_noaa">Radar SAD · javno dobro. Kompozit, maksimum stupca, vrhovi odjeka, VIL i 3D volumeni iz mozaika MRMS NOAA-ina laboratorija NSSL; vlastita snimanja svakog radara proizvodi su NEXRAD Level III NOAA-ine službe National Weather Service. Podatke je obradio meteocool, pa to nisu izvorni podaci NOAA-e. NOAA ne podržava meteocool.</string>
-    <string name="source_blitzortung">Munje</string>
+    <string name="source_noaa">Radar SAD i južna Kanada · javno dobro. Kompozit, maksimum stupca, vrhovi odjeka, VIL i 3D volumeni iz mozaika MRMS NOAA-ina laboratorija NSSL; vlastita snimanja svakog američkog radara proizvodi su NEXRAD Level III NOAA-ine službe National Weather Service. Podatke je obradio meteocool, pa to nisu izvorni podaci NOAA-e. NOAA ne podržava meteocool.</string>
+    <string name="source_environment_canada">Radar južna Kanada, u mozaiku MRMS · Canadian radar data was provided courtesy of Environment Canada</string>
+    <string name="source_blitzortung">Munje · CC BY-SA 4.0, izmijenjeno</string>
     <string name="source_openmeteo">Usporedba modela · CC BY 4.0</string>
     <string name="source_osm">Podaci podloge karte · ODbL</string>
     <string name="source_protomaps">Pločice podloge karte</string>
+    <string name="source_stations">Meteorološke postaje izvan Njemačke, od EUMETNET-a i meteoroloških službi njegovih članica · CC BY 4.0, izmijenjeno</string>
+    <string name="source_eumetsat">Satelitski oblaci · Sadrži izmijenjene podatke Meteosat EUMETSAT-a, obradio KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Satelitska karta · Sadrži izmijenjene podatke Copernicus Sentinel (CC BY 4.0), NASA Blue Marble (javno dobro) i zračne snimke nacionalnih kartografskih agencija. Dodirni za sve izvore i njihove licence.</string>
+    <string name="source_aircraft">Zrakoplov u meteoairu: „Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, izmijenjeno</string>
 
     <string name="level_intense_rain">Jača kiša</string>
     <string name="map_view_explanation">Okretanje karte s dva prsta:\nOkreći kartu s dva prsta. Kad je isključeno, sjever je uvijek gore.\n\nAutomatsko zumiranje pri pokretanju:\nZumira na tvoju lokaciju svaki put kad se aplikacija otvori ili vrati u prvi plan. Potreban je pristup lokaciji.</string>
     <string name="basemap_system_explanation">Koristi Svijetlu ili Tamnu kartu, ovisno o izgledu tvog mobitela. Isključi ovo ako kartu želiš odabrati ručno.</string>
-    <string name="basemap_explanation">Sve su karte prigušene kako bi radar ostao čitljiv.\n\nSvijetla i Tamna:\nKopno, voda, autoceste i granice, i gotovo ništa drugo.\n\nOpenStreetMap:\nKao klasični OpenStreetMap, s namjenom zemljišta, svim cestama, zgradama i regionalnim granicama.\n\nCyclOSM (biciklizam):\nZa boravak u prirodi: šume i parkovi u boji, ucrtani putovi i staze, autoceste u pozadini.</string>
+    <string name="basemap_explanation">Sve su karte prigušene kako bi radar ostao čitljiv.\n\nSvijetla i Tamna:\nKopno, voda, autoceste i granice, i gotovo ništa drugo.\n\nOpenStreetMap:\nKao klasični OpenStreetMap, s namjenom zemljišta, svim cestama, zgradama i regionalnim granicama.\n\nCyclOSM (biciklizam):\nZa boravak u prirodi: šume i parkovi u boji, ucrtani putovi i staze, autoceste u pozadini.\n\nSatelitska:\nSatelitske i zračne snimke u prirodnim bojama, s ucrtanim obalama, granicama i autocestama.</string>
     <string name="source_eumetnet">Radar Švicarska, Francuska, Češka, Poljska, Belgija, Slovačka, Litva, Estonija, Irska, Hrvatska, Danska, Nizozemska, Finska, Švedska i Norveška, dostavljeno putem ove usluge</string>
     <string name="source_mapterhorn">Teren na 3D karti · otvoreni visinski podaci, uglavnom CC BY 4.0. Dodirni za sve izvore.</string>
     <string name="source_gorbachev">Ikone legende</string>
