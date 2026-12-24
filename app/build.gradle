@@ -16,8 +16,8 @@ android {
         applicationId "com.meteocool"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 37
-        versionName "4.1.1"
+        versionCode 38
+        versionName "4.1.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     // The release workflow passes -PplayVersionCode so that every merge to main

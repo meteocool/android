@@ -95,7 +95,13 @@ class RegistrationManager internal constructor(
     private var checkCoverage = false
     private var followedMuteAt = 0L
 
-    fun checkCoverageAfterRegistration() { checkCoverage = true }
+    @Volatile
+    private var lastRetryAtNanos: Long? = null
+
+    fun checkCoverageAfterRegistration() {
+        checkCoverage = true
+        lastRetryAtNanos = null
+    }
 
     @Volatile
     private var lastFix: MeteocoolLocation? = null
@@ -160,32 +166,49 @@ class RegistrationManager internal constructor(
         lastFix = fix
         if (!canRegister()) return false
         return mutex.withLock {
-            if (!background) {
-                if (!Registration.isSignificant(fix, lastPosted)) return@withLock true
-            } else if (shouldSkipBackgroundPostLocked(fix)) {
+            if (!isFresh(fix) || !canRegister()) return@withLock false
+            val fingerprintMatches = hasCurrentFingerprintLocked()
+            val significant = if (!background) {
+                Registration.isSignificant(fix, lastPosted)
+            } else {
+                val posted = lastPosted ?: prefs.lastPostedLocation
+                posted == null || Registration.isSignificant(fix, posted)
+            }
+            val rainMuteDue = background && isRainMuteActive()
+            val needsRetry = _syncFailed.value || checkCoverage
+            if (!significant && fingerprintMatches && !rainMuteDue && !needsRetry) {
                 return@withLock true
             }
-            postLocked(fix, readPressure = true)
+            if (!fingerprintMatches) {
+                lastRetryAtNanos = null
+            }
+            val retryOnly = !significant && fingerprintMatches && !rainMuteDue && needsRetry
+            if (retryOnly && isRetryCoolingDown()) return@withLock true
+            postLocked(fix, readPressure = !retryOnly)
         }
     }
 
-    private fun shouldSkipBackgroundPostLocked(fix: MeteocoolLocation): Boolean {
-        if (!isFresh(fix) || checkCoverage) return false
-        val posted = lastPosted ?: prefs.lastPostedLocation ?: return false
+    private fun isRainMuteActive(): Boolean =
+        AlertMute.active(prefs, platform.currentTimeMillis() / 1000)?.length == "rain"
+
+    private fun hasCurrentFingerprintLocked(): Boolean {
         val token = prefs.pushToken ?: return false
         val base = currentApi
         if (prefs.registrationOrigin != base) return false
         val mute = AlertMute.active(prefs, platform.currentTimeMillis() / 1000)
-        if (mute?.length == "rain") return false
-        val fingerprint = Registration.fingerprint(base, settings(token, mute?.until))
-        if (prefs.registrationFingerprint != fingerprint) return false
-        return !Registration.isSignificant(fix, posted)
+        return prefs.registrationFingerprint == Registration.fingerprint(base, settings(token, mute?.until))
+    }
+
+    private fun isRetryCoolingDown(): Boolean {
+        val last = lastRetryAtNanos ?: return false
+        return platform.elapsedRealtimeNanos() - last in 0 until RETRY_COOLDOWN_NANOS
     }
 
     /** Re-sends the registration, e.g. after a settings change. */
     fun refreshRegistration(): Job = scope.launch { refreshRegistrationNow() }
 
     private suspend fun refreshRegistrationNow(): Boolean {
+        lastRetryAtNanos = null
         if (!canRegister()) return false
         val fix = lastFix?.takeIf { isFresh(it) } ?: currentLocation()?.also { lastFix = it } ?: run {
             _syncFailed.value = true
@@ -244,10 +267,10 @@ class RegistrationManager internal constructor(
         val base = currentApi
         val nowMillis = platform.currentTimeMillis()
         val mute = AlertMute.active(prefs, nowMillis / 1000)
-        if (mute?.length == "rain" && nowMillis - followedMuteAt > 600_000) {
+        if (mute?.length == "rain" && (followedMuteAt == 0L || nowMillis - followedMuteAt > 600_000)) {
+            followedMuteAt = nowMillis
             val forecast = platform.forecast(fix.latitude, fix.longitude)
             if (forecast != null && base == currentApi && AlertMute.active(prefs, nowMillis / 1000) == mute) {
-                followedMuteAt = nowMillis
                 val next = mute.following(forecast, nowMillis / 1000)
                 if (next != mute) AlertMute.save(prefs, next)
             }
@@ -263,7 +286,7 @@ class RegistrationManager internal constructor(
         val matchesPrior =
             (canonicalBody == lastPostedBody || (fix == priorLocation && fingerprint == prefs.registrationFingerprint)) &&
                 prefs.registrationOrigin == base
-        if (!readPressure && !checkCoverage && matchesPrior) return true
+        if (!readPressure && !checkCoverage && !_syncFailed.value && matchesPrior) return true
         prefs.registrationOrigin = base
         val ok = api.post(base, Endpoint.POST_LOCATION, body)
         if (ok) {
@@ -284,6 +307,7 @@ class RegistrationManager internal constructor(
                 }
             }
         }
+        lastRetryAtNanos = if (_syncFailed.value || checkCoverage) platform.elapsedRealtimeNanos() else null
         // Alerts were turned off while the request was out.
         if (!prefs.notification || !platform.areNotificationsEnabled()) unregisterLocked()
         return ok
@@ -291,6 +315,7 @@ class RegistrationManager internal constructor(
 
     private suspend fun unregisterLocked(): Boolean {
         _outsideCoverage.value = false
+        lastRetryAtNanos = null
         lastPosted = null
         lastPostedBody = null
         prefs.lastPostedLocation = null
@@ -324,5 +349,9 @@ class RegistrationManager internal constructor(
         if (!Registration.isValidToken(token)) return@launch
         val ok = api.post(currentApi, Endpoint.CLEAR_NOTIFICATION, mapOf("token" to token, "from" to from))
         if (!ok) Timber.d("clear_notification ($from) not accepted")
+    }
+
+    private companion object {
+        const val RETRY_COOLDOWN_NANOS = 30L * 1_000_000_000L
     }
 }
