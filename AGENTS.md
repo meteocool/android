@@ -38,13 +38,19 @@ resources. The bump follows the Conventional Commit type of the change:
   If `main` moved to a new version in the meantime, bump from that version.
   Two PRs must never ship the same `versionName`.
 - A major bump resets minor and patch to 0, and a minor bump resets patch to 0.
-- **Don't touch `versionCode`.** The release workflow sets the Play
-  versionCode (`1000 + run number`). The literal in `build.gradle` is what
-  F-Droid reads. Leave it to whoever cuts an F-Droid release.
+- **Raise `versionCode` by one with every new `versionName`**, and leave it
+  alone otherwise. F-Droid reads this literal and only builds a tag whose
+  versionCode is higher than the last. Play doesn't use it: the release
+  workflow sets its own (`1000 + run number`).
+- **Never tag a version by hand.** After the merge the release workflow builds
+  the Play bundle and tags the commit with the new `versionName`, and F-Droid
+  builds that tag. Both stores get the same version from the same commit.
 - **Release notes** for Play are `metadata/<locale>/changelogs/default.txt`,
   since no file can be named after a versionCode CI picks. Rewrite them in
   every locale with the minor or major bump, at most 500 characters each.
-  F-Droid reads `<versionCode>.txt`: add one when cutting an F-Droid release.
+  F-Droid shows them too, unless there is a `<versionCode>.txt`. Add one in
+  every locale when the notes mention something F-Droid builds lack, such as
+  rain alerts.
 
 ### CI enforces it
 
@@ -65,6 +71,8 @@ wrong. It works out the required bump like this:
 - **The new `versionName` is exactly one step from `main`**: the next patch,
   minor or major, with the lower parts reset. Skipped numbers (4.0.0 → 4.0.2),
   a minor bump without resetting patch (4.0.0 → 4.1.1) and going backwards all fail.
+- **`versionCode` is one higher than on `main`** when `versionName` changes, and
+  the same as on `main` when it doesn't.
 - **A bigger step than needed is allowed.** Use it to catch up when changes
   reached `main` without a bump, for example a `fix` PR that bumps minor
   because an earlier `feat` was never counted.

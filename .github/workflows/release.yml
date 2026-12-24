@@ -1,4 +1,5 @@
-# Builds the Play bundle for every merge to main.
+# Builds the Play bundle for every merge to main, and tags each new versionName
+# so that F-Droid releases the same version.
 #
 # The bundle is unsigned on purpose. Signing and the Play upload happen on a
 # separate machine that holds the upload key and the Play credentials; it pulls
@@ -77,3 +78,30 @@ jobs:
           path: build/play/
           retention-days: 30
           if-no-files-found: error
+
+  # F-Droid watches the tags and builds the one with the highest versionCode.
+  # Runs only once the bundle is built, so F-Droid never gets a version that
+  # Play doesn't. A merge that keeps the versionName finds its tag and does
+  # nothing.
+  tag:
+    needs: bundle
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # create the tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # needs the tags
+          persist-credentials: false
+
+      - name: Tag a new version for F-Droid
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -nE 's/^ *versionName "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' app/build.gradle)
+          test -n "$version" || { echo "::error::no versionName in app/build.gradle"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/$version" > /dev/null; then
+            echo "$version is already tagged"
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$version" -f sha="$GITHUB_SHA"

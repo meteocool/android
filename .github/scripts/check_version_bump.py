@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that a pull request bumps versionName the way AGENTS.md asks.
+"""Check that a pull request bumps the app version the way AGENTS.md asks.
 
 Compares app/build.gradle at the base commit (the tip of main) with the PR
 head. The bump the PR needs is the highest one asked for by its title, its
@@ -17,6 +17,9 @@ least a patch bump.
 The new version must be exactly one step from main (next patch, minor or major,
 lower parts reset to 0). It may be a bigger step than the PR itself needs, so a
 PR can catch up on changes that reached main without a bump.
+
+versionCode goes up by one with every new versionName and stays put otherwise.
+F-Droid only builds a tag whose versionCode is higher than the last one.
 
 Usage: check_version_bump.py BASE_SHA HEAD_SHA
 PR_TITLE and PR_BODY come from the environment.
@@ -46,6 +49,7 @@ TYPE_LEVELS = {
 SUBJECT = re.compile(r"^(?P<type>[A-Za-z]+)(?:\([^)]*\))?(?P<bang>!)?: \S")
 BREAKING_FOOTER = re.compile(r"^BREAKING[ -]CHANGE: ", re.MULTILINE)
 VERSION_NAME = re.compile(r'^\s*versionName\s+"([^"]+)"', re.MULTILINE)
+VERSION_CODE = re.compile(r"^\s*versionCode\s+(\d+)", re.MULTILINE)
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 
 
@@ -79,12 +83,13 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
 
 
-def version_at(rev: str) -> str:
+def version_at(rev: str) -> tuple:
+    """versionName and versionCode in build.gradle at a commit."""
     text = git("show", f"{rev}:{GRADLE_FILE}")
-    match = VERSION_NAME.search(text)
-    if not match:
-        sys.exit(f"::error file={GRADLE_FILE}::no versionName found at {rev}")
-    return match[1]
+    name, code = VERSION_NAME.search(text), VERSION_CODE.search(text)
+    if not name or not code:
+        sys.exit(f"::error file={GRADLE_FILE}::no {'versionCode' if name else 'versionName'} found at {rev}")
+    return name[1], int(code[1])
 
 
 def parse(version: str, where: str) -> tuple:
@@ -128,14 +133,16 @@ def main() -> int:
     else:
         required = NONE
 
-    base = parse(version_at(base_sha), "main")
-    head = parse(version_at(head_sha), "this PR")
+    base_name, base_code = version_at(base_sha)
+    head_name, head_code = version_at(head_sha)
+    base = parse(base_name, "main")
+    head = parse(head_name, "this PR")
     actual = next((level for level in (MAJOR, MINOR, PATCH) if step(base, level) == head), None)
     if head == base:
         actual = NONE
 
-    print(f"versionName on main:    {fmt(base)}")
-    print(f"versionName in this PR: {fmt(head)}")
+    print(f"version on main:    {fmt(base)} ({base_code})")
+    print(f"version in this PR: {fmt(head)} ({head_code})")
     print(f"files that ship in the app: {len(app_files)}")
     for path in app_files[:20]:
         print(f"  {path}")
@@ -158,10 +165,15 @@ def main() -> int:
         print(f"::error file={GRADLE_FILE}::This PR needs a {LEVEL_NAMES[required]} bump: "
               f"versionName {expected}, not {fmt(head)}.")
         return 1
+    expected_code = base_code + (1 if actual else 0)
+    if head_code != expected_code:
+        why = "goes up by one with every new versionName" if actual else "only changes together with versionName"
+        print(f"::error file={GRADLE_FILE}::versionCode {why}: expected {expected_code}, not {head_code}.")
+        return 1
     if actual > required:
         print(f"::notice file={GRADLE_FILE}::Bumped {LEVEL_NAMES[actual]} where {LEVEL_NAMES[required]} "
               f"would do; fine when catching up on unbumped changes on main.")
-    print(f"OK: {fmt(base)} -> {fmt(head)} ({LEVEL_NAMES[actual]})")
+    print(f"OK: {fmt(base)} ({base_code}) -> {fmt(head)} ({head_code}), {LEVEL_NAMES[actual]}")
     return 0
 
 
