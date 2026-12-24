@@ -1,0 +1,8 @@
+meteocool 4.1:
+• Radar now also covers southern Canada
+• Home screen widgets: rain radar, rain clock, forecast chart and your places
+• Satellite base map
+• Share the map, and open shared links in the app
+• A new Material 3 look; runs on Android 6 and later
+• Now in 15 languages, newly in Dutch, Danish, Swedish, Norwegian, Finnish, Estonian, Lithuanian, Croatian and Slovak
+• Uses less battery

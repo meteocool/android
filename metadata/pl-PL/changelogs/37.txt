@@ -1,0 +1,8 @@
+meteocool 4.1:
+• Radar także dla południowej Kanady
+• Widżety na ekran główny: radar opadów, zegar deszczu, wykres prognozy i twoje miejsca
+• Satelitarna mapa podkładowa
+• Udostępnianie mapy i otwieranie udostępnionych linków w aplikacji
+• Nowy wygląd Material 3; działa od Androida 6
+• Teraz w 15 językach, nowe: niderlandzki, duński, szwedzki, norweski, fiński, estoński, litewski, chorwacki i słowacki
+• Mniejsze zużycie baterii

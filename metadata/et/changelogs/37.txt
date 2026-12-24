@@ -1,0 +1,8 @@
+meteocool 4.1:
+• Radar nüüd ka Lõuna-Kanada kohta
+• Avakuva vidinad: vihmaradar, vihmakell, prognoosi diagramm ja sinu kohad
+• Satelliidi aluskaart
+• Jaga kaarti ja ava jagatud lingid rakenduses
+• Uus Material 3 välimus; töötab alates Android 6-st
+• Nüüd 15 keeles, uued: hollandi, taani, rootsi, norra, soome, eesti, leedu, horvaadi ja slovaki
+• Kulutab vähem akut
