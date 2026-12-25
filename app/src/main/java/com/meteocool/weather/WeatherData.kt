@@ -17,7 +17,7 @@ object WeatherData {
         val origin = MeteocoolEnvironment.currentApiBase
         val language = Registration.lang(ConfigurationCompat.getLocales(context.resources.configuration)[0]?.language ?: "en")
         val path = String.format(Locale.ROOT,
-            "v3/radar/timeseries?lat=%.4f&lon=%.4f&threshold=%g&lang=%s&details=%s",
+            "v3/radar/timeseries?lat=%.4f&lon=%.4f&threshold=%g&lang=%s&details=%s&tiles=false",
             latitude, longitude, threshold, language, context.app.prefs.withDbz)
         val response = ApiClient(12_000).request(origin, path) ?: return null
         if (response.status != 200 || origin != MeteocoolEnvironment.currentApiBase) return null
