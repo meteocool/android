@@ -16,8 +16,8 @@ android {
         applicationId "com.meteocool"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 38
-        versionName "4.1.2"
+        versionCode 39
+        versionName "4.1.3"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     // The release workflow passes -PplayVersionCode so that every merge to main
@@ -112,6 +112,8 @@ dependencies {
     gmsImplementation 'com.google.firebase:firebase-messaging'
     gmsImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2'
     constraints {
+        implementation 'com.google.guava:guava:33.7.2-android'
+        debugImplementation 'com.squareup.okio:okio:3.4.0'
         // The app has no fragments, but Play services brings the library, in a
         // version from before ActivityResult, which lint refuses beside it.
         gmsImplementation 'androidx.fragment:fragment:1.8.9'
