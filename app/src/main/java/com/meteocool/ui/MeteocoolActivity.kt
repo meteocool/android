@@ -94,7 +94,7 @@ class MeteocoolActivity : ComponentActivity() {
         }
     }
 
-    /** A shared map link or a flight's link (App Links on app.meteocool.com); anything else is ignored. */
+    /** A shared map link or a flight's link (App Links on meteocool.com and app.meteocool.com); anything else is ignored. */
     private fun handleSharedLink(intent: Intent?) {
         if (intent?.action != Intent.ACTION_VIEW) return
         SharedLink.flight(intent.dataString)?.let {

@@ -195,7 +195,7 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
             isForeground = { activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
             probe = { answer -> evaluate(MapRecovery.PROBE_SCRIPT) { answer(it == "true") } },
             currentView = { answer ->
-                evaluate(MapShare.SHARE_LINK_SCRIPT) { answer(MapShare.fromScriptResult(it, mapHost())?.viewSearch) }
+                evaluate(MapShare.SHARE_LINK_SCRIPT) { answer(MapShare.fromScriptResult(it, mapHosts())?.viewSearch) }
             },
         )
         activity.getSystemService<ConnectivityManager>()?.registerNetworkCallback(
@@ -357,7 +357,7 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
             return
         }
         if (message.startsWith(MapShare.MESSAGE_PREFIX)) {
-            MapShare.parse(message.removePrefix(MapShare.MESSAGE_PREFIX), mapHost())?.let { presentShare(it) }
+            MapShare.parse(message.removePrefix(MapShare.MESSAGE_PREFIX), mapHosts())?.let { presentShare(it) }
             return
         }
         when (message) {
@@ -396,7 +396,7 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
         }
         if (target != null || !viewModel.pageReady) { show(target); return }
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
-            val uri = MapShare.fromScriptResult(result, mapHost())?.url?.toUri()
+            val uri = MapShare.fromScriptResult(result, mapHosts())?.url?.toUri()
             val selected = uri?.getQueryParameter("cell") ?: uri?.getQueryParameter("cloud")?.let { "meteoradar/volumes/$it.mcvx" }
             show(selected, uri?.getQueryParameter("point"))
         }
@@ -740,7 +740,7 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
     override fun share() {
         if (!viewModel.pageReady) return
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
-            MapShare.fromScriptResult(result, mapHost())?.let { presentShare(it) }
+            MapShare.fromScriptResult(result, mapHosts())?.let { presentShare(it) }
         }
     }
 
@@ -789,7 +789,7 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
     private fun screenshotTaken() {
         if (!viewModel.pageReady || !resumed || ui.dialog != null || flight.active) return
         evaluate(MapShare.SHARE_LINK_SCRIPT) { result ->
-            MapShare.fromScriptResult(result, mapHost())?.let { presentShare(it) }
+            MapShare.fromScriptResult(result, mapHosts())?.let { presentShare(it) }
         }
     }
 
@@ -800,9 +800,10 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
      */
     private val resumed get() = activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
-    /** The host links from the page must be on: the map's own. */
-    private fun mapHost(): String? =
-        MeteocoolEnvironment.testMapOverride?.toUri()?.host ?: MeteocoolEnvironment.current.webHostName
+    /** The hosts a link from the page may be on: the map's own, and the one its links name. */
+    private fun mapHosts(): Set<String> =
+        MeteocoolEnvironment.testMapOverride?.toUri()?.let { setOfNotNull(it.host) }
+            ?: MeteocoolEnvironment.current.run { setOf(webHostName, linkHostName) }
 
     /* ---- web cache ----------------------------------------------------- */
 
