@@ -101,6 +101,14 @@ class MeteocoolEnvironmentTest {
     }
 
     @Test
+    fun `links name the site's own address in production`() {
+        assertEquals("meteocool.com", MeteocoolEnvironment.APP.linkHostName)
+        assertEquals("next.meteocool.com", MeteocoolEnvironment.STAGING.linkHostName)
+        listOf("meteocool.com", "app.meteocool.com", "next.meteocool.com").forEach { assertTrue(it, MeteocoolEnvironment.isMapHost(it)) }
+        assertFalse(MeteocoolEnvironment.isMapHost("api-next.meteocool.com"))
+    }
+
+    @Test
     fun `a flight opens the map page in meteoair mode`() {
         val version = com.meteocool.BuildConfig.VERSION_NAME
         assertEquals(

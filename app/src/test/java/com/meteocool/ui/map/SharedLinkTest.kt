@@ -14,6 +14,7 @@ class SharedLinkTest {
             "?layer=cells3d&cell=2026100612340000012345&shared=20261006T1234Z",
             SharedLink.search("https://app.meteocool.com/?layer=cells3d&cell=2026100612340000012345&shared=20261006T1234Z"),
         )
+        assertEquals("?layer=radar", SharedLink.search("https://meteocool.com/?layer=radar"))
         assertEquals("?latLonZ=48.1,11.5,9", SharedLink.search("https://APP.meteocool.com/?latLonZ=48.1,11.5,9"))
         assertEquals("?layer=radar", SharedLink.search("https://next.meteocool.com/?layer=radar"))
         assertEquals("?layer=radar", SharedLink.search("https://next.meteocool.com?layer=radar"))
@@ -47,7 +48,9 @@ class SharedLinkTest {
             "https://app.meteocool.com/post_location?x=1",
             "http://app.meteocool.com/?layer=radar",
             "https://app.meteocool.com:8443/?layer=radar",
-            "https://meteocool.com/?layer=radar",
+            "https://meteocool.com/",
+            "https://meteocool.com/privacy.html?layer=radar",
+            "https://www.meteocool.com/?layer=radar",
             "https://app.meteocool.com.evil.example/?layer=radar",
         ).forEach { assertNull(it, SharedLink.search(it)) }
     }
@@ -59,6 +62,7 @@ class SharedLinkTest {
             SharedLink.flight("https://app.meteocool.com/meteoair.html?fly=46.3100,10.2400&alt=FL130&spd=256kt"),
         )
         assertEquals("fly=45.1,9.2&weather=demo", SharedLink.flight("https://next.meteocool.com/meteoair?fly=45.1,9.2&weather=demo"))
+        assertEquals("fly=45.1,9.2", SharedLink.flight("https://meteocool.com/meteoair.html?fly=45.1,9.2"))
         assertEquals("", SharedLink.flight("https://app.meteocool.com/meteoair.html"))
         listOf(
             null, "https://app.meteocool.com/?fly=1,2", "https://evil.example/meteoair.html?fly=1,2",
