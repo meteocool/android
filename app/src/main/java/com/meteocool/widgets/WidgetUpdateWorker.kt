@@ -20,8 +20,13 @@ import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.ui.MeteocoolActivity
 import com.meteocool.weather.WeatherData
 import com.meteocool.weather.RainForecast
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 
 class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
@@ -176,10 +181,14 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
         val threshold = (config.threshold ?: look.intensity).toDouble()
         val current = if (config.places.any { it.current }) WidgetData.currentLocation(context) else null
         var oldest: RainForecast? = null
-        val rows = config.places.take(sizes.maxOf { visiblePlaceCount(it.height, fontScale) }).mapIndexed { index, place ->
+        val chosen = config.places.take(sizes.maxOf { visiblePlaceCount(it.height, fontScale) })
+        val forecasts = chosen.mapThreeAtATime {
+            forecast(context, it.latitude ?: current?.latitude, it.longitude ?: current?.longitude, threshold)
+        }
+        val rows = chosen.mapIndexed { index, place ->
             val latitude = place.latitude ?: current?.latitude
             val longitude = place.longitude ?: current?.longitude
-            val (valid, status) = forecast(context, latitude, longitude, threshold)
+            val (valid, status) = forecasts[index]
             if (valid != null) oldest = minOf(oldest ?: valid, valid, compareBy { it.at(it.observed) })
             val name = when {
                 place.current -> context.getString(R.string.widget_current_location)
@@ -260,4 +269,10 @@ class WidgetUpdateWorker(context: Context, parameters: WorkerParameters) : Corou
     private companion object {
         const val IMMUTABLE = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     }
+}
+
+/** Reads three places at a time, so that a slow one does not hold up all the rest. The answers keep the places' order. */
+internal suspend fun <T, R> List<T>.mapThreeAtATime(read: suspend (T) -> R): List<R> = coroutineScope {
+    val semaphore = Semaphore(3)
+    map { async { semaphore.withPermit { read(it) } } }.awaitAll()
 }
