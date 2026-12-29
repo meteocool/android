@@ -41,4 +41,14 @@ class AlertParityTest {
         assertEquals(200, AlertHistory.merged(many, emptyList(), now).size)
         assertEquals("0", AlertHistory.merged(many, emptyList(), now).first().request)
     }
+
+    @Test fun `a delivered batch can reuse the request of an evicted or expired alert`() {
+        val now = 1_800_000_000_000L
+        val saved = List(200) { ReceivedAlert("$it", "Rain $it", "Soon", now - (it + 1) * 300_000L) }
+        val newest = ReceivedAlert("new", "Hail", "Now", now)
+        val reused = saved.last().copy(received = now)
+        val expired = newest.copy(received = now - 15 * 86400_000L)
+        val result = AlertHistory.merged(saved, listOf(expired, newest, reused, newest), now)
+        assertEquals(listOf(newest, reused) + saved.take(198), result)
+    }
 }
