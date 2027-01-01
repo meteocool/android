@@ -111,6 +111,13 @@ class MeteocoolEnvironmentTest {
     }
 
     @Test
+    fun `tells the page of a flight from the map`() {
+        assertTrue(MeteocoolEnvironment.isFlightPage(MeteocoolEnvironment.APP.flightUrl("fly=46.31,10.24")))
+        assertFalse(MeteocoolEnvironment.isFlightPage(MeteocoolEnvironment.APP.mapUrl))
+        assertFalse(MeteocoolEnvironment.isFlightPage(null))
+    }
+
+    @Test
     fun `stored origins map to their api`() {
         assertEquals("https://api-next.meteocool.com/", MeteocoolEnvironment.apiBaseFor("https://staging.meteocool.com/"))
         assertNull(MeteocoolEnvironment.apiBaseFor("https://api.ng.meteocool.com/"))

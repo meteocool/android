@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.Message
+import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
@@ -54,6 +55,7 @@ import com.meteocool.R
 import com.meteocool.app.app
 import com.meteocool.environment.MeteocoolEnvironment
 import com.meteocool.notifications.AlertMute
+import com.meteocool.notifications.Registration
 import com.meteocool.preferences.Prefs
 import com.meteocool.preferences.SettingsActivity
 import com.meteocool.preferences.SettingsPage
@@ -679,6 +681,7 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
         locationActivationPending = false
         if (viewModel.buttonState.value != LocationButtonState.OFF) {
             viewModel.locationService.start()
+            centreNewPage()
             return
         }
         if (!PermUtils.isLocationPermissionGranted(activity)) return
@@ -688,6 +691,21 @@ class WebMap(private val activity: ComponentActivity, private val viewModel: Map
             viewModel.autoFocusOnce = false
             viewModel.zoomOnce = false
         }
+    }
+
+    /**
+     * The location button was on before this page: the service worker reloaded
+     * it, or the app did. The fix that centred the map went to the page before,
+     * and this one starts at its default view, so it is centred once more.
+     * Not where a link placed the view, nor on the flight's page, which looks
+     * where the flight is.
+     */
+    private fun centreNewPage() {
+        if (viewModel.linkPlacedView || MeteocoolEnvironment.isFlightPage(webView?.url)) return
+        viewModel.autoFocusOnce = true
+        if (viewModel.prefs.mapZoom || viewModel.buttonState.value == LocationButtonState.TRACKING) viewModel.zoomOnce = true
+        // The updates may have been running all along, and the next one can take a while. An old fix waits for it.
+        lastFix?.takeIf { Registration.isFresh(it, SystemClock.elapsedRealtimeNanos()) }?.let { sendFix(it) }
     }
 
     /** Dragging the map while tracking stops the following, without re-centring. */

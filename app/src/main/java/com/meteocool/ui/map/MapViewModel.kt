@@ -99,6 +99,8 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Loads the map again: after a failure, and after the environment changed. */
     fun reloadMap() {
+        // The plain map: only a link still waiting to be opened places its view.
+        linkPlacedView = _link.value != null
         _mapUrl.value = MeteocoolEnvironment.currentMapUrl
     }
 
