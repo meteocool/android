@@ -3,61 +3,21 @@ package com.meteocool.ui.map
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
-import android.webkit.WebView
-import androidx.lifecycle.ViewModelProvider
-import androidx.test.core.app.ActivityScenario
+import android.view.ViewConfiguration
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.meteocool.R
-import com.meteocool.app.app
-import com.meteocool.environment.MeteocoolEnvironment
-import com.meteocool.ui.MeteocoolActivity
-import org.junit.After
 import org.junit.Assert.*
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 /** Real Android touch input through the app's WebView to the map's wheel-input boundary. */
 @RunWith(AndroidJUnit4::class)
 class MapQuickScaleTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private lateinit var scenario: ActivityScenario<MeteocoolActivity>
-    private lateinit var web: WebView
-    private var ready = false
+    @get:Rule val map = MapPageRule(PAGE)
+    private val web get() = map.web
     private var downTime = 0L
-
-    @Before fun openMap() {
-        instrumentation.runOnMainSync {
-            val prefs = instrumentation.targetContext.app.prefs
-            prefs.notification = false
-            prefs.onboardingDone = true
-            prefs.mapZoom = false
-            MeteocoolEnvironment.testMapOverride = URL
-            MeteocoolEnvironment.testApiOverride = "https://127.0.0.1/"
-        }
-        scenario = ActivityScenario.launch(MeteocoolActivity::class.java)
-        scenario.onActivity { activity ->
-            web = activity.findViewById<android.view.ViewGroup>(R.id.webContainer).getChildAt(0) as WebView
-            web.stopLoading()
-            web.loadDataWithBaseURL(URL, PAGE, "text/html", "UTF-8", URL)
-        }
-        await { js("window.ready === true") == "true" }
-        instrumentation.runOnMainSync { assertEquals("Fixture origin", URL, web.url) }
-        assertEquals("Readiness function", "true", js(MapRecovery.PROBE_SCRIPT))
-        instrumentation.runOnMainSync { web.evaluateJavascript("Android.requestSettings()", null) }
-        await { scenario.onActivity { ready = ViewModelProvider(it)[MapViewModel::class.java].pageReady }; ready }
-    }
-
-    @After fun closeMap() {
-        if (::scenario.isInitialized) scenario.close()
-        instrumentation.runOnMainSync {
-            MeteocoolEnvironment.testMapOverride = null
-            MeteocoolEnvironment.testApiOverride = null
-        }
-    }
 
     @Test fun doubleTapDragDownZoomsIn() {
         tapDrag(180f)
@@ -91,9 +51,7 @@ class MapQuickScaleTest {
 
     @Test fun horizontalDragOnTheSecondTapStillPans() {
         val (x, y) = point()
-        tap(x, y)
-        SystemClock.sleep(60)
-        send(MotionEvent.ACTION_DOWN, x, y)
+        doubleTapDown(x, y)
         move(x, y, 180f, 0f)
         send(MotionEvent.ACTION_UP, x + 180, y)
         await { js("window.moves").toInt() > 0 }
@@ -102,11 +60,8 @@ class MapQuickScaleTest {
 
     @Test fun wheelZoomDoesNotGoThroughAControlMovedOverTheAnchor() {
         val (x, y) = point()
-        tap(x, y)
-        SystemClock.sleep(60)
-        send(MotionEvent.ACTION_DOWN, x, y)
-        // Let the down-point probe finish, then move a control over the anchor.
-        SystemClock.sleep(60)
+        doubleTapDown(x, y)
+        // The app knows by now that the finger is on the map. Move a control over the anchor.
         js("document.getElementById('control').style.top='25%'")
         move(x, y, 0f, 180f)
         send(MotionEvent.ACTION_UP, x, y + 180)
@@ -177,12 +132,33 @@ class MapQuickScaleTest {
 
     private fun tapDrag(distance: Float, onControl: Boolean = false) {
         val (x, y) = point(onControl)
-        tap(x, y)
-        SystemClock.sleep(60)
-        send(MotionEvent.ACTION_DOWN, x, y)
+        doubleTapDown(x, y)
         move(x, y, 0f, distance)
         send(MotionEvent.ACTION_UP, x, y + distance)
         SystemClock.sleep(250)
+    }
+
+    /**
+     * A tap and a second one held down, once the app knows what is under it.
+     * Android takes them for a double tap only within its timeout, and a busy
+     * device can be too slow for that: then once more.
+     */
+    private fun doubleTapDown(x: Float, y: Float) {
+        val timeout = ViewConfiguration.getDoubleTapTimeout().toLong()
+        repeat(10) {
+            val start = SystemClock.uptimeMillis()
+            tap(x, y)
+            SystemClock.sleep(60)
+            send(MotionEvent.ACTION_DOWN, x, y)
+            if (SystemClock.uptimeMillis() - start < timeout) {
+                // Scripts are answered in turn, so MapQuickScale's own has been.
+                js("0")
+                return
+            }
+            send(MotionEvent.ACTION_UP, x, y)
+            SystemClock.sleep(timeout + 50)
+        }
+        fail("The device is too slow for a double tap")
     }
 
     private fun tap(x: Float, y: Float) {
@@ -222,22 +198,11 @@ class MapQuickScaleTest {
         try { instrumentation.sendPointerSync(event) } finally { event.recycle() }
     }
 
-    private fun js(script: String): String {
-        var result = "null"
-        val answer = CountDownLatch(1)
-        instrumentation.runOnMainSync { web.evaluateJavascript(script) { result = it; answer.countDown() } }
-        check(answer.await(5, TimeUnit.SECONDS)) { "WebView did not answer: $script" }
-        return result
-    }
+    private fun js(script: String) = map.js(script)
 
-    private fun await(check: () -> Boolean) {
-        val until = SystemClock.uptimeMillis() + 10_000
-        do { if (check()) return; SystemClock.sleep(50) } while (SystemClock.uptimeMillis() < until)
-        fail("The expected WebView input did not arrive")
-    }
+    private fun await(check: () -> Boolean) = map.await(check = check)
 
     companion object {
-        private const val URL = "https://127.0.0.1/map"
         private const val PAGE = """<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <style>html,body,#map,.ol-viewport,canvas{margin:0;width:100%;height:100%;touch-action:none}canvas{background:#dbe7ed}button{position:absolute;left:20%;top:60%;width:50%;height:25%;touch-action:none}</style>
 <div id="map"><div class="ol-viewport"><canvas></canvas><button id="control">Timeline control</button></div></div>
@@ -249,7 +214,7 @@ document.addEventListener('pointermove',()=>{window.moves++;clearTimeout(held)})
 document.addEventListener('pointerup',()=>{window.ups++;clearTimeout(held)});
 document.addEventListener('pointercancel',()=>{window.cancels++;clearTimeout(held)});
 document.addEventListener('wheel',event=>{window.wheels.push({deltaY:event.deltaY,ctrlKey:event.ctrlKey});event.preventDefault()},{passive:false});
-window.settings={injectSettings:()=>{}};window.lm={updateLocation:()=>{}};window.ready=true;Android.requestSettings();
+window.lm={updateLocation:()=>{}};
 </script>"""
     }
 }
