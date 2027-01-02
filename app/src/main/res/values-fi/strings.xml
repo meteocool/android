@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Sadehälytykset</string>
     <string name="notification_channel_description">Ennakkovaroitus vähän ennen kuin sade ehtii luoksesi.</string>
+    <string name="silent_notification_channel_name">Äänettömät sadehälytykset</string>
+    <string name="silent_notification_channel_description">Seuraavat sadekuurot hälytyksen jälkeisinä tunteina, näytetään ilman ääntä.</string>
 
     <!-- Common -->
     <string name="action_continue">Jatka</string>

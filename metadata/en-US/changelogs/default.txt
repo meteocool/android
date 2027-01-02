@@ -1,9 +1,4 @@
-meteocool 4.1:
-• Radar now also covers southern Canada
-• Home screen widgets: rain radar, rain clock, forecast chart and your places
-• Satellite base map
-• Mute rain alerts with one tap
-• Share the map, and open shared links in the app
-• A new Material 3 look; runs on Android 6 and later
-• Now in 15 languages, newly in Dutch, Danish, Swedish, Norwegian, Finnish, Estonian, Lithuanian, Croatian and Slovak
-• Uses less battery
+meteocool 4.2:
+• Less noise on showery days: for some hours after a rain alert, the next showers arrive silently, unless the rain gets much heavier or won’t stop
+• Links to meteocool.com open in the app
+• Widgets load faster

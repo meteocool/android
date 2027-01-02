@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Regnvarsling</string>
     <string name="notification_channel_description">Et varsel like før regnet når deg.</string>
+    <string name="silent_notification_channel_name">Lydløs regnvarsling</string>
+    <string name="silent_notification_channel_description">Flere byger i timene etter et varsel, vist uten lyd.</string>
 
     <!-- Common -->
     <string name="action_continue">Fortsett</string>

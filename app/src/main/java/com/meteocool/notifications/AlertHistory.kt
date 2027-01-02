@@ -76,7 +76,7 @@ object AlertHistory {
             val body = (extra.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: extra.getCharSequence(Notification.EXTRA_TEXT))?.toString() ?: return@mapNotNull null
             // Channels came with Android 8. Before it, only alerts get here: the car's notification is ongoing.
             val rain = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
-                item.notification.channelId == context.getString(com.meteocool.R.string.notification_channel_id)
+                Notifications.isRainChannel(context, item.notification.channelId)
             if (rain) ReceivedAlert(item.key, title, body, item.postTime) else null
         } ?: return
         add(context, alerts)

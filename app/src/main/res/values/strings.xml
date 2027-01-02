@@ -9,6 +9,9 @@
     <string name="notification_channel_id" translatable="false">rain_alerts</string>
     <string name="notification_channel_name">Rain alerts</string>
     <string name="notification_channel_description">A heads-up shortly before rain reaches you.</string>
+    <string name="silent_notification_channel_id" translatable="false">rain_alerts_silent</string>
+    <string name="silent_notification_channel_name">Silent rain alerts</string>
+    <string name="silent_notification_channel_description">More showers in the hours after an alert, shown without a sound.</string>
 
     <!-- Common -->
     <string name="action_continue">Continue</string>

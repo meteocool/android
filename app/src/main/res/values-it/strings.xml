@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Avvisi pioggia</string>
     <string name="notification_channel_description">Un avviso poco prima che la pioggia ti raggiunga.</string>
+    <string name="silent_notification_channel_name">Avvisi pioggia silenziosi</string>
+    <string name="silent_notification_channel_description">Altri rovesci nelle ore dopo un avviso, mostrati senza suono.</string>
 
     <!-- Common -->
     <string name="action_continue">Continua</string>

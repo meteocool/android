@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Regnvarningar</string>
     <string name="notification_channel_description">En förvarning strax innan regnet når dig.</string>
+    <string name="silent_notification_channel_name">Tysta regnvarningar</string>
+    <string name="silent_notification_channel_description">Fler skurar under timmarna efter en varning, visas utan ljud.</string>
 
     <!-- Common -->
     <string name="action_continue">Fortsätt</string>

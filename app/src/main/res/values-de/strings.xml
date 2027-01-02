@@ -6,6 +6,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Regenwarnungen</string>
     <string name="notification_channel_description">Ein Hinweis kurz, bevor der Regen bei dir ankommt.</string>
+    <string name="silent_notification_channel_name">Stille Regenwarnungen</string>
+    <string name="silent_notification_channel_description">Weitere Schauer in den Stunden nach einer Warnung, ohne Ton angezeigt.</string>
 
     <!-- Common -->
     <string name="action_continue">Weiter</string>

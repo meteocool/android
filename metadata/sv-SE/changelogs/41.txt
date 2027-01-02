@@ -1,0 +1,3 @@
+meteocool 4.2:
+• Länkar till meteocool.com öppnas i appen
+• Widgetar laddas snabbare

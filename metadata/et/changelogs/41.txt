@@ -1,0 +1,3 @@
+meteocool 4.2:
+• meteocool.com-i lingid avanevad rakenduses
+• Vidinad laadivad kiiremini

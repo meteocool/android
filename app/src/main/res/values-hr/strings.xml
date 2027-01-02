@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Upozorenja na kišu</string>
     <string name="notification_channel_description">Upozorenje malo prije nego što kiša stigne do tebe.</string>
+    <string name="silent_notification_channel_name">Tiha upozorenja na kišu</string>
+    <string name="silent_notification_channel_description">Daljnji pljuskovi u satima nakon upozorenja, prikazani bez zvuka.</string>
 
     <!-- Common -->
     <string name="action_continue">Nastavi</string>
