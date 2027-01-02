@@ -1,9 +1,4 @@
-meteocool 4.1:
-• Radar sada i za južnu Kanadu
-• Widgeti za početni zaslon: radar kiše, sat kiše, grafikon prognoze i tvoja mjesta
-• Satelitska podloga karte
-• Utišaj upozorenja na kišu jednim dodirom
-• Podijeli kartu i otvaraj podijeljene poveznice u aplikaciji
-• Novi izgled Material 3; radi od Androida 6
-• Sada na 15 jezika, novo: nizozemski, danski, švedski, norveški, finski, estonski, litavski, hrvatski i slovački
-• Troši manje baterije
+meteocool 4.2:
+• Više mira u danima s pljuskovima: nakon upozorenja na kišu sljedeći pljuskovi nekoliko sati stižu tiho, osim ako kiša znatno pojača ili ne prestaje
+• Poveznice na meteocool.com otvaraju se u aplikaciji
+• Widgeti se učitavaju brže

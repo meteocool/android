@@ -1,0 +1,3 @@
+meteocool 4.2:
+• meteocool.com-linkit avautuvat sovelluksessa
+• Widgetit latautuvat nopeammin

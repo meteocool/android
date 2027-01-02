@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Alertes pluie</string>
     <string name="notification_channel_description">Un avertissement peu avant que la pluie ne vous atteigne.</string>
+    <string name="silent_notification_channel_name">Alertes pluie silencieuses</string>
+    <string name="silent_notification_channel_description">D\'autres averses dans les heures qui suivent une alerte, affichées sans son.</string>
 
     <!-- Common -->
     <string name="action_continue">Continuer</string>

@@ -45,7 +45,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
         val instance = java.util.UUID.randomUUID().toString()
-        if (AlertNotification.show(this, title, body, instance, message.data[Notifications.DELIVERY_ID], message.sentTime)) {
+        // A shower in the hours after an alert comes without a sound.
+        val silent = message.data["sound"] == "false"
+        if (AlertNotification.show(this, title, body, instance, message.data[Notifications.DELIVERY_ID], message.sentTime, silent)) {
             // Android 6 cannot rebuild a notification it shows, so its alerts stay without a map.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) AlertPreviewWorker.enqueue(this, message.data, instance)
         }

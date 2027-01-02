@@ -75,6 +75,12 @@ class RegistrationTest {
         assertEquals(1_900_000_000L, Registration.payload(fix(), -1f, settings.copy(pausedUntil = 1_900_000_000L))["pausedUntil"])
     }
 
+    @Test fun `the app says what it can do with an alert`() {
+        val body = Registration.payload(fix(), -1f, settings)
+        assertEquals(true, body["androidDataAlerts"])
+        assertEquals(true, body["androidSilentAlerts"])
+    }
+
     /** An identical body is not sent twice (RegistrationManager), so switching the log has to change it. */
     @Test fun `turning the storm log on makes another body of the same fix`() {
         val off = Registration.payload(fix(), -1f, settings)

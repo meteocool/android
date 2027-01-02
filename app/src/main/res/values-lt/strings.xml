@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Įspėjimai apie lietų</string>
     <string name="notification_channel_description">Įspėjimas prieš pat lietui pasiekiant tave.</string>
+    <string name="silent_notification_channel_name">Tylūs įspėjimai apie lietų</string>
+    <string name="silent_notification_channel_description">Kiti trumpi lietūs per kelias valandas po įspėjimo, rodomi be garso.</string>
 
     <!-- Common -->
     <string name="action_continue">Tęsti</string>

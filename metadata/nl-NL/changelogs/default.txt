@@ -1,9 +1,4 @@
-meteocool 4.1:
-• Radar nu ook voor het zuiden van Canada
-• Widgets voor je startscherm: buienradar, regenklok, verwachtingsgrafiek en je plaatsen
-• Satellietkaart als ondergrond
-• Regenmeldingen met één tik dempen
-• De kaart delen en gedeelde links in de app openen
-• Nieuw Material 3-ontwerp; werkt vanaf Android 6
-• Nu in 15 talen, nieuw in het Nederlands, Deens, Zweeds, Noors, Fins, Estisch, Litouws, Kroatisch en Slowaaks
-• Verbruikt minder batterij
+meteocool 4.2:
+• Meer rust op dagen met buien: na een regenmelding komen de volgende buien een paar uur lang stil binnen, tenzij het veel harder gaat regenen of niet meer ophoudt
+• Links naar meteocool.com openen in de app
+• Widgets laden sneller

@@ -80,6 +80,13 @@ object Registration {
     }
 
     /**
+     * What this version can do with an alert: show one sent as data, and show
+     * one without a sound. Part of the fingerprint, so that an update of the
+     * app registers what it has learned.
+     */
+    private val CAPABILITIES = mapOf("androidDataAlerts" to true, "androidSilentAlerts" to true)
+
+    /**
      * The `post_location` body. `details` is what the old backend reads and
      * `withDBZ` what the v4 backend reads; each ignores the other.
      */
@@ -104,8 +111,7 @@ object Registration {
         "locationPermission" to settings.locationPermission,
         "pausedUntil" to settings.pausedUntil,
         "stormLog" to settings.stormLog,
-        "androidDataAlerts" to true,
-    )
+    ) + CAPABILITIES
 
     /**
      * Canonical payload excluding volatile `pressure` so refreshes without a
@@ -114,8 +120,9 @@ object Registration {
     fun canonicalPayload(body: Map<String, Any?>): Map<String, Any?> = body - "pressure"
 
     /**
-     * Deterministic fingerprint of target API origin and settings (excluding
-     * location and volatile pressure) persisted across process restarts.
+     * Deterministic fingerprint of target API origin, settings and what the
+     * app can do (excluding location and volatile pressure) persisted across
+     * process restarts.
      */
     fun fingerprint(origin: String, settings: RegistrationSettings): String = gson.toJson(
         mapOf(
@@ -129,6 +136,6 @@ object Registration {
             "locationPermission" to settings.locationPermission,
             "pausedUntil" to settings.pausedUntil,
             "stormLog" to settings.stormLog,
-        )
+        ) + CAPABILITIES
     )
 }

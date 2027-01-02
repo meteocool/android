@@ -1,0 +1,3 @@
+meteocool 4.2:
+• Poveznice na meteocool.com otvaraju se u aplikaciji
+• Widgeti se učitavaju brže

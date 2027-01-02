@@ -8,7 +8,7 @@ import android.os.Build
 import com.meteocool.R
 
 /**
- * The rain-alert channel, and how the app recognises a tapped alert. Alerts
+ * The rain-alert channels, and how the app recognises a tapped alert. Alerts
  * themselves are shown by the gms flavor (firebase/AlertNotification.kt), or by
  * FCM on its own while the app is in the background.
  */
@@ -25,15 +25,32 @@ object Notifications {
     @Synchronized
     internal fun withAlertLock(action: () -> Unit) = action()
 
-    fun createChannel(context: Context) {
+    fun createChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val channel = NotificationChannel(
+        val alerts = NotificationChannel(
             context.getString(R.string.notification_channel_id),
             context.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH,
         ).apply { description = context.getString(R.string.notification_channel_description) }
-        context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+        val silent = NotificationChannel(
+            context.getString(R.string.silent_notification_channel_id),
+            context.getString(R.string.silent_notification_channel_name),
+            NotificationManager.IMPORTANCE_LOW,
+        ).apply { description = context.getString(R.string.silent_notification_channel_description) }
+        context.getSystemService(NotificationManager::class.java)?.createNotificationChannels(listOf(alerts, silent))
     }
+
+    /** Whether [channelId] is one rain alerts are shown on. */
+    fun isRainChannel(context: Context, channelId: String?): Boolean =
+        channelId == context.getString(R.string.notification_channel_id) ||
+            channelId == context.getString(R.string.silent_notification_channel_id)
+
+    /** Rain alerts are off in Android's own settings. Then the silent ones are not wanted either. */
+    fun alertsBlocked(context: Context): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            context.getSystemService(NotificationManager::class.java)
+                ?.getNotificationChannel(context.getString(R.string.notification_channel_id))
+                ?.importance == NotificationManager.IMPORTANCE_NONE
 
     @Synchronized
     fun clearAll(context: Context) {

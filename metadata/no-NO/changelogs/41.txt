@@ -1,0 +1,3 @@
+meteocool 4.2:
+• Lenker til meteocool.com åpnes i appen
+• Moduler lastes raskere

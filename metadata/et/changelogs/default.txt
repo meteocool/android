@@ -1,9 +1,4 @@
-meteocool 4.1:
-• Radar nüüd ka Lõuna-Kanada kohta
-• Avakuva vidinad: vihmaradar, vihmakell, prognoosi diagramm ja sinu kohad
-• Satelliidi aluskaart
-• Vihmahoiatused vaigistad ühe puudutusega
-• Jaga kaarti ja ava jagatud lingid rakenduses
-• Uus Material 3 välimus; töötab alates Android 6-st
-• Nüüd 15 keeles, uued: hollandi, taani, rootsi, norra, soome, eesti, leedu, horvaadi ja slovaki
-• Kulutab vähem akut
+meteocool 4.2:
+• Rohkem rahu hoovihmapäevadel: pärast vihmahoiatust saabuvad järgmised hoovihmad mõne tunni jooksul hääletult, kui vihm just palju tugevamaks ei lähe või ei lakka
+• meteocool.com-i lingid avanevad rakenduses
+• Vidinad laadivad kiiremini

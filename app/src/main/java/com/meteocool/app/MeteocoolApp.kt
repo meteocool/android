@@ -53,8 +53,8 @@ class MeteocoolApp : Application() {
         prefs.resetOldSettings(getSharedPreferences("default", MODE_PRIVATE))
         MeteocoolEnvironment.init(prefs)
         if (BuildConfig.DEBUG) DebugHooks.apply(prefs)
-        // Only builds that can receive alerts get a channel to show them on.
-        if (PushSupport.available) Notifications.createChannel(this)
+        // Only builds that can receive alerts get channels to show them on.
+        if (PushSupport.available) Notifications.createChannels(this)
 
         registration = RegistrationManager(
             context = this,

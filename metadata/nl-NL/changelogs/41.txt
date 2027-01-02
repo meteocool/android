@@ -1,0 +1,3 @@
+meteocool 4.2:
+• Links naar meteocool.com openen in de app
+• Widgets laden sneller

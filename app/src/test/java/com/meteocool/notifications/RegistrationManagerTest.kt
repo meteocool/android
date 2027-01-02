@@ -101,6 +101,21 @@ class RegistrationManagerTest {
     )
 
     @Test
+    fun `an update that can show silent alerts registers that on the next fix, moved or not`() = runTest {
+        val prefs = validPrefs()
+        repeat(2) { server.enqueue(MockResponse().setBody("""{"success":true}""")) }
+        assertTrue(manager(prefs, FakePlatform(), this).submit(fix(), background = true))
+        assertTrue(manager(prefs, FakePlatform(), this).submit(fix(), background = true))
+        assertEquals("nothing is new", 1, server.requestCount)
+
+        // What the version before left behind.
+        prefs.registrationFingerprint = JsonParser.parseString(prefs.registrationFingerprint).asJsonObject
+            .apply { assertTrue(remove("androidSilentAlerts").asBoolean) }.toString()
+        assertTrue(manager(prefs, FakePlatform(), this).submit(fix(), background = true))
+        assertEquals(2, server.requestCount)
+    }
+
+    @Test
     fun `refreshRegistration after submit does not re-POST when only pressure differs`() = runTest {
         val prefs = validPrefs()
         val platform = FakePlatform()

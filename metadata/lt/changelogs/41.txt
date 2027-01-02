@@ -1,0 +1,3 @@
+meteocool 4.2:
+• Nuorodos į meteocool.com atsidaro programėlėje
+• Valdikliai įkeliami greičiau

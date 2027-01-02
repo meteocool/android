@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Regenmeldingen</string>
     <string name="notification_channel_description">Een seintje kort voordat de regen bij je is.</string>
+    <string name="silent_notification_channel_name">Stille regenmeldingen</string>
+    <string name="silent_notification_channel_description">Meer buien in de uren na een melding, zonder geluid getoond.</string>
 
     <!-- Common -->
     <string name="action_continue">Doorgaan</string>

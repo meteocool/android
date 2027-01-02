@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Ostrzeżenia przed deszczem</string>
     <string name="notification_channel_description">Ostrzeżenie tuż przed tym, jak dotrze do ciebie deszcz.</string>
+    <string name="silent_notification_channel_name">Ciche ostrzeżenia przed deszczem</string>
+    <string name="silent_notification_channel_description">Kolejne przelotne opady w godzinach po ostrzeżeniu, pokazywane bez dźwięku.</string>
 
     <!-- Common -->
     <string name="action_continue">Dalej</string>

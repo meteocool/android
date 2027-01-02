@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Upozornění na déšť</string>
     <string name="notification_channel_description">Upozornění krátce předtím, než k tobě dorazí déšť.</string>
+    <string name="silent_notification_channel_name">Tichá upozornění na déšť</string>
+    <string name="silent_notification_channel_description">Další přeháňky v hodinách po upozornění, zobrazené bez zvuku.</string>
 
     <!-- Common -->
     <string name="action_continue">Pokračovat</string>

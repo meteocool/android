@@ -4,6 +4,8 @@
     <!-- Notification channel -->
     <string name="notification_channel_name">Vihmahoiatused</string>
     <string name="notification_channel_description">Hoiatus veidi enne, kui vihm sinuni jõuab.</string>
+    <string name="silent_notification_channel_name">Hääletud vihmahoiatused</string>
+    <string name="silent_notification_channel_description">Järgmised hoovihmad hoiatusele järgnevatel tundidel, kuvatakse ilma helita.</string>
 
     <!-- Common -->
     <string name="action_continue">Jätka</string>

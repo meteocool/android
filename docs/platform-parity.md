@@ -11,6 +11,7 @@ platform integrations below.
 | Rain Live Activity | User-started rain monitoring with an ongoing notification and Android 16 Live Update request; Stop ends the session. |
 | Radar, forecast, clock, and places widgets | Four configurable Android home-screen widgets, with current or chosen locations, refresh, and map links. |
 | CarPlay rain status | Switched off for now: an Android Auto weather app with current rain status, observation time, and refresh. The code stays; `RainCarAppService` says how to bring it back. |
+| Showers in the hours after an alert | Shown without a sound on a channel of their own, **Silent rain alerts**, which Android's settings can switch off apart from the others. |
 | Past alerts and rich radar notifications | Local bounded alert history; Google Play data notifications attach a radar preview without delaying the text alert. |
 | Pause alerts | Until tomorrow, for a week, or through the current/next rain spell; the server also enforces the pause. |
 | Alert coverage warning | Native notification settings show when the registered position is outside alert coverage. |
@@ -50,7 +51,9 @@ locations are excluded from Android backups.
 
 Current Android registrations send `androidDataAlerts: true` so the app handles
 alerts even while closed, and an explicit `stormLog` consent value. Older clients
-keep their existing notification delivery. The corresponding API and
+keep their existing notification delivery. `androidSilentAlerts: true` says that
+an alert whose data has `sound` set to `"false"` is shown without one; the server
+sends no such alert to an app that does not say so. The corresponding API and
 notification-worker changes must be deployed together for these behaviors.
 An older server may still deliver text notifications, but cannot provide the
 same background history and preview behavior. Keep the native API and map on
