@@ -35,7 +35,16 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
     val webHostName: String
         get() = webHost.removePrefix("https://")
 
+    /**
+     * The host the map's links name: for production the site's own address,
+     * which serves the same pages as the one the app loads.
+     */
+    val linkHostName: String
+        get() = if (this == APP) SITE_HOST else webHostName
+
     companion object {
+        private const val SITE_HOST = "meteocool.com"
+
         /** What makes the map page the flight's own (core's lib/studio/flightPage.ts). */
         private const val FLIGHT_HASH = "#meteoair"
 
@@ -113,7 +122,7 @@ enum class MeteocoolEnvironment(val key: String, val webHost: String, val apiBas
 
         /** Whether [host] is one that map links are shared on, now or earlier. */
         fun isMapHost(host: String): Boolean =
-            host == RETIRED_DEMO_WEB_HOST || entries.any { it.webHostName == host }
+            host == RETIRED_DEMO_WEB_HOST || entries.any { it.webHostName == host || it.linkHostName == host }
 
         /**
          * The API a stored registration origin belongs to, or null if it is

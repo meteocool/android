@@ -95,6 +95,7 @@
              (core's lib/shareLink.ts), as the iOS association file claims
              them. The bare root is the website and stays in the browser, as
              does next, which shows the deployment a link was made on.
+             Links name meteocool.com; app.meteocool.com is in older ones.
              Verified against /.well-known/assetlinks.json from core's Worker.
 
              Two aliases, because only Android 15 can ask for a query: it
@@ -118,6 +119,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="https" />
+                <data android:host="meteocool.com" />
                 <data android:host="app.meteocool.com" />
                 <uri-relative-filter-group>
                     <data android:path="/" />
@@ -144,6 +146,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="https" />
+                <data android:host="meteocool.com" />
                 <data android:host="app.meteocool.com" />
                 <data android:path="/" />
                 <data android:path="/meteoair.html" />

@@ -51,10 +51,11 @@ data class MapShare(val url: String, val title: String) {
          * Tells the page, before its scripts run, what the app does for it:
          * a share sheet (only then does it show its share buttons in an app),
          * a landscape full screen for its flight game (`flightEntered`,
-         * `flightLeft`) and videos played in place.
+         * `flightLeft`), videos played in place, and links that name
+         * meteocool.com, which apps before 4.1.3 refuse (see [parse]).
          */
         const val CAPABILITIES_SCRIPT =
-            "window.nativeCapabilities = Object.assign(window.nativeCapabilities || {}, { share: true, flight: true, inlineVideo: true });"
+            "window.nativeCapabilities = Object.assign(window.nativeCapabilities || {}, { share: true, flight: true, inlineVideo: true, siteLinks: true });"
 
         /**
          * Asks the page for a link to what it shows. A page from before
@@ -70,15 +71,15 @@ data class MapShare(val url: String, val title: String) {
 
         /**
          * Reads a share from the page's JSON. Null for anything that is not a
-         * link back to the map's host ([mapHost]), so the share sheet can only
+         * link back to one of the map's hosts ([mapHosts]), so the share sheet can only
          * ever offer a meteocool link: the page is the app's own, but its
          * strings are still checked before use. The button's rect (`x`, `y`,
          * `width`, `height`), which an iPad's popover points at, has no use
          * here.
          */
-        fun parse(json: String, mapHost: String?): MapShare? {
+        fun parse(json: String, mapHosts: Set<String>): MapShare? {
             val share = parseJson(json)?.takeIf { it.isJsonObject }?.asJsonObject ?: return null
-            val url = share.string("url")?.takeIf { isMapLink(it, mapHost) } ?: return null
+            val url = share.string("url")?.takeIf { isMapLink(it, mapHosts) } ?: return null
             val title = share.string("title")?.trim().orEmpty()
             return MapShare(url, if (title.isEmpty()) "meteocool" else title.limit(MAX_TITLE_LENGTH))
         }
@@ -87,12 +88,12 @@ data class MapShare(val url: String, val title: String) {
          * Reads the answer to [SHARE_LINK_SCRIPT]. evaluateJavascript hands
          * back its result as JSON, and the result is JSON text itself.
          */
-        fun fromScriptResult(result: String?, mapHost: String?): MapShare? {
+        fun fromScriptResult(result: String?, mapHosts: Set<String>): MapShare? {
             val text = result?.let(::parseJson)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
-            return text?.let { parse(it.asString, mapHost) }
+            return text?.let { parse(it.asString, mapHosts) }
         }
 
-        private fun isMapLink(url: String, mapHost: String?): Boolean {
+        private fun isMapLink(url: String, mapHosts: Set<String>): Boolean {
             val uri = try {
                 URI(url)
             } catch (e: URISyntaxException) {
@@ -100,7 +101,7 @@ data class MapShare(val url: String, val title: String) {
             }
             val scheme = uri.scheme?.lowercase() ?: return false
             val host = uri.host?.lowercase() ?: return false
-            if (mapHost == null || host != mapHost.lowercase()) return false
+            if (host !in mapHosts) return false
             // Plain http only for a map served from the loopback, which only test builds load.
             return scheme == "https" || (scheme == "http" && host in LOOPBACK)
         }
