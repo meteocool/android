@@ -1,3 +1,4 @@
 meteocool 4.2:
 • meteocool.com-linkit avautuvat sovelluksessa
 • Widgetit latautuvat nopeammin
+• Nyt myös espanjaksi, unkariksi, romaniaksi ja islanniksi

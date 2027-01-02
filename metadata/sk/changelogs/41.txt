@@ -1,3 +1,4 @@
 meteocool 4.2:
 • Odkazy na meteocool.com sa otvárajú v aplikácii
 • Miniaplikácie sa načítavajú rýchlejšie
+• Teraz aj v španielčine, maďarčine, rumunčine a islandčine

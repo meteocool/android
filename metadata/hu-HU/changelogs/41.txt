@@ -1,0 +1,4 @@
+meteocool 4.2:
+• A meteocool.com-ra mutató linkek az appban nyílnak meg
+• A modulok gyorsabban töltődnek be
+• Mostantól spanyolul, magyarul, románul és izlandiul is

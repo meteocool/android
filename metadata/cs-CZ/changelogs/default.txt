@@ -2,3 +2,4 @@ meteocool 4.2:
 • Větší klid ve dnech s přeháňkami: po upozornění na déšť přicházejí další přeháňky několik hodin potichu, ledaže déšť výrazně zesílí nebo nebude přestávat
 • Odkazy na meteocool.com se otevírají v aplikaci
 • Widgety se načítají rychleji
+• Nově také španělsky, maďarsky, rumunsky a islandsky

@@ -2,3 +2,4 @@ meteocool 4.2 :
 • Plus de calme les jours d’averses : après une alerte pluie, les averses suivantes sont annoncées en silence pendant quelques heures, sauf si la pluie devient bien plus forte ou ne s’arrête plus
 • Les liens vers meteocool.com s’ouvrent dans l’app
 • Les widgets se chargent plus vite
+• Désormais aussi en espagnol, hongrois, roumain et islandais

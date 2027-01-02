@@ -1,0 +1,4 @@
+meteocool 4.2:
+• Los enlaces a meteocool.com se abren en la app
+• Los widgets cargan más rápido
+• Ahora también en español, húngaro, rumano e islandés

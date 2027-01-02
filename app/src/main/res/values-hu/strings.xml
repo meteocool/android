@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <!-- Notification channel -->
+    <string name="notification_channel_name">Esőriasztások</string>
+    <string name="notification_channel_description">Szólunk röviddel azelőtt, hogy elér az eső.</string>
+    <string name="silent_notification_channel_name">Néma esőriasztások</string>
+    <string name="silent_notification_channel_description">További záporok a riasztás utáni órákban, hang nélkül.</string>
+
+    <!-- Common -->
+    <string name="action_continue">Tovább</string>
+    <string name="action_not_now">Most nem</string>
+    <string name="action_back">Vissza</string>
+    <string name="dismiss">Elvetés</string>
+    <string name="change_in_settings">Módosítás a Beállításokban</string>
+    <string name="title_settings">Beállítások</string>
+    <string name="version_label">Verzió: %1$s</string>
+    <string name="tagline">A nyílt csapadékradar</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Üdv a meteocoolban</string>
+    <string name="onboarding_feature_radar_title">Élő radar</string>
+    <string name="onboarding_feature_radar_text">Eső és zivatarok, ahogy történnek, néhány percenként frissítve.</string>
+    <string name="onboarding_feature_nowcast_title">Ultrarövid távú előrejelzés</string>
+    <string name="onboarding_feature_nowcast_text">Kövesd, merre tart az eső. Tapasztalatunk szerint az első 45 perc elég pontos.</string>
+    <string name="rain_alerts">Esőriasztások</string>
+    <string name="onboarding_feature_alerts_text">Szólunk, mielőtt elér az eső. Az értesítés eltűnik, amikor eláll.</string>
+    <string name="onboarding_feature_free_title">Ingyenes és nyílt forráskódú</string>
+    <string name="onboarding_feature_free_text">Önkéntesek készítik és üzemeltetik a szabadidejükben.</string>
+    <string name="location_access">Helyhozzáférés</string>
+    <string name="onboarding_location_permission">Ahhoz, hogy a térképen megjelenítsük a tartózkodási helyedet, az engedélyedre van szükségünk.\n\nA helyadataidat soha nem adjuk tovább.</string>
+    <string name="allow_location_access">Helyhozzáférés engedélyezése</string>
+    <string name="onboarding_notification_text">Kapj értesítést röviddel azelőtt, hogy ott, ahol vagy, esni kezd, akkor is, ha a meteocool be van zárva.\n\nEhhez a készüléked a háttérben való helyhozzáférésre is engedélyt kér. Ne aggódj, ez nem meríti le az akkumulátort.\n\nA meteocool nem hivatalos riasztási szolgálat.</string>
+    <string name="tell_me_before_it_rains">Szólj, mielőtt esik!</string>
+    <string name="onboarding_settings_footnote">Ezt bármikor módosíthatod a Beállításokban.</string>
+    <string name="background_location_title">Riasztások bezárt meteocool mellett</string>
+    <string name="background_location_rationale">Az esőriasztások akkor is ellenőrzik a helyedet, amikor a meteocool be van zárva, nagyjából 15 percenként. A következő képernyőn válaszd a „Mindig engedélyezett” lehetőséget.\n\nEnélkül a riasztások csak addig követnek, amíg az app nyitva van.</string>
+
+    <!-- Map -->
+    <string name="map_layers">Térképrétegek</string>
+    <string name="layers_new">Új</string>
+    <string name="location_button">Hely</string>
+    <string name="location_button_off">Kikapcsolva</string>
+    <string name="location_button_active">Mutatja a helyedet</string>
+    <string name="location_button_tracking">Követi a helyedet</string>
+    <string name="map_load_failed">A térképet nem sikerült betölteni. Újrapróbáljuk…</string>
+    <string name="location_permission_required">Helyhozzáférés szükséges</string>
+    <string name="location_permission_general">A helygomb és az automatikus nagyítás használatához a készüléked Beállításaiban engedélyezned kell a helyhozzáférést. A helyadataidat nem tároljuk, és nem adjuk tovább.</string>
+
+    <!-- Settings: rain alerts -->
+    <string name="settings_notifications">Push-értesítések</string>
+    <string name="enable_notifications">Értesítések bekapcsolása</string>
+    <string name="show_meteorological_details">Meteorológiai részletek mutatása</string>
+    <string name="intensity_threshold">Intenzitásküszöb</string>
+    <string name="notification_timeframe">Értesítés időzítése</string>
+    <string name="level_drizzle">Szitálás</string>
+    <string name="level_light">Gyenge eső</string>
+    <string name="level_rain">Eső</string>
+    <string name="level_heavy_rain">Heves eső</string>
+    <string name="notifications_explanation">Ha szeretnéd, figyelmeztetünk a tartózkodási helyed felé tartó csapadékra. Ehhez az app a háttérben elküldi a helyedet a szervereinknek. A funkció használatával elfogadod az adatvédelmi tájékoztatónkat (lásd lent).\n\nA meteocool nem hivatalos riasztási szolgálat. A riasztások késhetnek vagy elmaradhatnak. Veszélyes időjárás esetén kövesd az országod meteorológiai szolgálatának figyelmeztetéseit.</string>
+    <string name="meteorological_details_help">Intenzitásküszöb:\nCsak olyan csapadékról kapsz értesítést, amely várhatóan legalább ilyen intenzív.\n\nÉrtesítés időzítése:\nMennyivel a csapadék előtt szeretnél értesítést kapni.\n\nAz értesítések használatával elfogadod az adatvédelmi tájékoztatónkat (lásd lent).</string>
+    <string name="notification_permissions_title">Engedélyek ellenőrzése</string>
+    <string name="notification_permissions_help">Az esőriasztásokhoz értesítések és helyhozzáférés kell. Ha útközben, bezárt app mellett is szeretnél riasztást kapni, a Beállításokban állítsd a helyhozzáférést „Mindig engedélyezett” értékre. A térképet ezek nélkül az engedélyek nélkül is nézheted.</string>
+    <string name="notification_sync_failed">Az értesítések módosítása nem jutott el a szerverhez. A riasztások még a korábbi beállításaidat használhatják. Ellenőrizd a kapcsolatot, és nyisd meg újra az appot, hogy újrapróbálja.</string>
+
+    <!-- Settings: map -->
+    <string name="settings_map_view">Térképnézet</string>
+    <string name="two_finger_rotation">A térkép forgatása két ujjal</string>
+    <string name="auto_zoom_after_start">Automatikus nagyítás indításkor</string>
+    <string name="base_map_layer">Alaptérkép</string>
+    <string name="basemap_system">Rendszer szerint</string>
+    <string name="basemap_light">Világos</string>
+    <string name="basemap_dark">Sötét</string>
+    <string name="basemap_cyclosm">CyclOSM (kerékpáros)</string>
+    <string name="basemap_satellite">Műholdkép</string>
+    <string name="system_detail">Jelenleg: %1$s</string>
+    <string name="radar_color_map">A radar színskálája</string>
+    <string name="colormap_classic">Klasszikus</string>
+    <string name="colormap_homeyer">Homeyer (színtévesztőknek)</string>
+    <string name="colormap_lang">Lang</string>
+    <string name="colormap_explanation">Megváltoztatja a csapadék színskáláját a térképen. Mindegyik sáv a bal oldali szitálástól a jobb oldali jégesőig tart.\n\nKlasszikus:\nA meteocool sajátja. A szitálás fokozatosan tűnik elő, majd kék, zöld, sárga és piros következik, jégesőnél fehértől liláig.\n\nNWS Reflectivity:\nAz amerikai National Weather Service színei. Hasonlít a Klasszikusra, de a szitálás nem fokozatosan tűnik elő, hanem telt színű.\n\nPyArt StepSeq:\nA Py-ART radareszköztárból. Barna, zöld, kék és lila sávok, mindegyik világostól sötétig, így az intenzitás kis változásai is kitűnnek.\n\nHomeyer (színtévesztőknek):\nZöldtől sárgán és narancssárgán át sötétvörösig, úgy tervezve, hogy színtévesztéssel is olvasható maradjon.\n\nLang:\nVilágoskéktől sárgán át barnáig, színtévesztéssel is olvasható.</string>
+
+    <!-- Settings: about -->
+    <string name="settings_about">Névjegy</string>
+    <string name="contribute_on_github">Közreműködés a GitHubon</string>
+    <string name="feedback_and_support">Visszajelzés és segítség</string>
+    <string name="feedback_body">Itt írd le a problémát vagy a javaslatodat:\n</string>
+    <string name="imprint_privacy">Impresszum és adatvédelmi tájékoztató</string>
+    <string name="experimental_features">Kísérleti funkciók</string>
+    <string name="mode">Mód</string>
+    <string name="mode_production">Éles</string>
+    <string name="mode_production_detail">Aktuális időjárás. Ajánlott.</string>
+    <string name="mode_experimental_detail">Aktuális időjárás, még fejlesztés alatt álló funkciókkal. Előfordulhat váratlan működés. 🐛</string>
+    <string name="mode_footer">Azonnal érvénybe lép: a térkép újratöltődik, és az esőriasztások a kiválasztott módból jönnek.</string>
+
+    <!-- Settings: data sources -->
+    <string name="licences">Licencek</string>
+    <string name="data_sources_header">Adatforrások és licencek</string>
+    <string name="data_sources_footer">Az adatszolgáltatók nem támogatják hivatalosan a meteocoolt, és nem vállalnak garanciát. Koppints egy forrásra a licencéért.</string>
+    <string name="source_dwd">Németország radarja, zivatarcellák, mezociklonok, 3D-s térfogati adatok, időjárási térképek, időjárás-állomások mérései · CC BY 4.0, módosítva</string>
+    <string name="source_meteoswiss">Svájc radarja · CC BY 4.0, módosítva</string>
+    <string name="source_meteofrance">Franciaország radarja · Licence Ouverte 2.0 (Etalab), módosítva</string>
+    <string name="source_chmi">Csehország radarja · CC BY 4.0, módosítva</string>
+    <string name="source_imgw">Lengyelország radarja · CC BY 4.0. Az adatok forrása a Meteorológiai és Vízgazdálkodási Intézet – Nemzeti Kutatóintézet (IMGW-PIB). Az IMGW-PIB adatait a meteocool feldolgozta.</string>
+    <string name="source_noaa">Az Egyesült Államok és Dél-Kanada radarja · public domain. A kompozit, az oszlopmaximum, az echótetők, a VIL és a 3D-s térfogati adatok a NOAA NSSL MRMS-mozaikjából származnak; az egyes amerikai radarok saját mérései a NOAA National Weather Service NEXRAD Level III adatai. A meteocool feldolgozta őket, tehát nem a NOAA eredeti adatai. A NOAA nem támogatja hivatalosan a meteocoolt.</string>
+    <string name="source_environment_canada">Dél-Kanada radarja, az MRMS-mozaikon belül · A kanadai radaradatokat az Environment Canada bocsátotta rendelkezésre</string>
+    <string name="source_blitzortung">Villámok · CC BY-SA 4.0, módosítva</string>
+    <string name="source_openmeteo">Modellek összehasonlítása · CC BY 4.0</string>
+    <string name="source_osm">Az alaptérkép adatai · ODbL</string>
+    <string name="source_protomaps">Az alaptérkép csempéi</string>
+    <string name="source_stations">Időjárás-állomások Németországon kívül, az EUMETNET-től és tagszolgálataitól · CC BY 4.0, módosítva</string>
+    <string name="source_eumetsat">Műholdas felhők · Módosított EUMETSAT Meteosat-adatokat tartalmaz, feldolgozta a KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Műholdas alaptérkép · Módosított Copernicus Sentinel-adatokat (CC BY 4.0), NASA Blue Marble-képeket (public domain) és nemzeti térképészeti hivatalok légi felvételeit tartalmazza. Koppints az összes forrásért és licencért.</string>
+    <string name="source_aircraft">A meteoair repülőgépe: „Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, módosítva</string>
+
+    <string name="level_intense_rain">Erős eső</string>
+    <string name="map_view_explanation">A térkép forgatása két ujjal:\nForgasd a térképet két ujjal. Ha ki van kapcsolva, mindig észak van felül.\n\nAutomatikus nagyítás indításkor:\nA tartózkodási helyedre nagyít, amikor megnyílik az app, vagy visszatér az előtérbe. Helyhozzáférés kell hozzá.</string>
+    <string name="basemap_system_explanation">A telefonod megjelenéséhez igazodva a Világos vagy a Sötét térképet használja. Kapcsold ki, ha magad szeretnél térképet választani.</string>
+    <string name="basemap_explanation">Minden térkép visszafogott, hogy a radar jól olvasható maradjon.\n\nVilágos és Sötét:\nSzárazföld, víz, autópályák és határok, alig több.\n\nOpenStreetMap:\nMint a klasszikus OpenStreetMap: területhasználat, minden út, épületek és regionális határok.\n\nCyclOSM (kerékpáros):\nSzabadba való: színes erdők és parkok, berajzolt földutak és ösvények, háttérbe szorított autópályák.\n\nMűholdkép:\nMűholdas és légi felvételek természetes színekben, rájuk rajzolt partvonalakkal, határokkal és autópályákkal.</string>
+    <string name="source_eumetnet">Svájc, Franciaország, Csehország, Lengyelország, Belgium, Szlovákia, Litvánia, Észtország, Írország, Horvátország, Dánia, Hollandia, Finnország, Svédország és Norvégia radaradatai, az EUMETNET-en keresztül</string>
+    <string name="source_mapterhorn">Domborzat a 3D-térképen · nyílt magassági adatok, többnyire CC BY 4.0. Koppints az összes forrásért.</string>
+    <string name="source_gorbachev">Jelmagyarázat ikonjai</string>
+    <string name="location_permission_downgraded_title">Az esőriasztások nem tudnak követni</string>
+    <string name="location_permission_downgraded_body">A meteocool csak akkor használhatja a helyedet, amikor nyitva van, ezért az esőriasztások arra a helyre szólnak, ahol legutóbb megnyitottad. Ha mindenhol szeretnél riasztást kapni, a Beállításokban állítsd a helyhozzáférést „Mindig engedélyezett” értékre.</string>
+    <string name="map_share">Megosztás</string>
+    <string name="show_radar">Radartérkép megjelenítése</string>
+    <string name="open_source_header">Nyílt forráskódú licencek</string>
+    <string name="open_source_footer">A meteocool és az általa használt szoftverek licencei. Koppints valamelyikre, hogy elolvasd.</string>
+    <string name="licence_android_libraries">Android-könyvtárak</string>
+    <string name="licence_pyart">Py-ART-színskálák</string>
+    <string name="licence_web_map">Webtérképes könyvtárak</string>
+
+</resources>

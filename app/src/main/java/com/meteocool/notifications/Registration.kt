@@ -31,11 +31,17 @@ object Registration {
     /** A fix older than this is not sent: the backend would alert for where the phone was. */
     const val MAX_FIX_AGE_NANOS = 300L * 1_000_000_000L
 
-    /** The backend's Language enum; follow Android's per-app language. */
+    /** The backend's Language enum. It rejects a registration in any other language. */
+    private val WORDED = setOf(
+        "de", "en", "nl", "lt", "et", "hr", "da", "fi", "sv", "nb",
+        "fr", "it", "pl", "cs", "sk", "es", "hu", "ro", "is",
+    )
+
+    /** The language alerts are worded in; follow Android's per-app language. */
     fun lang(localeLanguage: String): String {
         val language = localeLanguage.substringBefore('-').substringBefore('_').lowercase(java.util.Locale.ROOT)
         if (language == "no" || language == "nn") return "nb"
-        return language.takeIf { it in setOf("de", "en", "nl", "lt", "et", "hr", "da", "fi", "sv", "nb", "fr", "it", "pl", "cs", "sk") } ?: "en"
+        return language.takeIf { it in WORDED } ?: "en"
     }
 
     /** The backend rejects tokens outside 32..192 characters. */

@@ -2,3 +2,4 @@ meteocool 4.2:
 • Meer rust op dagen met buien: na een regenmelding komen de volgende buien een paar uur lang stil binnen, tenzij het veel harder gaat regenen of niet meer ophoudt
 • Links naar meteocool.com openen in de app
 • Widgets laden sneller
+• Nu ook in het Spaans, Hongaars, Roemeens en IJslands

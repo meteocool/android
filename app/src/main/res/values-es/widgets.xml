@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_radar">Mapa del radar</string>
+    <string name="widget_forecast">Predicción de lluvia</string>
+    <string name="widget_clock">Reloj de lluvia</string>
+    <string name="widget_places">Lugares</string>
+    <string name="widget_configure">Configurar widget</string>
+    <string name="widget_current_location">Ubicación actual</string>
+    <string name="widget_location_help">Elige un lugar o usa tu ubicación actual. Para la ubicación actual hacen falta el permiso de ubicación y una posición reciente; si no está disponible, abre meteocool. En un widget Lugares alto caben hasta seis lugares; los tamaños más pequeños muestran menos.</string>
+    <string name="widget_search_hint">Ciudad o lugar</string>
+    <string name="widget_search">Buscar</string>
+    <string name="widget_search_failed">La búsqueda de lugares no está disponible. Comprueba tu conexión o usa tu ubicación actual.</string>
+    <string name="widget_search_empty">No se han encontrado lugares. Prueba con una ciudad y un país.</string>
+    <string name="widget_choose_place">Elige un lugar</string>
+    <string name="widget_remove">Quitar</string>
+    <string name="widget_range">Periodo</string>
+    <string name="widget_area">Zona del mapa</string>
+    <string name="widget_overlay">Predicción sobre el mapa</string>
+    <string name="widget_dial">Esfera</string>
+    <string name="widget_intensity">Intensidad</string>
+    <string name="widget_save">Guardar widget</string>
+    <string name="widget_refresh">Actualizar</string>
+    <string name="widget_rain_until">Lluvia hasta las %1$s</string>
+    <string name="widget_rain_continues">La lluvia continúa durante toda la predicción</string>
+    <string name="widget_rain_at">Lluvia desde las %1$s</string>
+    <string name="widget_dry_through">Sin lluvia prevista hasta las %1$s</string>
+    <string name="widget_unavailable">Datos del tiempo no disponibles o desactualizados</string>
+    <string name="widget_no_location">Ubicación no disponible. Abre meteocool.</string>
+    <string name="widget_as_of">Predicción del %1$s · Actualiza para ver el tiempo actual</string>
+    <string name="widget_refresh_help">Toca Actualizar para reintentarlo</string>
+    <string name="widget_map_description">Radar de lluvia alrededor de %1$s</string>
+    <string name="widget_clock_hours">%1$d h</string>
+    <string name="car_rain_status">Lluvia en tu ubicación</string>
+    <string name="car_observation">Última observación del radar</string>
+    <string name="car_loading">Cargando…</string>
+    <string name="car_location_help">Con el vehículo estacionado, abre meteocool en el teléfono y permite el acceso a la ubicación.</string>
+    <string name="car_retry">Usa Actualizar para reintentarlo.</string>
+    <string-array name="widget_ranges">
+        <item>Próxima hora</item>
+        <item>Próximas 2 horas</item>
+        <item>Última media hora y próximos 90 minutos</item>
+        <item>Últimas 2 horas y próximas 2 horas</item>
+    </string-array>
+    <string-array name="widget_areas">
+        <item>Local · unos 40 km</item>
+        <item>Regional · unos 150 km</item>
+        <item>Amplia · unos 400 km</item>
+        <item>País · unos 1200 km</item>
+    </string-array>
+    <string-array name="widget_overlays">
+        <item>Solo el mapa</item>
+        <item>Próxima lluvia</item>
+        <item>Próxima lluvia y gráfico</item>
+    </string-array>
+    <string-array name="widget_dials">
+        <item>Una hora</item>
+        <item>Dos horas</item>
+    </string-array>
+    <string-array name="widget_intensities">
+        <item>Como en la app</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
+    </string-array>
+    <string name="widget_background_location_help">Para que la ubicación actual se actualice con la app cerrada, elige Ubicación → Permitir siempre en los ajustes de la aplicación en Android. No hace falta activar los avisos de lluvia.</string>
+    <string name="widget_radar_description">El radar de lluvia alrededor de un lugar, con la próxima lluvia allí.</string>
+    <string name="widget_forecast_description">Cuánta lluvia se espera en un lugar, en un gráfico de barras.</string>
+    <string name="widget_clock_description">La lluvia de la próxima hora o de las dos próximas en un lugar, alrededor de una esfera.</string>
+    <string name="widget_places_description">La predicción de lluvia para hasta seis lugares, uno debajo de otro.</string>
+    <!-- Sample content for the widget chooser; the times are a made-up afternoon. -->
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Lluvia desde las 14:20</string>
+    <string name="widget_preview_rain_until">Lluvia hasta las 14:50</string>
+    <string name="widget_preview_dry">Sin lluvia prevista hasta las 16:00</string>
+</resources>

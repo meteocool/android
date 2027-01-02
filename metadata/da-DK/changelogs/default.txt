@@ -2,3 +2,4 @@ meteocool 4.2:
 • Mere ro på dage med byger: efter et regnvarsel kommer de næste byger lydløst i nogle timer, medmindre regnen bliver meget kraftigere eller ikke holder op
 • Links til meteocool.com åbner i appen
 • Widgets indlæses hurtigere
+• Nu også på spansk, ungarsk, rumænsk og islandsk

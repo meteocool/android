@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_alerts">Riasztások némítása</string>
+    <string name="mute_day">1 napra</string>
+    <string name="mute_week">1 hétre</string>
+    <string name="mute_rain">Amíg el nem áll az eső</string>
+    <string name="mute_unmute">Némítás feloldása</string>
+    <string name="mute_until">Némítva %1$s-ig</string>
+    <string name="mute_no_rain">Az előrejelzés itt nem mutat esőt, ezért nincs mit némítani.</string>
+    <string name="mute_no_forecast">A tartózkodási helyed előrejelzését nem sikerült betölteni. Próbáld újra később.</string>
+    <string name="past_alerts">Korábbi riasztások</string>
+    <string name="past_alerts_empty">Még nincs riasztás</string>
+    <string name="past_alerts_clear">Korábbi riasztások törlése</string>
+    <string name="past_alerts_clear_confirm">Korábbi riasztások törlése</string>
+    <string name="notifications_outside">A meteocool értesítései a tartózkodási helyeden nem működnek, mert kívül esik a radaradataink által lefedett területen. Az értesítések bekapcsolva maradnak, és elindulnak, amint lefedett területre érsz.</string>
+    <string name="notifications_outside_title">Itt nem érhetők el értesítések</string>
+    <string name="rain_unavailable">Nem érhető el az eső-előrejelzés</string>
+    <string name="rain_checking">Eső ellenőrzése…</string>
+    <string name="rain_refresh">Frissítés</string>
+    <string name="rain_starts">Kezdete: %1$s</string>
+    <string name="rain_until">Eső %1$s-ig</string>
+    <string name="rain_continues">Az előrejelzés végéig tart</string>
+    <string name="rain_dry_through">%1$s-ig nem várható eső</string>
+    <string name="data_licences">Adatlicencek</string>
+    <string name="source_rmi">Belgium radarja (Jabbeke, Wideumont) · CC BY 4.0, módosítva</string>
+    <string name="source_vmm">Belgium radarja (Helchteren) · CC BY 4.0 / Modellicentie Gratis Hergebruik v1.0, módosítva</string>
+    <string name="source_shmu">Szlovákia radarja · CC BY 4.0, módosítva</string>
+    <string name="source_lhmt">Litvánia radarja · CC BY 4.0 / CC BY-SA 4.0, módosítva</string>
+    <string name="source_kaur">Észtország radarja · CC BY 4.0, módosítva</string>
+    <string name="source_met_eireann">Írország radarja · Copyright Met Éireann. Forrás: www.met.ie. Közzétéve a Creative Commons Nevezd meg! 4.0 Nemzetközi licenc (CC BY 4.0) alatt. Az adatok módosultak: a meteocool kompozitba illesztette, átvetítette, a talajjelektől és a szemcsés zajtól megtisztította, és kiszínezte őket. A Met Éireann semmilyen felelősséget nem vállal az adatok hibáiért vagy hiányosságaiért, elérhetőségükért, sem a használatukból eredő veszteségért vagy kárért.</string>
+    <string name="source_dhmz">Horvátország radarja · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, módosítva, utoljára a térképen látható mérési időpontban</string>
+    <string name="source_dmi">Dánia radarja · CC BY 4.0, módosítva</string>
+    <string name="source_knmi">Hollandia radarja (Den Helder, Herwijnen) · CC BY 4.0, módosítva</string>
+    <string name="source_fmi">Finnország radarja · CC BY 4.0, módosítva</string>
+    <string name="source_smhi">Svédország radarja · CC BY 4.0, módosítva</string>
+    <string name="source_met_norway">Norvégia radarja · A MET Norway adatai alapján. NLOD 2.0 / CC BY 4.0, módosítva</string>
+    <string name="weather_tools">Időjárási eszközök</string>
+    <string name="rain_monitor">Esőfigyelő</string>
+    <string name="rain_monitor_help">Követés közben percenként ellenőrzi az esőt a tartózkodási helyeden. Leáll, ha vége az esőnek, vagy két óra után. Bármikor leállíthatod.</string>
+    <string name="rain_continues_until">%1$s-ig eső várható</string>
+</resources>

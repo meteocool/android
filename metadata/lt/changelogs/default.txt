@@ -2,3 +2,4 @@ meteocool 4.2:
 • Daugiau ramybės lietingomis dienomis: po įspėjimo apie lietų apie kitus lietus kelias valandas pranešama tyliai, nebent lietus gerokai sustiprėtų arba nesiliautų
 • Nuorodos į meteocool.com atsidaro programėlėje
 • Valdikliai įkeliami greičiau
+• Dabar taip pat ispanų, vengrų, rumunų ir islandų kalbomis

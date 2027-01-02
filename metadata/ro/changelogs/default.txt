@@ -1,0 +1,5 @@
+meteocool 4.2:
+• Mai multă liniște în zilele cu averse: timp de câteva ore după o alertă de ploaie, următoarele averse vin fără sunet, cu excepția cazului în care ploaia devine mult mai puternică sau nu se mai oprește
+• Linkurile către meteocool.com se deschid în aplicație
+• Widgeturile se încarcă mai repede
+• Acum și în spaniolă, maghiară, română și islandeză

@@ -11,7 +11,7 @@ Nenori sušlapti ar nori sekti perkūniją? meteocool rodo lietų ir audras real
 <li>Fono žemėlapiai: kaip sistemoje, šviesus, tamsus, OpenStreetMap arba CyclOSM dviračiams</li>
 <li>Radaro spalvų skalės, tarp jų dvi sutrikusiam spalvų matymui</li>
 <li>Tavo vieta žemėlapyje, sekama tau judant</li>
-<li>Lietuvių, anglų, vokiečių, prancūzų, italų, lenkų, čekų, slovakų, nyderlandų, danų, švedų, norvegų, suomių, estų ir kroatų kalbos</li>
+<li>Lietuvių, anglų, vokiečių, prancūzų, italų, lenkų, čekų, slovakų, nyderlandų, danų, švedų, norvegų, suomių, estų, kroatų, ispanų, vengrų, rumunų ir islandų kalbos</li>
 </ul>
 
 Įspėjimams apie lietų, t. y. pranešimui prieš lietui pasiekiant tave, reikia Google push pranešimų paslaugos, todėl jie yra tik Google Play versijoje.

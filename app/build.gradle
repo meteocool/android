@@ -41,7 +41,7 @@ android {
         generateLocaleConfig true
         // The languages of the countries with radar coverage. Libraries bring
         // dozens more, which would leave a half-translated app in those.
-        localeFilters += ["en", "de", "fr", "it", "cs", "pl", "nl", "lt", "et", "hr", "da", "fi", "sv", "nb", "sk"]
+        localeFilters += ["en", "de", "fr", "it", "cs", "pl", "nl", "lt", "et", "hr", "da", "fi", "sv", "nb", "sk", "es", "hu", "ro", "is"]
     }
 
     buildFeatures {

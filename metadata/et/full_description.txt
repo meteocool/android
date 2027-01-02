@@ -11,7 +11,7 @@ Ei taha märjaks saada või tahad hoopis äikest jälitada? meteocool näitab vi
 <li>Aluskaardid: nagu süsteemis, hele, tume, OpenStreetMap või rattasõiduks CyclOSM</li>
 <li>Radari värviskaalad, sealhulgas kaks värvinägemise häirega inimestele</li>
 <li>Sinu asukoht kaardil, mida liikudes järgitakse</li>
-<li>Eesti, inglise, saksa, prantsuse, itaalia, poola, tšehhi, slovaki, hollandi, taani, rootsi, norra, soome, leedu ja horvaadi keeles</li>
+<li>Eesti, inglise, saksa, prantsuse, itaalia, poola, tšehhi, slovaki, hollandi, taani, rootsi, norra, soome, leedu, horvaadi, hispaania, ungari, rumeenia ja islandi keeles</li>
 </ul>
 
 Vihmahoiatused ehk teavitus enne, kui vihm sinuni jõuab, vajavad Google'i tõuketeenust ja on olemas ainult Google Play versioonis.

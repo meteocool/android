@@ -2,3 +2,4 @@ meteocool 4.2:
 • Spokojniej w dni z przelotnymi opadami: po ostrzeżeniu przed deszczem kolejne opady przez kilka godzin są zapowiadane bez dźwięku, chyba że deszcz mocno się nasili albo nie będzie ustawał
 • Linki do meteocool.com otwierają się w aplikacji
 • Widżety wczytują się szybciej
+• Teraz także po hiszpańsku, węgiersku, rumuńsku i islandzku

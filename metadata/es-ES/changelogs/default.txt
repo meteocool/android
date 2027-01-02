@@ -1,0 +1,5 @@
+meteocool 4.2:
+• Menos ruido en días de chubascos: durante unas horas después de un aviso de lluvia, los siguientes chubascos llegan en silencio, salvo que la lluvia se vuelva mucho más fuerte o no pare
+• Los enlaces a meteocool.com se abren en la app
+• Los widgets cargan más rápido
+• Ahora también en español, húngaro, rumano e islandés

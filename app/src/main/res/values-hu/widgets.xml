@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_radar">Radartérkép</string>
+    <string name="widget_forecast">Eső-előrejelzés</string>
+    <string name="widget_clock">Esőóra</string>
+    <string name="widget_places">Helyek</string>
+    <string name="widget_configure">Modul beállítása</string>
+    <string name="widget_current_location">Jelenlegi hely</string>
+    <string name="widget_location_help">Válassz egy helyet, vagy használd a jelenlegi helyedet. A jelenlegi helyhez helyhozzáférés és friss helymeghatározás kell; ha nem érhető el, nyisd meg a meteocoolt. Egy magas Helyek modulban legfeljebb hat hely fér el, a kisebbekben kevesebb látszik.</string>
+    <string name="widget_search_hint">Város vagy hely</string>
+    <string name="widget_search">Keresés</string>
+    <string name="widget_search_failed">A helykeresés nem érhető el. Ellenőrizd a kapcsolatot, vagy használd a jelenlegi helyedet.</string>
+    <string name="widget_search_empty">Nincs találat. Próbáld meg a várost az országgal együtt.</string>
+    <string name="widget_choose_place">Válassz helyet</string>
+    <string name="widget_remove">Eltávolítás</string>
+    <string name="widget_range">Időtartam</string>
+    <string name="widget_area">Térképkivágat</string>
+    <string name="widget_overlay">Előrejelzés a térképen</string>
+    <string name="widget_dial">Számlap</string>
+    <string name="widget_intensity">Intenzitás</string>
+    <string name="widget_save">Modul mentése</string>
+    <string name="widget_refresh">Frissítés</string>
+    <string name="widget_rain_until">Eső %1$s-ig</string>
+    <string name="widget_rain_continues">Az eső az előrejelzés végéig tart</string>
+    <string name="widget_rain_at">Eső kezdete: %1$s</string>
+    <string name="widget_dry_through">%1$s-ig nem várható eső</string>
+    <string name="widget_unavailable">Az időjárási adatok hiányoznak vagy elavultak</string>
+    <string name="widget_no_location">A hely nem érhető el. Nyisd meg a meteocoolt.</string>
+    <string name="widget_as_of">Előrejelzés ideje: %1$s · Frissíts az aktuális időjárásért</string>
+    <string name="widget_refresh_help">Koppints a frissítésre az újrapróbáláshoz</string>
+    <string name="widget_map_description">Csapadékradar: %1$s és környéke</string>
+    <string name="widget_clock_hours">%1$d óra</string>
+    <string name="car_rain_status">Eső a tartózkodási helyeden</string>
+    <string name="car_observation">Legfrissebb radarmérés</string>
+    <string name="car_loading">Betöltés…</string>
+    <string name="car_location_help">Amikor parkolsz, nyisd meg a meteocoolt a telefonodon, és engedélyezd a helyhozzáférést.</string>
+    <string name="car_retry">Az újrapróbáláshoz használd a Frissítés gombot.</string>
+    <string-array name="widget_ranges">
+        <item>Következő óra</item>
+        <item>Következő 2 óra</item>
+        <item>Az elmúlt fél óra és a következő 90 perc</item>
+        <item>Az elmúlt 2 óra és a következő 2 óra</item>
+    </string-array>
+    <string-array name="widget_areas">
+        <item>Helyi · kb. 40 km</item>
+        <item>Regionális · kb. 150 km</item>
+        <item>Tág · kb. 400 km</item>
+        <item>Ország · kb. 1200 km</item>
+    </string-array>
+    <string-array name="widget_overlays">
+        <item>Csak térkép</item>
+        <item>Következő eső</item>
+        <item>Következő eső és diagram</item>
+    </string-array>
+    <string-array name="widget_dials">
+        <item>Egy óra</item>
+        <item>Két óra</item>
+    </string-array>
+    <string-array name="widget_intensities">
+        <item>Mint az appban</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
+    </string-array>
+    <string name="widget_background_location_help">Ha azt szeretnéd, hogy a jelenlegi helyed bezárt meteocool mellett is frissüljön, az app Android-beállításaiban válaszd ezt: Helyadatok → Mindig engedélyezett. Az esőriasztásokat nem kell bekapcsolnod.</string>
+    <string name="widget_radar_description">A csapadékradar egy hely körül, és hogy mikor jön ott legközelebb eső.</string>
+    <string name="widget_forecast_description">Mennyi eső várható egy adott helyen, oszlopdiagramon.</string>
+    <string name="widget_clock_description">A következő egy-két óra esője egy adott helyen, egy számlap körül.</string>
+    <string name="widget_places_description">Eső-előrejelzés legfeljebb hat helyre, egymás alatt.</string>
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Eső kezdete: 14:20</string>
+    <string name="widget_preview_rain_until">Eső 14:50-ig</string>
+    <string name="widget_preview_dry">16:00-ig nem várható eső</string>
+</resources>

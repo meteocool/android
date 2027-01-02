@@ -1,0 +1,4 @@
+meteocool 4.2:
+• Tenglar á meteocool.com opnast í appinu
+• Græjur birtast hraðar
+• Nú líka á spænsku, ungversku, rúmensku og íslensku

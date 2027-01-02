@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Notification channel -->
+    <string name="notification_channel_name">Alerte de ploaie</string>
+    <string name="notification_channel_description">Un semn cu puțin timp înainte să ajungă ploaia la tine.</string>
+    <string name="silent_notification_channel_name">Alerte de ploaie silențioase</string>
+    <string name="silent_notification_channel_description">Următoarele averse din orele de după o alertă, afișate fără sunet.</string>
+
+    <!-- Common -->
+    <string name="action_continue">Continuă</string>
+    <string name="action_not_now">Nu acum</string>
+    <string name="action_back">Înapoi</string>
+    <string name="dismiss">Închide</string>
+    <string name="change_in_settings">Modifică în Setări</string>
+    <string name="title_settings">Setări</string>
+    <string name="version_label">Versiune: %1$s</string>
+    <string name="tagline">Radarul de ploaie open source</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Bun venit la meteocool</string>
+    <string name="onboarding_feature_radar_title">Radar în timp real</string>
+    <string name="onboarding_feature_radar_text">Ploaia și furtunile pe măsură ce se produc, actualizate la fiecare câteva minute.</string>
+    <string name="onboarding_feature_nowcast_title">Nowcasting</string>
+    <string name="onboarding_feature_nowcast_text">Urmărește încotro se îndreaptă ploaia. Din experiența noastră, primele 45 de minute sunt destul de exacte.</string>
+    <string name="rain_alerts">Alerte de ploaie</string>
+    <string name="onboarding_feature_alerts_text">Un semn înainte să ajungă ploaia la tine. Dispare imediat ce se oprește ploaia.</string>
+    <string name="onboarding_feature_free_title">Gratuit și open source</string>
+    <string name="onboarding_feature_free_text">Făcut și întreținut de voluntari în timpul lor liber.</string>
+    <string name="location_access">Acces la locație</string>
+    <string name="onboarding_location_permission">Ca să îți arătăm pe hartă unde te afli, avem nevoie de permisiunea ta.\n\nNu vom da niciodată mai departe datele despre locația ta.</string>
+    <string name="allow_location_access">Permite accesul la locație</string>
+    <string name="onboarding_notification_text">Primești o notificare cu puțin timp înainte să înceapă ploaia acolo unde ești, chiar și când meteocool este închis.\n\nPentru asta, dispozitivul îți va cere și acces la locație în fundal. Nu-ți face griji, nu îți va consuma bateria.\n\nmeteocool nu este un serviciu oficial de avertizare.</string>
+    <string name="tell_me_before_it_rains">Anunță-mă înainte să plouă!</string>
+    <string name="onboarding_settings_footnote">Poți schimba asta oricând în Setări.</string>
+    <string name="background_location_title">Alerte când meteocool este închis</string>
+    <string name="background_location_rationale">Alertele de ploaie îți verifică locația și când meteocool este închis, cam la fiecare 15 minute. Pe ecranul următor, alege „Permite întotdeauna”.\n\nAltfel, alertele te urmează doar cât timp aplicația este deschisă.</string>
+
+    <!-- Map -->
+    <string name="map_layers">Straturile hărții</string>
+    <string name="layers_new">Nou</string>
+    <string name="location_button">Locație</string>
+    <string name="location_button_off">Dezactivată</string>
+    <string name="location_button_active">Harta arată locul tău</string>
+    <string name="location_button_tracking">Harta urmărește locul tău</string>
+    <string name="map_load_failed">Harta nu s-a putut încărca. Se încearcă din nou…</string>
+    <string name="location_permission_required">Este nevoie de acces la locație</string>
+    <string name="location_permission_general">Ca să folosești butonul de locație sau zoomul automat, trebuie să permiți accesul la Locație în Setările dispozitivului. Nu vom stoca și nu vom da mai departe informații despre locația ta.</string>
+
+    <!-- Settings: rain alerts -->
+    <string name="settings_notifications">Notificări push</string>
+    <string name="enable_notifications">Activează notificările</string>
+    <string name="show_meteorological_details">Arată detalii meteorologice</string>
+    <string name="intensity_threshold">Prag de intensitate</string>
+    <string name="notification_timeframe">Cu cât timp înainte</string>
+    <string name="level_drizzle">Burniță</string>
+    <string name="level_light">Ploaie slabă</string>
+    <string name="level_rain">Ploaie</string>
+    <string name="level_heavy_rain">Ploaie puternică</string>
+    <string name="notifications_explanation">Dacă vrei, te putem avertiza când se apropie precipitații de locul în care te afli. Pentru asta, aplicația trimite în fundal locația ta către serverele noastre. Folosind această funcție, accepți politica noastră de confidențialitate (vezi mai jos).\n\nmeteocool nu este un serviciu oficial de avertizare. Alertele pot întârzia sau lipsi. Pentru vreme severă, urmează avertizările serviciului meteorologic național.</string>
+    <string name="meteorological_details_help">Prag de intensitate:\nPrimești notificări doar pentru precipitații care se așteaptă să aibă cel puțin această intensitate.\n\nCu cât timp înainte:\nCu cât timp înaintea precipitațiilor vrei să primești notificarea.\n\nFolosind notificările, accepți politica noastră de confidențialitate (vezi mai jos).</string>
+    <string name="notification_permissions_title">Verifică permisiunile</string>
+    <string name="notification_permissions_help">Alertele de ploaie au nevoie de notificări și de acces la locație. Ca să primești alerte și când te deplasezi cu aplicația închisă, setează accesul la locație la „Permite întotdeauna” în Setări. Harta o poți folosi și fără aceste permisiuni.</string>
+    <string name="notification_sync_failed">Modificările notificărilor nu au ajuns la server. Alertele pot folosi încă setările anterioare. Verifică conexiunea și redeschide aplicația pentru a încerca din nou.</string>
+
+    <!-- Settings: map -->
+    <string name="settings_map_view">Hartă</string>
+    <string name="two_finger_rotation">Rotirea hărții cu două degete</string>
+    <string name="auto_zoom_after_start">Zoom automat la pornire</string>
+    <string name="base_map_layer">Harta de bază</string>
+    <string name="basemap_system">Ca sistemul</string>
+    <string name="basemap_light">Luminoasă</string>
+    <string name="basemap_dark">Întunecată</string>
+    <string name="basemap_cyclosm">CyclOSM (ciclism)</string>
+    <string name="basemap_satellite">Satelit</string>
+    <string name="system_detail">Acum: %1$s</string>
+    <string name="radar_color_map">Culorile radarului</string>
+    <string name="colormap_classic">Clasic</string>
+    <string name="colormap_homeyer">Homeyer (pentru daltonism)</string>
+    <string name="colormap_lang">Lang</string>
+    <string name="colormap_explanation">Schimbă scara de culori a precipitațiilor de pe hartă. Fiecare bară merge de la burniță, în stânga, la grindină, în dreapta.\n\nClasic:\nScara proprie meteocool. Burnița apare treptat, apoi urmează albastru, verde, galben și roșu, iar grindina merge de la alb la violet.\n\nNWS Reflectivity:\nCulorile serviciului meteorologic al SUA (National Weather Service). Asemănătoare cu Clasic, dar burnița este desenată în culoare plină, nu apare treptat.\n\nPyArt StepSeq:\nDin setul de instrumente radar Py-ART. Benzi maro, verzi, albastre și violete, fiecare de la deschis la închis, ca diferențele mici de intensitate să iasă în evidență.\n\nHomeyer (pentru daltonism):\nDe la verde, prin galben și portocaliu, la roșu închis, făcută ca să rămână lizibilă pentru persoanele cu daltonism.\n\nLang:\nDe la albastru deschis, prin galben, la maro, lizibilă și ea pentru persoanele cu daltonism.</string>
+
+    <!-- Settings: about -->
+    <string name="settings_about">Despre</string>
+    <string name="contribute_on_github">Contribuie pe GitHub</string>
+    <string name="feedback_and_support">Feedback și asistență</string>
+    <string name="feedback_body">Descrie aici problema sau sugestia ta:\n</string>
+    <string name="imprint_privacy">Informații legale și confidențialitate</string>
+    <string name="experimental_features">Funcții experimentale</string>
+    <string name="mode">Mod</string>
+    <string name="mode_production">Standard</string>
+    <string name="mode_production_detail">Vremea actuală. Recomandat.</string>
+    <string name="mode_experimental_detail">Vremea actuală, cu funcții aflate încă în lucru. Poate avea un comportament neașteptat. 🐛</string>
+    <string name="mode_footer">Se aplică imediat: harta se reîncarcă, iar alertele de ploaie vin din modul ales.</string>
+
+    <!-- Settings: data sources -->
+    <string name="licences">Licențe</string>
+    <string name="data_sources_header">Surse de date și licențe</string>
+    <string name="data_sources_footer">Furnizorii nu susțin oficial meteocool și nu oferă nicio garanție. Atinge o sursă pentru a-i vedea licența.</string>
+    <string name="source_dwd">Radar Germania, celule de furtună, mezocicloni, volume 3D, hărți meteo, observații de la stații meteo · CC BY 4.0, modificat</string>
+    <string name="source_meteoswiss">Radar Elveția · CC BY 4.0, modificat</string>
+    <string name="source_meteofrance">Radar Franța · Licence Ouverte 2.0 (Etalab), modificat</string>
+    <string name="source_chmi">Radar Cehia · CC BY 4.0, modificat</string>
+    <string name="source_imgw">Radar Polonia · CC BY 4.0. Sursa datelor este Institutul de Meteorologie și Gospodărire a Apelor – Institutul Național de Cercetare (IMGW-PIB). Datele IMGW-PIB au fost prelucrate de meteocool.</string>
+    <string name="source_noaa">Radar Statele Unite și sudul Canadei · public domain. Compozitul, maximul pe coloană, vârfurile ecourilor, VIL și volumele 3D provin din mozaicul MRMS al NOAA NSSL; scanările proprii ale fiecărui radar din SUA sunt NEXRAD Level III de la National Weather Service al NOAA. Prelucrat de meteocool, deci nu sunt datele originale NOAA. NOAA nu susține oficial meteocool.</string>
+    <string name="source_environment_canada">Radar sudul Canadei, în cadrul mozaicului MRMS · Datele radar canadiene au fost puse la dispoziție prin amabilitatea Environment Canada</string>
+    <string name="source_blitzortung">Fulgere · CC BY-SA 4.0, modificat</string>
+    <string name="source_openmeteo">Comparație de modele · CC BY 4.0</string>
+    <string name="source_osm">Datele hărții de bază · ODbL</string>
+    <string name="source_protomaps">Dalele hărții de bază</string>
+    <string name="source_stations">Stații meteo din afara Germaniei, de la EUMETNET și serviciile meteorologice membre · CC BY 4.0, modificat</string>
+    <string name="source_eumetsat">Nori din satelit · Conține date EUMETSAT Meteosat modificate, prelucrate de KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Harta de bază din satelit · Conține date Copernicus Sentinel modificate (CC BY 4.0), NASA Blue Marble (public domain) și fotografii aeriene de la agenții cartografice naționale. Atinge pentru toate sursele și licențele lor.</string>
+    <string name="source_aircraft">Avionul din meteoair: „Airbus A320 Lufthansa With cockpit interior” · CC BY 4.0, modificat</string>
+
+    <string name="level_intense_rain">Ploaie intensă</string>
+    <string name="map_view_explanation">Rotirea hărții cu două degete:\nRotește harta cu două degete. Când este dezactivată, nordul rămâne mereu sus.\n\nZoom automat la pornire:\nMărește harta pe locul în care te afli de fiecare dată când aplicația se deschide sau revine în prim-plan. Are nevoie de acces la locație.</string>
+    <string name="basemap_system_explanation">Folosește harta luminoasă sau întunecată, după aspectul telefonului. Dezactivează opțiunea ca să alegi tu o hartă.</string>
+    <string name="basemap_explanation">Toate hărțile au culori discrete, ca radarul să rămână ușor de citit.\n\nLuminoasă și întunecată:\nUscat, ape, autostrăzi și granițe, puțin altceva.\n\nOpenStreetMap:\nCa harta clasică OpenStreetMap, cu utilizarea terenului, toate drumurile, clădirile și limitele regionale.\n\nCyclOSM (ciclism):\nPentru aer liber: păduri și parcuri în culori, drumuri de pământ și poteci desenate, autostrăzi estompate.\n\nSatelit:\nFotografii din satelit și din avion în culori naturale, cu țărmurile, granițele și autostrăzile desenate deasupra.</string>
+    <string name="source_eumetnet">Radar Elveția, Franța, Cehia, Polonia, Belgia, Slovacia, Lituania, Estonia, Irlanda, Croația, Danemarca, Țările de Jos, Finlanda, Suedia și Norvegia, furnizat prin EUMETNET</string>
+    <string name="source_mapterhorn">Relieful din harta 3D · date de altitudine deschise, majoritatea CC BY 4.0. Atinge pentru toate sursele.</string>
+    <string name="source_gorbachev">Pictogramele legendei</string>
+    <string name="location_permission_downgraded_title">Alertele de ploaie nu te pot urma</string>
+    <string name="location_permission_downgraded_body">meteocool îți poate folosi locația doar cât timp este deschis, așa că alertele de ploaie sunt pentru locul în care l-ai deschis ultima dată. Pentru alerte oriunde ești, setează accesul la locație la „Permite întotdeauna” în Setări.</string>
+    <string name="map_share">Distribuie</string>
+    <string name="show_radar">Arată harta radar</string>
+    <string name="open_source_header">Licențe open source</string>
+    <string name="open_source_footer">Licențele meteocool și ale software-ului pe care se bazează. Atinge una ca s-o citești.</string>
+    <string name="licence_android_libraries">Bibliotecile Android</string>
+    <string name="licence_pyart">Scările de culori Py-ART</string>
+    <string name="licence_web_map">Bibliotecile hărții web</string>
+
+</resources>

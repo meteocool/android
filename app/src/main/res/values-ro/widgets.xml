@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_radar">Harta radar</string>
+    <string name="widget_forecast">Prognoza de ploaie</string>
+    <string name="widget_clock">Ceasul ploii</string>
+    <string name="widget_places">Locuri</string>
+    <string name="widget_configure">Configurează widgetul</string>
+    <string name="widget_current_location">Locul actual</string>
+    <string name="widget_location_help">Alege un loc sau folosește locul actual. Pentru locul actual este nevoie de acces la locație și de o poziție recentă; dacă nu este disponibil, deschide meteocool. Un widget „Locuri” înalt cuprinde până la șase locuri; cele mai mici arată mai puține.</string>
+    <string name="widget_search_hint">Oraș sau loc</string>
+    <string name="widget_search">Caută</string>
+    <string name="widget_search_failed">Căutarea de locuri nu este disponibilă. Verifică conexiunea sau folosește locul actual.</string>
+    <string name="widget_search_empty">Niciun loc găsit. Încearcă un oraș și o țară.</string>
+    <string name="widget_choose_place">Alege un loc</string>
+    <string name="widget_remove">Elimină</string>
+    <string name="widget_range">Interval de timp</string>
+    <string name="widget_area">Zona hărții</string>
+    <string name="widget_overlay">Prognoza de pe hartă</string>
+    <string name="widget_dial">Cadran</string>
+    <string name="widget_intensity">Intensitate</string>
+    <string name="widget_save">Salvează widgetul</string>
+    <string name="widget_refresh">Actualizează</string>
+    <string name="widget_rain_until">Ploaie până la %1$s</string>
+    <string name="widget_rain_continues">Ploaia continuă pe toată durata prognozei</string>
+    <string name="widget_rain_at">Ploaie de la %1$s</string>
+    <string name="widget_dry_through">Nu se așteaptă ploaie până la %1$s</string>
+    <string name="widget_unavailable">Date meteo indisponibile sau vechi</string>
+    <string name="widget_no_location">Loc necunoscut. Deschide meteocool.</string>
+    <string name="widget_as_of">Prognoză de la %1$s · Actualizează pentru vremea actuală</string>
+    <string name="widget_refresh_help">Atinge Actualizează ca să încerci din nou</string>
+    <string name="widget_map_description">Radar de ploaie în jurul locului: %1$s</string>
+    <string name="widget_clock_hours">%1$d h</string>
+    <string name="car_rain_status">Ploaia din locul în care te afli</string>
+    <string name="car_observation">Cea mai nouă măsurătoare radar</string>
+    <string name="car_loading">Se încarcă…</string>
+    <string name="car_location_help">După ce parchezi, deschide meteocool pe telefon și permite accesul la locație.</string>
+    <string name="car_retry">Folosește Actualizează ca să încerci din nou.</string>
+    <string-array name="widget_ranges">
+        <item>Următoarea oră</item>
+        <item>Următoarele 2 ore</item>
+        <item>Ultima jumătate de oră și următoarele 90 de minute</item>
+        <item>Ultimele 2 ore și următoarele 2 ore</item>
+    </string-array>
+    <string-array name="widget_areas">
+        <item>Local · circa 40 km</item>
+        <item>Regional · circa 150 km</item>
+        <item>Larg · circa 400 km</item>
+        <item>Țară · circa 1.200 km</item>
+    </string-array>
+    <string-array name="widget_overlays">
+        <item>Doar harta</item>
+        <item>Următoarea ploaie</item>
+        <item>Următoarea ploaie și grafic</item>
+    </string-array>
+    <string-array name="widget_dials">
+        <item>O oră</item>
+        <item>Două ore</item>
+    </string-array>
+    <string-array name="widget_intensities">
+        <item>Ca în aplicație</item>
+        <item>@string/level_drizzle</item>
+        <item>@string/level_light</item>
+        <item>@string/level_rain</item>
+        <item>@string/level_intense_rain</item>
+        <item>@string/level_heavy_rain</item>
+    </string-array>
+    <string name="widget_background_location_help">Ca locul actual să se actualizeze și când meteocool este închis, alege Locație → Permite întotdeauna în setările Android ale aplicației. Alertele de ploaie nu trebuie să fie activate.</string>
+    <string name="widget_radar_description">Radarul de ploaie din jurul unui loc și când urmează să plouă acolo.</string>
+    <string name="widget_forecast_description">Câtă ploaie se așteaptă într-un loc, ca grafic cu bare.</string>
+    <string name="widget_clock_description">Ploaia din următoarea oră sau din următoarele două într-un loc, pe un cadran.</string>
+    <string name="widget_places_description">Prognoza de ploaie pentru până la șase locuri, unul sub altul.</string>
+    <!-- Sample content for the widget chooser; the times are a made-up afternoon. -->
+    <string name="widget_preview_now">14:00</string>
+    <string name="widget_preview_rain_from">Ploaie de la 14:20</string>
+    <string name="widget_preview_rain_until">Ploaie până la 14:50</string>
+    <string name="widget_preview_dry">Nu se așteaptă ploaie până la 16:00</string>
+</resources>

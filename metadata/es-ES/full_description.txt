@@ -1,0 +1,21 @@
+¿No quieres mojarte o prefieres seguir una tormenta? meteocool muestra la lluvia y las tormentas en el momento y hacia dónde van.
+
+<b>Funciones</b>
+<ul>
+<li>Radar en directo, actualizado cada pocos minutos: Alemania, Suiza, Francia, Chequia, Polonia, Bélgica, Eslovaquia, Lituania, Estonia, Irlanda, Croacia, Dinamarca, Países Bajos, Finlandia, Suecia, Noruega, Estados Unidos y el sur de Canadá</li>
+<li>Predicción inmediata: mira hacia dónde se mueve la lluvia en las próximas 2 horas. Según nuestra experiencia, los primeros 45 minutos son bastante exactos</li>
+<li>Rayos en directo, de Blitzortung.org</li>
+<li>Células tormentosas, cada una con su vista de radar en 3D</li>
+<li>Tipos de precipitación, tal como los ve el radar</li>
+<li>Predicción de lluvia para tu ubicación, con varios modelos meteorológicos comparados</li>
+<li>Mapas base: como el sistema, claro, oscuro, OpenStreetMap o CyclOSM para ir en bicicleta</li>
+<li>Paletas de colores del radar, dos de ellas aptas para daltonismo</li>
+<li>Tu ubicación en el mapa, que te sigue cuando te mueves</li>
+<li>Inglés, alemán, francés, italiano, polaco, checo, eslovaco, neerlandés, danés, sueco, noruego, finés, estonio, lituano, croata, español, húngaro, rumano e islandés</li>
+</ul>
+
+Los avisos de lluvia, es decir, la notificación antes de que te llegue la lluvia, necesitan el servicio push de Google y solo están en la versión de Google Play.
+
+meteocool es open core, creado y mantenido por voluntarios en su tiempo libre. Esta app es de código abierto (AGPL-3.0), gratuita y sin anuncios.
+
+Datos de radar de DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA y Environment Canada; la app indica cada fuente y su licencia en Ajustes.

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Notification channel -->
+    <string name="notification_channel_name">Regntilkynningar</string>
+    <string name="notification_channel_description">Lætur þig vita rétt áður en rigning nær til þín.</string>
+    <string name="silent_notification_channel_name">Hljóðlausar regntilkynningar</string>
+    <string name="silent_notification_channel_description">Fleiri skúrir á næstu klukkustundum eftir tilkynningu, sýndar án hljóðs.</string>
+
+    <!-- Common -->
+    <string name="action_continue">Halda áfram</string>
+    <string name="action_not_now">Ekki núna</string>
+    <string name="action_back">Til baka</string>
+    <string name="dismiss">Loka</string>
+    <string name="change_in_settings">Breyta í stillingum</string>
+    <string name="title_settings">Stillingar</string>
+    <string name="version_label">Útgáfa: %1$s</string>
+    <string name="tagline">Opna veðursjáin</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Velkomin í meteocool</string>
+    <string name="onboarding_feature_radar_title">Veðursjá í rauntíma</string>
+    <string name="onboarding_feature_radar_text">Rigning og þrumuveður um leið og þau verða, uppfært á nokkurra mínútna fresti.</string>
+    <string name="onboarding_feature_nowcast_title">Skammtímaspá</string>
+    <string name="onboarding_feature_nowcast_text">Sjáðu hvert rigningin stefnir. Reynsla okkar er að fyrstu 45 mínúturnar standist nokkuð vel.</string>
+    <string name="rain_alerts">Regntilkynningar</string>
+    <string name="onboarding_feature_alerts_text">Þú færð að vita af rigningu áður en hún nær til þín. Tilkynningin hverfur um leið og styttir upp.</string>
+    <string name="onboarding_feature_free_title">Ókeypis og opinn hugbúnaður</string>
+    <string name="onboarding_feature_free_text">Þróað og rekið af sjálfboðaliðum í frítíma sínum.</string>
+    <string name="location_access">Aðgangur að staðsetningu</string>
+    <string name="onboarding_location_permission">Við þurfum leyfi þitt til að sýna hvar þú ert á kortinu.\n\nVið deilum aldrei staðsetningu þinni með öðrum.</string>
+    <string name="allow_location_access">Leyfa aðgang að staðsetningu</string>
+    <string name="onboarding_notification_text">Fáðu tilkynningu rétt áður en byrjar að rigna þar sem þú ert, jafnvel þegar meteocool er lokað.\n\nTil þess biður tækið líka um aðgang að staðsetningu í bakgrunni. Engar áhyggjur, þetta tæmir ekki rafhlöðuna.\n\nmeteocool er ekki opinber viðvörunarþjónusta.</string>
+    <string name="tell_me_before_it_rains">Láttu mig vita áður en rignir!</string>
+    <string name="onboarding_settings_footnote">Þú getur breytt þessu hvenær sem er í stillingum.</string>
+    <string name="background_location_title">Tilkynningar þegar meteocool er lokað</string>
+    <string name="background_location_rationale">Regntilkynningar athuga staðsetningu þína þegar meteocool er lokað, á um 15 mínútna fresti. Veldu „Leyfa alltaf“ á næsta skjá.\n\nÁn þess fylgja tilkynningar þér aðeins á meðan appið er opið.</string>
+
+    <!-- Map -->
+    <string name="map_layers">Kortalög</string>
+    <string name="layers_new">Nýtt</string>
+    <string name="location_button">Staðsetning</string>
+    <string name="location_button_off">Slökkt</string>
+    <string name="location_button_active">Sýnir staðsetningu þína</string>
+    <string name="location_button_tracking">Fylgir staðsetningu þinni</string>
+    <string name="map_load_failed">Ekki tókst að sækja kortið. Reyni aftur…</string>
+    <string name="location_permission_required">Leyfi fyrir staðsetningu vantar</string>
+    <string name="location_permission_general">Til að nota staðsetningarhnappinn eða sjálfvirka þysjun þarftu að leyfa aðgang að staðsetningu í stillingum tækisins. Við geymum ekki upplýsingar um staðsetningu þína og deilum þeim ekki með öðrum.</string>
+
+    <!-- Settings: rain alerts -->
+    <string name="settings_notifications">Tilkynningar</string>
+    <string name="enable_notifications">Kveikja á tilkynningum</string>
+    <string name="show_meteorological_details">Sýna veðurfræðilegar upplýsingar</string>
+    <string name="intensity_threshold">Lágmarksákefð</string>
+    <string name="notification_timeframe">Fyrirvari tilkynninga</string>
+    <string name="level_drizzle">Súld</string>
+    <string name="level_light">Lítil rigning</string>
+    <string name="level_rain">Rigning</string>
+    <string name="level_heavy_rain">Mikil rigning</string>
+    <string name="notifications_explanation">Ef þú vilt getum við látið þig vita af úrkomu sem stefnir þangað sem þú ert. Til þess sendir appið staðsetningu þína til netþjóna okkar í bakgrunni. Með því að nota þetta samþykkir þú persónuverndarstefnu okkar (sjá hér fyrir neðan).\n\nmeteocool er ekki opinber viðvörunarþjónusta. Tilkynningar geta borist seint eða alls ekki. Fylgstu með viðvörunum veðurstofunnar í þínu landi þegar von er á hættulegu veðri.</string>
+    <string name="meteorological_details_help">Lágmarksákefð:\nLáta aðeins vita af úrkomu sem búist er við að verði að minnsta kosti svona áköf.\n\nFyrirvari tilkynninga:\nHve löngu áður en úrkoman kemur þú vilt fá að vita af henni.\n\nMeð því að nota tilkynningar samþykkir þú persónuverndarstefnu okkar (sjá hér fyrir neðan).</string>
+    <string name="notification_permissions_title">Athugaðu leyfi</string>
+    <string name="notification_permissions_help">Regntilkynningar þurfa leyfi fyrir tilkynningum og aðgang að staðsetningu. Til að fá tilkynningar á ferðinni þegar appið er lokað skaltu stilla aðgang að staðsetningu á „Leyfa alltaf“ í stillingum. Þú getur skoðað kortið án þessara leyfa.</string>
+    <string name="notification_sync_failed">Breytingar á tilkynningum komust ekki til netþjónsins. Tilkynningar gætu enn farið eftir fyrri stillingum. Athugaðu nettenginguna og opnaðu appið aftur til að reyna á ný.</string>
+
+    <!-- Settings: map -->
+    <string name="settings_map_view">Kort</string>
+    <string name="two_finger_rotation">Snúa korti með tveimur fingrum</string>
+    <string name="auto_zoom_after_start">Þysja sjálfkrafa við ræsingu</string>
+    <string name="base_map_layer">Grunnkort</string>
+    <string name="basemap_system">Eins og kerfið</string>
+    <string name="basemap_light">Ljóst</string>
+    <string name="basemap_dark">Dökkt</string>
+    <string name="basemap_cyclosm">CyclOSM (hjólreiðar)</string>
+    <string name="basemap_satellite">Gervitunglamynd</string>
+    <string name="system_detail">Núna: %1$s</string>
+    <string name="radar_color_map">Litakvarði veðursjár</string>
+    <string name="colormap_classic">Sígildur</string>
+    <string name="colormap_homeyer">Homeyer (hentar litblindum)</string>
+    <string name="colormap_lang">Lang</string>
+    <string name="colormap_explanation">Breytir litakvarða úrkomunnar á kortinu. Hver rönd nær frá súld vinstra megin að hagli hægra megin.\n\nSígildur:\nKvarði meteocool. Súldin birtist smám saman, svo koma blátt, grænt, gult og rautt, og hvítt yfir í fjólublátt fyrir hagl.\n\nNWS Reflectivity:\nLitir bandarísku veðurstofunnar (National Weather Service). Kvarðinn líkist þeim sígilda, en súldin er teiknuð í heilum lit í stað þess að birtast smám saman.\n\nPyArt StepSeq:\nÚr veðursjártólunum Py-ART. Brún, græn, blá og fjólublá bönd, hvert frá ljósu yfir í dökkt, svo litlar breytingar á ákefð sjást vel.\n\nHomeyer (hentar litblindum):\nGrænt yfir í gult og appelsínugult og loks dökkrautt. Kvarðinn er gerður til að vera læsilegur litblindum.\n\nLang:\nLjósblátt yfir í gult og loks brúnt, líka læsilegt litblindum.</string>
+
+    <!-- Settings: about -->
+    <string name="settings_about">Um appið</string>
+    <string name="contribute_on_github">Taka þátt á GitHub</string>
+    <string name="feedback_and_support">Ábendingar og aðstoð</string>
+    <string name="feedback_body">Lýstu vandamálinu eða tillögunni hér:\n</string>
+    <string name="imprint_privacy">Útgefandi og persónuverndarstefna</string>
+    <string name="experimental_features">Tilraunaeiginleikar</string>
+    <string name="mode">Hamur</string>
+    <string name="mode_production">Venjulegur</string>
+    <string name="mode_production_detail">Veðrið núna. Mælt með þessu.</string>
+    <string name="mode_experimental_detail">Veðrið núna, með eiginleikum sem eru enn í þróun. Gæti hegðað sér óvænt. 🐛</string>
+    <string name="mode_footer">Tekur strax gildi: kortið endurhleðst og regntilkynningar koma úr völdum ham.</string>
+
+    <!-- Settings: data sources -->
+    <string name="licences">Leyfi</string>
+    <string name="data_sources_header">Gagnaveitur og leyfi</string>
+    <string name="data_sources_footer">Gagnaveiturnar leggja ekki nafn sitt við meteocool og veita enga ábyrgð. Ýttu á gagnaveitu til að sjá leyfi hennar.</string>
+    <string name="source_dwd">Veðursjár í Þýskalandi, þrumufrumur, mesóhvirflar, þrívíddargögn, veðurkort, mælingar veðurstöðva · CC BY 4.0, breytt</string>
+    <string name="source_meteoswiss">Veðursjár í Sviss · CC BY 4.0, breytt</string>
+    <string name="source_meteofrance">Veðursjár í Frakklandi · Licence Ouverte 2.0 (Etalab), breytt</string>
+    <string name="source_chmi">Veðursjár í Tékklandi · CC BY 4.0, breytt</string>
+    <string name="source_imgw">Veðursjár í Póllandi · CC BY 4.0. Gögnin eru frá Institute of Meteorology and Water Management – National Research Institute. meteocool hefur unnið úr gögnum frá IMGW-PIB.</string>
+    <string name="source_noaa">Veðursjár í Bandaríkjunum og suðurhluta Kanada · public domain. Samsett mynd, súluhámark, endurvarpstoppar, VIL og þrívíddargögn eru úr MRMS, samsettri mynd NOAA NSSL; skannanir hverrar bandarískrar veðursjár eru NEXRAD Level III frá National Weather Service hjá NOAA. meteocool hefur unnið úr gögnunum, svo þetta eru ekki upprunaleg gögn NOAA. NOAA leggur ekki nafn sitt við meteocool.</string>
+    <string name="source_environment_canada">Veðursjár í suðurhluta Kanada, í samsettri mynd MRMS · Kanadísku veðursjárgögnin eru birt með góðfúslegu leyfi Environment Canada</string>
+    <string name="source_blitzortung">Eldingar · CC BY-SA 4.0, breytt</string>
+    <string name="source_openmeteo">Samanburður líkana · CC BY 4.0</string>
+    <string name="source_osm">Gögn grunnkorts · ODbL</string>
+    <string name="source_protomaps">Kortareitir grunnkorts</string>
+    <string name="source_stations">Veðurstöðvar utan Þýskalands, frá EUMETNET og aðildarveðurstofum þess · CC BY 4.0, breytt</string>
+    <string name="source_eumetsat">Ský frá gervitungli · Inniheldur breytt Meteosat-gögn frá EUMETSAT, unnin af KNMI (MTG-CPP) · CC BY 4.0</string>
+    <string name="source_versatiles">Gervitunglakort · Inniheldur breytt Copernicus Sentinel-gögn (CC BY 4.0), NASA Blue Marble (public domain) og loftmyndir frá kortastofnunum einstakra landa. Ýttu til að sjá allar gagnaveitur og leyfi þeirra.</string>
+    <string name="source_aircraft">Flugvél í meteoair: „Airbus A320 Lufthansa With cockpit interior“ · CC BY 4.0, breytt</string>
+
+    <string name="level_intense_rain">Talsverð rigning</string>
+    <string name="map_view_explanation">Snúa korti með tveimur fingrum:\nSnúðu kortinu með tveimur fingrum. Þegar slökkt er á þessu snýr norður alltaf upp.\n\nÞysja sjálfkrafa við ræsingu:\nÞysjar að staðsetningu þinni í hvert sinn sem appið er opnað eða birtist aftur. Þarf aðgang að staðsetningu.</string>
+    <string name="basemap_system_explanation">Notar ljóst eða dökkt kort eftir útliti símans. Slökktu á þessu til að velja kort á eigin spýtur.</string>
+    <string name="basemap_explanation">Öll kort eru höfð í daufum litum svo veðursjáin sjáist vel.\n\nLjóst og dökkt:\nLand, vatn, hraðbrautir og landamæri, lítið annað.\n\nOpenStreetMap:\nEins og hið sígilda OpenStreetMap, með landnotkun, öllum vegum, byggingum og héraðamörkum.\n\nCyclOSM (hjólreiðar):\nFyrir útivist: skógar og garðar í lit, slóðar og stígar teiknaðir, hraðbrautir lítið áberandi.\n\nGervitunglamynd:\nMyndir úr gervitunglum og flugvélum í náttúrulegum litum, með strandlínum, landamærum og hraðbrautum teiknuðum ofan á.</string>
+    <string name="source_eumetnet">Miðlar veðursjárgögnum frá Sviss, Frakklandi, Tékklandi, Póllandi, Belgíu, Slóvakíu, Litháen, Eistlandi, Írlandi, Króatíu, Danmörku, Hollandi, Finnlandi, Svíþjóð og Noregi</string>
+    <string name="source_mapterhorn">Landslag á þrívíddarkortinu · opin hæðargögn, að mestu CC BY 4.0. Ýttu til að sjá allar gagnaveitur.</string>
+    <string name="source_gorbachev">Tákn í skýringum</string>
+    <string name="location_permission_downgraded_title">Regntilkynningar geta ekki fylgt þér</string>
+    <string name="location_permission_downgraded_body">meteocool má aðeins nota staðsetningu þína á meðan appið er opið, svo regntilkynningar miðast við staðinn þar sem þú opnaðir það síðast. Til að fá tilkynningar hvar sem þú ert skaltu stilla aðgang að staðsetningu á „Leyfa alltaf“ í stillingum.</string>
+    <string name="map_share">Deila</string>
+    <string name="show_radar">Sýna veðursjárkortið</string>
+    <string name="open_source_header">Leyfi opins hugbúnaðar</string>
+    <string name="open_source_footer">Leyfi meteocool og hugbúnaðarins sem það byggir á. Ýttu á leyfi til að lesa það.</string>
+    <string name="licence_android_libraries">Forritasöfn fyrir Android</string>
+    <string name="licence_pyart">Litakvarðar Py-ART</string>
+    <string name="licence_web_map">Kortasöfn fyrir vefinn</string>
+
+</resources>

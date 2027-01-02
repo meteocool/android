@@ -1,0 +1,21 @@
+Viltu sleppa við að blotna eða fylgjast með þrumuveðri? meteocool sýnir rigningu og þrumuveður um leið og þau verða og hvert þau stefna næst.
+
+<b>Eiginleikar</b>
+<ul>
+<li>Veðursjá í rauntíma, uppfærð á nokkurra mínútna fresti: Þýskaland, Sviss, Frakkland, Tékkland, Pólland, Belgía, Slóvakía, Litháen, Eistland, Írland, Króatía, Danmörk, Holland, Finnland, Svíþjóð, Noregur, Bandaríkin og suðurhluti Kanada</li>
+<li>Skammtímaspá: sjáðu hvert rigningin færist næstu 2 klukkustundir. Reynsla okkar er að fyrstu 45 mínúturnar standist nokkuð vel</li>
+<li>Eldingar í rauntíma, frá Blitzortung.org</li>
+<li>Þrumufrumur, hver og ein sýnd í þrívídd út frá veðursjá</li>
+<li>Tegundir úrkomu, eins og veðursjáin sér þær</li>
+<li>Regnspá fyrir staðinn þinn, með samanburði á mörgum veðurlíkönum</li>
+<li>Grunnkort: eins og kerfið, ljóst, dökkt, OpenStreetMap eða CyclOSM fyrir hjólreiðar</li>
+<li>Litakvarðar veðursjár, þar af tveir sem henta litblindum</li>
+<li>Staðsetning þín á kortinu, sem fylgir þér á ferðinni</li>
+<li>Íslenska, enska, þýska, franska, ítalska, pólska, tékkneska, slóvakíska, hollenska, danska, sænska, norska, finnska, eistneska, litháíska, króatíska, spænska, ungverska og rúmenska</li>
+</ul>
+
+Regntilkynningar, sem láta þig vita áður en rigning nær til þín, þurfa tilkynningaþjónustu Google og eru aðeins í Google Play-útgáfunni.
+
+meteocool er open core, þróað og rekið af sjálfboðaliðum í frítíma sínum. Þetta app er opinn hugbúnaður (AGPL-3.0), ókeypis og án auglýsinga.
+
+Veðursjárgögn frá DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA og Environment Canada; appið sýnir allar gagnaveitur og leyfi þeirra í stillingum.

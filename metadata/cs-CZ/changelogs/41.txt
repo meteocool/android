@@ -1,3 +1,4 @@
 meteocool 4.2:
 • Odkazy na meteocool.com se otevírají v aplikaci
 • Widgety se načítají rychleji
+• Nově také španělsky, maďarsky, rumunsky a islandsky

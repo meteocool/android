@@ -1,0 +1,21 @@
+Nem szeretnél megázni, vagy nyomon követnél egy zivatart? A meteocool valós időben mutatja az esőt és a zivatarokat, és azt is, merre tartanak.
+
+<b>Funkciók</b>
+<ul>
+<li>Élő radar, néhány percenként frissítve: Németország, Svájc, Franciaország, Csehország, Lengyelország, Belgium, Szlovákia, Litvánia, Észtország, Írország, Horvátország, Dánia, Hollandia, Finnország, Svédország, Norvégia, az Egyesült Államok és Dél-Kanada</li>
+<li>Ultrarövid távú előrejelzés: nézd meg, merre vonul az eső a következő 2 órában. Tapasztalatunk szerint az első 45 perc elég pontos</li>
+<li>Villámok élőben a Blitzortung.org adataiból</li>
+<li>Zivatarcellák, mindegyik 3D-s radarnézettel</li>
+<li>Csapadékfajták, ahogy a radar látja őket</li>
+<li>Eső-előrejelzés a tartózkodási helyedre, több időjárási modell összehasonlításával</li>
+<li>Alaptérképek: rendszer szerint, világos, sötét, OpenStreetMap vagy a kerékpáros CyclOSM</li>
+<li>Színskálák a radarhoz, köztük kettő színtévesztőknek</li>
+<li>A tartózkodási helyed a térképen, útközben is követve</li>
+<li>Angol, német, francia, olasz, lengyel, cseh, szlovák, holland, dán, svéd, norvég, finn, észt, litván, horvát, spanyol, magyar, román és izlandi nyelven</li>
+</ul>
+
+Az esőriasztásokhoz, vagyis az eső érkezése előtti értesítésekhez a Google push-szolgáltatása kell, ezért ezek csak a Google Play-változatban érhetők el.
+
+A meteocool open core projekt, önkéntesek készítik és üzemeltetik a szabadidejükben. Ez az app nyílt forráskódú (AGPL-3.0), ingyenes és reklámmentes.
+
+A radaradatok forrása: DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA és Environment Canada; az app a Beállításokban minden forrást és licencet felsorol.

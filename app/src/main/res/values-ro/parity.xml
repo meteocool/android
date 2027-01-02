@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_alerts">Oprește temporar alertele</string>
+    <string name="mute_day">Pentru 1 zi</string>
+    <string name="mute_week">Pentru 1 săptămână</string>
+    <string name="mute_rain">Până trece ploaia</string>
+    <string name="mute_unmute">Reactivează</string>
+    <string name="mute_until">Oprite până la %1$s</string>
+    <string name="mute_no_rain">Prognoza nu arată ploaie aici, așa că nu este nimic de oprit.</string>
+    <string name="mute_no_forecast">Prognoza pentru locul tău nu a putut fi încărcată. Încearcă din nou mai târziu.</string>
+    <string name="past_alerts">Alerte anterioare</string>
+    <string name="past_alerts_empty">Încă nicio alertă</string>
+    <string name="past_alerts_clear">Șterge alertele anterioare</string>
+    <string name="past_alerts_clear_confirm">Șterge alertele anterioare</string>
+    <string name="notifications_outside">Notificările meteocool nu funcționează în locul în care te afli, fiindcă este în afara zonei acoperite de datele noastre radar. Notificările rămân activate și încep când ajungi într-o zonă acoperită.</string>
+    <string name="notifications_outside_title">Notificări indisponibile aici</string>
+    <string name="rain_unavailable">Prognoza de ploaie nu este disponibilă</string>
+    <string name="rain_checking">Se verifică ploaia…</string>
+    <string name="rain_refresh">Actualizează</string>
+    <string name="rain_starts">Începe la %1$s</string>
+    <string name="rain_until">Plouă până la %1$s</string>
+    <string name="rain_continues">Continuă pe toată durata prognozei</string>
+    <string name="rain_dry_through">Nu se așteaptă ploaie până la %1$s</string>
+    <string name="data_licences">Licențe de date</string>
+    <string name="source_rmi">Radar Belgia (Jabbeke, Wideumont) · CC BY 4.0, modificat</string>
+    <string name="source_vmm">Radar Belgia (Helchteren) · CC BY 4.0 / Modellicentie Gratis Hergebruik v1.0, modificat</string>
+    <string name="source_shmu">Radar Slovacia · CC BY 4.0, modificat</string>
+    <string name="source_lhmt">Radar Lituania · CC BY 4.0 / CC BY-SA 4.0, modificat</string>
+    <string name="source_kaur">Radar Estonia · CC BY 4.0, modificat</string>
+    <string name="source_met_eireann">Radar Irlanda · Copyright Met Éireann. Sursa: www.met.ie. Publicat sub licența Creative Commons Attribution 4.0 International (CC BY 4.0). Datele au fost modificate: compuse, reproiectate, curățate de ecouri parazite de la sol și de puncte izolate și colorate de meteocool. Met Éireann nu își asumă nicio răspundere pentru erori sau omisiuni din date, pentru disponibilitatea lor sau pentru pierderi ori daune rezultate din utilizarea lor.</string>
+    <string name="source_dhmz">Radar Croația · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, modificat, ultima dată la ora scanării afișată pe hartă</string>
+    <string name="source_dmi">Radar Danemarca · CC BY 4.0, modificat</string>
+    <string name="source_knmi">Radar Țările de Jos (Den Helder, Herwijnen) · CC BY 4.0, modificat</string>
+    <string name="source_fmi">Radar Finlanda · CC BY 4.0, modificat</string>
+    <string name="source_smhi">Radar Suedia · CC BY 4.0, modificat</string>
+    <string name="source_met_norway">Radar Norvegia · Bazat pe date de la MET Norway. NLOD 2.0 / CC BY 4.0, modificat</string>
+    <string name="weather_tools">Instrumente meteo</string>
+    <string name="rain_monitor">Ploaia acum</string>
+    <string name="rain_monitor_help">Cât timp urmărirea este pornită, verifică în fiecare minut ploaia din locul în care te afli. Se oprește după ce trece ploaia sau după două ore. O poți opri oricând.</string>
+    <string name="rain_continues_until">Se așteaptă ploaie până la %1$s</string>
+</resources>

@@ -1,3 +1,4 @@
 meteocool 4.2:
 • Links til meteocool.com åbner i appen
 • Widgets indlæses hurtigere
+• Nu også på spansk, ungarsk, rumænsk og islandsk

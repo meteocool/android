@@ -11,7 +11,7 @@ Nechceš zmoknúť alebo chceš sledovať búrku? meteocool ukazuje dážď a b�
 <li>Podkladové mapy: podľa systému, svetlá, tmavá, OpenStreetMap alebo CyclOSM pre cyklistov</li>
 <li>Farebné škály radaru vrátane dvoch vhodných pri poruche farbocitu</li>
 <li>Tvoja poloha na mape, sledovaná, aj keď sa pohybuješ</li>
-<li>Angličtina, nemčina, francúzština, taliančina, poľština, čeština, slovenčina, holandčina, dánčina, švédčina, nórčina, fínčina, estónčina, litovčina a chorvátčina</li>
+<li>Angličtina, nemčina, francúzština, taliančina, poľština, čeština, slovenčina, holandčina, dánčina, švédčina, nórčina, fínčina, estónčina, litovčina, chorvátčina, španielčina, maďarčina, rumunčina a islandčina</li>
 </ul>
 
 Upozornenia na dážď, teda notifikácia skôr, než k tebe dážď dorazí, potrebujú push službu Googlu a sú len vo verzii z Google Play.

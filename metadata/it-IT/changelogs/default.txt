@@ -2,3 +2,4 @@ meteocool 4.2:
 • Più quiete nei giorni di rovesci: dopo un avviso pioggia, per qualche ora i rovesci successivi arrivano in silenzio, tranne quando la pioggia diventa molto più forte o non smette più
 • I link a meteocool.com si aprono nell’app
 • I widget si caricano più in fretta
+• Ora anche in spagnolo, ungherese, rumeno e islandese

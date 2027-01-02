@@ -11,7 +11,7 @@ Du willst nicht nass werden oder ein Gewitter verfolgen? meteocool zeigt Regen u
 <li>Basiskarten: wie System, hell, dunkel, OpenStreetMap oder CyclOSM zum Radfahren</li>
 <li>Radar-Farbschemata, darunter zwei für Farbsehschwäche</li>
 <li>Dein Standort auf der Karte, auf Wunsch mitverfolgt</li>
-<li>Deutsch, Englisch, Französisch, Italienisch, Polnisch, Tschechisch, Slowakisch, Niederländisch, Dänisch, Schwedisch, Norwegisch, Finnisch, Estnisch, Litauisch und Kroatisch</li>
+<li>Deutsch, Englisch, Französisch, Italienisch, Polnisch, Tschechisch, Slowakisch, Niederländisch, Dänisch, Schwedisch, Norwegisch, Finnisch, Estnisch, Litauisch, Kroatisch, Spanisch, Ungarisch, Rumänisch und Isländisch</li>
 </ul>
 
 Regenwarnungen, der Hinweis bevor der Regen bei dir ankommt, brauchen Googles Push-Dienst und gibt es nur in der Google-Play-Version.

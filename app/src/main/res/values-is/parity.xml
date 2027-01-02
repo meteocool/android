@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_alerts">Þagga tilkynningar</string>
+    <string name="mute_day">Í 1 dag</string>
+    <string name="mute_week">Í 1 viku</string>
+    <string name="mute_rain">Þar til styttir upp</string>
+    <string name="mute_unmute">Hætta að þagga</string>
+    <string name="mute_until">Þaggað til %1$s</string>
+    <string name="mute_no_rain">Spáin sýnir enga rigningu hér, svo það er ekkert að þagga.</string>
+    <string name="mute_no_forecast">Ekki tókst að sækja spána fyrir staðsetningu þína. Reyndu aftur síðar.</string>
+    <string name="past_alerts">Fyrri tilkynningar</string>
+    <string name="past_alerts_empty">Engar tilkynningar enn</string>
+    <string name="past_alerts_clear">Hreinsa fyrri tilkynningar</string>
+    <string name="past_alerts_clear_confirm">Hreinsa fyrri tilkynningar</string>
+    <string name="notifications_outside">Tilkynningar meteocool virka ekki þar sem þú ert, því það er utan svæðisins sem veðursjárgögnin okkar ná til. Áfram verður kveikt á tilkynningum og þær byrja þegar þú kemur á svæði sem gögnin ná til.</string>
+    <string name="notifications_outside_title">Tilkynningar ekki í boði hér</string>
+    <string name="rain_unavailable">Regnspá ekki tiltæk</string>
+    <string name="rain_checking">Athuga rigningu…</string>
+    <string name="rain_refresh">Uppfæra</string>
+    <string name="rain_starts">Byrjar kl. %1$s</string>
+    <string name="rain_until">Rignir til %1$s</string>
+    <string name="rain_continues">Heldur áfram út spátímann</string>
+    <string name="rain_dry_through">Engin rigning í vændum til %1$s</string>
+    <string name="data_licences">Gagnaleyfi</string>
+    <string name="source_rmi">Veðursjár í Belgíu (Jabbeke, Wideumont) · CC BY 4.0, breytt</string>
+    <string name="source_vmm">Veðursjár í Belgíu (Helchteren) · CC BY 4.0 / Modellicentie Gratis Hergebruik v1.0, breytt</string>
+    <string name="source_shmu">Veðursjár í Slóvakíu · CC BY 4.0, breytt</string>
+    <string name="source_lhmt">Veðursjár í Litháen · CC BY 4.0 / CC BY-SA 4.0, breytt</string>
+    <string name="source_kaur">Veðursjár í Eistlandi · CC BY 4.0, breytt</string>
+    <string name="source_met_eireann">Veðursjár á Írlandi · Höfundarréttur Met Éireann. Heimild: www.met.ie. Birt samkvæmt leyfinu Creative Commons Attribution 4.0 International (CC BY 4.0). Gögnunum hefur verið breytt: meteocool hefur sett þau saman, fært þau í aðra kortvörpun, hreinsað burt jarðendurvarp og suð og litað þau. Met Éireann tekur enga ábyrgð á villum eða eyðum í gögnunum, aðgengi að þeim eða tapi eða tjóni sem hlýst af notkun þeirra.</string>
+    <string name="source_dhmz">Veðursjár í Króatíu · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, breytt, síðast á skönnunartímanum sem sést á kortinu</string>
+    <string name="source_dmi">Veðursjár í Danmörku · CC BY 4.0, breytt</string>
+    <string name="source_knmi">Veðursjár í Hollandi (Den Helder, Herwijnen) · CC BY 4.0, breytt</string>
+    <string name="source_fmi">Veðursjár í Finnlandi · CC BY 4.0, breytt</string>
+    <string name="source_smhi">Veðursjár í Svíþjóð · CC BY 4.0, breytt</string>
+    <string name="source_met_norway">Veðursjár í Noregi · Byggt á gögnum frá MET Norway. NLOD 2.0 / CC BY 4.0, breytt</string>
+    <string name="weather_tools">Veðurtól</string>
+    <string name="rain_monitor">Staða rigningar</string>
+    <string name="rain_monitor_help">Athugar rigninguna þar sem þú ert á mínútu fresti á meðan fylgst er með. Hættir þegar styttir upp eða eftir tvær klukkustundir. Þú getur stöðvað þetta hvenær sem er.</string>
+    <string name="rain_continues_until">Búist við rigningu til %1$s</string>
+</resources>

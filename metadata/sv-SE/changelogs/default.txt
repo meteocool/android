@@ -2,3 +2,4 @@ meteocool 4.2:
 • Lugnare dagar med skurar: efter en regnvarning kommer de följande skurarna tyst i några timmar, om inte regnet blir mycket kraftigare eller inte ger sig
 • Länkar till meteocool.com öppnas i appen
 • Widgetar laddas snabbare
+• Nu även på spanska, ungerska, rumänska och isländska

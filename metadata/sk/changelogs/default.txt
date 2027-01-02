@@ -2,3 +2,4 @@ meteocool 4.2:
 • Viac pokoja v dňoch s prehánkami: po upozornení na dážď prichádzajú ďalšie prehánky niekoľko hodín potichu, iba ak by dážď výrazne zosilnel alebo neprestával
 • Odkazy na meteocool.com sa otvárajú v aplikácii
 • Miniaplikácie sa načítavajú rýchlejšie
+• Teraz aj v španielčine, maďarčine, rumunčine a islandčine

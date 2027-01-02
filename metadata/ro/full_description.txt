@@ -1,0 +1,21 @@
+Nu vrei să te ude ploaia sau vrei să urmărești o furtună? meteocool arată ploaia și furtunile pe măsură ce se produc și încotro se îndreaptă.
+
+<b>Funcții</b>
+<ul>
+<li>Radar în timp real, actualizat la fiecare câteva minute: Germania, Elveția, Franța, Cehia, Polonia, Belgia, Slovacia, Lituania, Estonia, Irlanda, Croația, Danemarca, Țările de Jos, Finlanda, Suedia, Norvegia, Statele Unite și sudul Canadei</li>
+<li>Nowcasting: vezi încotro se mută ploaia în următoarele 2 ore. Din experiența noastră, primele 45 de minute sunt destul de exacte</li>
+<li>Fulgere în timp real, de la Blitzortung.org</li>
+<li>Celule de furtună, fiecare cu o vedere radar 3D</li>
+<li>Tipuri de precipitații, așa cum le vede radarul</li>
+<li>Prognoza de ploaie pentru locul în care te afli, cu mai multe modele meteo comparate</li>
+<li>Hărți de bază: ca sistemul, luminoasă, întunecată, OpenStreetMap sau CyclOSM pentru ciclism</li>
+<li>Scări de culori pentru radar, dintre care două pentru daltonism</li>
+<li>Locul tău pe hartă, urmărit în timp ce te deplasezi</li>
+<li>Engleză, germană, franceză, italiană, poloneză, cehă, slovacă, neerlandeză, daneză, suedeză, norvegiană, finlandeză, estonă, lituaniană, croată, spaniolă, maghiară, română și islandeză</li>
+</ul>
+
+Alertele de ploaie, adică notificarea dinainte să ajungă ploaia la tine, au nevoie de serviciul push de la Google și există doar în versiunea din Google Play.
+
+meteocool este open core, făcut și întreținut de voluntari în timpul lor liber. Această aplicație este open source (AGPL-3.0), gratuită și fără reclame.
+
+Date radar de la DWD, MeteoSwiss, Météo-France, ČHMÚ, IMGW-PIB, RMI, SHMÚ, LHMT, Keskkonnaagentuur, Met Éireann, DHMZ, DMI, KNMI, FMI, SMHI, MET Norway, NOAA și Environment Canada; aplicația prezintă toate sursele și licențele lor în Setări.

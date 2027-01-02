@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mute_alerts">Silenciar avisos</string>
+    <string name="mute_day">Durante 1 día</string>
+    <string name="mute_week">Durante 1 semana</string>
+    <string name="mute_rain">Hasta que deje de llover</string>
+    <string name="mute_unmute">Dejar de silenciar</string>
+    <string name="mute_until">Silenciados hasta: %1$s</string>
+    <string name="mute_no_rain">La predicción no muestra lluvia aquí, así que no hay nada que silenciar.</string>
+    <string name="mute_no_forecast">No se ha podido cargar la predicción para tu ubicación. Inténtalo más tarde.</string>
+    <string name="past_alerts">Avisos anteriores</string>
+    <string name="past_alerts_empty">Aún no hay avisos</string>
+    <string name="past_alerts_clear">Borrar avisos anteriores</string>
+    <string name="past_alerts_clear_confirm">Borrar avisos anteriores</string>
+    <string name="notifications_outside">Las notificaciones de meteocool no funcionan en tu ubicación, porque está fuera de la zona que cubren nuestros datos de radar. Siguen activadas y empezarán cuando estés en una zona cubierta.</string>
+    <string name="notifications_outside_title">Notificaciones no disponibles aquí</string>
+    <string name="rain_unavailable">Predicción de lluvia no disponible</string>
+    <string name="rain_checking">Consultando la lluvia…</string>
+    <string name="rain_refresh">Actualizar</string>
+    <string name="rain_starts">Empieza a las %1$s</string>
+    <string name="rain_until">Lloverá hasta las %1$s</string>
+    <string name="rain_continues">Continúa durante toda la predicción</string>
+    <string name="rain_dry_through">Sin lluvia prevista hasta las %1$s</string>
+    <string name="data_licences">Licencias de datos</string>
+    <string name="source_rmi">Radar de Bélgica (Jabbeke, Wideumont) · CC BY 4.0, modificado</string>
+    <string name="source_vmm">Radar de Bélgica (Helchteren) · CC BY 4.0 / Modellicentie Gratis Hergebruik v1.0, modificado</string>
+    <string name="source_shmu">Radar de Eslovaquia · CC BY 4.0, modificado</string>
+    <string name="source_lhmt">Radar de Lituania · CC BY 4.0 / CC BY-SA 4.0, modificado</string>
+    <string name="source_kaur">Radar de Estonia · CC BY 4.0, modificado</string>
+    <string name="source_met_eireann">Radar de Irlanda · Copyright Met Éireann. Fuente: www.met.ie. Publicado con la licencia Creative Commons Attribution 4.0 International (CC BY 4.0). Los datos han sido modificados por meteocool: compuestos, reproyectados, limpiados de ecos de tierra y ruido, y coloreados. Met Éireann no acepta responsabilidad alguna por errores u omisiones en los datos, por su disponibilidad, ni por pérdidas o daños derivados de su uso.</string>
+    <string name="source_dhmz">Radar de Croacia · Izvor: DHMZ. CC BY 4.0 / Otvorena dozvola, modificado, por última vez a la hora de escaneo que indica el mapa</string>
+    <string name="source_dmi">Radar de Dinamarca · CC BY 4.0, modificado</string>
+    <string name="source_knmi">Radar de Países Bajos (Den Helder, Herwijnen) · CC BY 4.0, modificado</string>
+    <string name="source_fmi">Radar de Finlandia · CC BY 4.0, modificado</string>
+    <string name="source_smhi">Radar de Suecia · CC BY 4.0, modificado</string>
+    <string name="source_met_norway">Radar de Noruega · Basado en datos de MET Norway. NLOD 2.0 / CC BY 4.0, modificado</string>
+    <string name="weather_tools">Herramientas meteorológicas</string>
+    <string name="rain_monitor">Estado de la lluvia</string>
+    <string name="rain_monitor_help">Consulta cada minuto la lluvia en tu ubicación actual mientras el seguimiento está activo. Termina cuando deja de llover o al cabo de dos horas. Puedes detenerlo cuando quieras.</string>
+    <string name="rain_continues_until">Lluvia prevista al menos hasta las %1$s</string>
+</resources>

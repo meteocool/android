@@ -2,3 +2,4 @@ meteocool 4.2:
 • Mehr Ruhe an Schauertagen: Nach einer Regenwarnung kommen die nächsten Schauer einige Stunden lang lautlos, außer der Regen wird viel stärker oder hört nicht mehr auf
 • Links zu meteocool.com öffnen sich in der App
 • Widgets laden schneller
+• Jetzt auch auf Spanisch, Ungarisch, Rumänisch und Isländisch
