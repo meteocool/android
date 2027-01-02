@@ -1,4 +1,4 @@
 meteocool 4.2:
-• Rohkem rahu hoovihmapäevadel: pärast vihmahoiatust saabuvad järgmised hoovihmad mõne tunni jooksul hääletult, kui vihm just palju tugevamaks ei lähe või ei lakka
+• Rohkem rahu hoovihmapäevadel: pärast vihmahoiatust saabuvad järgmised hoovihmad mõne tunni jooksul hääletult, välja arvatud siis, kui vihm läheb palju tugevamaks või üldse ei lakka
 • meteocool.com-i lingid avanevad rakenduses
 • Vidinad laadivad kiiremini

@@ -1,4 +1,4 @@
 meteocool 4.2:
-• Više mira u danima s pljuskovima: nakon upozorenja na kišu sljedeći pljuskovi nekoliko sati stižu tiho, osim ako kiša znatno pojača ili ne prestaje
+• Više mira u danima s pljuskovima: nakon upozorenja na kišu sljedeći pljuskovi nekoliko sati stižu tiho, osim kad kiša znatno pojača ili nikako ne prestaje
 • Poveznice na meteocool.com otvaraju se u aplikaciji
 • Widgeti se učitavaju brže
